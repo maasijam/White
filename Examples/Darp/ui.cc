@@ -37,14 +37,14 @@ namespace plaits {
   
 using namespace std;
 using namespace stmlib;
-
+using namespace white;
 
 static const int32_t kLongPressTime = 2000;
 static const int32_t kLongCalPressTime = 10000;
 
 //#define ENABLE_LFO_MODE
 
-void Ui::Init(Patch* patch, Modulations* modulations, Voice* voice, Arp* arp, Settings* settings, DaisyHank* hw) {
+void Ui::Init(Patch* patch, Modulations* modulations, Voice* voice, Arp* arp, Settings* settings, DaisyWhite* hw) {
   hw_ = hw;
   patch_ = patch;
   modulations_ = modulations;
@@ -68,8 +68,10 @@ void Ui::Init(Patch* patch, Modulations* modulations, Voice* voice, Arp* arp, Se
   
   
   pwm_counter_ = 0;
-  press_time_ =  0;
-  ignore_release_ = false;
+  //press_time_ =  0;
+  fill(&press_time_[0], &press_time_[kNumSWs], 0);
+  //ignore_release_ = false;
+  fill(&ignore_release_[0], &ignore_release_[kNumSWs], false);
   
   active_engine_ = 0;
   cv_c1_ = 0.0f;
@@ -119,54 +121,57 @@ void Ui::UpdateLEDs() {
   switch (mode_) {
     case UI_MODE_NORMAL:
       {
-        
+
       switch (arp_->arpsettings.chord_slot_idx)
-        {
-        case 0:
-          SetChordColor(static_cast<int>(arp_->arpsettings.slotChordIdx[0] * numChords),DaisyHank::RGB_LED_1);
+      {
+      case 0:
+          //SetChordColor(static_cast<int>(arp_->arpsettings.slotChordIdx[0] * numChords),DaisyWhite::RGB_LED_1);
+          hw_->SetGreenLeds(hw_->GREEN_LED_3,1.f);
           break;
         case 1:
-          SetChordColor(static_cast<int>(arp_->arpsettings.slotChordIdx[1] * numChords),DaisyHank::RGB_LED_2);
+          hw_->SetGreenLeds(hw_->GREEN_LED_4,1.f);
           break;
         case 2:
-          SetChordColor(static_cast<int>(arp_->arpsettings.slotChordIdx[2] * numChords),DaisyHank::RGB_LED_3);
+          hw_->SetGreenDirectLeds(hw_->GREEN_D_LED_1,1.f);
           break;
         case 3:
-          SetChordColor(static_cast<int>(arp_->arpsettings.slotChordIdx[3] * numChords),DaisyHank::RGB_LED_4);
+          hw_->SetGreenDirectLeds(hw_->GREEN_D_LED_2,1.f);
           break;
         
         default:
           
           break;
-        }
+      }
+
+      SetChordColor(static_cast<int>(arp_->arpsettings.slotChordIdx[arp_->arpsettings.chord_slot_idx] * numChords),DaisyWhite::RGB_LED_1);
        
 
       }
       break;
     
-    case UI_MODE_SLOT_CHORD:
+    case UI_MODE_SLOT_CHORD_LEFT:
       {
           int chord1 = static_cast<int>(arp_->arpsettings.slotChordIdx[0] * numChords);
-          SetChordColor(chord1,DaisyHank::RGB_LED_1);
+          SetChordColor(chord1,DaisyWhite::RGB_LED_1);
           int chord2 = static_cast<int>(arp_->arpsettings.slotChordIdx[1] * numChords);
-          SetChordColor(chord2,DaisyHank::RGB_LED_2);
+          SetChordColor(chord2,DaisyWhite::RGB_LED_2);
           int chord3 = static_cast<int>(arp_->arpsettings.slotChordIdx[2] * numChords);
-          SetChordColor(chord3,DaisyHank::RGB_LED_3);
+          SetChordColor(chord3,DaisyWhite::RGB_LED_3);
           int chord4 = static_cast<int>(arp_->arpsettings.slotChordIdx[3] * numChords);
-          SetChordColor(chord4,DaisyHank::RGB_LED_4);
+          SetChordColor(chord4,DaisyWhite::RGB_LED_4);
           
         
       }
       break;
 
-      case UI_MODE_CONFIG:
+      case UI_MODE_CONFIG_LEFT:
       {
         int scaleidx = static_cast<int>(arp_->arpsettings.scaleIdx * LAST_SCALE);
-        SetConfigColor(scaleidx, DaisyHank::RGB_LED_1);
+        SetConfigColor(scaleidx, DaisyWhite::RGB_LED_1);
         int directionidx = static_cast<int>(arp_->arpsettings.chordDirection * LAST_DIR);
-        SetConfigColor(directionidx, DaisyHank::RGB_LED_2);
+        SetConfigColor(directionidx, DaisyWhite::RGB_LED_2);
         int repeatsidx = static_cast<int>(arp_->arpsettings.chordRepeats * maxRepeats);
-        SetConfigColor(repeatsidx, DaisyHank::RGB_LED_3);
+        SetConfigColor(repeatsidx, DaisyWhite::RGB_LED_3);
         
       
         
@@ -175,35 +180,27 @@ void Ui::UpdateLEDs() {
       
     case UI_MODE_CALIBRATION_C1:
       if (pwm_counter < triangle) {
-        hw_->SetRGBColor(DaisyHank::RGB_LED_1,DaisyHank::ORANGE);
-        hw_->SetRGBColor(DaisyHank::RGB_LED_2,DaisyHank::ORANGE);
-        hw_->SetRGBColor(DaisyHank::RGB_LED_3,DaisyHank::ORANGE);
-        hw_->SetRGBColor(DaisyHank::RGB_LED_4,DaisyHank::ORANGE);
+        hw_->SetRGBColor(DaisyWhite::RGB_LED_1,DaisyWhite::ORANGE);
+        hw_->SetRGBColor(DaisyWhite::RGB_LED_2,DaisyWhite::ORANGE);
+        hw_->SetRGBColor(DaisyWhite::RGB_LED_3,DaisyWhite::ORANGE);
+        hw_->SetRGBColor(DaisyWhite::RGB_LED_4,DaisyWhite::ORANGE);
       }
       break;
 
     case UI_MODE_CALIBRATION_C3:
       if (pwm_counter < triangle) {
-        hw_->SetRGBColor(DaisyHank::RGB_LED_1,DaisyHank::TURQ);
-        hw_->SetRGBColor(DaisyHank::RGB_LED_2,DaisyHank::TURQ);
-        hw_->SetRGBColor(DaisyHank::RGB_LED_3,DaisyHank::TURQ);
-        hw_->SetRGBColor(DaisyHank::RGB_LED_4,DaisyHank::TURQ);
+        hw_->SetRGBColor(DaisyWhite::RGB_LED_1,DaisyWhite::TURQ);
+        hw_->SetRGBColor(DaisyWhite::RGB_LED_2,DaisyWhite::TURQ);
+        hw_->SetRGBColor(DaisyWhite::RGB_LED_3,DaisyWhite::TURQ);
+        hw_->SetRGBColor(DaisyWhite::RGB_LED_4,DaisyWhite::TURQ);
       }
       break;
 
-      case UI_MODE_ENGINE:
-      
-        hw_->SetRGBColor(DaisyHank::RGB_LED_1,patch_->engine == 0 ? DaisyHank::BLUE : DaisyHank::OFF);
-        hw_->SetRGBColor(DaisyHank::RGB_LED_2,patch_->engine == 2 ? DaisyHank::BLUE : DaisyHank::OFF);
-        hw_->SetRGBColor(DaisyHank::RGB_LED_3,patch_->engine == 8 ? DaisyHank::BLUE : DaisyHank::OFF);
-        hw_->SetRGBColor(DaisyHank::RGB_LED_4,patch_->engine == 9 ? DaisyHank::BLUE : DaisyHank::OFF);
-
-      break;
     
     case UI_MODE_ERROR:
       if (pwm_counter < triangle) {
         for (int i = 0; i < kNumLEDs; ++i) {
-          hw_->SetRGBColor(i,DaisyHank::RED);
+          hw_->SetRGBColor(static_cast<DaisyWhite::LeddriverLeds>(i),DaisyWhite::RED);
         }
       }
       break;
@@ -214,35 +211,33 @@ void Ui::UpdateLEDs() {
 void Ui::ReadSwitches() {
 
   hw_->ProcessDigitalControls();
+  int sw_pins[kNumSWs] = {hw_->S1,hw_->S2,hw_->S3,hw_->S4,hw_->S5,hw_->S6,hw_->S7,hw_->S8};
 
   switch (mode_) {
     case UI_MODE_NORMAL:
       {
-          if (hw_->s1.RisingEdge()) {
-            press_time_ = 0;
-            ignore_release_ = false;
+         for (int i = 0; i < kNumSWs; ++i) { 
+          if (hw_->SwitchRisingEdge(sw_pins[i])) {
+            press_time_[i] = 0;
+            ignore_release_[i] = false;
           }
-          if (hw_->s1.Pressed()) {
-            ++press_time_;
+          if (!hw_->SwitchState(sw_pins[i])) {
+            ++press_time_[i];
           } else {
-            press_time_ = 0;
+            press_time_[i] = 0;
           }
-        
-        if (hw_->s1.RisingEdge()) {
-          pots_[DaisyHank::KNOB_1].Lock(false);
-          pots_[DaisyHank::KNOB_2].Lock(false);
-          pots_[DaisyHank::KNOB_3].Lock(false);
-          pots_[DaisyHank::KNOB_4].Lock(false);
+         }
+        if (hw_->SwitchRisingEdge(hw_->S1)) {
+          pots_[DaisyWhite::KNOB_9].Lock(false);
+          //pots_[DaisyWhite::KNOB_10].Lock(false);
+          
         }
         
-        if (pots_[DaisyHank::KNOB_1].editing_hidden_parameter1() ||
-          pots_[DaisyHank::KNOB_2].editing_hidden_parameter1() ||
-          pots_[DaisyHank::KNOB_3].editing_hidden_parameter1() ||
-          pots_[DaisyHank::KNOB_4].editing_hidden_parameter1()) {
-          mode_ = UI_MODE_SLOT_CHORD; 
+        if (pots_[DaisyWhite::KNOB_9].editing_hidden_parameter1()) {
+          mode_ = UI_MODE_SLOT_CHORD_LEFT; 
         }
 
-        if(hw_->s1.DoubleClick()) {
+       /* if(hw_->s1.DoubleClick()) {
           pots_[DaisyHank::KNOB_3].Unlock2();
           pots_[DaisyHank::KNOB_4].Unlock2();
           pots_[DaisyHank::KNOB_2].Unlock2();
@@ -252,104 +247,111 @@ void Ui::ReadSwitches() {
           pots_[DaisyHank::KNOB_3].Lock(true);
           pots_[DaisyHank::KNOB_4].Lock(true);
           mode_ = UI_MODE_CONFIG;
-        }
+        }*/
 
         
                 
-        if (hw_->s1.FallingEdge() && !ignore_release_) {
+        /*if (hw_->SwitchFallingEdge(hw_->S1) && !ignore_release_) {
           RealignPots();
           readyToSaveState = true;
+        }*/
+
+        if (press_time_[1] >= kLongPressTime) {
+          press_time_[1] = 0;
+          mode_ = UI_MODE_SLOT_CHORD_LEFT;
         }
 
-        if ((hw_->s1.TimeHeldMs() >= kLongCalPressTime) && PotsCalCheck()) {
-          press_time_  = 0;
+
+        if (press_time_[0] >= kLongCalPressTime && press_time_[7] >= kLongCalPressTime) {
+          press_time_[0] = press_time_[7]  = 0;
           RealignPots();
           StartCalibration();
         }
 
-        if ((hw_->s1.TimeHeldMs() >= kLongCalPressTime) && !PotsCalCheck()) {
+        /*if ((hw_->s1.TimeHeldMs() >= kLongCalPressTime) && !PotsCalCheck()) {
           mode_ = UI_MODE_ENGINE;
-        }
+        }*/
         
       }
       break;
       
-    case UI_MODE_SLOT_CHORD:
+    case UI_MODE_SLOT_CHORD_LEFT:
     
         
-        if (hw_->s1.FallingEdge()) {
-          pots_[DaisyHank::KNOB_3].Unlock();
-          pots_[DaisyHank::KNOB_4].Unlock();
-          pots_[DaisyHank::KNOB_2].Unlock();
-          pots_[DaisyHank::KNOB_1].Unlock();
+        /*if (hw_->SwitchFallingEdge(hw_->S1)) {
+          pots_[DaisyWhite::KNOB_9].Unlock();
+          //pots_[DaisyHank::KNOB_4].Unlock();
+          //pots_[DaisyHank::KNOB_2].Unlock();
+          //pots_[DaisyHank::KNOB_1].Unlock();
           press_time_ = 0;
+          readyToSaveState = true;
+          mode_ = UI_MODE_NORMAL;
+        }*/
+        if (!hw_->SwitchState(hw_->S2)) {
+            ++press_time_[1];
+          } else {
+            press_time_[1] = 0;
+          }
+        if (press_time_[1] >= kLongPressTime) {
+          press_time_[1] = 0;
           readyToSaveState = true;
           mode_ = UI_MODE_NORMAL;
         }
       
       break;
 
-    case UI_MODE_CONFIG:
+    case UI_MODE_CONFIG_LEFT:
         
-        if (hw_->s1.RisingEdge()) {
-          pots_[DaisyHank::KNOB_3].Unlock();
-          pots_[DaisyHank::KNOB_4].Unlock();
-          pots_[DaisyHank::KNOB_2].Unlock();
-          pots_[DaisyHank::KNOB_1].Unlock();
+        /*if (hw_->SwitchRisingEdge(hw_->S1)) {
+          pots_[DaisyWhite::KNOB_9].Unlock();
+          //pots_[DaisyHank::KNOB_4].Unlock();
+          //pots_[DaisyHank::KNOB_2].Unlock();
+          //pots_[DaisyHank::KNOB_1].Unlock();
           press_time_ = 0;
           ignore_release_ = true;
           readyToSaveState = true;
           mode_ = UI_MODE_NORMAL;
-        }
+        }*/
       
       break;
     
     case UI_MODE_CALIBRATION_C1:
      
-        if (hw_->s1.RisingEdge()) {
+        /*if (hw_->SwitchRisingEdge(hw_->S1)) {
           press_time_ = 0;
           ignore_release_ = true;
           CalibrateC1();
           break;
-        }
+        }*/
       
       break;
       
     case UI_MODE_CALIBRATION_C3:
       
-        if (hw_->s1.RisingEdge()) {
+        /*if (hw_->SwitchRisingEdge(hw_->S1)) {
           press_time_ = 0;
           ignore_release_ = true;
           CalibrateC3();
           break;
-        }
+        }*/
       
       break;
 
-      case UI_MODE_ENGINE:
-        if (hw_->s1.FallingEdge()) {
-          engineCounter_ = (engineCounter_ + 1) % 4;
-          patch_->engine = enginesArr[engineCounter_];
-        }
-        if (hw_->s1.TimeHeldMs() >= kLongPressTime) {
-          press_time_ = 0;
-          ignore_release_ = true;
-          mode_ = UI_MODE_NORMAL;
-        }
-      break;
-
+     
     case UI_MODE_ERROR:
-        if (hw_->s1.RisingEdge()) {
-          press_time_ = 0;
-          ignore_release_ = true;
+      for (int i = 0; i < kNumSWs; ++i) {
+        if (hw_->SwitchRisingEdge(sw_pins[i])) {
+          press_time_[i] = 0;
+          ignore_release_[i] = true;
           mode_ = UI_MODE_NORMAL;
         }
+      }
       break;
   }
 }
 
 void Ui::ProcessPotsHiddenParameters() {
-  for (int i = 0; i < DaisyHank::KNOB_LAST; ++i) {
+  for (int i = 0; i < DaisyWhite::KNOB_LAST; ++i) {
     pots_[i].ProcessUIRate();
   }
 }
@@ -361,12 +363,12 @@ void Ui::DetectNormalization() {
 
 void Ui::Poll() {
 
-  for (int i = 0; i < DaisyHank::KNOB_LAST; ++i) {
+  for (int i = 0; i < DaisyWhite::KNOB_LAST; ++i) {
     pots_[i].ProcessControlRate(hw_->knob[i].Value());
   }
   
-  ONE_POLE(pitch_lp_, hw_->GetWarpVoct(), 0.7f);
-  ONE_POLE(pitch_lp_calibration_, hw_->cv[DaisyHank::CV_1].Value(), 0.1f);
+  ONE_POLE(pitch_lp_, hw_->cv[DaisyWhite::CV_1].Value(), 0.7f);
+  ONE_POLE(pitch_lp_calibration_, hw_->cv[DaisyWhite::CV_1].Value(), 0.1f);
   modulations_->note = pitch_lp_;
   
   ui_task_ = (ui_task_ + 1) % 4;
@@ -417,9 +419,9 @@ void Ui::StartCalibration() {
 
 void Ui::CalibrateC1() {
   // Acquire offsets for all channels.
-  float co[DaisyHank::CV_LAST];
-  for (int i = 0; i < DaisyHank::CV_LAST; ++i) {
-    if (i != DaisyHank::CV_1) {
+  float co[DaisyWhite::CV_LAST];
+  for (int i = 0; i < DaisyWhite::CV_LAST; ++i) {
+    if (i != DaisyWhite::CV_1) {
       co[i] = hw_->cv[i].Value();
     } else {
       co[i] = 0.f;
@@ -457,52 +459,52 @@ void Ui::SaveCalibrationData()
 
 void Ui::SetLedsOctRange(int idx)
 {
-    hw_->SetRGBColor(DaisyHank::RGB_LED_1,(idx == 1 || idx == 5 || idx == 6 || idx == 7 || idx == 8  ? DaisyHank::YELLOW : DaisyHank::OFF));
-    hw_->SetRGBColor(DaisyHank::RGB_LED_2,(idx == 2 || idx == 5 || idx == 8 ? DaisyHank::YELLOW : DaisyHank::OFF));
-    hw_->SetRGBColor(DaisyHank::RGB_LED_3,(idx == 3 || idx == 6 || idx == 8 ? DaisyHank::YELLOW : DaisyHank::OFF));
-    hw_->SetRGBColor(DaisyHank::RGB_LED_4,(idx == 4 || idx == 7 || idx == 8 ? DaisyHank::YELLOW : DaisyHank::OFF));
+    hw_->SetRGBColor(DaisyWhite::RGB_LED_1,(idx == 1 || idx == 5 || idx == 6 || idx == 7 || idx == 8  ? DaisyWhite::YELLOW : DaisyWhite::OFF));
+    hw_->SetRGBColor(DaisyWhite::RGB_LED_2,(idx == 2 || idx == 5 || idx == 8 ? DaisyWhite::YELLOW : DaisyWhite::OFF));
+    hw_->SetRGBColor(DaisyWhite::RGB_LED_3,(idx == 3 || idx == 6 || idx == 8 ? DaisyWhite::YELLOW : DaisyWhite::OFF));
+    hw_->SetRGBColor(DaisyWhite::RGB_LED_4,(idx == 4 || idx == 7 || idx == 8 ? DaisyWhite::YELLOW : DaisyWhite::OFF));
 }
 
-void Ui::SetChordColor(int idx, DaisyHank::Rgbs rgb_idx)
+void Ui::SetChordColor(int idx, DaisyWhite::LeddriverLeds rgb_idx)
 {
     
     switch (idx)
     {
     case I:
-      hw_->SetRGBColor(rgb_idx,DaisyHank::BLUE);
+      hw_->SetRGBColor(rgb_idx,DaisyWhite::BLUE);
       break;
     case IS2:
-      hw_->SetRGBColor(rgb_idx,DaisyHank::TURQ);
+      hw_->SetRGBColor(rgb_idx,DaisyWhite::TURQ);
       break;
     case IS4:
-      hw_->SetRGBColor(rgb_idx,DaisyHank::CYAN);
+      hw_->SetRGBColor(rgb_idx,DaisyWhite::CYAN);
       break;
     case I7:
-      hw_->SetRGBColor(rgb_idx,DaisyHank::DARKGREEN);
+      hw_->SetRGBColor(rgb_idx,DaisyWhite::DARKGREEN);
       break;
     case IV:
-      hw_->SetRGBColor(rgb_idx,DaisyHank::RED);
+      hw_->SetRGBColor(rgb_idx,DaisyWhite::RED);
       break;
     case IV7:
-      hw_->SetRGBColor(rgb_idx,DaisyHank::DARKRED);
+      hw_->SetRGBColor(rgb_idx,DaisyWhite::DARKRED);
       break;
     case V:
-      hw_->SetRGBColor(rgb_idx,DaisyHank::BLUE);
+      hw_->SetRGBColor(rgb_idx,DaisyWhite::BLUE);
       break;
     case V7:
-      hw_->SetRGBColor(rgb_idx,DaisyHank::DARKBLUE);
+      hw_->SetRGBColor(rgb_idx,DaisyWhite::DARKBLUE);
       break;
     case VI:
-      hw_->SetRGBColor(rgb_idx,DaisyHank::ORANGE);
+      hw_->SetRGBColor(rgb_idx,DaisyWhite::ORANGE);
       break;
     case VI7:
-      hw_->SetRGBColor(rgb_idx,DaisyHank::DARKORANGE);
+      hw_->SetRGBColor(rgb_idx,DaisyWhite::DARKORANGE);
       break;
     case II:
-      hw_->SetRGBColor(rgb_idx,DaisyHank::YELLOW);
+      hw_->SetRGBColor(rgb_idx,DaisyWhite::YELLOW);
       break;
     case III:
-      hw_->SetRGBColor(rgb_idx,DaisyHank::PURPLE);
+      hw_->SetRGBColor(rgb_idx,DaisyWhite::PURPLE);
       break;
     
     default:
@@ -510,34 +512,34 @@ void Ui::SetChordColor(int idx, DaisyHank::Rgbs rgb_idx)
     }
 }
 
-void Ui::SetConfigColor(int idx, DaisyHank::Rgbs rgb_idx)
+void Ui::SetConfigColor(int idx, DaisyWhite::LeddriverLeds rgb_idx)
 {
     
     switch (idx)
     {
     case 0:
-      hw_->SetRGBColor(rgb_idx,DaisyHank::BLUE);
+      hw_->SetRGBColor(rgb_idx,DaisyWhite::BLUE);
       break;
     case 1:
-      hw_->SetRGBColor(rgb_idx,DaisyHank::RED);
+      hw_->SetRGBColor(rgb_idx,DaisyWhite::RED);
       break;
     case 2:
-      hw_->SetRGBColor(rgb_idx,DaisyHank::GREEN);
+      hw_->SetRGBColor(rgb_idx,DaisyWhite::GREEN);
       break;
     case 3:
-      hw_->SetRGBColor(rgb_idx,DaisyHank::YELLOW);
+      hw_->SetRGBColor(rgb_idx,DaisyWhite::YELLOW);
       break;
     case 4:
-      hw_->SetRGBColor(rgb_idx,DaisyHank::PURPLE);
+      hw_->SetRGBColor(rgb_idx,DaisyWhite::PURPLE);
       break;
     case 5:
-      hw_->SetRGBColor(rgb_idx,DaisyHank::CYAN);
+      hw_->SetRGBColor(rgb_idx,DaisyWhite::CYAN);
       break;
     case 6:
-      hw_->SetRGBColor(rgb_idx,DaisyHank::ORANGE);
+      hw_->SetRGBColor(rgb_idx,DaisyWhite::ORANGE);
       break;
     case 7:
-      hw_->SetRGBColor(rgb_idx,DaisyHank::WHITE);
+      hw_->SetRGBColor(rgb_idx,DaisyWhite::WHITE);
       break;
     
     default:
@@ -547,31 +549,21 @@ void Ui::SetConfigColor(int idx, DaisyHank::Rgbs rgb_idx)
 
 void Ui::PotsInit(int engine){
 
-  pots_[DaisyHank::KNOB_1].Init(
-      &transposition_, &arp_->arpsettings.slotChordIdx[0], &arp_->arpsettings.scaleIdx ,1.0f, 0.0f);
-  pots_[DaisyHank::KNOB_2].Init(
-      &patch_->harmonics, &arp_->arpsettings.slotChordIdx[1], &arp_->arpsettings.chordDirection ,1.0f, 0.0f);
-  if(engine == 0 || engine == 2)
-  {
-    pots_[DaisyHank::KNOB_3].Init(
-        &patch_->decay, &arp_->arpsettings.slotChordIdx[2], &arp_->arpsettings.chordRepeats ,1.0f, 0.0f);
-  } else if(engine == 8 || engine == 9) 
-  {
-    pots_[DaisyHank::KNOB_3].Init(
-        &patch_->morph, &arp_->arpsettings.slotChordIdx[2], &arp_->arpsettings.chordRepeats ,1.0f, 0.0f);
-  }
-  pots_[DaisyHank::KNOB_4].Init(
-      &patch_->timbre, &arp_->arpsettings.slotChordIdx[3], NULL, 1.0f, 0.0f);
+  pots_[DaisyWhite::KNOB_0].Init(
+      &transposition_, NULL, 1.0f, 0.0f);
+  pots_[DaisyWhite::KNOB_4].Init(
+      &patch_->harmonics, NULL,1.0f, 0.0f);
+  pots_[DaisyWhite::KNOB_1].Init(
+        &patch_->decay, NULL ,1.0f, 0.0f);
+  pots_[DaisyWhite::KNOB_8].Init(
+        &patch_->morph, NULL ,1.0f, 0.0f);
+  pots_[DaisyWhite::KNOB_5].Init(
+      &patch_->timbre, NULL, 1.0f, 0.0f);
 
   patch_->engine = engine;
   patch_->lpg_colour = static_cast<float>(0.5f) / 256.0f;
   
-  if(engine == 2) 
-  {
-    patch_->morph = 0.75f;
-  } else{
-    patch_->morph = 0.5f;
-  }
+  
 
 }
 

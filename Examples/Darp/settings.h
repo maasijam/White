@@ -35,6 +35,7 @@
 namespace plaits {
 
 using namespace daisy;
+using namespace white;
 
 #define FLASH_BLOCK 4096
 

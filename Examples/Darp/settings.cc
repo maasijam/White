@@ -35,8 +35,9 @@ namespace plaits {
 
 using namespace std;
 using namespace daisy;
+using namespace white;
 
-void Settings::Init(DaisyHank* hw) {
+void Settings::Init(DaisyWhite* hw) {
   hw_ = hw; 
   LoadState();
 }

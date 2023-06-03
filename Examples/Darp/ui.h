@@ -42,16 +42,19 @@ namespace plaits {
 
 using namespace daisy;
 using namespace arp;
+using namespace white;
 
 const int kNumNormalizedChannels = 3;
 const int kProbeSequenceDuration = 32;
 const int kNumLEDs = 4;
+const int kNumSWs = 8;
 
 enum UiMode {
   UI_MODE_NORMAL,
-  UI_MODE_SLOT_CHORD,
-  UI_MODE_CONFIG,
-  UI_MODE_ENGINE,
+  UI_MODE_SLOT_CHORD_LEFT,
+  UI_MODE_SLOT_CHORD_RIGHT,
+  UI_MODE_CONFIG_LEFT,
+  UI_MODE_CONFIG_RIGHT,
   UI_MODE_CALIBRATION_C1,
   UI_MODE_CALIBRATION_C3,
   UI_MODE_ERROR,
@@ -109,18 +112,16 @@ class Ui {
   
 
   void RealignPots() {
-    pots_[DaisyHank::KNOB_3].Realign();
-    pots_[DaisyHank::KNOB_4].Realign();
-    pots_[DaisyHank::KNOB_2].Realign();
-    pots_[DaisyHank::KNOB_1].Realign();
+    pots_[DaisyWhite::KNOB_9].Realign();
+    pots_[DaisyWhite::KNOB_10].Realign();
   }
 
   void LoadStateData();
 
   void SetLedsState(int idx);
   void SetLedsOctRange(int idx);
-  void SetChordColor(int idx, DaisyHank::Rgbs rgb_idx);
-  void SetConfigColor(int idx, DaisyHank::Rgbs rgb_idx);
+  void SetChordColor(int idx, DaisyWhite::LeddriverLeds rgb_idx);
+  void SetConfigColor(int idx, DaisyWhite::LeddriverLeds rgb_idx);
 
   void PotsInit(int engine);
   bool PotsCalCheck();
@@ -137,7 +138,7 @@ class Ui {
   Patch* patch_;
   Modulations* modulations_;
   Voice* voice_;
-  PotController pots_[DaisyHank::KNOB_LAST];
+  PotController pots_[DaisyWhite::KNOB_LAST];
   float pitch_lp_;
   float pitch_lp_calibration_;
   
@@ -147,8 +148,8 @@ class Ui {
 
 
   int pwm_counter_;
-  int press_time_;
-  bool ignore_release_;
+  int press_time_[kNumSWs];
+  bool ignore_release_[kNumSWs];
   
   int active_engine_;
   int engineCounter_;

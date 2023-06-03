@@ -16,7 +16,7 @@ DAISYSP_DIR = ../../DaisySP
 STMLIB_DIR = ../../stmlib
 
 # Sources 
-CPP_SOURCES = darp.cpp ../../daisy_hank.cpp ../../switch_hank.cpp arp.cpp
+CPP_SOURCES = darp.cpp ../../daisy_white.cpp  arp.cpp
 CC_SOURCES += $(wildcard dsp/*.cc)
 CC_SOURCES += $(wildcard dsp/engine/*.cc)
 CC_SOURCES += $(wildcard dsp/speech/*.cc)

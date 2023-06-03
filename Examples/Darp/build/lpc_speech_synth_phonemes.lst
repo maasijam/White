@@ -1,0 +1,237 @@
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc39ktCq.s 			page 1
+
+
+   1              		.cpu cortex-m7
+   2              		.eabi_attribute 28, 1
+   3              		.eabi_attribute 20, 1
+   4              		.eabi_attribute 21, 1
+   5              		.eabi_attribute 23, 3
+   6              		.eabi_attribute 24, 1
+   7              		.eabi_attribute 25, 1
+   8              		.eabi_attribute 26, 1
+   9              		.eabi_attribute 30, 4
+  10              		.eabi_attribute 34, 1
+  11              		.eabi_attribute 18, 4
+  12              		.file	"lpc_speech_synth_phonemes.cc"
+  13              		.text
+  14              	.Ltext0:
+  15              		.cfi_sections	.debug_frame
+  16              		.global	_ZN6plaits24LPCSpeechSynthController9phonemes_E
+  17              		.section	.rodata._ZN6plaits24LPCSpeechSynthController9phonemes_E,"a"
+  18              		.align	1
+  21              	_ZN6plaits24LPCSpeechSynthController9phonemes_E:
+  22 0000 C0       		.byte	-64
+  23 0001 50       		.byte	80
+  24 0002 40B8     		.short	-18368
+  25 0004 402D     		.short	11584
+  26 0006 34       		.byte	52
+  27 0007 1D       		.byte	29
+  28 0008 17       		.byte	23
+  29 0009 0E       		.byte	14
+  30 000a EF       		.byte	-17
+  31 000b 4F       		.byte	79
+  32 000c 25       		.byte	37
+  33 000d 04       		.byte	4
+  34 000e C0       		.byte	-64
+  35 000f 50       		.byte	80
+  36 0010 40C7     		.short	-14528
+  37 0012 0006     		.short	1536
+  38 0014 26       		.byte	38
+  39 0015 1D       		.byte	29
+  40 0016 0B       		.byte	11
+  41 0017 0E       		.byte	14
+  42 0018 D7       		.byte	-41
+  43 0019 4F       		.byte	79
+  44 001a 39       		.byte	57
+  45 001b 04       		.byte	4
+  46 001c C0       		.byte	-64
+  47 001d 50       		.byte	80
+  48 001e C038     		.short	14528
+  49 0020 0024     		.short	9216
+  50 0022 19       		.byte	25
+  51 0023 CA       		.byte	-54
+  52 0024 BA       		.byte	-70
+  53 0025 24       		.byte	36
+  54 0026 13       		.byte	19
+  55 0027 4F       		.byte	79
+  56 0028 39       		.byte	57
+  57 0029 16       		.byte	22
+  58 002a C0       		.byte	-64
+  59 002b 50       		.byte	80
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc39ktCq.s 			page 2
+
+
+  60 002c 40C7     		.short	-14528
+  61 002e 80CB     		.short	-13440
+  62 0030 26       		.byte	38
+  63 0031 39       		.byte	57
+  64 0032 39       		.byte	57
+  65 0033 0E       		.byte	14
+  66 0034 CB       		.byte	-53
+  67 0035 07       		.byte	7
+  68 0036 25       		.byte	37
+  69 0037 4D       		.byte	77
+  70 0038 C0       		.byte	-64
+  71 0039 50       		.byte	80
+  72 003a 0099     		.short	-26368
+  73 003c 4010     		.short	4160
+  74 003e 0B       		.byte	11
+  75 003f 0F       		.byte	15
+  76 0040 FF       		.byte	-1
+  77 0041 24       		.byte	36
+  78 0042 D7       		.byte	-41
+  79 0043 1F       		.byte	31
+  80 0044 4D       		.byte	77
+  81 0045 16       		.byte	22
+  82 0046 0F       		.byte	15
+  83 0047 00       		.byte	0
+  84 0048 4014     		.short	5184
+  85 004a 0024     		.short	9216
+  86 004c E3       		.byte	-29
+  87 004d F4       		.byte	-12
+  88 004e 00       		.byte	0
+  89 004f 00       		.byte	0
+  90 0050 00       		.byte	0
+  91 0051 00       		.byte	0
+  92 0052 00       		.byte	0
+  93 0053 00       		.byte	0
+  94 0054 0A       		.byte	10
+  95 0055 00       		.byte	0
+  96 0056 406D     		.short	27968
+  97 0058 C045     		.short	17856
+  98 005a 19       		.byte	25
+  99 005b 2B       		.byte	43
+ 100 005c E8       		.byte	-24
+ 101 005d EC       		.byte	-20
+ 102 005e CB       		.byte	-53
+ 103 005f 37       		.byte	55
+ 104 0060 FC       		.byte	-4
+ 105 0061 CD       		.byte	-51
+ 106 0062 80       		.byte	-128
+ 107 0063 A0       		.byte	-96
+ 108 0064 C038     		.short	14528
+ 109 0066 80F1     		.short	-3712
+ 110 0068 D5       		.byte	-43
+ 111 0069 E6       		.byte	-26
+ 112 006a E8       		.byte	-24
+ 113 006b EC       		.byte	-20
+ 114 006c CB       		.byte	-53
+ 115 006d 37       		.byte	55
+ 116 006e FC       		.byte	-4
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc39ktCq.s 			page 3
+
+
+ 117 006f CD       		.byte	-51
+ 118 0070 80       		.byte	-128
+ 119 0071 A0       		.byte	-96
+ 120 0072 4027     		.short	10048
+ 121 0074 402D     		.short	11584
+ 122 0076 F0       		.byte	-16
+ 123 0077 0F       		.byte	15
+ 124 0078 00       		.byte	0
+ 125 0079 00       		.byte	0
+ 126 007a 00       		.byte	0
+ 127 007b 00       		.byte	0
+ 128 007c 00       		.byte	0
+ 129 007d 00       		.byte	0
+ 130 007e E0       		.byte	-32
+ 131 007f 64       		.byte	100
+ 132 0080 C047     		.short	18368
+ 133 0082 80CB     		.short	-13440
+ 134 0084 9F       		.byte	-97
+ 135 0085 E6       		.byte	-26
+ 136 0086 F4       		.byte	-12
+ 137 0087 CB       		.byte	-53
+ 138 0088 D7       		.byte	-41
+ 139 0089 07       		.byte	7
+ 140 008a 39       		.byte	57
+ 141 008b 20       		.byte	32
+ 142 008c C0       		.byte	-64
+ 143 008d 50       		.byte	80
+ 144 008e C0D8     		.short	-10048
+ 145 0090 0024     		.short	9216
+ 146 0092 BA       		.byte	-70
+ 147 0093 0F       		.byte	15
+ 148 0094 22       		.byte	34
+ 149 0095 EC       		.byte	-20
+ 150 0096 EF       		.byte	-17
+ 151 0097 1F       		.byte	31
+ 152 0098 E8       		.byte	-24
+ 153 0099 16       		.byte	22
+ 154 009a 60       		.byte	96
+ 155 009b A0       		.byte	-96
+ 156 009c 40B8     		.short	-18368
+ 157 009e C045     		.short	17856
+ 158 00a0 E3       		.byte	-29
+ 159 00a1 F4       		.byte	-12
+ 160 00a2 DD       		.byte	-35
+ 161 00a3 03       		.byte	3
+ 162 00a4 FB       		.byte	-5
+ 163 00a5 07       		.byte	7
+ 164 00a6 25       		.byte	37
+ 165 00a7 16       		.byte	22
+ 166 00a8 40       		.byte	64
+ 167 00a9 50       		.byte	80
+ 168 00aa 80AB     		.short	-21632
+ 169 00ac 80E7     		.short	-6272
+ 170 00ae AD       		.byte	-83
+ 171 00af 1D       		.byte	29
+ 172 00b0 39       		.byte	57
+ 173 00b1 03       		.byte	3
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc39ktCq.s 			page 4
+
+
+ 174 00b2 FB       		.byte	-5
+ 175 00b3 07       		.byte	7
+ 176 00b4 10       		.byte	16
+ 177 00b5 20       		.byte	32
+ 178 00b6 C0       		.byte	-64
+ 179 00b7 50       		.byte	80
+ 180 00b8 0000     		.short	0
+ 181 00ba C0FB     		.short	-1088
+ 182 00bc 0B       		.byte	11
+ 183 00bd E6       		.byte	-26
+ 184 00be E8       		.byte	-24
+ 185 00bf F7       		.byte	-9
+ 186 00c0 FB       		.byte	-5
+ 187 00c1 37       		.byte	55
+ 188 00c2 25       		.byte	37
+ 189 00c3 16       		.byte	22
+ 190 00c4 40       		.byte	64
+ 191 00c5 50       		.byte	80
+ 192 00c6 8054     		.short	21632
+ 193 00c8 80BB     		.short	-17536
+ 194 00ca 9F       		.byte	-97
+ 195 00cb 55       		.byte	85
+ 196 00cc 39       		.byte	57
+ 197 00cd EC       		.byte	-20
+ 198 00ce EF       		.byte	-17
+ 199 00cf 1F       		.byte	31
+ 200 00d0 FC       		.byte	-4
+ 201 00d1 3B       		.byte	59
+ 202              		.text
+ 203              	.Letext0:
+ 204              		.file 1 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\inc
+ 205              		.file 2 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\inc
+ 206              		.file 3 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\lib\\gcc\\arm-none
+ 207              		.file 4 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\inc
+ 208              		.file 5 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\inc
+ 209              		.file 6 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\inc
+ 210              		.file 7 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\inc
+ 211              		.file 8 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\inc
+ 212              		.file 9 "../../stmlib/stmlib.h"
+ 213              		.file 10 "../../stmlib/utils/buffer_allocator.h"
+ 214              		.file 11 "dsp/speech/../dsp.h"
+ 215              		.file 12 "dsp/speech/lpc_speech_synth.h"
+ 216              		.file 13 "dsp/speech/lpc_speech_synth_controller.h"
+ 217              		.file 14 "<built-in>"
+ 218              		.file 15 "dsp/speech/lpc_speech_synth_phonemes.cc"
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc39ktCq.s 			page 5
+
+
+DEFINED SYMBOLS
+                            *ABS*:00000000 lpc_speech_synth_phonemes.cc
+C:\Users\tomoff\AppData\Local\Temp\cc39ktCq.s:21     .rodata._ZN6plaits24LPCSpeechSynthController9phonemes_E:00000000 _ZN6plaits24LPCSpeechSynthController9phonemes_E
+C:\Users\tomoff\AppData\Local\Temp\cc39ktCq.s:18     .rodata._ZN6plaits24LPCSpeechSynthController9phonemes_E:00000000 $d
+
+NO UNDEFINED SYMBOLS

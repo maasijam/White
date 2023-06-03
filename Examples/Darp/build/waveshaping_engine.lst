@@ -1,0 +1,2764 @@
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cczdDR8d.s 			page 1
+
+
+   1              		.cpu cortex-m7
+   2              		.eabi_attribute 28, 1
+   3              		.eabi_attribute 20, 1
+   4              		.eabi_attribute 21, 1
+   5              		.eabi_attribute 23, 3
+   6              		.eabi_attribute 24, 1
+   7              		.eabi_attribute 25, 1
+   8              		.eabi_attribute 26, 1
+   9              		.eabi_attribute 30, 4
+  10              		.eabi_attribute 34, 1
+  11              		.eabi_attribute 18, 4
+  12              		.file	"waveshaping_engine.cc"
+  13              		.text
+  14              	.Ltext0:
+  15              		.cfi_sections	.debug_frame
+  16              		.section	.text._ZN6plaits17WaveshapingEngine5ResetEv,"ax",%progbits
+  17              		.align	1
+  18              		.global	_ZN6plaits17WaveshapingEngine5ResetEv
+  19              		.arch armv7e-m
+  20              		.syntax unified
+  21              		.thumb
+  22              		.thumb_func
+  23              		.fpu fpv5-d16
+  25              	_ZN6plaits17WaveshapingEngine5ResetEv:
+  26              	.LVL0:
+  27              	.LFB1473:
+  28              		.file 1 "dsp/engine/waveshaping_engine.cc"
+   1:dsp/engine/waveshaping_engine.cc **** // Copyright 2016 Emilie Gillet.
+   2:dsp/engine/waveshaping_engine.cc **** //
+   3:dsp/engine/waveshaping_engine.cc **** // Author: Emilie Gillet (emilie.o.gillet@gmail.com)
+   4:dsp/engine/waveshaping_engine.cc **** //
+   5:dsp/engine/waveshaping_engine.cc **** // Permission is hereby granted, free of charge, to any person obtaining a copy
+   6:dsp/engine/waveshaping_engine.cc **** // of this software and associated documentation files (the "Software"), to deal
+   7:dsp/engine/waveshaping_engine.cc **** // in the Software without restriction, including without limitation the rights
+   8:dsp/engine/waveshaping_engine.cc **** // to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+   9:dsp/engine/waveshaping_engine.cc **** // copies of the Software, and to permit persons to whom the Software is
+  10:dsp/engine/waveshaping_engine.cc **** // furnished to do so, subject to the following conditions:
+  11:dsp/engine/waveshaping_engine.cc **** // 
+  12:dsp/engine/waveshaping_engine.cc **** // The above copyright notice and this permission notice shall be included in
+  13:dsp/engine/waveshaping_engine.cc **** // all copies or substantial portions of the Software.
+  14:dsp/engine/waveshaping_engine.cc **** // 
+  15:dsp/engine/waveshaping_engine.cc **** // THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+  16:dsp/engine/waveshaping_engine.cc **** // IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+  17:dsp/engine/waveshaping_engine.cc **** // FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+  18:dsp/engine/waveshaping_engine.cc **** // AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+  19:dsp/engine/waveshaping_engine.cc **** // LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+  20:dsp/engine/waveshaping_engine.cc **** // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+  21:dsp/engine/waveshaping_engine.cc **** // THE SOFTWARE.
+  22:dsp/engine/waveshaping_engine.cc **** // 
+  23:dsp/engine/waveshaping_engine.cc **** // See http://creativecommons.org/licenses/MIT/ for more information.
+  24:dsp/engine/waveshaping_engine.cc **** //
+  25:dsp/engine/waveshaping_engine.cc **** // -----------------------------------------------------------------------------
+  26:dsp/engine/waveshaping_engine.cc **** //
+  27:dsp/engine/waveshaping_engine.cc **** // Slope -> Waveshaper -> Wavefolder.
+  28:dsp/engine/waveshaping_engine.cc **** 
+  29:dsp/engine/waveshaping_engine.cc **** #include "waveshaping_engine.h"
+  30:dsp/engine/waveshaping_engine.cc **** 
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cczdDR8d.s 			page 2
+
+
+  31:dsp/engine/waveshaping_engine.cc **** #include <algorithm>
+  32:dsp/engine/waveshaping_engine.cc **** 
+  33:dsp/engine/waveshaping_engine.cc **** #include "stmlib/dsp/parameter_interpolator.h"
+  34:dsp/engine/waveshaping_engine.cc **** #include "stmlib/utils/dsp.h"
+  35:dsp/engine/waveshaping_engine.cc **** 
+  36:dsp/engine/waveshaping_engine.cc **** #include "../../resources.h"
+  37:dsp/engine/waveshaping_engine.cc **** 
+  38:dsp/engine/waveshaping_engine.cc **** namespace plaits {
+  39:dsp/engine/waveshaping_engine.cc **** 
+  40:dsp/engine/waveshaping_engine.cc **** using namespace std;
+  41:dsp/engine/waveshaping_engine.cc **** using namespace stmlib;
+  42:dsp/engine/waveshaping_engine.cc **** 
+  43:dsp/engine/waveshaping_engine.cc **** void WaveshapingEngine::Init(BufferAllocator* allocator) {
+  44:dsp/engine/waveshaping_engine.cc ****   slope_.Init();
+  45:dsp/engine/waveshaping_engine.cc ****   triangle_.Init();
+  46:dsp/engine/waveshaping_engine.cc ****   previous_shape_ = 0.0f;
+  47:dsp/engine/waveshaping_engine.cc ****   previous_wavefolder_gain_ = 0.0f;
+  48:dsp/engine/waveshaping_engine.cc ****   previous_overtone_gain_ = 0.0f;
+  49:dsp/engine/waveshaping_engine.cc **** }
+  50:dsp/engine/waveshaping_engine.cc **** 
+  51:dsp/engine/waveshaping_engine.cc **** void WaveshapingEngine::Reset() {
+  29              		.loc 1 51 33 view -0
+  30              		.cfi_startproc
+  31              		@ args = 0, pretend = 0, frame = 0
+  32              		@ frame_needed = 0, uses_anonymous_args = 0
+  33              		@ link register save eliminated.
+  52:dsp/engine/waveshaping_engine.cc ****   
+  53:dsp/engine/waveshaping_engine.cc **** }
+  34              		.loc 1 53 1 is_stmt 0 view .LVU1
+  35 0000 7047     		bx	lr
+  36              		.cfi_endproc
+  37              	.LFE1473:
+  39              		.section	.text._ZN6plaits17WaveshapingEngine4InitEPN6stmlib15BufferAllocatorE,"ax",%progbits
+  40              		.align	1
+  41              		.global	_ZN6plaits17WaveshapingEngine4InitEPN6stmlib15BufferAllocatorE
+  42              		.syntax unified
+  43              		.thumb
+  44              		.thumb_func
+  45              		.fpu fpv5-d16
+  47              	_ZN6plaits17WaveshapingEngine4InitEPN6stmlib15BufferAllocatorE:
+  48              	.LVL1:
+  49              	.LFB1472:
+  43:dsp/engine/waveshaping_engine.cc ****   slope_.Init();
+  50              		.loc 1 43 58 is_stmt 1 view -0
+  51              		.cfi_startproc
+  52              		@ args = 0, pretend = 0, frame = 0
+  53              		@ frame_needed = 0, uses_anonymous_args = 0
+  44:dsp/engine/waveshaping_engine.cc ****   triangle_.Init();
+  54              		.loc 1 44 3 view .LVU3
+  55              	.LBB74:
+  56              	.LBI74:
+  57              		.file 2 "dsp/engine/../oscillator/oscillator.h"
+   1:dsp/engine/../oscillator/oscillator.h **** // Copyright 2016 Emilie Gillet.
+   2:dsp/engine/../oscillator/oscillator.h **** //
+   3:dsp/engine/../oscillator/oscillator.h **** // Author: Emilie Gillet (emilie.o.gillet@gmail.com)
+   4:dsp/engine/../oscillator/oscillator.h **** //
+   5:dsp/engine/../oscillator/oscillator.h **** // Permission is hereby granted, free of charge, to any person obtaining a copy
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cczdDR8d.s 			page 3
+
+
+   6:dsp/engine/../oscillator/oscillator.h **** // of this software and associated documentation files (the "Software"), to deal
+   7:dsp/engine/../oscillator/oscillator.h **** // in the Software without restriction, including without limitation the rights
+   8:dsp/engine/../oscillator/oscillator.h **** // to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+   9:dsp/engine/../oscillator/oscillator.h **** // copies of the Software, and to permit persons to whom the Software is
+  10:dsp/engine/../oscillator/oscillator.h **** // furnished to do so, subject to the following conditions:
+  11:dsp/engine/../oscillator/oscillator.h **** // 
+  12:dsp/engine/../oscillator/oscillator.h **** // The above copyright notice and this permission notice shall be included in
+  13:dsp/engine/../oscillator/oscillator.h **** // all copies or substantial portions of the Software.
+  14:dsp/engine/../oscillator/oscillator.h **** // 
+  15:dsp/engine/../oscillator/oscillator.h **** // THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+  16:dsp/engine/../oscillator/oscillator.h **** // IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+  17:dsp/engine/../oscillator/oscillator.h **** // FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+  18:dsp/engine/../oscillator/oscillator.h **** // AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+  19:dsp/engine/../oscillator/oscillator.h **** // LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+  20:dsp/engine/../oscillator/oscillator.h **** // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+  21:dsp/engine/../oscillator/oscillator.h **** // THE SOFTWARE.
+  22:dsp/engine/../oscillator/oscillator.h **** // 
+  23:dsp/engine/../oscillator/oscillator.h **** // See http://creativecommons.org/licenses/MIT/ for more information.
+  24:dsp/engine/../oscillator/oscillator.h **** //
+  25:dsp/engine/../oscillator/oscillator.h **** // -----------------------------------------------------------------------------
+  26:dsp/engine/../oscillator/oscillator.h **** //
+  27:dsp/engine/../oscillator/oscillator.h **** // Single waveform oscillator. Can optionally do audio-rate linear FM, with
+  28:dsp/engine/../oscillator/oscillator.h **** // through-zero capabilities (negative frequencies).
+  29:dsp/engine/../oscillator/oscillator.h **** 
+  30:dsp/engine/../oscillator/oscillator.h **** #ifndef PLAITS_DSP_OSCILLATOR_OSCILLATOR_H_
+  31:dsp/engine/../oscillator/oscillator.h **** #define PLAITS_DSP_OSCILLATOR_OSCILLATOR_H_
+  32:dsp/engine/../oscillator/oscillator.h **** 
+  33:dsp/engine/../oscillator/oscillator.h **** #include "stmlib/dsp/dsp.h"
+  34:dsp/engine/../oscillator/oscillator.h **** #include "stmlib/dsp/parameter_interpolator.h"
+  35:dsp/engine/../oscillator/oscillator.h **** #include "stmlib/dsp/polyblep.h"
+  36:dsp/engine/../oscillator/oscillator.h **** 
+  37:dsp/engine/../oscillator/oscillator.h **** namespace plaits {
+  38:dsp/engine/../oscillator/oscillator.h **** 
+  39:dsp/engine/../oscillator/oscillator.h **** enum OscillatorShape {
+  40:dsp/engine/../oscillator/oscillator.h ****   OSCILLATOR_SHAPE_IMPULSE_TRAIN,
+  41:dsp/engine/../oscillator/oscillator.h ****   OSCILLATOR_SHAPE_SAW,
+  42:dsp/engine/../oscillator/oscillator.h ****   OSCILLATOR_SHAPE_TRIANGLE,
+  43:dsp/engine/../oscillator/oscillator.h ****   OSCILLATOR_SHAPE_SLOPE,
+  44:dsp/engine/../oscillator/oscillator.h ****   OSCILLATOR_SHAPE_SQUARE,
+  45:dsp/engine/../oscillator/oscillator.h ****   OSCILLATOR_SHAPE_SQUARE_BRIGHT,
+  46:dsp/engine/../oscillator/oscillator.h ****   OSCILLATOR_SHAPE_SQUARE_DARK,
+  47:dsp/engine/../oscillator/oscillator.h ****   OSCILLATOR_SHAPE_SQUARE_TRIANGLE
+  48:dsp/engine/../oscillator/oscillator.h **** };
+  49:dsp/engine/../oscillator/oscillator.h **** 
+  50:dsp/engine/../oscillator/oscillator.h **** const float kMaxFrequency = 0.25f;
+  51:dsp/engine/../oscillator/oscillator.h **** const float kMinFrequency = 0.000001f;
+  52:dsp/engine/../oscillator/oscillator.h **** 
+  53:dsp/engine/../oscillator/oscillator.h **** class Oscillator {
+  54:dsp/engine/../oscillator/oscillator.h ****  public:
+  55:dsp/engine/../oscillator/oscillator.h ****   Oscillator() { }
+  56:dsp/engine/../oscillator/oscillator.h ****   ~Oscillator() { }
+  57:dsp/engine/../oscillator/oscillator.h ****   
+  58:dsp/engine/../oscillator/oscillator.h ****   void Init() {
+  58              		.loc 2 58 8 view .LVU4
+  59              	.LBB75:
+  59:dsp/engine/../oscillator/oscillator.h ****     phase_ = 0.5f;
+  60              		.loc 2 59 5 view .LVU5
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cczdDR8d.s 			page 4
+
+
+  60:dsp/engine/../oscillator/oscillator.h ****     next_sample_ = 0.0f;
+  61              		.loc 2 60 18 is_stmt 0 view .LVU6
+  62 0000 0023     		movs	r3, #0
+  59:dsp/engine/../oscillator/oscillator.h ****     phase_ = 0.5f;
+  63              		.loc 2 59 12 view .LVU7
+  64 0002 4FF07C52 		mov	r2, #1056964608
+  61:dsp/engine/../oscillator/oscillator.h ****     lp_state_ = 1.0f;
+  62:dsp/engine/../oscillator/oscillator.h ****     hp_state_ = 0.0f;
+  63:dsp/engine/../oscillator/oscillator.h ****     high_ = true;
+  64:dsp/engine/../oscillator/oscillator.h **** 
+  65:dsp/engine/../oscillator/oscillator.h ****     frequency_ = 0.001f;
+  65              		.loc 2 65 16 view .LVU8
+  66 0006 0C49     		ldr	r1, .L3
+  67              	.LVL2:
+  59:dsp/engine/../oscillator/oscillator.h ****     next_sample_ = 0.0f;
+  68              		.loc 2 59 12 view .LVU9
+  69 0008 0261     		str	r2, [r0, #16]	@ float
+  60:dsp/engine/../oscillator/oscillator.h ****     next_sample_ = 0.0f;
+  70              		.loc 2 60 5 is_stmt 1 view .LVU10
+  60:dsp/engine/../oscillator/oscillator.h ****     next_sample_ = 0.0f;
+  71              		.loc 2 60 18 is_stmt 0 view .LVU11
+  72 000a 4361     		str	r3, [r0, #20]	@ float
+  61:dsp/engine/../oscillator/oscillator.h ****     lp_state_ = 1.0f;
+  73              		.loc 2 61 5 is_stmt 1 view .LVU12
+  62:dsp/engine/../oscillator/oscillator.h ****     high_ = true;
+  74              		.loc 2 62 15 is_stmt 0 view .LVU13
+  75 000c C361     		str	r3, [r0, #28]	@ float
+  76              		.loc 2 65 16 view .LVU14
+  77 000e 4162     		str	r1, [r0, #36]	@ float
+  66:dsp/engine/../oscillator/oscillator.h ****     pw_ = 0.5f;
+  78              		.loc 2 66 9 view .LVU15
+  79 0010 8262     		str	r2, [r0, #40]	@ float
+  80              	.LBE75:
+  81              	.LBE74:
+  82              	.LBB77:
+  83              	.LBB78:
+  59:dsp/engine/../oscillator/oscillator.h ****     next_sample_ = 0.0f;
+  84              		.loc 2 59 12 view .LVU16
+  85 0012 C262     		str	r2, [r0, #44]	@ float
+  60:dsp/engine/../oscillator/oscillator.h ****     lp_state_ = 1.0f;
+  86              		.loc 2 60 18 view .LVU17
+  87 0014 0363     		str	r3, [r0, #48]	@ float
+  62:dsp/engine/../oscillator/oscillator.h ****     high_ = true;
+  88              		.loc 2 62 15 view .LVU18
+  89 0016 8363     		str	r3, [r0, #56]	@ float
+  65:dsp/engine/../oscillator/oscillator.h ****     pw_ = 0.5f;
+  90              		.loc 2 65 16 view .LVU19
+  91 0018 0164     		str	r1, [r0, #64]	@ float
+  92              		.loc 2 66 9 view .LVU20
+  93 001a 4264     		str	r2, [r0, #68]	@ float
+  94              	.LBE78:
+  95              	.LBE77:
+  46:dsp/engine/waveshaping_engine.cc ****   previous_wavefolder_gain_ = 0.0f;
+  96              		.loc 1 46 19 view .LVU21
+  97 001c 8364     		str	r3, [r0, #72]	@ float
+  47:dsp/engine/waveshaping_engine.cc ****   previous_overtone_gain_ = 0.0f;
+  98              		.loc 1 47 29 view .LVU22
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cczdDR8d.s 			page 5
+
+
+  99 001e C364     		str	r3, [r0, #76]	@ float
+  48:dsp/engine/waveshaping_engine.cc **** }
+ 100              		.loc 1 48 27 view .LVU23
+ 101 0020 0365     		str	r3, [r0, #80]	@ float
+  43:dsp/engine/waveshaping_engine.cc ****   slope_.Init();
+ 102              		.loc 1 43 58 view .LVU24
+ 103 0022 30B5     		push	{r4, r5, lr}
+ 104              		.cfi_def_cfa_offset 12
+ 105              		.cfi_offset 4, -12
+ 106              		.cfi_offset 5, -8
+ 107              		.cfi_offset 14, -4
+ 108              	.LBB80:
+ 109              	.LBB76:
+  61:dsp/engine/../oscillator/oscillator.h ****     hp_state_ = 0.0f;
+ 110              		.loc 2 61 15 view .LVU25
+ 111 0024 4FF07E55 		mov	r5, #1065353216
+  63:dsp/engine/../oscillator/oscillator.h **** 
+ 112              		.loc 2 63 11 view .LVU26
+ 113 0028 0124     		movs	r4, #1
+  61:dsp/engine/../oscillator/oscillator.h ****     hp_state_ = 0.0f;
+ 114              		.loc 2 61 15 view .LVU27
+ 115 002a 8561     		str	r5, [r0, #24]	@ float
+  62:dsp/engine/../oscillator/oscillator.h ****     high_ = true;
+ 116              		.loc 2 62 5 is_stmt 1 view .LVU28
+  63:dsp/engine/../oscillator/oscillator.h **** 
+ 117              		.loc 2 63 5 view .LVU29
+  63:dsp/engine/../oscillator/oscillator.h **** 
+ 118              		.loc 2 63 11 is_stmt 0 view .LVU30
+ 119 002c 80F82040 		strb	r4, [r0, #32]
+  65:dsp/engine/../oscillator/oscillator.h ****     pw_ = 0.5f;
+ 120              		.loc 2 65 5 is_stmt 1 view .LVU31
+ 121              		.loc 2 66 5 view .LVU32
+ 122              	.LVL3:
+ 123              		.loc 2 66 5 is_stmt 0 view .LVU33
+ 124              	.LBE76:
+ 125              	.LBE80:
+  45:dsp/engine/waveshaping_engine.cc ****   previous_shape_ = 0.0f;
+ 126              		.loc 1 45 3 is_stmt 1 view .LVU34
+ 127              	.LBB81:
+ 128              	.LBI77:
+  58:dsp/engine/../oscillator/oscillator.h ****     phase_ = 0.5f;
+ 129              		.loc 2 58 8 view .LVU35
+ 130              	.LBB79:
+  59:dsp/engine/../oscillator/oscillator.h ****     next_sample_ = 0.0f;
+ 131              		.loc 2 59 5 view .LVU36
+  60:dsp/engine/../oscillator/oscillator.h ****     lp_state_ = 1.0f;
+ 132              		.loc 2 60 5 view .LVU37
+  61:dsp/engine/../oscillator/oscillator.h ****     hp_state_ = 0.0f;
+ 133              		.loc 2 61 5 view .LVU38
+  61:dsp/engine/../oscillator/oscillator.h ****     hp_state_ = 0.0f;
+ 134              		.loc 2 61 15 is_stmt 0 view .LVU39
+ 135 0030 4563     		str	r5, [r0, #52]	@ float
+  62:dsp/engine/../oscillator/oscillator.h ****     high_ = true;
+ 136              		.loc 2 62 5 is_stmt 1 view .LVU40
+  63:dsp/engine/../oscillator/oscillator.h **** 
+ 137              		.loc 2 63 5 view .LVU41
+  63:dsp/engine/../oscillator/oscillator.h **** 
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cczdDR8d.s 			page 6
+
+
+ 138              		.loc 2 63 11 is_stmt 0 view .LVU42
+ 139 0032 80F83C40 		strb	r4, [r0, #60]
+  65:dsp/engine/../oscillator/oscillator.h ****     pw_ = 0.5f;
+ 140              		.loc 2 65 5 is_stmt 1 view .LVU43
+ 141              		.loc 2 66 5 view .LVU44
+ 142              	.LVL4:
+ 143              		.loc 2 66 5 is_stmt 0 view .LVU45
+ 144              	.LBE79:
+ 145              	.LBE81:
+  46:dsp/engine/waveshaping_engine.cc ****   previous_wavefolder_gain_ = 0.0f;
+ 146              		.loc 1 46 3 is_stmt 1 view .LVU46
+  47:dsp/engine/waveshaping_engine.cc ****   previous_overtone_gain_ = 0.0f;
+ 147              		.loc 1 47 3 view .LVU47
+  48:dsp/engine/waveshaping_engine.cc **** }
+ 148              		.loc 1 48 3 view .LVU48
+  49:dsp/engine/waveshaping_engine.cc **** 
+ 149              		.loc 1 49 1 is_stmt 0 view .LVU49
+ 150 0036 30BD     		pop	{r4, r5, pc}
+ 151              	.L4:
+ 152              		.align	2
+ 153              	.L3:
+ 154 0038 6F12833A 		.word	981668463
+ 155              		.cfi_endproc
+ 156              	.LFE1472:
+ 158              		.section	.text._ZN6stmlib18InterpolateHermiteEPKfff,"axG",%progbits,_ZN6stmlib18InterpolateHermite
+ 159              		.align	1
+ 160              		.weak	_ZN6stmlib18InterpolateHermiteEPKfff
+ 161              		.syntax unified
+ 162              		.thumb
+ 163              		.thumb_func
+ 164              		.fpu fpv5-d16
+ 166              	_ZN6stmlib18InterpolateHermiteEPKfff:
+ 167              	.LVL5:
+ 168              	.LFB546:
+ 169              		.file 3 "../../stmlib/dsp/dsp.h"
+   1:../../stmlib/dsp/dsp.h **** // Copyright 2012 Emilie Gillet.
+   2:../../stmlib/dsp/dsp.h **** //
+   3:../../stmlib/dsp/dsp.h **** // Author: Emilie Gillet (emilie.o.gillet@gmail.com)
+   4:../../stmlib/dsp/dsp.h **** //
+   5:../../stmlib/dsp/dsp.h **** // Permission is hereby granted, free of charge, to any person obtaining a copy
+   6:../../stmlib/dsp/dsp.h **** // of this software and associated documentation files (the "Software"), to deal
+   7:../../stmlib/dsp/dsp.h **** // in the Software without restriction, including without limitation the rights
+   8:../../stmlib/dsp/dsp.h **** // to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+   9:../../stmlib/dsp/dsp.h **** // copies of the Software, and to permit persons to whom the Software is
+  10:../../stmlib/dsp/dsp.h **** // furnished to do so, subject to the following conditions:
+  11:../../stmlib/dsp/dsp.h **** // 
+  12:../../stmlib/dsp/dsp.h **** // The above copyright notice and this permission notice shall be included in
+  13:../../stmlib/dsp/dsp.h **** // all copies or substantial portions of the Software.
+  14:../../stmlib/dsp/dsp.h **** // 
+  15:../../stmlib/dsp/dsp.h **** // THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+  16:../../stmlib/dsp/dsp.h **** // IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+  17:../../stmlib/dsp/dsp.h **** // FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+  18:../../stmlib/dsp/dsp.h **** // AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+  19:../../stmlib/dsp/dsp.h **** // LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+  20:../../stmlib/dsp/dsp.h **** // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+  21:../../stmlib/dsp/dsp.h **** // THE SOFTWARE.
+  22:../../stmlib/dsp/dsp.h **** // 
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cczdDR8d.s 			page 7
+
+
+  23:../../stmlib/dsp/dsp.h **** // See http://creativecommons.org/licenses/MIT/ for more information.
+  24:../../stmlib/dsp/dsp.h **** //
+  25:../../stmlib/dsp/dsp.h **** // -----------------------------------------------------------------------------
+  26:../../stmlib/dsp/dsp.h **** //
+  27:../../stmlib/dsp/dsp.h **** // DSP utility routines.
+  28:../../stmlib/dsp/dsp.h **** 
+  29:../../stmlib/dsp/dsp.h **** #ifndef STMLIB_UTILS_DSP_DSP_H_
+  30:../../stmlib/dsp/dsp.h **** #define STMLIB_UTILS_DSP_DSP_H_
+  31:../../stmlib/dsp/dsp.h **** 
+  32:../../stmlib/dsp/dsp.h **** #include "stmlib/stmlib.h"
+  33:../../stmlib/dsp/dsp.h **** 
+  34:../../stmlib/dsp/dsp.h **** #include <cmath>
+  35:../../stmlib/dsp/dsp.h **** #include <math.h>
+  36:../../stmlib/dsp/dsp.h **** 
+  37:../../stmlib/dsp/dsp.h **** namespace stmlib {
+  38:../../stmlib/dsp/dsp.h **** 
+  39:../../stmlib/dsp/dsp.h **** #define MAKE_INTEGRAL_FRACTIONAL(x) \
+  40:../../stmlib/dsp/dsp.h ****   int32_t x ## _integral = static_cast<int32_t>(x); \
+  41:../../stmlib/dsp/dsp.h ****   float x ## _fractional = x - static_cast<float>(x ## _integral);
+  42:../../stmlib/dsp/dsp.h **** 
+  43:../../stmlib/dsp/dsp.h **** inline float Interpolate(const float* table, float index, float size) {
+  44:../../stmlib/dsp/dsp.h ****   index *= size;
+  45:../../stmlib/dsp/dsp.h ****   MAKE_INTEGRAL_FRACTIONAL(index)
+  46:../../stmlib/dsp/dsp.h ****   float a = table[index_integral];
+  47:../../stmlib/dsp/dsp.h ****   float b = table[index_integral + 1];
+  48:../../stmlib/dsp/dsp.h ****   return a + (b - a) * index_fractional;
+  49:../../stmlib/dsp/dsp.h **** }
+  50:../../stmlib/dsp/dsp.h **** 
+  51:../../stmlib/dsp/dsp.h **** 
+  52:../../stmlib/dsp/dsp.h **** inline float InterpolateHermite(const float* table, float index, float size) {
+ 170              		.loc 3 52 78 is_stmt 1 view -0
+ 171              		.cfi_startproc
+ 172              		@ args = 0, pretend = 0, frame = 0
+ 173              		@ frame_needed = 0, uses_anonymous_args = 0
+ 174              		@ link register save eliminated.
+  53:../../stmlib/dsp/dsp.h ****   index *= size;
+ 175              		.loc 3 53 3 view .LVU51
+ 176              		.loc 3 53 9 is_stmt 0 view .LVU52
+ 177 0000 60EE200A 		vmul.f32	s1, s0, s1
+ 178              	.LVL6:
+  54:../../stmlib/dsp/dsp.h ****   MAKE_INTEGRAL_FRACTIONAL(index)
+ 179              		.loc 3 54 3 is_stmt 1 view .LVU53
+  55:../../stmlib/dsp/dsp.h ****   const float xm1 = table[index_integral - 1];
+  56:../../stmlib/dsp/dsp.h ****   const float x0 = table[index_integral + 0];
+  57:../../stmlib/dsp/dsp.h ****   const float x1 = table[index_integral + 1];
+  58:../../stmlib/dsp/dsp.h ****   const float x2 = table[index_integral + 2];
+  59:../../stmlib/dsp/dsp.h ****   const float c = (x1 - xm1) * 0.5f;
+  60:../../stmlib/dsp/dsp.h ****   const float v = x0 - x1;
+  61:../../stmlib/dsp/dsp.h ****   const float w = c + v;
+ 180              		.loc 3 61 15 is_stmt 0 view .LVU54
+ 181 0004 B6EE006A 		vmov.f32	s12, #5.0e-1
+  54:../../stmlib/dsp/dsp.h ****   MAKE_INTEGRAL_FRACTIONAL(index)
+ 182              		.loc 3 54 3 view .LVU55
+ 183 0008 FDEEE07A 		vcvt.s32.f32	s15, s1
+ 184              	.LVL7:
+  54:../../stmlib/dsp/dsp.h ****   MAKE_INTEGRAL_FRACTIONAL(index)
+ 185              		.loc 3 54 3 is_stmt 1 view .LVU56
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cczdDR8d.s 			page 8
+
+
+  55:../../stmlib/dsp/dsp.h ****   const float xm1 = table[index_integral - 1];
+ 186              		.loc 3 55 45 is_stmt 0 view .LVU57
+ 187 000c 17EE903A 		vmov	r3, s15	@ int
+  54:../../stmlib/dsp/dsp.h ****   MAKE_INTEGRAL_FRACTIONAL(index)
+ 188              		.loc 3 54 3 view .LVU58
+ 189 0010 B8EEE70A 		vcvt.f32.s32	s0, s15
+  55:../../stmlib/dsp/dsp.h ****   const float xm1 = table[index_integral - 1];
+ 190              		.loc 3 55 45 view .LVU59
+ 191 0014 03F18043 		add	r3, r3, #1073741824
+  54:../../stmlib/dsp/dsp.h ****   MAKE_INTEGRAL_FRACTIONAL(index)
+ 192              		.loc 3 54 3 view .LVU60
+ 193 0018 70EEC00A 		vsub.f32	s1, s1, s0
+ 194              	.LVL8:
+  55:../../stmlib/dsp/dsp.h ****   const float xm1 = table[index_integral - 1];
+ 195              		.loc 3 55 3 is_stmt 1 view .LVU61
+  55:../../stmlib/dsp/dsp.h ****   const float xm1 = table[index_integral - 1];
+ 196              		.loc 3 55 45 is_stmt 0 view .LVU62
+ 197 001c 013B     		subs	r3, r3, #1
+ 198              	.LVL9:
+  56:../../stmlib/dsp/dsp.h ****   const float x1 = table[index_integral + 1];
+ 199              		.loc 3 56 3 is_stmt 1 view .LVU63
+  56:../../stmlib/dsp/dsp.h ****   const float x1 = table[index_integral + 1];
+ 200              		.loc 3 56 15 is_stmt 0 view .LVU64
+ 201 001e 00EB8300 		add	r0, r0, r3, lsl #2
+ 202              	.LVL10:
+  56:../../stmlib/dsp/dsp.h ****   const float x1 = table[index_integral + 1];
+ 203              		.loc 3 56 15 view .LVU65
+ 204 0022 90ED010A 		vldr.32	s0, [r0, #4]
+ 205              	.LVL11:
+  57:../../stmlib/dsp/dsp.h ****   const float x2 = table[index_integral + 2];
+ 206              		.loc 3 57 3 is_stmt 1 view .LVU66
+  57:../../stmlib/dsp/dsp.h ****   const float x2 = table[index_integral + 2];
+ 207              		.loc 3 57 15 is_stmt 0 view .LVU67
+ 208 0026 90ED027A 		vldr.32	s14, [r0, #8]
+ 209              	.LVL12:
+  58:../../stmlib/dsp/dsp.h ****   const float c = (x1 - xm1) * 0.5f;
+ 210              		.loc 3 58 3 is_stmt 1 view .LVU68
+  59:../../stmlib/dsp/dsp.h ****   const float v = x0 - x1;
+ 211              		.loc 3 59 3 view .LVU69
+  59:../../stmlib/dsp/dsp.h ****   const float v = x0 - x1;
+ 212              		.loc 3 59 23 is_stmt 0 view .LVU70
+ 213 002a D0ED006A 		vldr.32	s13, [r0]
+  62:../../stmlib/dsp/dsp.h ****   const float a = w + v + (x2 - x0) * 0.5f;
+ 214              		.loc 3 62 31 view .LVU71
+ 215 002e D0ED035A 		vldr.32	s11, [r0, #12]
+  59:../../stmlib/dsp/dsp.h ****   const float v = x0 - x1;
+ 216              		.loc 3 59 23 view .LVU72
+ 217 0032 77EE666A 		vsub.f32	s13, s14, s13
+ 218              	.LVL13:
+  60:../../stmlib/dsp/dsp.h ****   const float w = c + v;
+ 219              		.loc 3 60 3 is_stmt 1 view .LVU73
+  60:../../stmlib/dsp/dsp.h ****   const float w = c + v;
+ 220              		.loc 3 60 15 is_stmt 0 view .LVU74
+ 221 0036 30EE477A 		vsub.f32	s14, s0, s14
+ 222              	.LVL14:
+  61:../../stmlib/dsp/dsp.h ****   const float a = w + v + (x2 - x0) * 0.5f;
+ 223              		.loc 3 61 3 is_stmt 1 view .LVU75
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cczdDR8d.s 			page 9
+
+
+ 224              		.loc 3 62 31 is_stmt 0 view .LVU76
+ 225 003a 75EEC05A 		vsub.f32	s11, s11, s0
+  61:../../stmlib/dsp/dsp.h ****   const float a = w + v + (x2 - x0) * 0.5f;
+ 226              		.loc 3 61 15 view .LVU77
+ 227 003e F0EE477A 		vmov.f32	s15, s14
+ 228              	.LVL15:
+  61:../../stmlib/dsp/dsp.h ****   const float a = w + v + (x2 - x0) * 0.5f;
+ 229              		.loc 3 61 15 view .LVU78
+ 230 0042 E6EE867A 		vfma.f32	s15, s13, s12
+ 231              	.LVL16:
+ 232              		.loc 3 62 3 is_stmt 1 view .LVU79
+ 233              		.loc 3 62 21 is_stmt 0 view .LVU80
+ 234 0046 37EE277A 		vadd.f32	s14, s14, s15
+ 235              	.LVL17:
+ 236              		.loc 3 62 15 view .LVU81
+ 237 004a A5EE867A 		vfma.f32	s14, s11, s12
+ 238              	.LVL18:
+  63:../../stmlib/dsp/dsp.h ****   const float b_neg = w + a;
+ 239              		.loc 3 63 3 is_stmt 1 view .LVU82
+  64:../../stmlib/dsp/dsp.h ****   const float f = index_fractional;
+ 240              		.loc 3 64 3 view .LVU83
+  65:../../stmlib/dsp/dsp.h ****   return (((a * f) - b_neg) * f + c) * f + x0;
+ 241              		.loc 3 65 3 view .LVU84
+  63:../../stmlib/dsp/dsp.h ****   const float b_neg = w + a;
+ 242              		.loc 3 63 15 is_stmt 0 view .LVU85
+ 243 004e 77EE877A 		vadd.f32	s15, s15, s14
+ 244              	.LVL19:
+ 245              		.loc 3 65 20 view .LVU86
+ 246 0052 D0EE877A 		vfnms.f32	s15, s1, s14
+ 247              	.LVL20:
+ 248              		.loc 3 65 29 view .LVU87
+ 249 0056 67EEA07A 		vmul.f32	s15, s15, s1
+ 250              		.loc 3 65 33 view .LVU88
+ 251 005a E6EE867A 		vfma.f32	s15, s13, s12
+  66:../../stmlib/dsp/dsp.h **** }
+ 252              		.loc 3 66 1 view .LVU89
+ 253 005e A7EEA00A 		vfma.f32	s0, s15, s1
+ 254              	.LVL21:
+ 255              		.loc 3 66 1 view .LVU90
+ 256 0062 7047     		bx	lr
+ 257              		.cfi_endproc
+ 258              	.LFE546:
+ 260              		.section	.text._ZN6stmlib24NextIntegratedBlepSampleEf,"axG",%progbits,_ZN6stmlib24NextIntegratedBl
+ 261              		.align	1
+ 262              		.weak	_ZN6stmlib24NextIntegratedBlepSampleEf
+ 263              		.syntax unified
+ 264              		.thumb
+ 265              		.thumb_func
+ 266              		.fpu fpv5-d16
+ 268              	_ZN6stmlib24NextIntegratedBlepSampleEf:
+ 269              	.LVL22:
+ 270              	.LFB603:
+ 271              		.file 4 "../../stmlib/dsp/polyblep.h"
+   1:../../stmlib/dsp/polyblep.h **** // Copyright 2017 Emilie Gillet.
+   2:../../stmlib/dsp/polyblep.h **** //
+   3:../../stmlib/dsp/polyblep.h **** // Author: Emilie Gillet (emilie.o.gillet@gmail.com)
+   4:../../stmlib/dsp/polyblep.h **** //
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cczdDR8d.s 			page 10
+
+
+   5:../../stmlib/dsp/polyblep.h **** // Permission is hereby granted, free of charge, to any person obtaining a copy
+   6:../../stmlib/dsp/polyblep.h **** // of this software and associated documentation files (the "Software"), to deal
+   7:../../stmlib/dsp/polyblep.h **** // in the Software without restriction, including without limitation the rights
+   8:../../stmlib/dsp/polyblep.h **** // to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+   9:../../stmlib/dsp/polyblep.h **** // copies of the Software, and to permit persons to whom the Software is
+  10:../../stmlib/dsp/polyblep.h **** // furnished to do so, subject to the following conditions:
+  11:../../stmlib/dsp/polyblep.h **** // 
+  12:../../stmlib/dsp/polyblep.h **** // The above copyright notice and this permission notice shall be included in
+  13:../../stmlib/dsp/polyblep.h **** // all copies or substantial portions of the Software.
+  14:../../stmlib/dsp/polyblep.h **** // 
+  15:../../stmlib/dsp/polyblep.h **** // THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+  16:../../stmlib/dsp/polyblep.h **** // IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+  17:../../stmlib/dsp/polyblep.h **** // FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+  18:../../stmlib/dsp/polyblep.h **** // AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+  19:../../stmlib/dsp/polyblep.h **** // LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+  20:../../stmlib/dsp/polyblep.h **** // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+  21:../../stmlib/dsp/polyblep.h **** // THE SOFTWARE.
+  22:../../stmlib/dsp/polyblep.h **** // 
+  23:../../stmlib/dsp/polyblep.h **** // See http://creativecommons.org/licenses/MIT/ for more information.
+  24:../../stmlib/dsp/polyblep.h **** //
+  25:../../stmlib/dsp/polyblep.h **** // -----------------------------------------------------------------------------
+  26:../../stmlib/dsp/polyblep.h **** //
+  27:../../stmlib/dsp/polyblep.h **** // Polynomial approximation of band-limited step for band-limited waveform
+  28:../../stmlib/dsp/polyblep.h **** // synthesis.
+  29:../../stmlib/dsp/polyblep.h **** 
+  30:../../stmlib/dsp/polyblep.h **** #ifndef STMLIB_DSP_POLYBLEP_H_
+  31:../../stmlib/dsp/polyblep.h **** #define STMLIB_DSP_POLYBLEP_H_
+  32:../../stmlib/dsp/polyblep.h **** 
+  33:../../stmlib/dsp/polyblep.h **** #include "stmlib/stmlib.h"
+  34:../../stmlib/dsp/polyblep.h **** 
+  35:../../stmlib/dsp/polyblep.h **** namespace stmlib {
+  36:../../stmlib/dsp/polyblep.h **** 
+  37:../../stmlib/dsp/polyblep.h **** inline float ThisBlepSample(float t) {
+  38:../../stmlib/dsp/polyblep.h ****   return 0.5f * t * t;
+  39:../../stmlib/dsp/polyblep.h **** }
+  40:../../stmlib/dsp/polyblep.h **** 
+  41:../../stmlib/dsp/polyblep.h **** inline float NextBlepSample(float t) {
+  42:../../stmlib/dsp/polyblep.h ****   t = 1.0f - t;
+  43:../../stmlib/dsp/polyblep.h ****   return -0.5f * t * t;
+  44:../../stmlib/dsp/polyblep.h **** }
+  45:../../stmlib/dsp/polyblep.h **** 
+  46:../../stmlib/dsp/polyblep.h **** inline float NextIntegratedBlepSample(float t) {
+ 272              		.loc 4 46 48 is_stmt 1 view -0
+ 273              		.cfi_startproc
+ 274              		@ args = 0, pretend = 0, frame = 0
+ 275              		@ frame_needed = 0, uses_anonymous_args = 0
+ 276              		@ link register save eliminated.
+  47:../../stmlib/dsp/polyblep.h ****   const float t1 = 0.5f * t;
+ 277              		.loc 4 47 3 view .LVU92
+ 278              		.loc 4 47 15 is_stmt 0 view .LVU93
+ 279 0000 F6EE007A 		vmov.f32	s15, #5.0e-1
+ 280 0004 60EE277A 		vmul.f32	s15, s0, s15
+ 281              	.LVL23:
+  48:../../stmlib/dsp/polyblep.h ****   const float t2 = t1 * t1;
+ 282              		.loc 4 48 3 is_stmt 1 view .LVU94
+  49:../../stmlib/dsp/polyblep.h ****   const float t4 = t2 * t2;
+  50:../../stmlib/dsp/polyblep.h ****   return 0.1875f - t1 + 1.5f * t2 - t4;
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cczdDR8d.s 			page 11
+
+
+ 283              		.loc 4 50 18 is_stmt 0 view .LVU95
+ 284 0008 B4EE080A 		vmov.f32	s0, #1.875e-1
+ 285              	.LVL24:
+  48:../../stmlib/dsp/polyblep.h ****   const float t2 = t1 * t1;
+ 286              		.loc 4 48 15 view .LVU96
+ 287 000c 27EEA77A 		vmul.f32	s14, s15, s15
+ 288              	.LVL25:
+  49:../../stmlib/dsp/polyblep.h ****   const float t4 = t2 * t2;
+ 289              		.loc 4 49 3 is_stmt 1 view .LVU97
+ 290              		.loc 4 50 3 view .LVU98
+ 291              		.loc 4 50 18 is_stmt 0 view .LVU99
+ 292 0010 30EE670A 		vsub.f32	s0, s0, s15
+ 293              		.loc 4 50 23 view .LVU100
+ 294 0014 F7EE087A 		vmov.f32	s15, #1.5e+0
+ 295              	.LVL26:
+ 296              		.loc 4 50 23 view .LVU101
+ 297 0018 A7EE270A 		vfma.f32	s0, s14, s15
+  51:../../stmlib/dsp/polyblep.h **** }
+ 298              		.loc 4 51 1 view .LVU102
+ 299 001c A7EE470A 		vfms.f32	s0, s14, s14
+ 300 0020 7047     		bx	lr
+ 301              		.cfi_endproc
+ 302              	.LFE603:
+ 304              		.section	.text._ZN6plaits10Oscillator6RenderILNS_15OscillatorShapeE3ELb0ELb0EEEvffPKfPfj.isra.0,"a
+ 305              		.align	1
+ 306              		.syntax unified
+ 307              		.thumb
+ 308              		.thumb_func
+ 309              		.fpu fpv5-d16
+ 311              	_ZN6plaits10Oscillator6RenderILNS_15OscillatorShapeE3ELb0ELb0EEEvffPKfPfj.isra.0:
+ 312              	.LVL27:
+ 313              	.LFB1478:
+  67:dsp/engine/../oscillator/oscillator.h ****   }
+  68:dsp/engine/../oscillator/oscillator.h **** 
+  69:dsp/engine/../oscillator/oscillator.h ****   template<OscillatorShape shape>
+  70:dsp/engine/../oscillator/oscillator.h ****   void Render(float frequency, float pw, float* out, size_t size) {
+  71:dsp/engine/../oscillator/oscillator.h ****     Render<shape, false, false>(frequency, pw, NULL, out, size);
+  72:dsp/engine/../oscillator/oscillator.h ****   }
+  73:dsp/engine/../oscillator/oscillator.h ****   
+  74:dsp/engine/../oscillator/oscillator.h ****   template<OscillatorShape shape>
+  75:dsp/engine/../oscillator/oscillator.h ****   void Render(
+  76:dsp/engine/../oscillator/oscillator.h ****       float frequency,
+  77:dsp/engine/../oscillator/oscillator.h ****       float pw,
+  78:dsp/engine/../oscillator/oscillator.h ****       const float* fm,
+  79:dsp/engine/../oscillator/oscillator.h ****       float* out,
+  80:dsp/engine/../oscillator/oscillator.h ****       size_t size) {
+  81:dsp/engine/../oscillator/oscillator.h ****     if (!fm) {
+  82:dsp/engine/../oscillator/oscillator.h ****       Render<shape, false, false>(frequency, pw, NULL, out, size);
+  83:dsp/engine/../oscillator/oscillator.h ****     } else {
+  84:dsp/engine/../oscillator/oscillator.h ****       Render<shape, true, true>(frequency, pw, fm, out, size);
+  85:dsp/engine/../oscillator/oscillator.h ****     }
+  86:dsp/engine/../oscillator/oscillator.h ****   }
+  87:dsp/engine/../oscillator/oscillator.h **** 
+  88:dsp/engine/../oscillator/oscillator.h ****   template<OscillatorShape shape, bool has_external_fm, bool through_zero_fm>
+  89:dsp/engine/../oscillator/oscillator.h ****   void Render(
+ 314              		.loc 2 89 8 is_stmt 1 view -0
+ 315              		.cfi_startproc
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cczdDR8d.s 			page 12
+
+
+ 316              		@ args = 0, pretend = 0, frame = 0
+ 317              		@ frame_needed = 0, uses_anonymous_args = 0
+  90:dsp/engine/../oscillator/oscillator.h ****       float frequency,
+  91:dsp/engine/../oscillator/oscillator.h ****       float pw,
+  92:dsp/engine/../oscillator/oscillator.h ****       const float* external_fm,
+  93:dsp/engine/../oscillator/oscillator.h ****       float* out,
+  94:dsp/engine/../oscillator/oscillator.h ****       size_t size) {
+  95:dsp/engine/../oscillator/oscillator.h ****     
+  96:dsp/engine/../oscillator/oscillator.h ****     if (!has_external_fm) {
+  97:dsp/engine/../oscillator/oscillator.h ****       if (!through_zero_fm) {
+  98:dsp/engine/../oscillator/oscillator.h ****         CONSTRAIN(frequency, kMinFrequency, kMaxFrequency);
+ 318              		.loc 2 98 9 is_stmt 0 view .LVU104
+ 319 0000 DFED587A 		vldr.32	s15, .L26
+ 320 0004 B4EEE70A 		vcmpe.f32	s0, s15
+  89:dsp/engine/../oscillator/oscillator.h ****       float frequency,
+ 321              		.loc 2 89 8 view .LVU105
+ 322 0008 F8B5     		push	{r3, r4, r5, r6, r7, lr}
+ 323              		.cfi_def_cfa_offset 24
+ 324              		.cfi_offset 3, -24
+ 325              		.cfi_offset 4, -20
+ 326              		.cfi_offset 5, -16
+ 327              		.cfi_offset 6, -12
+ 328              		.cfi_offset 7, -8
+ 329              		.cfi_offset 14, -4
+ 330              		.loc 2 98 9 view .LVU106
+ 331 000a F1EE10FA 		vmrs	APSR_nzcv, FPSCR
+  89:dsp/engine/../oscillator/oscillator.h ****       float frequency,
+ 332              		.loc 2 89 8 view .LVU107
+ 333 000e 0446     		mov	r4, r0
+ 334 0010 0E46     		mov	r6, r1
+ 335 0012 1546     		mov	r5, r2
+ 336 0014 2DED0E8B 		vpush.64	{d8, d9, d10, d11, d12, d13, d14}
+ 337              		.cfi_def_cfa_offset 80
+ 338              		.cfi_offset 80, -80
+ 339              		.cfi_offset 81, -76
+ 340              		.cfi_offset 82, -72
+ 341              		.cfi_offset 83, -68
+ 342              		.cfi_offset 84, -64
+ 343              		.cfi_offset 85, -60
+ 344              		.cfi_offset 86, -56
+ 345              		.cfi_offset 87, -52
+ 346              		.cfi_offset 88, -48
+ 347              		.cfi_offset 89, -44
+ 348              		.cfi_offset 90, -40
+ 349              		.cfi_offset 91, -36
+ 350              		.cfi_offset 92, -32
+ 351              		.cfi_offset 93, -28
+ 352              		.loc 2 98 9 view .LVU108
+ 353 0018 00F19080 		bmi	.L20
+ 354 001c F5EE007A 		vmov.f32	s15, #2.5e-1
+ 355 0020 B4EE670A 		vcmp.f32	s0, s15
+ 356 0024 F1EE10FA 		vmrs	APSR_nzcv, FPSCR
+ 357 0028 37FE800A 		vselgt.f32	s0, s15, s0
+ 358              	.LVL28:
+ 359              	.L8:
+  99:dsp/engine/../oscillator/oscillator.h ****       } else {
+ 100:dsp/engine/../oscillator/oscillator.h ****         CONSTRAIN(frequency, -kMaxFrequency, kMaxFrequency);
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cczdDR8d.s 			page 13
+
+
+ 101:dsp/engine/../oscillator/oscillator.h ****       }
+ 102:dsp/engine/../oscillator/oscillator.h ****       CONSTRAIN(pw, fabsf(frequency) * 2.0f, 1.0f - 2.0f * fabsf(frequency))
+ 360              		.loc 2 102 7 view .LVU109
+ 361 002c F0EEC07A 		vabs.f32	s15, s0
+ 362 0030 77EEA77A 		vadd.f32	s15, s15, s15
+ 363 0034 F4EEE07A 		vcmpe.f32	s15, s1
+ 364 0038 F1EE10FA 		vmrs	APSR_nzcv, FPSCR
+ 365 003c 09DC     		bgt	.L10
+ 366 003e B7EE007A 		vmov.f32	s14, #1.0e+0
+ 367 0042 77EE677A 		vsub.f32	s15, s14, s15
+ 368 0046 F4EEE70A 		vcmpe.f32	s1, s15
+ 369 004a F1EE10FA 		vmrs	APSR_nzcv, FPSCR
+ 370 004e 77FEA07A 		vselgt.f32	s15, s15, s1
+ 371              	.L10:
+ 372              	.LVL29:
+ 373              	.LBB110:
+ 374              	.LBI110:
+ 375              		.file 5 "../../stmlib/dsp/parameter_interpolator.h"
+   1:../../stmlib/dsp/parameter_interpolator.h **** // Copyright 2015 Emilie Gillet.
+   2:../../stmlib/dsp/parameter_interpolator.h **** //
+   3:../../stmlib/dsp/parameter_interpolator.h **** // Author: Emilie Gillet (emilie.o.gillet@gmail.com)
+   4:../../stmlib/dsp/parameter_interpolator.h **** //
+   5:../../stmlib/dsp/parameter_interpolator.h **** // Permission is hereby granted, free of charge, to any person obtaining a copy
+   6:../../stmlib/dsp/parameter_interpolator.h **** // of this software and associated documentation files (the "Software"), to deal
+   7:../../stmlib/dsp/parameter_interpolator.h **** // in the Software without restriction, including without limitation the rights
+   8:../../stmlib/dsp/parameter_interpolator.h **** // to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+   9:../../stmlib/dsp/parameter_interpolator.h **** // copies of the Software, and to permit persons to whom the Software is
+  10:../../stmlib/dsp/parameter_interpolator.h **** // furnished to do so, subject to the following conditions:
+  11:../../stmlib/dsp/parameter_interpolator.h **** // 
+  12:../../stmlib/dsp/parameter_interpolator.h **** // The above copyright notice and this permission notice shall be included in
+  13:../../stmlib/dsp/parameter_interpolator.h **** // all copies or substantial portions of the Software.
+  14:../../stmlib/dsp/parameter_interpolator.h **** // 
+  15:../../stmlib/dsp/parameter_interpolator.h **** // THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+  16:../../stmlib/dsp/parameter_interpolator.h **** // IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+  17:../../stmlib/dsp/parameter_interpolator.h **** // FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+  18:../../stmlib/dsp/parameter_interpolator.h **** // AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+  19:../../stmlib/dsp/parameter_interpolator.h **** // LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+  20:../../stmlib/dsp/parameter_interpolator.h **** // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+  21:../../stmlib/dsp/parameter_interpolator.h **** // THE SOFTWARE.
+  22:../../stmlib/dsp/parameter_interpolator.h **** // 
+  23:../../stmlib/dsp/parameter_interpolator.h **** // See http://creativecommons.org/licenses/MIT/ for more information.
+  24:../../stmlib/dsp/parameter_interpolator.h **** //
+  25:../../stmlib/dsp/parameter_interpolator.h **** // -----------------------------------------------------------------------------
+  26:../../stmlib/dsp/parameter_interpolator.h **** //
+  27:../../stmlib/dsp/parameter_interpolator.h **** // Linear interpolation of parameters in rendering loops.
+  28:../../stmlib/dsp/parameter_interpolator.h **** 
+  29:../../stmlib/dsp/parameter_interpolator.h **** #ifndef STMLIB_DSP_PARAMETER_INTERPOLATOR_H_
+  30:../../stmlib/dsp/parameter_interpolator.h **** #define STMLIB_DSP_PARAMETER_INTERPOLATOR_H_
+  31:../../stmlib/dsp/parameter_interpolator.h **** 
+  32:../../stmlib/dsp/parameter_interpolator.h **** #include "stmlib/stmlib.h"
+  33:../../stmlib/dsp/parameter_interpolator.h **** 
+  34:../../stmlib/dsp/parameter_interpolator.h **** namespace stmlib {
+  35:../../stmlib/dsp/parameter_interpolator.h **** 
+  36:../../stmlib/dsp/parameter_interpolator.h **** class ParameterInterpolator {
+  37:../../stmlib/dsp/parameter_interpolator.h ****  public:
+  38:../../stmlib/dsp/parameter_interpolator.h ****   ParameterInterpolator() { }
+  39:../../stmlib/dsp/parameter_interpolator.h ****   ParameterInterpolator(float* state, float new_value, size_t size) {
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cczdDR8d.s 			page 14
+
+
+ 376              		.loc 5 39 3 is_stmt 1 view .LVU110
+ 377              	.LBE110:
+  40:../../stmlib/dsp/parameter_interpolator.h ****     Init(state, new_value, size);
+ 378              		.loc 5 40 5 view .LVU111
+ 379              	.LBB119:
+ 380              	.LBB111:
+ 381              	.LBI111:
+  41:../../stmlib/dsp/parameter_interpolator.h ****   }
+  42:../../stmlib/dsp/parameter_interpolator.h **** 
+  43:../../stmlib/dsp/parameter_interpolator.h ****   ParameterInterpolator(float* state, float new_value, float step) {
+  44:../../stmlib/dsp/parameter_interpolator.h ****     state_ = state;
+  45:../../stmlib/dsp/parameter_interpolator.h ****     value_ = *state;
+  46:../../stmlib/dsp/parameter_interpolator.h ****     increment_ = (new_value - *state) * step;
+  47:../../stmlib/dsp/parameter_interpolator.h ****   }
+  48:../../stmlib/dsp/parameter_interpolator.h **** 
+  49:../../stmlib/dsp/parameter_interpolator.h ****   ~ParameterInterpolator() {
+  50:../../stmlib/dsp/parameter_interpolator.h ****     *state_ = value_;
+  51:../../stmlib/dsp/parameter_interpolator.h ****   }
+  52:../../stmlib/dsp/parameter_interpolator.h ****   
+  53:../../stmlib/dsp/parameter_interpolator.h ****   inline void Init(float* state, float new_value, size_t size) {
+ 382              		.loc 5 53 15 view .LVU112
+ 383              	.LBB112:
+  54:../../stmlib/dsp/parameter_interpolator.h ****     state_ = state;
+ 384              		.loc 5 54 5 view .LVU113
+  55:../../stmlib/dsp/parameter_interpolator.h ****     value_ = *state;
+ 385              		.loc 5 55 5 view .LVU114
+ 386              		.loc 5 55 14 is_stmt 0 view .LVU115
+ 387 0052 94ED059A 		vldr.32	s18, [r4, #20]
+ 388              	.LVL30:
+  56:../../stmlib/dsp/parameter_interpolator.h ****     increment_ = (new_value - *state) / static_cast<float>(size);
+ 389              		.loc 5 56 5 is_stmt 1 view .LVU116
+ 390              		.loc 5 56 39 is_stmt 0 view .LVU117
+ 391 0056 07EE105A 		vmov	s14, r5	@ int
+ 392              	.LBE112:
+ 393              	.LBE111:
+ 394              	.LBE119:
+ 395              	.LBB120:
+ 396              	.LBB121:
+ 397              	.LBB122:
+  55:../../stmlib/dsp/parameter_interpolator.h ****     value_ = *state;
+ 398              		.loc 5 55 14 view .LVU118
+ 399 005a D4ED069A 		vldr.32	s19, [r4, #24]
+ 400              	.LBE122:
+ 401              	.LBE121:
+ 402              	.LBE120:
+ 403              	.LBB127:
+ 404              	.LBB116:
+ 405              	.LBB113:
+ 406              		.loc 5 56 39 view .LVU119
+ 407 005e B8EE477A 		vcvt.f32.u32	s14, s14
+ 408              	.LBE113:
+ 409              	.LBE116:
+ 410              	.LBE127:
+ 103:dsp/engine/../oscillator/oscillator.h ****     }
+ 104:dsp/engine/../oscillator/oscillator.h ****     
+ 105:dsp/engine/../oscillator/oscillator.h ****     stmlib::ParameterInterpolator fm(&frequency_, frequency, size);
+ 106:dsp/engine/../oscillator/oscillator.h ****     stmlib::ParameterInterpolator pwm(&pw_, pw, size);
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cczdDR8d.s 			page 15
+
+
+ 107:dsp/engine/../oscillator/oscillator.h ****   
+ 108:dsp/engine/../oscillator/oscillator.h ****     float next_sample = next_sample_;
+ 411              		.loc 2 108 11 view .LVU120
+ 412 0062 94ED01BA 		vldr.32	s22, [r4, #4]
+ 413              	.LBB128:
+ 414              	.LBB117:
+ 415              	.LBB114:
+ 416              		.loc 5 56 29 view .LVU121
+ 417 0066 30EE490A 		vsub.f32	s0, s0, s18
+ 418              	.LVL31:
+ 419              		.loc 5 56 29 view .LVU122
+ 420              	.LBE114:
+ 421              	.LBE117:
+ 422              	.LBE128:
+ 423              	.LBB129:
+ 424              	.LBB125:
+ 425              	.LBB123:
+ 426 006a 77EEE97A 		vsub.f32	s15, s15, s19
+ 427              	.LVL32:
+ 428              		.loc 5 56 29 view .LVU123
+ 429              	.LBE123:
+ 430              	.LBE125:
+ 431              	.LBE129:
+ 432              	.LBB130:
+ 433              	.LBB118:
+ 434              	.LBB115:
+ 435              		.loc 5 56 39 view .LVU124
+ 436 006e C0EE07AA 		vdiv.f32	s21, s0, s14
+ 437              	.LVL33:
+ 438              		.loc 5 56 39 view .LVU125
+ 439              	.LBE115:
+ 440              	.LBE118:
+ 441              	.LBE130:
+ 442              	.LBB131:
+ 443              	.LBI120:
+  39:../../stmlib/dsp/parameter_interpolator.h ****     Init(state, new_value, size);
+ 444              		.loc 5 39 3 is_stmt 1 view .LVU126
+ 445              	.LBE131:
+  40:../../stmlib/dsp/parameter_interpolator.h ****   }
+ 446              		.loc 5 40 5 view .LVU127
+ 447              	.LBB132:
+ 448              	.LBB126:
+ 449              	.LBI121:
+  53:../../stmlib/dsp/parameter_interpolator.h ****     state_ = state;
+ 450              		.loc 5 53 15 view .LVU128
+ 451              	.LBB124:
+  54:../../stmlib/dsp/parameter_interpolator.h ****     value_ = *state;
+ 452              		.loc 5 54 5 view .LVU129
+  55:../../stmlib/dsp/parameter_interpolator.h ****     increment_ = (new_value - *state) / static_cast<float>(size);
+ 453              		.loc 5 55 5 view .LVU130
+ 454              		.loc 5 56 5 view .LVU131
+ 455              		.loc 5 56 39 is_stmt 0 view .LVU132
+ 456 0072 C7EE87BA 		vdiv.f32	s23, s15, s14
+ 457              	.LVL34:
+ 458              	.L19:
+ 459              		.loc 5 56 39 view .LVU133
+ 460              	.LBE124:
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cczdDR8d.s 			page 16
+
+
+ 461              	.LBE126:
+ 462              	.LBE132:
+ 109:dsp/engine/../oscillator/oscillator.h ****   
+ 110:dsp/engine/../oscillator/oscillator.h ****     while (size--) {
+ 463              		.loc 2 110 5 is_stmt 1 view .LVU134
+ 464 0076 013D     		subs	r5, r5, #1
+ 465              	.LVL35:
+ 466              		.loc 2 110 5 is_stmt 0 view .LVU135
+ 467 0078 6BD3     		bcc	.L12
+ 468              	.LVL36:
+ 469              	.LBB133:
+ 470              	.LBB134:
+ 471              	.LBI134:
+  57:../../stmlib/dsp/parameter_interpolator.h ****   }
+  58:../../stmlib/dsp/parameter_interpolator.h **** 
+  59:../../stmlib/dsp/parameter_interpolator.h ****   inline float Next() {
+ 472              		.loc 5 59 16 is_stmt 1 view .LVU136
+ 473              	.LBB135:
+  60:../../stmlib/dsp/parameter_interpolator.h ****     value_ += increment_;
+ 474              		.loc 5 60 5 view .LVU137
+ 475              	.LBE135:
+ 476              	.LBE134:
+ 111:dsp/engine/../oscillator/oscillator.h ****       float this_sample = next_sample;
+ 112:dsp/engine/../oscillator/oscillator.h ****       next_sample = 0.0f;
+ 113:dsp/engine/../oscillator/oscillator.h **** 
+ 114:dsp/engine/../oscillator/oscillator.h ****       float frequency = fm.Next();
+ 115:dsp/engine/../oscillator/oscillator.h ****       if (has_external_fm) {
+ 116:dsp/engine/../oscillator/oscillator.h ****         frequency *= (1.0f + *external_fm++);
+ 117:dsp/engine/../oscillator/oscillator.h ****         if (!through_zero_fm) {
+ 118:dsp/engine/../oscillator/oscillator.h ****           CONSTRAIN(frequency, kMinFrequency, kMaxFrequency);
+ 119:dsp/engine/../oscillator/oscillator.h ****         } else {
+ 120:dsp/engine/../oscillator/oscillator.h ****           CONSTRAIN(frequency, -kMaxFrequency, kMaxFrequency);
+ 121:dsp/engine/../oscillator/oscillator.h ****         }
+ 122:dsp/engine/../oscillator/oscillator.h ****       }
+ 123:dsp/engine/../oscillator/oscillator.h ****       float pw = (shape == OSCILLATOR_SHAPE_SQUARE_TRIANGLE ||
+ 124:dsp/engine/../oscillator/oscillator.h ****                   shape == OSCILLATOR_SHAPE_TRIANGLE) ? 0.5f : pwm.Next();
+ 125:dsp/engine/../oscillator/oscillator.h ****       if (has_external_fm) {
+ 126:dsp/engine/../oscillator/oscillator.h ****         CONSTRAIN(pw, fabsf(frequency) * 2.0f, 1.0f - 2.0f * fabsf(frequency))
+ 127:dsp/engine/../oscillator/oscillator.h ****       }
+ 128:dsp/engine/../oscillator/oscillator.h ****       phase_ += frequency;
+ 477              		.loc 2 128 14 is_stmt 0 view .LVU138
+ 478 007a D4ED008A 		vldr.32	s17, [r4]
+ 479              	.LBB137:
+ 480              	.LBB136:
+ 481              		.loc 5 60 12 view .LVU139
+ 482 007e 39EE2A9A 		vadd.f32	s18, s18, s21
+ 483              	.LVL37:
+  61:../../stmlib/dsp/parameter_interpolator.h ****     return value_;
+ 484              		.loc 5 61 5 is_stmt 1 view .LVU140
+ 485              		.loc 5 61 5 is_stmt 0 view .LVU141
+ 486              	.LBE136:
+ 487              	.LBE137:
+ 488              	.LBB138:
+ 489              	.LBI138:
+  59:../../stmlib/dsp/parameter_interpolator.h ****     value_ += increment_;
+ 490              		.loc 5 59 16 is_stmt 1 view .LVU142
+ 491              	.LBB139:
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cczdDR8d.s 			page 17
+
+
+  60:../../stmlib/dsp/parameter_interpolator.h ****     return value_;
+ 492              		.loc 5 60 5 view .LVU143
+ 493              	.LBE139:
+ 494              	.LBE138:
+ 495              	.LBB141:
+ 496              	.LBB142:
+ 129:dsp/engine/../oscillator/oscillator.h ****       
+ 130:dsp/engine/../oscillator/oscillator.h ****       if (shape <= OSCILLATOR_SHAPE_SAW) {
+ 131:dsp/engine/../oscillator/oscillator.h ****         if (phase_ >= 1.0f) {
+ 132:dsp/engine/../oscillator/oscillator.h ****           phase_ -= 1.0f;
+ 133:dsp/engine/../oscillator/oscillator.h ****           float t = phase_ / frequency;
+ 134:dsp/engine/../oscillator/oscillator.h ****           this_sample -= stmlib::ThisBlepSample(t);
+ 135:dsp/engine/../oscillator/oscillator.h ****           next_sample -= stmlib::NextBlepSample(t);
+ 136:dsp/engine/../oscillator/oscillator.h ****         } else if (through_zero_fm && phase_ < 0.0f) {
+ 137:dsp/engine/../oscillator/oscillator.h ****           float t = phase_ / frequency;
+ 138:dsp/engine/../oscillator/oscillator.h ****           phase_ += 1.0f;
+ 139:dsp/engine/../oscillator/oscillator.h ****           this_sample += stmlib::ThisBlepSample(t);
+ 140:dsp/engine/../oscillator/oscillator.h ****           next_sample += stmlib::NextBlepSample(t);
+ 141:dsp/engine/../oscillator/oscillator.h ****         }
+ 142:dsp/engine/../oscillator/oscillator.h ****         next_sample += phase_;
+ 143:dsp/engine/../oscillator/oscillator.h **** 
+ 144:dsp/engine/../oscillator/oscillator.h ****         if (shape == OSCILLATOR_SHAPE_SAW) {
+ 145:dsp/engine/../oscillator/oscillator.h ****           *out++ = 2.0f * this_sample - 1.0f;
+ 146:dsp/engine/../oscillator/oscillator.h ****         } else {
+ 147:dsp/engine/../oscillator/oscillator.h ****           lp_state_ += 0.25f * ((hp_state_ - this_sample) - lp_state_);
+ 148:dsp/engine/../oscillator/oscillator.h ****           *out++ = 4.0f * lp_state_;
+ 149:dsp/engine/../oscillator/oscillator.h ****           hp_state_ = this_sample;
+ 150:dsp/engine/../oscillator/oscillator.h ****         }
+ 151:dsp/engine/../oscillator/oscillator.h ****       } else if (shape <= OSCILLATOR_SHAPE_SLOPE) {
+ 152:dsp/engine/../oscillator/oscillator.h ****         float slope_up = 2.0f;
+ 153:dsp/engine/../oscillator/oscillator.h ****         float slope_down = 2.0f;
+ 154:dsp/engine/../oscillator/oscillator.h ****         if (shape == OSCILLATOR_SHAPE_SLOPE) {
+ 155:dsp/engine/../oscillator/oscillator.h ****           slope_up = 1.0f / (pw);
+ 156:dsp/engine/../oscillator/oscillator.h ****           slope_down = 1.0f / (1.0f - pw);
+ 157:dsp/engine/../oscillator/oscillator.h ****         }
+ 158:dsp/engine/../oscillator/oscillator.h ****         if (high_ ^ (phase_ < pw)) {
+ 497              		.loc 2 158 9 is_stmt 0 view .LVU144
+ 498 0082 237C     		ldrb	r3, [r4, #16]	@ zero_extendqisi2
+ 499              	.LBE142:
+ 500              	.LBE141:
+ 501              	.LBB155:
+ 502              	.LBB140:
+  60:../../stmlib/dsp/parameter_interpolator.h ****     return value_;
+ 503              		.loc 5 60 12 view .LVU145
+ 504 0084 79EEAB9A 		vadd.f32	s19, s19, s23
+ 505              	.LVL38:
+ 506              		.loc 5 61 5 is_stmt 1 view .LVU146
+ 507              		.loc 5 61 5 is_stmt 0 view .LVU147
+ 508 0088 9FED37CA 		vldr.32	s24, .L26+4
+ 509              	.LBE140:
+ 510              	.LBE155:
+ 511              	.LBB156:
+ 155:dsp/engine/../oscillator/oscillator.h ****           slope_down = 1.0f / (1.0f - pw);
+ 512              		.loc 2 155 20 view .LVU148
+ 513 008c B7EE008A 		vmov.f32	s16, #1.0e+0
+ 514              	.LBE156:
+ 128:dsp/engine/../oscillator/oscillator.h ****       
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cczdDR8d.s 			page 18
+
+
+ 515              		.loc 2 128 14 view .LVU149
+ 516 0090 79EE288A 		vadd.f32	s17, s18, s17
+ 517              	.LBB157:
+ 156:dsp/engine/../oscillator/oscillator.h ****         }
+ 518              		.loc 2 156 37 view .LVU150
+ 519 0094 78EE697A 		vsub.f32	s15, s16, s19
+ 520              	.LBB148:
+ 521              		.loc 2 158 29 view .LVU151
+ 522 0098 F4EEE89A 		vcmpe.f32	s19, s17
+ 523              	.LBE148:
+ 524              	.LBE157:
+ 128:dsp/engine/../oscillator/oscillator.h ****       
+ 525              		.loc 2 128 14 view .LVU152
+ 526 009c C4ED008A 		vstr.32	s17, [r4]
+ 527              	.LVL39:
+ 528              	.LBB158:
+ 155:dsp/engine/../oscillator/oscillator.h ****           slope_down = 1.0f / (1.0f - pw);
+ 529              		.loc 2 155 20 view .LVU153
+ 530 00a0 88EE29DA 		vdiv.f32	s26, s16, s19
+ 531              	.LVL40:
+ 532              	.LBB149:
+ 533              		.loc 2 158 29 view .LVU154
+ 534 00a4 F1EE10FA 		vmrs	APSR_nzcv, FPSCR
+ 535              	.LBE149:
+ 156:dsp/engine/../oscillator/oscillator.h ****         }
+ 536              		.loc 2 156 22 view .LVU155
+ 537 00a8 88EE27AA 		vdiv.f32	s20, s16, s15
+ 538              	.LVL41:
+ 539              	.LBB150:
+ 540              		.loc 2 158 29 view .LVU156
+ 541 00ac CCBF     		ite	gt
+ 542 00ae 0127     		movgt	r7, #1
+ 543 00b0 0027     		movle	r7, #0
+ 544              		.loc 2 158 9 view .LVU157
+ 545 00b2 BB42     		cmp	r3, r7
+ 546 00b4 16D0     		beq	.L13
+ 547              	.LBB143:
+ 159:dsp/engine/../oscillator/oscillator.h ****           float t = (phase_ - pw) / frequency;
+ 548              		.loc 2 159 29 view .LVU158
+ 549 00b6 78EEE97A 		vsub.f32	s15, s17, s19
+ 160:dsp/engine/../oscillator/oscillator.h ****           float discontinuity = (slope_up + slope_down) * frequency;
+ 550              		.loc 2 160 43 view .LVU159
+ 551 00ba 7DEE0ACA 		vadd.f32	s25, s26, s20
+ 159:dsp/engine/../oscillator/oscillator.h ****           float t = (phase_ - pw) / frequency;
+ 552              		.loc 2 159 17 view .LVU160
+ 553 00be C7EE89DA 		vdiv.f32	s27, s15, s18
+ 554              	.LVL42:
+ 555              		.loc 2 160 17 view .LVU161
+ 556 00c2 6CEE89CA 		vmul.f32	s25, s25, s18
+ 557              	.LVL43:
+ 558              	.LBB144:
+ 559              	.LBI144:
+  52:../../stmlib/dsp/polyblep.h **** 
+  53:../../stmlib/dsp/polyblep.h **** inline float ThisIntegratedBlepSample(float t) {
+ 560              		.loc 4 53 14 is_stmt 1 view .LVU162
+ 561              	.LBB145:
+  54:../../stmlib/dsp/polyblep.h ****   return NextIntegratedBlepSample(1.0f - t);
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cczdDR8d.s 			page 19
+
+
+ 562              		.loc 4 54 3 view .LVU163
+ 563              	.LBE145:
+ 564              	.LBE144:
+ 161:dsp/engine/../oscillator/oscillator.h ****           if (through_zero_fm && frequency < 0.0f) {
+ 162:dsp/engine/../oscillator/oscillator.h ****             discontinuity = -discontinuity;
+ 163:dsp/engine/../oscillator/oscillator.h ****           }
+ 164:dsp/engine/../oscillator/oscillator.h ****           this_sample -= stmlib::ThisIntegratedBlepSample(t) * discontinuity;
+ 565              		.loc 2 164 23 is_stmt 0 view .LVU164
+ 566 00c6 B1EE6CEA 		vneg.f32	s28, s25
+ 567              	.LBB147:
+ 568              	.LBB146:
+ 569              		.loc 4 54 34 view .LVU165
+ 570 00ca 38EE6D0A 		vsub.f32	s0, s16, s27
+ 571 00ce FFF7FEFF 		bl	_ZN6stmlib24NextIntegratedBlepSampleEf
+ 572              	.LVL44:
+ 573              		.loc 4 54 34 view .LVU166
+ 574              	.LBE146:
+ 575              	.LBE147:
+ 576              		.loc 2 164 23 view .LVU167
+ 577 00d2 ACEEC0BA 		vfms.f32	s22, s25, s0
+ 578              	.LVL45:
+ 165:dsp/engine/../oscillator/oscillator.h ****           next_sample -= stmlib::NextIntegratedBlepSample(t) * discontinuity;
+ 579              		.loc 2 165 58 view .LVU168
+ 580 00d6 B0EE6D0A 		vmov.f32	s0, s27
+ 581 00da FFF7FEFF 		bl	_ZN6stmlib24NextIntegratedBlepSampleEf
+ 582              	.LVL46:
+ 583              		.loc 2 165 23 view .LVU169
+ 584 00de AEEE00CA 		vfma.f32	s24, s28, s0
+ 585              	.LVL47:
+ 166:dsp/engine/../oscillator/oscillator.h ****           high_ = phase_ < pw;
+ 586              		.loc 2 166 17 view .LVU170
+ 587 00e2 2774     		strb	r7, [r4, #16]
+ 588              	.LVL48:
+ 589              	.L13:
+ 590              		.loc 2 166 17 view .LVU171
+ 591              	.LBE143:
+ 592              	.LBE150:
+ 593              	.LBB151:
+ 167:dsp/engine/../oscillator/oscillator.h ****         }
+ 168:dsp/engine/../oscillator/oscillator.h ****         if (phase_ >= 1.0f) {
+ 594              		.loc 2 168 9 view .LVU172
+ 595 00e4 F4EEC88A 		vcmpe.f32	s17, s16
+ 596 00e8 F1EE10FA 		vmrs	APSR_nzcv, FPSCR
+ 597 00ec 29DB     		blt	.L25
+ 598              	.LBB152:
+ 169:dsp/engine/../oscillator/oscillator.h ****           phase_ -= 1.0f;
+ 599              		.loc 2 169 18 view .LVU173
+ 600 00ee 78EEC88A 		vsub.f32	s17, s17, s16
+ 170:dsp/engine/../oscillator/oscillator.h ****           float t = phase_ / frequency;
+ 171:dsp/engine/../oscillator/oscillator.h ****           float discontinuity = (slope_up + slope_down) * frequency;
+ 601              		.loc 2 171 43 view .LVU174
+ 602 00f2 3DEE0AAA 		vadd.f32	s20, s26, s20
+ 603              	.LVL49:
+ 170:dsp/engine/../oscillator/oscillator.h ****           float t = phase_ / frequency;
+ 604              		.loc 2 170 17 view .LVU175
+ 605 00f6 C8EE89CA 		vdiv.f32	s25, s17, s18
+ 606              	.LVL50:
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cczdDR8d.s 			page 20
+
+
+ 169:dsp/engine/../oscillator/oscillator.h ****           phase_ -= 1.0f;
+ 607              		.loc 2 169 18 view .LVU176
+ 608 00fa C4ED008A 		vstr.32	s17, [r4]
+ 609              		.loc 2 171 17 view .LVU177
+ 610 00fe 2AEE09AA 		vmul.f32	s20, s20, s18
+ 611              	.LVL51:
+ 612              	.LBB153:
+ 613              	.LBI153:
+  53:../../stmlib/dsp/polyblep.h ****   return NextIntegratedBlepSample(1.0f - t);
+ 614              		.loc 4 53 14 is_stmt 1 view .LVU178
+ 615              	.LBB154:
+ 616              		.loc 4 54 3 view .LVU179
+ 617              		.loc 4 54 34 is_stmt 0 view .LVU180
+ 618 0102 38EE6C0A 		vsub.f32	s0, s16, s25
+ 619 0106 FFF7FEFF 		bl	_ZN6stmlib24NextIntegratedBlepSampleEf
+ 620              	.LVL52:
+ 621              		.loc 4 54 34 view .LVU181
+ 622              	.LBE154:
+ 623              	.LBE153:
+ 172:dsp/engine/../oscillator/oscillator.h ****           this_sample += stmlib::ThisIntegratedBlepSample(t) * discontinuity;
+ 624              		.loc 2 172 23 view .LVU182
+ 625 010a AAEE00BA 		vfma.f32	s22, s20, s0
+ 626              	.LVL53:
+ 173:dsp/engine/../oscillator/oscillator.h ****           next_sample += stmlib::NextIntegratedBlepSample(t) * discontinuity;
+ 627              		.loc 2 173 58 view .LVU183
+ 628 010e B0EE6C0A 		vmov.f32	s0, s25
+ 629 0112 FFF7FEFF 		bl	_ZN6stmlib24NextIntegratedBlepSampleEf
+ 630              	.LVL54:
+ 631              		.loc 2 173 23 view .LVU184
+ 632 0116 AAEE00CA 		vfma.f32	s24, s20, s0
+ 633              	.LVL55:
+ 174:dsp/engine/../oscillator/oscillator.h ****           high_ = true;
+ 634              		.loc 2 174 17 view .LVU185
+ 635 011a 0123     		movs	r3, #1
+ 636 011c 2374     		strb	r3, [r4, #16]
+ 637              	.LVL56:
+ 638              	.L16:
+ 639              		.loc 2 174 17 view .LVU186
+ 640              	.LBE152:
+ 641              	.LBE151:
+ 175:dsp/engine/../oscillator/oscillator.h ****         } else if (through_zero_fm && phase_ < 0.0f) {
+ 176:dsp/engine/../oscillator/oscillator.h ****           float t = phase_ / frequency;
+ 177:dsp/engine/../oscillator/oscillator.h ****           phase_ += 1.0f;
+ 178:dsp/engine/../oscillator/oscillator.h ****           float discontinuity = (slope_up + slope_down) * frequency;
+ 179:dsp/engine/../oscillator/oscillator.h ****           this_sample -= stmlib::ThisIntegratedBlepSample(t) * discontinuity;
+ 180:dsp/engine/../oscillator/oscillator.h ****           next_sample -= stmlib::NextIntegratedBlepSample(t) * discontinuity;
+ 181:dsp/engine/../oscillator/oscillator.h ****           high_ = false;
+ 182:dsp/engine/../oscillator/oscillator.h ****         }
+ 183:dsp/engine/../oscillator/oscillator.h ****         next_sample += high_
+ 184:dsp/engine/../oscillator/oscillator.h ****           ? phase_ * slope_up
+ 642              		.loc 2 184 11 view .LVU187
+ 643 011e 94ED008A 		vldr.32	s16, [r4]
+ 644              	.LVL57:
+ 645              		.loc 2 184 11 view .LVU188
+ 646 0122 2DEE088A 		vmul.f32	s16, s26, s16
+ 647              	.L18:
+ 648              	.LVL58:
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cczdDR8d.s 			page 21
+
+
+ 185:dsp/engine/../oscillator/oscillator.h ****           : 1.0f - (phase_ - pw) * slope_down;
+ 186:dsp/engine/../oscillator/oscillator.h ****         *out++ = 2.0f * this_sample - 1.0f;
+ 649              		.loc 2 186 37 view .LVU189
+ 650 0126 B0EE007A 		vmov.f32	s14, #2.0e+0
+ 651 012a FFEE007A 		vmov.f32	s15, #-1.0e+0
+ 652 012e EBEE077A 		vfma.f32	s15, s22, s14
+ 183:dsp/engine/../oscillator/oscillator.h ****           ? phase_ * slope_up
+ 653              		.loc 2 183 21 view .LVU190
+ 654 0132 3CEE08BA 		vadd.f32	s22, s24, s16
+ 655              	.LVL59:
+ 656              		.loc 2 186 16 view .LVU191
+ 657 0136 E6EC017A 		vstmia.32	r6!, {s15}
+ 658              	.LVL60:
+ 659              		.loc 2 186 16 view .LVU192
+ 660              	.LBE158:
+ 661              	.LBE133:
+ 110:dsp/engine/../oscillator/oscillator.h ****       float this_sample = next_sample;
+ 662              		.loc 2 110 5 view .LVU193
+ 663 013a 9CE7     		b	.L19
+ 664              	.LVL61:
+ 665              	.L20:
+  98:dsp/engine/../oscillator/oscillator.h ****       } else {
+ 666              		.loc 2 98 9 view .LVU194
+ 667 013c B0EE670A 		vmov.f32	s0, s15
+ 668              	.LVL62:
+  98:dsp/engine/../oscillator/oscillator.h ****       } else {
+ 669              		.loc 2 98 9 view .LVU195
+ 670 0140 74E7     		b	.L8
+ 671              	.LVL63:
+ 672              	.L25:
+ 673              	.LBB160:
+ 674              	.LBB159:
+ 184:dsp/engine/../oscillator/oscillator.h ****           : 1.0f - (phase_ - pw) * slope_down;
+ 675              		.loc 2 184 11 view .LVU196
+ 676 0142 237C     		ldrb	r3, [r4, #16]	@ zero_extendqisi2
+ 677 0144 002B     		cmp	r3, #0
+ 678 0146 EAD1     		bne	.L16
+ 185:dsp/engine/../oscillator/oscillator.h ****         *out++ = 2.0f * this_sample - 1.0f;
+ 679              		.loc 2 185 28 view .LVU197
+ 680 0148 78EEE98A 		vsub.f32	s17, s17, s19
+ 184:dsp/engine/../oscillator/oscillator.h ****           : 1.0f - (phase_ - pw) * slope_down;
+ 681              		.loc 2 184 11 view .LVU198
+ 682 014c AAEE688A 		vfms.f32	s16, s20, s17
+ 683 0150 E9E7     		b	.L18
+ 684              	.LVL64:
+ 685              	.L12:
+ 184:dsp/engine/../oscillator/oscillator.h ****           : 1.0f - (phase_ - pw) * slope_down;
+ 686              		.loc 2 184 11 view .LVU199
+ 687              	.LBE159:
+ 688              	.LBE160:
+ 187:dsp/engine/../oscillator/oscillator.h ****       } else {
+ 188:dsp/engine/../oscillator/oscillator.h ****         if (high_ ^ (phase_ >= pw)) {
+ 189:dsp/engine/../oscillator/oscillator.h ****           float t = (phase_ - pw) / frequency;
+ 190:dsp/engine/../oscillator/oscillator.h ****           float discontinuity = 1.0f;
+ 191:dsp/engine/../oscillator/oscillator.h ****           if (through_zero_fm && frequency < 0.0f) {
+ 192:dsp/engine/../oscillator/oscillator.h ****             discontinuity = -discontinuity;
+ 193:dsp/engine/../oscillator/oscillator.h ****           }
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cczdDR8d.s 			page 22
+
+
+ 194:dsp/engine/../oscillator/oscillator.h ****           this_sample += stmlib::ThisBlepSample(t) * discontinuity;
+ 195:dsp/engine/../oscillator/oscillator.h ****           next_sample += stmlib::NextBlepSample(t) * discontinuity;
+ 196:dsp/engine/../oscillator/oscillator.h ****           high_ = phase_ >= pw;
+ 197:dsp/engine/../oscillator/oscillator.h ****         }
+ 198:dsp/engine/../oscillator/oscillator.h ****         if (phase_ >= 1.0f) {
+ 199:dsp/engine/../oscillator/oscillator.h ****           phase_ -= 1.0f;
+ 200:dsp/engine/../oscillator/oscillator.h ****           float t = phase_ / frequency;
+ 201:dsp/engine/../oscillator/oscillator.h ****           this_sample -= stmlib::ThisBlepSample(t);
+ 202:dsp/engine/../oscillator/oscillator.h ****           next_sample -= stmlib::NextBlepSample(t);
+ 203:dsp/engine/../oscillator/oscillator.h ****           high_ = false;
+ 204:dsp/engine/../oscillator/oscillator.h ****         } else if (through_zero_fm && phase_ < 0.0f) {
+ 205:dsp/engine/../oscillator/oscillator.h ****           float t = phase_ / frequency;
+ 206:dsp/engine/../oscillator/oscillator.h ****           phase_ += 1.0f;
+ 207:dsp/engine/../oscillator/oscillator.h ****           this_sample += stmlib::ThisBlepSample(t);
+ 208:dsp/engine/../oscillator/oscillator.h ****           next_sample += stmlib::NextBlepSample(t);
+ 209:dsp/engine/../oscillator/oscillator.h ****           high_ = true;
+ 210:dsp/engine/../oscillator/oscillator.h ****         }
+ 211:dsp/engine/../oscillator/oscillator.h ****         next_sample += phase_ < pw ? 0.0f : 1.0f;
+ 212:dsp/engine/../oscillator/oscillator.h ****         
+ 213:dsp/engine/../oscillator/oscillator.h ****         if (shape == OSCILLATOR_SHAPE_SQUARE_TRIANGLE) {
+ 214:dsp/engine/../oscillator/oscillator.h ****           const float integrator_coefficient = frequency * 0.0625f;
+ 215:dsp/engine/../oscillator/oscillator.h ****           this_sample = 128.0f * (this_sample - 0.5f);
+ 216:dsp/engine/../oscillator/oscillator.h ****           lp_state_ += integrator_coefficient * (this_sample - lp_state_);
+ 217:dsp/engine/../oscillator/oscillator.h ****           *out++ = lp_state_;
+ 218:dsp/engine/../oscillator/oscillator.h ****         } else if (shape == OSCILLATOR_SHAPE_SQUARE_DARK) {
+ 219:dsp/engine/../oscillator/oscillator.h ****           const float integrator_coefficient = frequency * 2.0f;
+ 220:dsp/engine/../oscillator/oscillator.h ****           this_sample = 4.0f * (this_sample - 0.5f);
+ 221:dsp/engine/../oscillator/oscillator.h ****           lp_state_ += integrator_coefficient * (this_sample - lp_state_);
+ 222:dsp/engine/../oscillator/oscillator.h ****           *out++ = lp_state_;
+ 223:dsp/engine/../oscillator/oscillator.h ****         } else if (shape == OSCILLATOR_SHAPE_SQUARE_BRIGHT) {
+ 224:dsp/engine/../oscillator/oscillator.h ****           const float integrator_coefficient = frequency * 2.0f;
+ 225:dsp/engine/../oscillator/oscillator.h ****           this_sample = 2.0f * this_sample - 1.0f;
+ 226:dsp/engine/../oscillator/oscillator.h ****           lp_state_ += integrator_coefficient * (this_sample - lp_state_);
+ 227:dsp/engine/../oscillator/oscillator.h ****           *out++ = (this_sample - lp_state_) * 0.5f;
+ 228:dsp/engine/../oscillator/oscillator.h ****         } else {
+ 229:dsp/engine/../oscillator/oscillator.h ****           this_sample = 2.0f * this_sample - 1.0f;
+ 230:dsp/engine/../oscillator/oscillator.h ****           *out++ = this_sample;
+ 231:dsp/engine/../oscillator/oscillator.h ****         }
+ 232:dsp/engine/../oscillator/oscillator.h ****       }
+ 233:dsp/engine/../oscillator/oscillator.h ****     }
+ 234:dsp/engine/../oscillator/oscillator.h ****     next_sample_ = next_sample;
+ 689              		.loc 2 234 18 view .LVU200
+ 690 0152 84ED01BA 		vstr.32	s22, [r4, #4]
+ 691              	.LVL65:
+ 692              	.LBB161:
+ 693              	.LBI161:
+  49:../../stmlib/dsp/parameter_interpolator.h ****     *state_ = value_;
+ 694              		.loc 5 49 3 is_stmt 1 view .LVU201
+ 695              	.LBB162:
+  50:../../stmlib/dsp/parameter_interpolator.h ****   }
+ 696              		.loc 5 50 5 view .LVU202
+  50:../../stmlib/dsp/parameter_interpolator.h ****   }
+ 697              		.loc 5 50 13 is_stmt 0 view .LVU203
+ 698 0156 C4ED069A 		vstr.32	s19, [r4, #24]
+ 699              	.LVL66:
+  50:../../stmlib/dsp/parameter_interpolator.h ****   }
+ 700              		.loc 5 50 13 view .LVU204
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cczdDR8d.s 			page 23
+
+
+ 701              	.LBE162:
+ 702              	.LBE161:
+ 703              	.LBB163:
+ 704              	.LBI163:
+  49:../../stmlib/dsp/parameter_interpolator.h ****     *state_ = value_;
+ 705              		.loc 5 49 3 is_stmt 1 view .LVU205
+ 706              	.LBB164:
+  50:../../stmlib/dsp/parameter_interpolator.h ****   }
+ 707              		.loc 5 50 5 view .LVU206
+  50:../../stmlib/dsp/parameter_interpolator.h ****   }
+ 708              		.loc 5 50 13 is_stmt 0 view .LVU207
+ 709 015a 84ED059A 		vstr.32	s18, [r4, #20]
+ 710              	.LVL67:
+  50:../../stmlib/dsp/parameter_interpolator.h ****   }
+ 711              		.loc 5 50 13 view .LVU208
+ 712              	.LBE164:
+ 713              	.LBE163:
+ 235:dsp/engine/../oscillator/oscillator.h ****   }
+ 714              		.loc 2 235 3 view .LVU209
+ 715 015e BDEC0E8B 		vldm	sp!, {d8-d14}
+ 716              		.cfi_restore 92
+ 717              		.cfi_restore 93
+ 718              		.cfi_restore 90
+ 719              		.cfi_restore 91
+ 720              		.cfi_restore 88
+ 721              		.cfi_restore 89
+ 722              		.cfi_restore 86
+ 723              		.cfi_restore 87
+ 724              		.cfi_restore 84
+ 725              		.cfi_restore 85
+ 726              		.cfi_restore 82
+ 727              		.cfi_restore 83
+ 728              		.cfi_restore 80
+ 729              		.cfi_restore 81
+ 730              		.cfi_def_cfa_offset 24
+ 731              	.LVL68:
+ 732              		.loc 2 235 3 view .LVU210
+ 733 0162 F8BD     		pop	{r3, r4, r5, r6, r7, pc}
+ 734              	.LVL69:
+ 735              	.L27:
+ 736              		.loc 2 235 3 view .LVU211
+ 737              		.align	2
+ 738              	.L26:
+ 739 0164 BD378635 		.word	897988541
+ 740 0168 00000000 		.word	0
+ 741              		.cfi_endproc
+ 742              	.LFE1478:
+ 744              		.section	.text._ZN6plaits4TameEfff,"ax",%progbits
+ 745              		.align	1
+ 746              		.global	_ZN6plaits4TameEfff
+ 747              		.syntax unified
+ 748              		.thumb
+ 749              		.thumb_func
+ 750              		.fpu fpv5-d16
+ 752              	_ZN6plaits4TameEfff:
+ 753              	.LVL70:
+ 754              	.LFB1474:
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cczdDR8d.s 			page 24
+
+
+  54:dsp/engine/waveshaping_engine.cc **** 
+  55:dsp/engine/waveshaping_engine.cc **** float Tame(float f0, float harmonics, float order) {
+ 755              		.loc 1 55 52 is_stmt 1 view -0
+ 756              		.cfi_startproc
+ 757              		@ args = 0, pretend = 0, frame = 0
+ 758              		@ frame_needed = 0, uses_anonymous_args = 0
+ 759              		@ link register save eliminated.
+  56:dsp/engine/waveshaping_engine.cc ****   f0 *= harmonics;
+ 760              		.loc 1 56 3 view .LVU213
+  57:dsp/engine/waveshaping_engine.cc ****   float max_f = 0.5f / order;
+ 761              		.loc 1 57 3 view .LVU214
+ 762              		.loc 1 57 9 is_stmt 0 view .LVU215
+ 763 0000 F6EE007A 		vmov.f32	s15, #5.0e-1
+ 764 0004 87EE817A 		vdiv.f32	s14, s15, s2
+ 765              	.LVL71:
+  58:dsp/engine/waveshaping_engine.cc ****   float max_amount = 1.0f - (f0 - max_f) / (0.5f - max_f);
+ 766              		.loc 1 58 3 is_stmt 1 view .LVU216
+ 767              		.loc 1 58 33 is_stmt 0 view .LVU217
+ 768 0008 F0EE476A 		vmov.f32	s13, s14
+ 769              		.loc 1 58 50 view .LVU218
+ 770 000c 37EEC77A 		vsub.f32	s14, s15, s14
+ 771              	.LVL72:
+ 772              		.loc 1 58 33 view .LVU219
+ 773 0010 D0EE206A 		vfnms.f32	s13, s0, s1
+ 774              	.LVL73:
+ 775              		.loc 1 58 42 view .LVU220
+ 776 0014 C6EE877A 		vdiv.f32	s15, s13, s14
+ 777              	.LVL74:
+ 778              		.loc 1 58 9 view .LVU221
+ 779 0018 B7EE007A 		vmov.f32	s14, #1.0e+0
+ 780 001c 77EE677A 		vsub.f32	s15, s14, s15
+ 781              	.LVL75:
+  59:dsp/engine/waveshaping_engine.cc ****   CONSTRAIN(max_amount, 0.0f, 1.0f);
+ 782              		.loc 1 59 3 is_stmt 1 view .LVU222
+ 783 0020 F5EEC07A 		vcmpe.f32	s15, #0
+ 784 0024 F1EE10FA 		vmrs	APSR_nzcv, FPSCR
+ 785 0028 0AD4     		bmi	.L31
+ 786              		.loc 1 59 3 discriminator 2 view .LVU223
+ 787 002a F4EE477A 		vcmp.f32	s15, s14
+ 788 002e F1EE10FA 		vmrs	APSR_nzcv, FPSCR
+ 789 0032 77FE277A 		vselgt.f32	s15, s14, s15
+ 790              	.LVL76:
+ 791              	.L29:
+ 792              		.loc 1 59 36 discriminator 6 view .LVU224
+  60:dsp/engine/waveshaping_engine.cc ****   return max_amount * max_amount * max_amount;
+ 793              		.loc 1 60 3 discriminator 6 view .LVU225
+ 794              		.loc 1 60 21 is_stmt 0 discriminator 6 view .LVU226
+ 795 0036 27EEA70A 		vmul.f32	s0, s15, s15
+ 796              	.LVL77:
+  61:dsp/engine/waveshaping_engine.cc **** }
+ 797              		.loc 1 61 1 discriminator 6 view .LVU227
+ 798 003a 20EE270A 		vmul.f32	s0, s0, s15
+ 799 003e 7047     		bx	lr
+ 800              	.LVL78:
+ 801              	.L31:
+  59:dsp/engine/waveshaping_engine.cc ****   CONSTRAIN(max_amount, 0.0f, 1.0f);
+ 802              		.loc 1 59 3 view .LVU228
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cczdDR8d.s 			page 25
+
+
+ 803 0040 DFED017A 		vldr.32	s15, .L33
+ 804              	.LVL79:
+  59:dsp/engine/waveshaping_engine.cc ****   CONSTRAIN(max_amount, 0.0f, 1.0f);
+ 805              		.loc 1 59 3 view .LVU229
+ 806 0044 F7E7     		b	.L29
+ 807              	.L34:
+ 808 0046 00BF     		.align	2
+ 809              	.L33:
+ 810 0048 00000000 		.word	0
+ 811              		.cfi_endproc
+ 812              	.LFE1474:
+ 814              		.section	.text._ZN6plaits17WaveshapingEngine6RenderERKNS_16EngineParametersEPfS4_jPb,"ax",%progbit
+ 815              		.align	1
+ 816              		.global	_ZN6plaits17WaveshapingEngine6RenderERKNS_16EngineParametersEPfS4_jPb
+ 817              		.syntax unified
+ 818              		.thumb
+ 819              		.thumb_func
+ 820              		.fpu fpv5-d16
+ 822              	_ZN6plaits17WaveshapingEngine6RenderERKNS_16EngineParametersEPfS4_jPb:
+ 823              	.LVL80:
+ 824              	.LFB1475:
+  62:dsp/engine/waveshaping_engine.cc **** 
+  63:dsp/engine/waveshaping_engine.cc **** void WaveshapingEngine::Render(
+  64:dsp/engine/waveshaping_engine.cc ****     const EngineParameters& parameters,
+  65:dsp/engine/waveshaping_engine.cc ****     float* out,
+  66:dsp/engine/waveshaping_engine.cc ****     float* aux,
+  67:dsp/engine/waveshaping_engine.cc ****     size_t size,
+  68:dsp/engine/waveshaping_engine.cc ****     bool* already_enveloped) {
+ 825              		.loc 1 68 30 is_stmt 1 view -0
+ 826              		.cfi_startproc
+ 827              		@ args = 8, pretend = 0, frame = 8
+ 828              		@ frame_needed = 0, uses_anonymous_args = 0
+  69:dsp/engine/waveshaping_engine.cc ****   const float root = parameters.note;
+ 829              		.loc 1 69 3 view .LVU231
+  70:dsp/engine/waveshaping_engine.cc ****   
+  71:dsp/engine/waveshaping_engine.cc ****   const float f0 = NoteToFrequency(root);
+ 830              		.loc 1 71 3 view .LVU232
+ 831              	.LBB204:
+ 832              	.LBI204:
+ 833              		.file 6 "dsp/engine/engine.h"
+   1:dsp/engine/engine.h **** // Copyright 2016 Emilie Gillet.
+   2:dsp/engine/engine.h **** //
+   3:dsp/engine/engine.h **** // Author: Emilie Gillet (emilie.o.gillet@gmail.com)
+   4:dsp/engine/engine.h **** //
+   5:dsp/engine/engine.h **** // Permission is hereby granted, free of charge, to any person obtaining a copy
+   6:dsp/engine/engine.h **** // of this software and associated documentation files (the "Software"), to deal
+   7:dsp/engine/engine.h **** // in the Software without restriction, including without limitation the rights
+   8:dsp/engine/engine.h **** // to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+   9:dsp/engine/engine.h **** // copies of the Software, and to permit persons to whom the Software is
+  10:dsp/engine/engine.h **** // furnished to do so, subject to the following conditions:
+  11:dsp/engine/engine.h **** // 
+  12:dsp/engine/engine.h **** // The above copyright notice and this permission notice shall be included in
+  13:dsp/engine/engine.h **** // all copies or substantial portions of the Software.
+  14:dsp/engine/engine.h **** // 
+  15:dsp/engine/engine.h **** // THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+  16:dsp/engine/engine.h **** // IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+  17:dsp/engine/engine.h **** // FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cczdDR8d.s 			page 26
+
+
+  18:dsp/engine/engine.h **** // AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+  19:dsp/engine/engine.h **** // LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+  20:dsp/engine/engine.h **** // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+  21:dsp/engine/engine.h **** // THE SOFTWARE.
+  22:dsp/engine/engine.h **** // 
+  23:dsp/engine/engine.h **** // See http://creativecommons.org/licenses/MIT/ for more information.
+  24:dsp/engine/engine.h **** //
+  25:dsp/engine/engine.h **** // -----------------------------------------------------------------------------
+  26:dsp/engine/engine.h **** //
+  27:dsp/engine/engine.h **** // Base class for all engines.
+  28:dsp/engine/engine.h **** 
+  29:dsp/engine/engine.h **** #ifndef PLAITS_DSP_ENGINE_ENGINE_H_
+  30:dsp/engine/engine.h **** #define PLAITS_DSP_ENGINE_ENGINE_H_
+  31:dsp/engine/engine.h **** 
+  32:dsp/engine/engine.h **** #include "../dsp.h"
+  33:dsp/engine/engine.h **** 
+  34:dsp/engine/engine.h **** #include "stmlib/dsp/units.h"
+  35:dsp/engine/engine.h **** #include "stmlib/utils/buffer_allocator.h"
+  36:dsp/engine/engine.h **** 
+  37:dsp/engine/engine.h **** namespace plaits {
+  38:dsp/engine/engine.h **** 
+  39:dsp/engine/engine.h **** inline float NoteToFrequency(float midi_note) {
+ 834              		.loc 6 39 14 view .LVU233
+ 835              	.LBB205:
+  40:dsp/engine/engine.h ****   midi_note -= 9.0f;
+ 836              		.loc 6 40 3 view .LVU234
+ 837              		.loc 6 40 13 is_stmt 0 view .LVU235
+ 838 0000 B2EE027A 		vmov.f32	s14, #9.0e+0
+ 839 0004 D1ED017A 		vldr.32	s15, [r1, #4]
+ 840              	.LBE205:
+ 841              	.LBE204:
+  68:dsp/engine/waveshaping_engine.cc ****   const float root = parameters.note;
+ 842              		.loc 1 68 30 view .LVU236
+ 843 0008 2DE9F041 		push	{r4, r5, r6, r7, r8, lr}
+ 844              		.cfi_def_cfa_offset 24
+ 845              		.cfi_offset 4, -24
+ 846              		.cfi_offset 5, -20
+ 847              		.cfi_offset 6, -16
+ 848              		.cfi_offset 7, -12
+ 849              		.cfi_offset 8, -8
+ 850              		.cfi_offset 14, -4
+ 851              	.LBB228:
+ 852              	.LBB218:
+ 853              		.loc 6 40 13 view .LVU237
+ 854 000c 77EEC77A 		vsub.f32	s15, s15, s14
+ 855              	.LVL81:
+  41:dsp/engine/engine.h ****   CONSTRAIN(midi_note, -128.0f, 127.0f);
+ 856              		.loc 6 41 3 is_stmt 1 view .LVU238
+ 857 0010 9FEDAE7A 		vldr.32	s14, .L42
+ 858              	.LBE218:
+ 859              	.LBE228:
+  68:dsp/engine/waveshaping_engine.cc ****   const float root = parameters.note;
+ 860              		.loc 1 68 30 is_stmt 0 view .LVU239
+ 861 0014 0446     		mov	r4, r0
+ 862 0016 0F46     		mov	r7, r1
+ 863 0018 1546     		mov	r5, r2
+ 864 001a 1E46     		mov	r6, r3
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cczdDR8d.s 			page 27
+
+
+ 865              	.LBB229:
+ 866              	.LBB219:
+ 867              		.loc 6 41 3 view .LVU240
+ 868 001c F4EEC77A 		vcmpe.f32	s15, s14
+ 869              	.LBE219:
+ 870              	.LBE229:
+  68:dsp/engine/waveshaping_engine.cc ****   const float root = parameters.note;
+ 871              		.loc 1 68 30 view .LVU241
+ 872 0020 2DED0A8B 		vpush.64	{d8, d9, d10, d11, d12}
+ 873              		.cfi_def_cfa_offset 64
+ 874              		.cfi_offset 80, -64
+ 875              		.cfi_offset 81, -60
+ 876              		.cfi_offset 82, -56
+ 877              		.cfi_offset 83, -52
+ 878              		.cfi_offset 84, -48
+ 879              		.cfi_offset 85, -44
+ 880              		.cfi_offset 86, -40
+ 881              		.cfi_offset 87, -36
+ 882              		.cfi_offset 88, -32
+ 883              		.cfi_offset 89, -28
+ 884              	.LBB230:
+ 885              	.LBB220:
+ 886              		.loc 6 41 3 view .LVU242
+ 887 0024 F1EE10FA 		vmrs	APSR_nzcv, FPSCR
+ 888              	.LBE220:
+ 889              	.LBE230:
+  68:dsp/engine/waveshaping_engine.cc ****   const float root = parameters.note;
+ 890              		.loc 1 68 30 view .LVU243
+ 891 0028 82B0     		sub	sp, sp, #8
+ 892              		.cfi_def_cfa_offset 72
+  68:dsp/engine/waveshaping_engine.cc ****   const float root = parameters.note;
+ 893              		.loc 1 68 30 view .LVU244
+ 894 002a DDF84880 		ldr	r8, [sp, #72]
+ 895              	.LBB231:
+ 896              	.LBB221:
+ 897              		.loc 6 41 3 view .LVU245
+ 898 002e 00F13F81 		bmi	.L40
+ 899              		.loc 6 41 3 is_stmt 1 view .LVU246
+ 900 0032 9FEDA77A 		vldr.32	s14, .L42+4
+ 901 0036 F4EE477A 		vcmp.f32	s15, s14
+ 902 003a F1EE10FA 		vmrs	APSR_nzcv, FPSCR
+ 903 003e 77FE277A 		vselgt.f32	s15, s14, s15
+ 904              	.LVL82:
+ 905              	.L36:
+ 906              		.loc 6 41 40 view .LVU247
+  42:dsp/engine/engine.h ****   return a0 * 0.25f * stmlib::SemitonesToRatio(midi_note);
+ 907              		.loc 6 42 3 view .LVU248
+ 908              	.LBB206:
+ 909              	.LBI206:
+ 910              		.file 7 "../../stmlib/dsp/units.h"
+   1:../../stmlib/dsp/units.h **** // Copyright 2014 Emilie Gillet.
+   2:../../stmlib/dsp/units.h **** //
+   3:../../stmlib/dsp/units.h **** // Author: Emilie Gillet (emilie.o.gillet@gmail.com)
+   4:../../stmlib/dsp/units.h **** //
+   5:../../stmlib/dsp/units.h **** // Permission is hereby granted, free of charge, to any person obtaining a copy
+   6:../../stmlib/dsp/units.h **** // of this software and associated documentation files (the "Software"), to deal
+   7:../../stmlib/dsp/units.h **** // in the Software without restriction, including without limitation the rights
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cczdDR8d.s 			page 28
+
+
+   8:../../stmlib/dsp/units.h **** // to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+   9:../../stmlib/dsp/units.h **** // copies of the Software, and to permit persons to whom the Software is
+  10:../../stmlib/dsp/units.h **** // furnished to do so, subject to the following conditions:
+  11:../../stmlib/dsp/units.h **** // 
+  12:../../stmlib/dsp/units.h **** // The above copyright notice and this permission notice shall be included in
+  13:../../stmlib/dsp/units.h **** // all copies or substantial portions of the Software.
+  14:../../stmlib/dsp/units.h **** // 
+  15:../../stmlib/dsp/units.h **** // THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+  16:../../stmlib/dsp/units.h **** // IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+  17:../../stmlib/dsp/units.h **** // FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+  18:../../stmlib/dsp/units.h **** // AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+  19:../../stmlib/dsp/units.h **** // LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+  20:../../stmlib/dsp/units.h **** // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+  21:../../stmlib/dsp/units.h **** // THE SOFTWARE.
+  22:../../stmlib/dsp/units.h **** // 
+  23:../../stmlib/dsp/units.h **** // See http://creativecommons.org/licenses/MIT/ for more information.
+  24:../../stmlib/dsp/units.h **** //
+  25:../../stmlib/dsp/units.h **** // -----------------------------------------------------------------------------
+  26:../../stmlib/dsp/units.h **** //
+  27:../../stmlib/dsp/units.h **** // Conversion from semitones to frequency ratio.
+  28:../../stmlib/dsp/units.h **** 
+  29:../../stmlib/dsp/units.h **** #ifndef STMLIB_DSP_UNITS_H_
+  30:../../stmlib/dsp/units.h **** #define STMLIB_DSP_UNITS_H_
+  31:../../stmlib/dsp/units.h **** 
+  32:../../stmlib/dsp/units.h **** #include "stmlib/stmlib.h"
+  33:../../stmlib/dsp/units.h **** #include "stmlib/dsp/dsp.h"
+  34:../../stmlib/dsp/units.h **** 
+  35:../../stmlib/dsp/units.h **** namespace stmlib {
+  36:../../stmlib/dsp/units.h **** 
+  37:../../stmlib/dsp/units.h **** extern const float lut_pitch_ratio_high[257];
+  38:../../stmlib/dsp/units.h **** extern const float lut_pitch_ratio_low[257];
+  39:../../stmlib/dsp/units.h **** 
+  40:../../stmlib/dsp/units.h **** inline float SemitonesToRatio(float semitones) {
+ 911              		.loc 7 40 14 view .LVU249
+ 912              	.LBB207:
+  41:../../stmlib/dsp/units.h ****   float pitch = semitones + 128.0f;
+ 913              		.loc 7 41 3 view .LVU250
+ 914              		.loc 7 41 9 is_stmt 0 view .LVU251
+ 915 0042 9FEDA48A 		vldr.32	s16, .L42+8
+ 916              	.LBE207:
+ 917              	.LBE206:
+ 918              	.LBE221:
+ 919              	.LBE231:
+  72:dsp/engine/waveshaping_engine.cc ****   const float pw = parameters.morph * 0.45f + 0.5f;
+ 920              		.loc 1 72 15 view .LVU252
+ 921 0046 B6EE009A 		vmov.f32	s18, #5.0e-1
+ 922              	.LBB232:
+ 923              	.LBB222:
+ 924              	.LBB213:
+ 925              	.LBB208:
+  42:../../stmlib/dsp/units.h ****   MAKE_INTEGRAL_FRACTIONAL(pitch)
+  43:../../stmlib/dsp/units.h **** 
+  44:../../stmlib/dsp/units.h ****   return lut_pitch_ratio_high[pitch_integral] * \
+  45:../../stmlib/dsp/units.h ****       lut_pitch_ratio_low[static_cast<int32_t>(pitch_fractional * 256.0f)];
+ 926              		.loc 7 45 74 view .LVU253
+ 927 004a A34A     		ldr	r2, .L42+12
+ 928              	.LVL83:
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cczdDR8d.s 			page 29
+
+
+ 929              		.loc 7 45 74 view .LVU254
+ 930              	.LBE208:
+ 931              	.LBE213:
+ 932              	.LBE222:
+ 933              	.LBE232:
+ 934              	.LBB233:
+ 935              	.LBB234:
+  71:dsp/engine/../oscillator/oscillator.h ****   }
+ 936              		.loc 2 71 32 view .LVU255
+ 937 004c 04F11000 		add	r0, r4, #16
+ 938              	.LVL84:
+  71:dsp/engine/../oscillator/oscillator.h ****   }
+ 939              		.loc 2 71 32 view .LVU256
+ 940              	.LBE234:
+ 941              	.LBE233:
+ 942              	.LBB238:
+ 943              	.LBB223:
+ 944              	.LBB214:
+ 945              	.LBB209:
+  41:../../stmlib/dsp/units.h ****   MAKE_INTEGRAL_FRACTIONAL(pitch)
+ 946              		.loc 7 41 9 view .LVU257
+ 947 0050 77EE887A 		vadd.f32	s15, s15, s16
+ 948              	.LVL85:
+  42:../../stmlib/dsp/units.h ****   MAKE_INTEGRAL_FRACTIONAL(pitch)
+ 949              		.loc 7 42 3 is_stmt 1 view .LVU258
+ 950              	.LBE209:
+ 951              	.LBE214:
+ 952              	.LBE223:
+ 953              	.LBE238:
+ 954              	.LBB239:
+ 955              	.LBB235:
+  71:dsp/engine/../oscillator/oscillator.h ****   }
+ 956              		.loc 2 71 32 is_stmt 0 view .LVU259
+ 957 0054 F0EE490A 		vmov.f32	s1, s18
+ 958              	.LBE235:
+ 959              	.LBE239:
+ 960              	.LBB240:
+ 961              	.LBB224:
+ 962              	.LBB215:
+ 963              	.LBB210:
+  42:../../stmlib/dsp/units.h ****   MAKE_INTEGRAL_FRACTIONAL(pitch)
+ 964              		.loc 7 42 3 view .LVU260
+ 965 0058 BDEEE77A 		vcvt.s32.f32	s14, s15
+ 966              	.LVL86:
+  42:../../stmlib/dsp/units.h ****   MAKE_INTEGRAL_FRACTIONAL(pitch)
+ 967              		.loc 7 42 3 is_stmt 1 view .LVU261
+  44:../../stmlib/dsp/units.h ****       lut_pitch_ratio_low[static_cast<int32_t>(pitch_fractional * 256.0f)];
+ 968              		.loc 7 44 3 view .LVU262
+  42:../../stmlib/dsp/units.h **** 
+ 969              		.loc 7 42 3 is_stmt 0 view .LVU263
+ 970 005c F8EEC76A 		vcvt.f32.s32	s13, s14
+  44:../../stmlib/dsp/units.h ****       lut_pitch_ratio_low[static_cast<int32_t>(pitch_fractional * 256.0f)];
+ 971              		.loc 7 44 45 view .LVU264
+ 972 0060 17EE101A 		vmov	r1, s14	@ int
+ 973              	.LVL87:
+  44:../../stmlib/dsp/units.h ****       lut_pitch_ratio_low[static_cast<int32_t>(pitch_fractional * 256.0f)];
+ 974              		.loc 7 44 45 view .LVU265
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cczdDR8d.s 			page 30
+
+
+ 975              	.LBE210:
+ 976              	.LBE215:
+ 977              	.LBE224:
+ 978              	.LBE240:
+ 979              		.loc 1 72 15 view .LVU266
+ 980 0064 97ED037A 		vldr.32	s14, [r7, #12]
+ 981              	.LBB241:
+ 982              	.LBB225:
+ 983              	.LBB216:
+ 984              	.LBB211:
+  42:../../stmlib/dsp/units.h **** 
+ 985              		.loc 7 42 3 view .LVU267
+ 986 0068 77EEE67A 		vsub.f32	s15, s15, s13
+ 987              		.loc 7 45 27 view .LVU268
+ 988 006c FEEECC7A 		vcvt.s32.f32	s15, s15, #8
+ 989              		.loc 7 45 74 view .LVU269
+ 990 0070 17EE903A 		vmov	r3, s15	@ int
+ 991              	.LVL88:
+ 992              		.loc 7 45 74 view .LVU270
+ 993 0074 02EB8302 		add	r2, r2, r3, lsl #2
+  44:../../stmlib/dsp/units.h ****       lut_pitch_ratio_low[static_cast<int32_t>(pitch_fractional * 256.0f)];
+ 994              		.loc 7 44 45 view .LVU271
+ 995 0078 984B     		ldr	r3, .L42+16
+ 996 007a 03EB8103 		add	r3, r3, r1, lsl #2
+ 997              		.loc 7 45 74 view .LVU272
+ 998 007e D2ED008A 		vldr.32	s17, [r2]
+ 999              	.LBE211:
+ 1000              	.LBE216:
+ 1001              	.LBE225:
+ 1002              	.LBE241:
+ 1003              	.LBB242:
+ 1004              	.LBB236:
+  71:dsp/engine/../oscillator/oscillator.h ****   }
+ 1005              		.loc 2 71 32 view .LVU273
+ 1006 0082 2946     		mov	r1, r5
+ 1007 0084 4246     		mov	r2, r8
+ 1008              	.LBE236:
+ 1009              	.LBE242:
+ 1010              	.LBB243:
+ 1011              	.LBB226:
+ 1012              	.LBB217:
+ 1013              	.LBB212:
+ 1014              		.loc 7 45 74 view .LVU274
+ 1015 0086 D3ED007A 		vldr.32	s15, [r3]
+ 1016 008a 68EEA78A 		vmul.f32	s17, s17, s15
+ 1017              	.LBE212:
+ 1018              	.LBE217:
+ 1019              		.loc 6 42 57 view .LVU275
+ 1020 008e DFED947A 		vldr.32	s15, .L42+20
+ 1021 0092 68EEA78A 		vmul.f32	s17, s17, s15
+ 1022              	.LVL89:
+ 1023              		.loc 6 42 57 view .LVU276
+ 1024              	.LBE226:
+ 1025              	.LBE243:
+ 1026              		.loc 1 72 3 is_stmt 1 view .LVU277
+  73:dsp/engine/waveshaping_engine.cc ****   
+  74:dsp/engine/waveshaping_engine.cc ****   // Start from bandlimited slope signal.
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cczdDR8d.s 			page 31
+
+
+  75:dsp/engine/waveshaping_engine.cc ****   slope_.Render<OSCILLATOR_SHAPE_SLOPE>(f0, pw, out, size);
+ 1027              		.loc 1 75 3 view .LVU278
+ 1028              	.LBB244:
+ 1029              	.LBI233:
+  70:dsp/engine/../oscillator/oscillator.h ****     Render<shape, false, false>(frequency, pw, NULL, out, size);
+ 1030              		.loc 2 70 8 view .LVU279
+ 1031              	.LBB237:
+  71:dsp/engine/../oscillator/oscillator.h ****   }
+ 1032              		.loc 2 71 32 is_stmt 0 view .LVU280
+ 1033 0096 DFED937A 		vldr.32	s15, .L42+24
+ 1034 009a E7EE270A 		vfma.f32	s1, s14, s15
+ 1035              	.LVL90:
+  71:dsp/engine/../oscillator/oscillator.h ****   }
+ 1036              		.loc 2 71 32 view .LVU281
+ 1037 009e B0EE680A 		vmov.f32	s0, s17
+ 1038 00a2 FFF7FEFF 		bl	_ZN6plaits10Oscillator6RenderILNS_15OscillatorShapeE3ELb0ELb0EEEvffPKfPfj.isra.0
+ 1039              	.LVL91:
+  71:dsp/engine/../oscillator/oscillator.h ****   }
+ 1040              		.loc 2 71 32 view .LVU282
+ 1041              	.LBE237:
+ 1042              	.LBE244:
+  76:dsp/engine/waveshaping_engine.cc ****   triangle_.Render<OSCILLATOR_SHAPE_SLOPE>(f0, 0.5f, aux, size);
+ 1043              		.loc 1 76 3 is_stmt 1 view .LVU283
+ 1044              	.LBB245:
+ 1045              	.LBI245:
+  70:dsp/engine/../oscillator/oscillator.h ****     Render<shape, false, false>(frequency, pw, NULL, out, size);
+ 1046              		.loc 2 70 8 view .LVU284
+ 1047              	.LBB246:
+  71:dsp/engine/../oscillator/oscillator.h ****   }
+ 1048              		.loc 2 71 32 is_stmt 0 view .LVU285
+ 1049 00a6 B0EE680A 		vmov.f32	s0, s17
+ 1050 00aa F0EE490A 		vmov.f32	s1, s18
+ 1051 00ae 4246     		mov	r2, r8
+ 1052 00b0 3146     		mov	r1, r6
+ 1053 00b2 04F12C00 		add	r0, r4, #44
+ 1054              	.LVL92:
+  71:dsp/engine/../oscillator/oscillator.h ****   }
+ 1055              		.loc 2 71 32 view .LVU286
+ 1056 00b6 FFF7FEFF 		bl	_ZN6plaits10Oscillator6RenderILNS_15OscillatorShapeE3ELb0ELb0EEEvffPKfPfj.isra.0
+ 1057              	.LVL93:
+  71:dsp/engine/../oscillator/oscillator.h ****   }
+ 1058              		.loc 2 71 32 view .LVU287
+ 1059              	.LBE246:
+ 1060              	.LBE245:
+  77:dsp/engine/waveshaping_engine.cc **** 
+  78:dsp/engine/waveshaping_engine.cc ****   // Try to estimate how rich the spectrum is, and reduce the range of the
+  79:dsp/engine/waveshaping_engine.cc ****   // waveshaping control accordingly.
+  80:dsp/engine/waveshaping_engine.cc ****   const float slope = 3.0f + fabsf(parameters.morph - 0.5f) * 5.0f;
+ 1061              		.loc 1 80 3 is_stmt 1 view .LVU288
+ 1062              		.loc 1 80 53 is_stmt 0 view .LVU289
+ 1063 00ba D7ED037A 		vldr.32	s15, [r7, #12]
+ 1064              		.loc 1 80 15 view .LVU290
+ 1065 00be B0EE085A 		vmov.f32	s10, #3.0e+0
+  81:dsp/engine/waveshaping_engine.cc ****   const float shape_amount = fabsf(parameters.harmonics - 0.5f) * 2.0f;
+ 1066              		.loc 1 81 57 view .LVU291
+ 1067 00c2 D7ED045A 		vldr.32	s11, [r7, #16]
+  80:dsp/engine/waveshaping_engine.cc ****   const float shape_amount = fabsf(parameters.harmonics - 0.5f) * 2.0f;
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cczdDR8d.s 			page 32
+
+
+ 1068              		.loc 1 80 53 view .LVU292
+ 1069 00c6 77EEC97A 		vsub.f32	s15, s15, s18
+  80:dsp/engine/waveshaping_engine.cc ****   const float shape_amount = fabsf(parameters.harmonics - 0.5f) * 2.0f;
+ 1070              		.loc 1 80 15 view .LVU293
+ 1071 00ca B1EE044A 		vmov.f32	s8, #5.0e+0
+ 1072 00ce F0EE450A 		vmov.f32	s1, s10
+  80:dsp/engine/waveshaping_engine.cc ****   const float shape_amount = fabsf(parameters.harmonics - 0.5f) * 2.0f;
+ 1073              		.loc 1 80 35 view .LVU294
+ 1074 00d2 F0EEE77A 		vabs.f32	s15, s15
+ 1075              		.loc 1 81 57 view .LVU295
+ 1076 00d6 75EEC95A 		vsub.f32	s11, s11, s18
+  82:dsp/engine/waveshaping_engine.cc ****   const float shape_amount_attenuation = Tame(f0, slope, 16.0f);
+ 1077              		.loc 1 82 46 view .LVU296
+ 1078 00da B3EE001A 		vmov.f32	s2, #1.6e+1
+  80:dsp/engine/waveshaping_engine.cc ****   const float shape_amount = fabsf(parameters.harmonics - 0.5f) * 2.0f;
+ 1079              		.loc 1 80 15 view .LVU297
+ 1080 00de E7EE840A 		vfma.f32	s1, s15, s8
+ 1081              	.LVL94:
+  81:dsp/engine/waveshaping_engine.cc ****   const float shape_amount = fabsf(parameters.harmonics - 0.5f) * 2.0f;
+ 1082              		.loc 1 81 3 is_stmt 1 view .LVU298
+ 1083              		.loc 1 82 3 view .LVU299
+ 1084              		.loc 1 82 46 is_stmt 0 view .LVU300
+ 1085 00e2 B0EE680A 		vmov.f32	s0, s17
+ 1086 00e6 FFF7FEFF 		bl	_ZN6plaits4TameEfff
+ 1087              	.LVL95:
+  81:dsp/engine/waveshaping_engine.cc ****   const float shape_amount = fabsf(parameters.harmonics - 0.5f) * 2.0f;
+ 1088              		.loc 1 81 35 view .LVU301
+ 1089 00ea F0EEE57A 		vabs.f32	s15, s11
+ 1090              		.loc 1 82 46 view .LVU302
+ 1091 00ee B0EE406A 		vmov.f32	s12, s0
+ 1092              	.LVL96:
+  83:dsp/engine/waveshaping_engine.cc ****   const float wavefolder_gain = parameters.timbre;
+ 1093              		.loc 1 83 3 is_stmt 1 view .LVU303
+ 1094              		.loc 1 83 15 is_stmt 0 view .LVU304
+ 1095 00f2 D7ED024A 		vldr.32	s9, [r7, #8]
+ 1096              	.LVL97:
+  84:dsp/engine/waveshaping_engine.cc ****   const float wavefolder_gain_attenuation = Tame(
+ 1097              		.loc 1 84 3 is_stmt 1 view .LVU305
+ 1098              		.loc 1 84 49 is_stmt 0 view .LVU306
+ 1099 00f6 B2EE081A 		vmov.f32	s2, #1.2e+1
+  81:dsp/engine/waveshaping_engine.cc ****   const float shape_amount_attenuation = Tame(f0, slope, 16.0f);
+ 1100              		.loc 1 81 15 view .LVU307
+ 1101 00fa 77EEA77A 		vadd.f32	s15, s15, s15
+ 1102              	.LVL98:
+  85:dsp/engine/waveshaping_engine.cc ****       f0,
+  86:dsp/engine/waveshaping_engine.cc ****       slope * (3.0f + shape_amount * shape_amount_attenuation * 5.0f),
+ 1103              		.loc 1 86 36 view .LVU308
+ 1104 00fe 67EE807A 		vmul.f32	s15, s15, s0
+ 1105              	.LVL99:
+  84:dsp/engine/waveshaping_engine.cc ****       f0,
+ 1106              		.loc 1 84 49 view .LVU309
+ 1107 0102 B0EE680A 		vmov.f32	s0, s17
+ 1108              	.LVL100:
+ 1109              		.loc 1 86 21 view .LVU310
+ 1110 0106 A7EE845A 		vfma.f32	s10, s15, s8
+  84:dsp/engine/waveshaping_engine.cc ****       f0,
+ 1111              		.loc 1 84 49 view .LVU311
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cczdDR8d.s 			page 33
+
+
+ 1112 010a 65EE200A 		vmul.f32	s1, s10, s1
+ 1113              	.LVL101:
+  84:dsp/engine/waveshaping_engine.cc ****       f0,
+ 1114              		.loc 1 84 49 view .LVU312
+ 1115 010e FFF7FEFF 		bl	_ZN6plaits4TameEfff
+ 1116              	.LVL102:
+  87:dsp/engine/waveshaping_engine.cc ****       12.0f);
+  88:dsp/engine/waveshaping_engine.cc ****   
+  89:dsp/engine/waveshaping_engine.cc ****   // Apply waveshaper / wavefolder.
+  90:dsp/engine/waveshaping_engine.cc ****   ParameterInterpolator shape_modulation(
+ 1117              		.loc 1 90 3 is_stmt 1 view .LVU313
+  91:dsp/engine/waveshaping_engine.cc ****       &previous_shape_,
+  92:dsp/engine/waveshaping_engine.cc ****       0.5f + (parameters.harmonics - 0.5f) * shape_amount_attenuation,
+  93:dsp/engine/waveshaping_engine.cc ****       size);
+ 1118              		.loc 1 93 11 is_stmt 0 view .LVU314
+ 1119 0112 F0EE497A 		vmov.f32	s15, s18
+ 1120              	.LBB247:
+ 1121              	.LBB248:
+ 1122              	.LBB249:
+  56:../../stmlib/dsp/parameter_interpolator.h ****   }
+ 1123              		.loc 5 56 41 view .LVU315
+ 1124 0116 07EE108A 		vmov	s14, r8	@ int
+  55:../../stmlib/dsp/parameter_interpolator.h ****     increment_ = (new_value - *state) / static_cast<float>(size);
+ 1125              		.loc 5 55 14 view .LVU316
+ 1126 011a D4ED128A 		vldr.32	s17, [r4, #72]
+ 1127              	.LVL103:
+  55:../../stmlib/dsp/parameter_interpolator.h ****     increment_ = (new_value - *state) / static_cast<float>(size);
+ 1128              		.loc 5 55 14 view .LVU317
+ 1129              	.LBE249:
+ 1130              	.LBE248:
+ 1131              	.LBE247:
+ 1132              	.LBB256:
+ 1133              	.LBB257:
+ 1134              	.LBB258:
+ 1135 011e D4ED139A 		vldr.32	s19, [r4, #76]
+ 1136 0122 05EB8808 		add	r8, r5, r8, lsl #2
+ 1137              	.LBE258:
+ 1138              	.LBE257:
+ 1139              	.LBE256:
+ 1140              		.loc 1 93 11 view .LVU318
+ 1141 0126 E5EE867A 		vfma.f32	s15, s11, s12
+ 1142              	.LVL104:
+ 1143              	.LBB263:
+ 1144              	.LBI247:
+  39:../../stmlib/dsp/parameter_interpolator.h ****     Init(state, new_value, size);
+ 1145              		.loc 5 39 3 is_stmt 1 view .LVU319
+ 1146              	.LBE263:
+  40:../../stmlib/dsp/parameter_interpolator.h ****   }
+ 1147              		.loc 5 40 5 view .LVU320
+ 1148              	.LBB264:
+ 1149              	.LBB253:
+ 1150              	.LBI248:
+  53:../../stmlib/dsp/parameter_interpolator.h ****     state_ = state;
+ 1151              		.loc 5 53 15 view .LVU321
+ 1152              	.LBB250:
+  54:../../stmlib/dsp/parameter_interpolator.h ****     value_ = *state;
+ 1153              		.loc 5 54 5 view .LVU322
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cczdDR8d.s 			page 34
+
+
+  55:../../stmlib/dsp/parameter_interpolator.h ****     increment_ = (new_value - *state) / static_cast<float>(size);
+ 1154              		.loc 5 55 5 view .LVU323
+  56:../../stmlib/dsp/parameter_interpolator.h ****   }
+ 1155              		.loc 5 56 5 view .LVU324
+ 1156              	.LBE250:
+ 1157              	.LBE253:
+ 1158              	.LBE264:
+ 1159              	.LBB265:
+ 1160              	.LBB266:
+ 1161              	.LBB267:
+  55:../../stmlib/dsp/parameter_interpolator.h ****     increment_ = (new_value - *state) / static_cast<float>(size);
+ 1162              		.loc 5 55 14 is_stmt 0 view .LVU325
+ 1163 012a 94ED14AA 		vldr.32	s20, [r4, #80]
+ 1164              	.LBE267:
+ 1165              	.LBE266:
+ 1166              	.LBE265:
+ 1167              	.LBB274:
+ 1168              	.LBB254:
+ 1169              	.LBB251:
+  56:../../stmlib/dsp/parameter_interpolator.h ****   }
+ 1170              		.loc 5 56 41 view .LVU326
+ 1171 012e F8EE476A 		vcvt.f32.u32	s13, s14
+ 1172              	.LBE251:
+ 1173              	.LBE254:
+ 1174              	.LBE274:
+  94:dsp/engine/waveshaping_engine.cc ****   ParameterInterpolator wf_gain_modulation(
+  95:dsp/engine/waveshaping_engine.cc ****       &previous_wavefolder_gain_,
+  96:dsp/engine/waveshaping_engine.cc ****       0.03f + 0.46f * wavefolder_gain * wavefolder_gain_attenuation,
+ 1175              		.loc 1 96 21 view .LVU327
+ 1176 0132 9FED6D7A 		vldr.32	s14, .L42+28
+ 1177              	.LBB275:
+ 1178              	.LBB271:
+ 1179              	.LBB268:
+  56:../../stmlib/dsp/parameter_interpolator.h ****   }
+ 1180              		.loc 5 56 29 view .LVU328
+ 1181 0136 B0EE4A6A 		vmov.f32	s12, s20
+ 1182              	.LVL105:
+  56:../../stmlib/dsp/parameter_interpolator.h ****   }
+ 1183              		.loc 5 56 29 view .LVU329
+ 1184              	.LBE268:
+ 1185              	.LBE271:
+ 1186              	.LBE275:
+ 1187              		.loc 1 96 21 view .LVU330
+ 1188 013a 24EE877A 		vmul.f32	s14, s9, s14
+ 1189              	.LBB276:
+ 1190              	.LBB255:
+ 1191              	.LBB252:
+  56:../../stmlib/dsp/parameter_interpolator.h ****   }
+ 1192              		.loc 5 56 29 view .LVU331
+ 1193 013e 77EEE87A 		vsub.f32	s15, s15, s17
+ 1194              	.LVL106:
+  56:../../stmlib/dsp/parameter_interpolator.h ****   }
+ 1195              		.loc 5 56 39 view .LVU332
+ 1196 0142 C7EEA6BA 		vdiv.f32	s23, s15, s13
+ 1197              	.LVL107:
+  56:../../stmlib/dsp/parameter_interpolator.h ****   }
+ 1198              		.loc 5 56 39 view .LVU333
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cczdDR8d.s 			page 35
+
+
+ 1199              	.LBE252:
+ 1200              	.LBE255:
+ 1201              	.LBE276:
+  94:dsp/engine/waveshaping_engine.cc ****   ParameterInterpolator wf_gain_modulation(
+ 1202              		.loc 1 94 3 is_stmt 1 view .LVU334
+  97:dsp/engine/waveshaping_engine.cc ****       size);
+ 1203              		.loc 1 97 11 is_stmt 0 view .LVU335
+ 1204 0146 DFED697A 		vldr.32	s15, .L42+32
+ 1205 014a E7EE007A 		vfma.f32	s15, s14, s0
+ 1206              	.LVL108:
+ 1207              	.LBB277:
+ 1208              	.LBI256:
+  39:../../stmlib/dsp/parameter_interpolator.h ****     Init(state, new_value, size);
+ 1209              		.loc 5 39 3 is_stmt 1 view .LVU336
+ 1210              	.LBE277:
+  40:../../stmlib/dsp/parameter_interpolator.h ****   }
+ 1211              		.loc 5 40 5 view .LVU337
+ 1212              	.LBB278:
+ 1213              	.LBB261:
+ 1214              	.LBI257:
+  53:../../stmlib/dsp/parameter_interpolator.h ****     state_ = state;
+ 1215              		.loc 5 53 15 view .LVU338
+ 1216              	.LBB259:
+  54:../../stmlib/dsp/parameter_interpolator.h ****     value_ = *state;
+ 1217              		.loc 5 54 5 view .LVU339
+  55:../../stmlib/dsp/parameter_interpolator.h ****     increment_ = (new_value - *state) / static_cast<float>(size);
+ 1218              		.loc 5 55 5 view .LVU340
+  56:../../stmlib/dsp/parameter_interpolator.h ****   }
+ 1219              		.loc 5 56 5 view .LVU341
+ 1220              	.LBE259:
+ 1221              	.LBE261:
+ 1222              	.LBE278:
+  98:dsp/engine/waveshaping_engine.cc ****   const float overtone_gain = parameters.timbre * (2.0f - parameters.timbre);
+ 1223              		.loc 1 98 57 is_stmt 0 view .LVU342
+ 1224 014e B0EE007A 		vmov.f32	s14, #2.0e+0
+ 1225              	.LBB279:
+ 1226              	.LBB262:
+ 1227              	.LBB260:
+  56:../../stmlib/dsp/parameter_interpolator.h ****   }
+ 1228              		.loc 5 56 29 view .LVU343
+ 1229 0152 77EEE97A 		vsub.f32	s15, s15, s19
+ 1230              	.LVL109:
+  56:../../stmlib/dsp/parameter_interpolator.h ****   }
+ 1231              		.loc 5 56 39 view .LVU344
+ 1232 0156 87EEA6BA 		vdiv.f32	s22, s15, s13
+ 1233              	.LVL110:
+  56:../../stmlib/dsp/parameter_interpolator.h ****   }
+ 1234              		.loc 5 56 39 view .LVU345
+ 1235              	.LBE260:
+ 1236              	.LBE262:
+ 1237              	.LBE279:
+ 1238              		.loc 1 98 3 is_stmt 1 view .LVU346
+ 1239              		.loc 1 98 57 is_stmt 0 view .LVU347
+ 1240 015a 77EE647A 		vsub.f32	s15, s14, s9
+ 1241              		.loc 1 98 15 view .LVU348
+ 1242 015e 67EEA47A 		vmul.f32	s15, s15, s9
+ 1243              	.LVL111:
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cczdDR8d.s 			page 36
+
+
+  99:dsp/engine/waveshaping_engine.cc ****   ParameterInterpolator overtone_gain_modulation(
+ 1244              		.loc 1 99 3 is_stmt 1 view .LVU349
+ 1245              	.LBB280:
+ 1246              	.LBI265:
+  39:../../stmlib/dsp/parameter_interpolator.h ****     Init(state, new_value, size);
+ 1247              		.loc 5 39 3 view .LVU350
+ 1248              	.LBE280:
+  40:../../stmlib/dsp/parameter_interpolator.h ****   }
+ 1249              		.loc 5 40 5 view .LVU351
+ 1250              	.LBB281:
+ 1251              	.LBB272:
+ 1252              	.LBI266:
+  53:../../stmlib/dsp/parameter_interpolator.h ****     state_ = state;
+ 1253              		.loc 5 53 15 view .LVU352
+ 1254              	.LBB269:
+  54:../../stmlib/dsp/parameter_interpolator.h ****     value_ = *state;
+ 1255              		.loc 5 54 5 view .LVU353
+  55:../../stmlib/dsp/parameter_interpolator.h ****     increment_ = (new_value - *state) / static_cast<float>(size);
+ 1256              		.loc 5 55 5 view .LVU354
+  56:../../stmlib/dsp/parameter_interpolator.h ****   }
+ 1257              		.loc 5 56 5 view .LVU355
+ 1258              	.LBE269:
+ 1259              	.LBE272:
+ 1260              	.LBE281:
+ 100:dsp/engine/waveshaping_engine.cc ****       &previous_overtone_gain_,
+ 101:dsp/engine/waveshaping_engine.cc ****       overtone_gain * (2.0f - overtone_gain),
+ 1261              		.loc 1 101 29 is_stmt 0 view .LVU356
+ 1262 0162 37EE677A 		vsub.f32	s14, s14, s15
+ 1263              	.LBB282:
+ 1264              	.LBB273:
+ 1265              	.LBB270:
+  56:../../stmlib/dsp/parameter_interpolator.h ****   }
+ 1266              		.loc 5 56 29 view .LVU357
+ 1267 0166 97EE276A 		vfnms.f32	s12, s14, s15
+ 1268              	.LVL112:
+  56:../../stmlib/dsp/parameter_interpolator.h ****   }
+ 1269              		.loc 5 56 39 view .LVU358
+ 1270 016a C6EE26AA 		vdiv.f32	s21, s12, s13
+ 1271              	.LVL113:
+ 1272              	.L39:
+  56:../../stmlib/dsp/parameter_interpolator.h ****   }
+ 1273              		.loc 5 56 39 view .LVU359
+ 1274              	.LBE270:
+ 1275              	.LBE273:
+ 1276              	.LBE282:
+ 1277              	.LBB283:
+ 102:dsp/engine/waveshaping_engine.cc ****       size);
+ 103:dsp/engine/waveshaping_engine.cc ****   
+ 104:dsp/engine/waveshaping_engine.cc ****   for (size_t i = 0; i < size; ++i) {
+ 1278              		.loc 1 104 24 is_stmt 1 discriminator 3 view .LVU360
+ 1279 016e A845     		cmp	r8, r5
+ 1280 0170 00F0A180 		beq	.L38
+ 1281              	.LBB284:
+ 105:dsp/engine/waveshaping_engine.cc ****     float shape = shape_modulation.Next() * 3.9999f;
+ 1282              		.loc 1 105 5 view .LVU361
+ 1283              	.LVL114:
+ 1284              	.LBB285:
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cczdDR8d.s 			page 37
+
+
+ 1285              	.LBI285:
+  59:../../stmlib/dsp/parameter_interpolator.h ****     value_ += increment_;
+ 1286              		.loc 5 59 16 view .LVU362
+ 1287              	.LBB286:
+  60:../../stmlib/dsp/parameter_interpolator.h ****     return value_;
+ 1288              		.loc 5 60 5 view .LVU363
+ 1289              	.LBE286:
+ 1290              	.LBE285:
+ 1291              		.loc 1 105 45 is_stmt 0 view .LVU364
+ 1292 0174 DFED5E7A 		vldr.32	s15, .L42+36
+ 1293              	.LBB288:
+ 1294              	.LBB287:
+  60:../../stmlib/dsp/parameter_interpolator.h ****     return value_;
+ 1295              		.loc 5 60 12 view .LVU365
+ 1296 0178 78EEAB8A 		vadd.f32	s17, s17, s23
+ 1297              	.LVL115:
+ 1298              		.loc 5 61 5 is_stmt 1 view .LVU366
+ 1299              		.loc 5 61 5 is_stmt 0 view .LVU367
+ 1300              	.LBE287:
+ 1301              	.LBE288:
+ 106:dsp/engine/waveshaping_engine.cc ****     MAKE_INTEGRAL_FRACTIONAL(shape);
+ 107:dsp/engine/waveshaping_engine.cc ****     
+ 108:dsp/engine/waveshaping_engine.cc ****     const int16_t* shape_1 = lookup_table_i16_table[shape_integral];
+ 109:dsp/engine/waveshaping_engine.cc ****     const int16_t* shape_2 = lookup_table_i16_table[shape_integral + 1];
+ 110:dsp/engine/waveshaping_engine.cc ****     
+ 111:dsp/engine/waveshaping_engine.cc ****     float ws_index = 127.0f * out[i] + 128.0f;
+ 1302              		.loc 1 111 36 view .LVU368
+ 1303 017c D5ED006A 		vldr.32	s13, [r5]
+ 108:dsp/engine/waveshaping_engine.cc ****     const int16_t* shape_2 = lookup_table_i16_table[shape_integral + 1];
+ 1304              		.loc 1 108 20 view .LVU369
+ 1305 0180 5C4A     		ldr	r2, .L42+40
+ 1306              	.LBB289:
+ 1307              	.LBB290:
+  60:../../stmlib/dsp/parameter_interpolator.h ****     return value_;
+ 1308              		.loc 5 60 12 view .LVU370
+ 1309 0182 79EE8B9A 		vadd.f32	s19, s19, s22
+ 1310              	.LVL116:
+  60:../../stmlib/dsp/parameter_interpolator.h ****     return value_;
+ 1311              		.loc 5 60 12 view .LVU371
+ 1312              	.LBE290:
+ 1313              	.LBE289:
+ 112:dsp/engine/waveshaping_engine.cc ****     MAKE_INTEGRAL_FRACTIONAL(ws_index)
+ 113:dsp/engine/waveshaping_engine.cc ****     ws_index_integral &= 255;
+ 114:dsp/engine/waveshaping_engine.cc ****     
+ 115:dsp/engine/waveshaping_engine.cc ****     float x0 = static_cast<float>(shape_1[ws_index_integral]) / 32768.0f;
+ 116:dsp/engine/waveshaping_engine.cc ****     float x1 = static_cast<float>(shape_1[ws_index_integral + 1]) / 32768.0f;
+ 117:dsp/engine/waveshaping_engine.cc ****     float x = x0 + (x1 - x0) * ws_index_fractional;
+ 118:dsp/engine/waveshaping_engine.cc **** 
+ 119:dsp/engine/waveshaping_engine.cc ****     float y0 = static_cast<float>(shape_2[ws_index_integral]) / 32768.0f;
+ 120:dsp/engine/waveshaping_engine.cc ****     float y1 = static_cast<float>(shape_2[ws_index_integral + 1]) / 32768.0f;
+ 121:dsp/engine/waveshaping_engine.cc ****     float y = y0 + (y1 - y0) * ws_index_fractional;
+ 122:dsp/engine/waveshaping_engine.cc ****     
+ 123:dsp/engine/waveshaping_engine.cc ****     float mix = x + (y - x) * shape_fractional;
+ 124:dsp/engine/waveshaping_engine.cc ****     float index = mix * wf_gain_modulation.Next() + 0.5f;
+ 1314              		.loc 1 124 53 view .LVU372
+ 1315 0186 F0EE49CA 		vmov.f32	s25, s18
+ 125:dsp/engine/waveshaping_engine.cc ****     float fold = InterpolateHermite(
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cczdDR8d.s 			page 38
+
+
+ 1316              		.loc 1 125 36 view .LVU373
+ 1317 018a DFED5B0A 		vldr.32	s1, .L42+44
+ 105:dsp/engine/waveshaping_engine.cc ****     MAKE_INTEGRAL_FRACTIONAL(shape);
+ 1318              		.loc 1 105 45 view .LVU374
+ 1319 018e 68EEA77A 		vmul.f32	s15, s17, s15
+ 1320              	.LVL117:
+ 106:dsp/engine/waveshaping_engine.cc ****     
+ 1321              		.loc 1 106 5 is_stmt 1 view .LVU375
+ 1322              	.LBB292:
+ 1323              	.LBB293:
+  60:../../stmlib/dsp/parameter_interpolator.h ****     return value_;
+ 1324              		.loc 5 60 12 is_stmt 0 view .LVU376
+ 1325 0192 3AEE2AAA 		vadd.f32	s20, s20, s21
+ 1326              	.LVL118:
+  60:../../stmlib/dsp/parameter_interpolator.h ****     return value_;
+ 1327              		.loc 5 60 12 view .LVU377
+ 1328              	.LBE293:
+ 1329              	.LBE292:
+ 106:dsp/engine/waveshaping_engine.cc ****     
+ 1330              		.loc 1 106 5 view .LVU378
+ 1331 0196 BDEEE77A 		vcvt.s32.f32	s14, s15
+ 1332 019a B8EEC75A 		vcvt.f32.s32	s10, s14
+ 1333 019e 17EE103A 		vmov	r3, s14	@ int
+ 1334              	.LVL119:
+ 106:dsp/engine/waveshaping_engine.cc ****     
+ 1335              		.loc 1 106 5 is_stmt 1 view .LVU379
+ 111:dsp/engine/waveshaping_engine.cc ****     MAKE_INTEGRAL_FRACTIONAL(ws_index)
+ 1336              		.loc 1 111 11 is_stmt 0 view .LVU380
+ 1337 01a2 B0EE487A 		vmov.f32	s14, s16
+ 108:dsp/engine/waveshaping_engine.cc ****     const int16_t* shape_2 = lookup_table_i16_table[shape_integral + 1];
+ 1338              		.loc 1 108 20 view .LVU381
+ 1339 01a6 52F82300 		ldr	r0, [r2, r3, lsl #2]
+ 109:dsp/engine/waveshaping_engine.cc ****     
+ 1340              		.loc 1 109 20 view .LVU382
+ 1341 01aa 0133     		adds	r3, r3, #1
+ 1342              	.LVL120:
+ 106:dsp/engine/waveshaping_engine.cc ****     
+ 1343              		.loc 1 106 5 view .LVU383
+ 1344 01ac 37EEC55A 		vsub.f32	s10, s15, s10
+ 1345              	.LVL121:
+ 106:dsp/engine/waveshaping_engine.cc ****     
+ 1346              		.loc 1 106 36 is_stmt 1 view .LVU384
+ 108:dsp/engine/waveshaping_engine.cc ****     const int16_t* shape_2 = lookup_table_i16_table[shape_integral + 1];
+ 1347              		.loc 1 108 5 view .LVU385
+ 109:dsp/engine/waveshaping_engine.cc ****     
+ 1348              		.loc 1 109 5 view .LVU386
+ 111:dsp/engine/waveshaping_engine.cc ****     MAKE_INTEGRAL_FRACTIONAL(ws_index)
+ 1349              		.loc 1 111 11 is_stmt 0 view .LVU387
+ 1350 01b0 DFED477A 		vldr.32	s15, .L42+4
+ 1351              	.LVL122:
+ 109:dsp/engine/waveshaping_engine.cc ****     
+ 1352              		.loc 1 109 20 view .LVU388
+ 1353 01b4 52F82310 		ldr	r1, [r2, r3, lsl #2]
+ 1354              	.LVL123:
+ 111:dsp/engine/waveshaping_engine.cc ****     MAKE_INTEGRAL_FRACTIONAL(ws_index)
+ 1355              		.loc 1 111 5 is_stmt 1 view .LVU389
+ 111:dsp/engine/waveshaping_engine.cc ****     MAKE_INTEGRAL_FRACTIONAL(ws_index)
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cczdDR8d.s 			page 39
+
+
+ 1356              		.loc 1 111 11 is_stmt 0 view .LVU390
+ 1357 01b8 A6EEA77A 		vfma.f32	s14, s13, s15
+ 1358              	.LVL124:
+ 112:dsp/engine/waveshaping_engine.cc ****     ws_index_integral &= 255;
+ 1359              		.loc 1 112 5 is_stmt 1 view .LVU391
+ 116:dsp/engine/waveshaping_engine.cc ****     float x = x0 + (x1 - x0) * ws_index_fractional;
+ 1360              		.loc 1 116 11 is_stmt 0 view .LVU392
+ 1361 01bc DFED4F6A 		vldr.32	s13, .L42+48
+ 112:dsp/engine/waveshaping_engine.cc ****     ws_index_integral &= 255;
+ 1362              		.loc 1 112 5 view .LVU393
+ 1363 01c0 FDEEC77A 		vcvt.s32.f32	s15, s14
+ 1364 01c4 CDED017A 		vstr.32	s15, [sp, #4]	@ int
+ 1365              	.LVL125:
+ 112:dsp/engine/waveshaping_engine.cc ****     ws_index_integral &= 255;
+ 1366              		.loc 1 112 5 is_stmt 1 view .LVU394
+ 1367 01c8 B8EEE76A 		vcvt.f32.s32	s12, s15
+ 113:dsp/engine/waveshaping_engine.cc ****     
+ 1368              		.loc 1 113 23 is_stmt 0 view .LVU395
+ 1369 01cc 9DF80430 		ldrb	r3, [sp, #4]	@ zero_extendqisi2
+ 1370              	.LVL126:
+ 115:dsp/engine/waveshaping_engine.cc ****     float x1 = static_cast<float>(shape_1[ws_index_integral + 1]) / 32768.0f;
+ 1371              		.loc 1 115 60 view .LVU396
+ 1372 01d0 5A00     		lsls	r2, r3, #1
+ 115:dsp/engine/waveshaping_engine.cc ****     float x1 = static_cast<float>(shape_1[ws_index_integral + 1]) / 32768.0f;
+ 1373              		.loc 1 115 16 view .LVU397
+ 1374 01d2 30F91370 		ldrsh	r7, [r0, r3, lsl #1]
+ 112:dsp/engine/waveshaping_engine.cc ****     ws_index_integral &= 255;
+ 1375              		.loc 1 112 5 view .LVU398
+ 1376 01d6 37EE466A 		vsub.f32	s12, s14, s12
+ 1377              	.LVL127:
+ 113:dsp/engine/waveshaping_engine.cc ****     
+ 1378              		.loc 1 113 5 is_stmt 1 view .LVU399
+ 115:dsp/engine/waveshaping_engine.cc ****     float x1 = static_cast<float>(shape_1[ws_index_integral + 1]) / 32768.0f;
+ 1379              		.loc 1 115 5 view .LVU400
+ 119:dsp/engine/waveshaping_engine.cc ****     float y1 = static_cast<float>(shape_2[ws_index_integral + 1]) / 32768.0f;
+ 1380              		.loc 1 119 16 is_stmt 0 view .LVU401
+ 1381 01da 31F91330 		ldrsh	r3, [r1, r3, lsl #1]
+ 116:dsp/engine/waveshaping_engine.cc ****     float x = x0 + (x1 - x0) * ws_index_fractional;
+ 1382              		.loc 1 116 64 view .LVU402
+ 1383 01de 0232     		adds	r2, r2, #2
+ 115:dsp/engine/waveshaping_engine.cc ****     float x1 = static_cast<float>(shape_1[ws_index_integral + 1]) / 32768.0f;
+ 1384              		.loc 1 115 16 view .LVU403
+ 1385 01e0 07EE107A 		vmov	s14, r7	@ int
+ 1386              	.LVL128:
+ 119:dsp/engine/waveshaping_engine.cc ****     float y1 = static_cast<float>(shape_2[ws_index_integral + 1]) / 32768.0f;
+ 1387              		.loc 1 119 16 view .LVU404
+ 1388 01e4 05EE903A 		vmov	s11, r3	@ int
+ 116:dsp/engine/waveshaping_engine.cc ****     float x = x0 + (x1 - x0) * ws_index_fractional;
+ 1389              		.loc 1 116 16 view .LVU405
+ 1390 01e8 805E     		ldrsh	r0, [r0, r2]
+ 1391              	.LVL129:
+ 115:dsp/engine/waveshaping_engine.cc ****     float x1 = static_cast<float>(shape_1[ws_index_integral + 1]) / 32768.0f;
+ 1392              		.loc 1 115 16 view .LVU406
+ 1393 01ea B8EEC77A 		vcvt.f32.s32	s14, s14
+ 1394              	.LVL130:
+ 116:dsp/engine/waveshaping_engine.cc ****     float x = x0 + (x1 - x0) * ws_index_fractional;
+ 1395              		.loc 1 116 5 is_stmt 1 view .LVU407
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cczdDR8d.s 			page 40
+
+
+ 117:dsp/engine/waveshaping_engine.cc **** 
+ 1396              		.loc 1 117 5 view .LVU408
+ 120:dsp/engine/waveshaping_engine.cc ****     float y = y0 + (y1 - y0) * ws_index_fractional;
+ 1397              		.loc 1 120 16 is_stmt 0 view .LVU409
+ 1398 01ee 8B5E     		ldrsh	r3, [r1, r2]
+ 119:dsp/engine/waveshaping_engine.cc ****     float y1 = static_cast<float>(shape_2[ws_index_integral + 1]) / 32768.0f;
+ 1399              		.loc 1 119 16 view .LVU410
+ 1400 01f0 F8EEE55A 		vcvt.f32.s32	s11, s11
+ 116:dsp/engine/waveshaping_engine.cc ****     float x = x0 + (x1 - x0) * ws_index_fractional;
+ 1401              		.loc 1 116 16 view .LVU411
+ 1402 01f4 07EE900A 		vmov	s15, r0	@ int
+ 1403              	.LVL131:
+ 1404              		.loc 1 125 36 view .LVU412
+ 1405 01f8 4148     		ldr	r0, .L42+52
+ 116:dsp/engine/waveshaping_engine.cc ****     float x = x0 + (x1 - x0) * ws_index_fractional;
+ 1406              		.loc 1 116 16 view .LVU413
+ 1407 01fa F8EEE77A 		vcvt.f32.s32	s15, s15
+ 116:dsp/engine/waveshaping_engine.cc ****     float x = x0 + (x1 - x0) * ws_index_fractional;
+ 1408              		.loc 1 116 11 view .LVU414
+ 1409 01fe 67EEA67A 		vmul.f32	s15, s15, s13
+ 117:dsp/engine/waveshaping_engine.cc **** 
+ 1410              		.loc 1 117 24 view .LVU415
+ 1411 0202 E7EE667A 		vfms.f32	s15, s14, s13
+ 117:dsp/engine/waveshaping_engine.cc **** 
+ 1412              		.loc 1 117 30 view .LVU416
+ 1413 0206 67EE867A 		vmul.f32	s15, s15, s12
+ 117:dsp/engine/waveshaping_engine.cc **** 
+ 1414              		.loc 1 117 11 view .LVU417
+ 1415 020a E7EE267A 		vfma.f32	s15, s14, s13
+ 1416              	.LVL132:
+ 119:dsp/engine/waveshaping_engine.cc ****     float y1 = static_cast<float>(shape_2[ws_index_integral + 1]) / 32768.0f;
+ 1417              		.loc 1 119 5 is_stmt 1 view .LVU418
+ 120:dsp/engine/waveshaping_engine.cc ****     float y = y0 + (y1 - y0) * ws_index_fractional;
+ 1418              		.loc 1 120 5 view .LVU419
+ 121:dsp/engine/waveshaping_engine.cc ****     
+ 1419              		.loc 1 121 5 view .LVU420
+ 120:dsp/engine/waveshaping_engine.cc ****     float y = y0 + (y1 - y0) * ws_index_fractional;
+ 1420              		.loc 1 120 16 is_stmt 0 view .LVU421
+ 1421 020e 07EE103A 		vmov	s14, r3	@ int
+ 1422              	.LVL133:
+ 120:dsp/engine/waveshaping_engine.cc ****     float y = y0 + (y1 - y0) * ws_index_fractional;
+ 1423              		.loc 1 120 16 view .LVU422
+ 1424 0212 B8EEC77A 		vcvt.f32.s32	s14, s14
+ 120:dsp/engine/waveshaping_engine.cc ****     float y = y0 + (y1 - y0) * ws_index_fractional;
+ 1425              		.loc 1 120 11 view .LVU423
+ 1426 0216 27EE267A 		vmul.f32	s14, s14, s13
+ 121:dsp/engine/waveshaping_engine.cc ****     
+ 1427              		.loc 1 121 24 view .LVU424
+ 1428 021a A5EEE67A 		vfms.f32	s14, s11, s13
+ 121:dsp/engine/waveshaping_engine.cc ****     
+ 1429              		.loc 1 121 30 view .LVU425
+ 1430 021e 27EE067A 		vmul.f32	s14, s14, s12
+ 121:dsp/engine/waveshaping_engine.cc ****     
+ 1431              		.loc 1 121 11 view .LVU426
+ 1432 0222 A5EEA67A 		vfma.f32	s14, s11, s13
+ 1433              	.LVL134:
+ 123:dsp/engine/waveshaping_engine.cc ****     float index = mix * wf_gain_modulation.Next() + 0.5f;
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cczdDR8d.s 			page 41
+
+
+ 1434              		.loc 1 123 5 is_stmt 1 view .LVU427
+ 123:dsp/engine/waveshaping_engine.cc ****     float index = mix * wf_gain_modulation.Next() + 0.5f;
+ 1435              		.loc 1 123 24 is_stmt 0 view .LVU428
+ 1436 0226 37EE677A 		vsub.f32	s14, s14, s15
+ 1437              	.LVL135:
+ 123:dsp/engine/waveshaping_engine.cc ****     float index = mix * wf_gain_modulation.Next() + 0.5f;
+ 1438              		.loc 1 123 11 view .LVU429
+ 1439 022a E7EE057A 		vfma.f32	s15, s14, s10
+ 1440              	.LVL136:
+ 124:dsp/engine/waveshaping_engine.cc ****     float fold = InterpolateHermite(
+ 1441              		.loc 1 124 5 is_stmt 1 view .LVU430
+ 1442              	.LBB295:
+ 1443              	.LBI289:
+  59:../../stmlib/dsp/parameter_interpolator.h ****     value_ += increment_;
+ 1444              		.loc 5 59 16 view .LVU431
+ 1445              	.LBB291:
+  60:../../stmlib/dsp/parameter_interpolator.h ****     return value_;
+ 1446              		.loc 5 60 5 view .LVU432
+ 1447              		.loc 5 61 5 view .LVU433
+ 1448              		.loc 5 61 5 is_stmt 0 view .LVU434
+ 1449              	.LBE291:
+ 1450              	.LBE295:
+ 124:dsp/engine/waveshaping_engine.cc ****     float fold = InterpolateHermite(
+ 1451              		.loc 1 124 53 view .LVU435
+ 1452 022e E9EEA7CA 		vfma.f32	s25, s19, s15
+ 1453              	.LVL137:
+ 1454              		.loc 1 125 5 is_stmt 1 view .LVU436
+ 1455              		.loc 1 125 36 is_stmt 0 view .LVU437
+ 1456 0232 B0EE6C0A 		vmov.f32	s0, s25
+ 1457 0236 FFF7FEFF 		bl	_ZN6stmlib18InterpolateHermiteEPKfff
+ 1458              	.LVL138:
+ 126:dsp/engine/waveshaping_engine.cc ****         lut_fold + 1, index, 512.0f);
+ 127:dsp/engine/waveshaping_engine.cc ****     float fold_2 = -InterpolateHermite(
+ 1459              		.loc 1 127 39 view .LVU438
+ 1460 023a DFED2F0A 		vldr.32	s1, .L42+44
+ 125:dsp/engine/waveshaping_engine.cc ****         lut_fold + 1, index, 512.0f);
+ 1461              		.loc 1 125 36 view .LVU439
+ 1462 023e B0EE40CA 		vmov.f32	s24, s0
+ 1463              	.LVL139:
+ 1464              		.loc 1 127 5 is_stmt 1 view .LVU440
+ 1465              		.loc 1 127 39 is_stmt 0 view .LVU441
+ 1466 0242 3048     		ldr	r0, .L42+56
+ 1467 0244 B0EE6C0A 		vmov.f32	s0, s25
+ 1468              	.LVL140:
+ 1469              		.loc 1 127 39 view .LVU442
+ 1470 0248 FFF7FEFF 		bl	_ZN6stmlib18InterpolateHermiteEPKfff
+ 1471              	.LVL141:
+ 128:dsp/engine/waveshaping_engine.cc ****         lut_fold_2 + 1, index, 512.0f);
+ 129:dsp/engine/waveshaping_engine.cc ****     
+ 130:dsp/engine/waveshaping_engine.cc ****     float sine = InterpolateWrap(lut_sine, aux[i] * 0.25f + 0.5f, 1024.0f);
+ 1472              		.loc 1 130 5 is_stmt 1 view .LVU443
+ 1473              		.loc 1 130 33 is_stmt 0 view .LVU444
+ 1474 024c B5EE007A 		vmov.f32	s14, #2.5e-1
+ 1475 0250 F0EE497A 		vmov.f32	s15, s18
+ 1476              		.loc 1 130 49 view .LVU445
+ 1477 0254 D6ED006A 		vldr.32	s13, [r6]
+ 1478              	.LBB296:
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cczdDR8d.s 			page 42
+
+
+ 1479              	.LBB297:
+  67:../../stmlib/dsp/dsp.h **** 
+  68:../../stmlib/dsp/dsp.h **** inline float InterpolateWrap(const float* table, float index, float size) {
+  69:../../stmlib/dsp/dsp.h ****   index -= static_cast<float>(static_cast<int32_t>(index));
+  70:../../stmlib/dsp/dsp.h ****   index *= size;
+  71:../../stmlib/dsp/dsp.h ****   MAKE_INTEGRAL_FRACTIONAL(index)
+  72:../../stmlib/dsp/dsp.h ****   float a = table[index_integral];
+ 1480              		.loc 3 72 9 view .LVU446
+ 1481 0258 2B4B     		ldr	r3, .L42+60
+ 1482              	.LBE297:
+ 1483              	.LBE296:
+ 128:dsp/engine/waveshaping_engine.cc ****         lut_fold_2 + 1, index, 512.0f);
+ 1484              		.loc 1 128 38 view .LVU447
+ 1485 025a B1EE400A 		vneg.f32	s0, s0
+ 1486              	.LVL142:
+ 1487              		.loc 1 130 33 view .LVU448
+ 1488 025e E6EE877A 		vfma.f32	s15, s13, s14
+ 1489              	.LVL143:
+ 1490              	.LBB300:
+ 1491              	.LBI296:
+  68:../../stmlib/dsp/dsp.h ****   index -= static_cast<float>(static_cast<int32_t>(index));
+ 1492              		.loc 3 68 14 is_stmt 1 view .LVU449
+ 1493              	.LBB298:
+  69:../../stmlib/dsp/dsp.h ****   index *= size;
+ 1494              		.loc 3 69 3 view .LVU450
+  69:../../stmlib/dsp/dsp.h ****   index *= size;
+ 1495              		.loc 3 69 31 is_stmt 0 view .LVU451
+ 1496 0262 BDEEE77A 		vcvt.s32.f32	s14, s15
+  69:../../stmlib/dsp/dsp.h ****   index *= size;
+ 1497              		.loc 3 69 12 view .LVU452
+ 1498 0266 B8EEC77A 		vcvt.f32.s32	s14, s14
+  69:../../stmlib/dsp/dsp.h ****   index *= size;
+ 1499              		.loc 3 69 9 view .LVU453
+ 1500 026a 77EEC77A 		vsub.f32	s15, s15, s14
+ 1501              	.LVL144:
+  70:../../stmlib/dsp/dsp.h ****   MAKE_INTEGRAL_FRACTIONAL(index)
+ 1502              		.loc 3 70 3 is_stmt 1 view .LVU454
+  70:../../stmlib/dsp/dsp.h ****   MAKE_INTEGRAL_FRACTIONAL(index)
+ 1503              		.loc 3 70 9 is_stmt 0 view .LVU455
+ 1504 026e 9FED277A 		vldr.32	s14, .L42+64
+ 1505 0272 67EE877A 		vmul.f32	s15, s15, s14
+ 1506              	.LVL145:
+  71:../../stmlib/dsp/dsp.h ****   float a = table[index_integral];
+ 1507              		.loc 3 71 3 is_stmt 1 view .LVU456
+ 1508 0276 BDEEE77A 		vcvt.s32.f32	s14, s15
+ 1509 027a 17EE102A 		vmov	r2, s14	@ int
+ 1510              	.LVL146:
+  71:../../stmlib/dsp/dsp.h ****   float a = table[index_integral];
+ 1511              		.loc 3 71 3 view .LVU457
+ 1512              		.loc 3 72 3 view .LVU458
+  71:../../stmlib/dsp/dsp.h ****   float a = table[index_integral];
+ 1513              		.loc 3 71 3 is_stmt 0 view .LVU459
+ 1514 027e 06EE902A 		vmov	s13, r2	@ int
+ 1515              		.loc 3 72 9 view .LVU460
+ 1516 0282 03EB8201 		add	r1, r3, r2, lsl #2
+  71:../../stmlib/dsp/dsp.h ****   float a = table[index_integral];
+ 1517              		.loc 3 71 3 view .LVU461
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cczdDR8d.s 			page 43
+
+
+ 1518 0286 F8EEE66A 		vcvt.f32.s32	s13, s13
+ 1519              		.loc 3 72 9 view .LVU462
+ 1520 028a 91ED007A 		vldr.32	s14, [r1]
+ 1521              	.LVL147:
+  73:../../stmlib/dsp/dsp.h ****   float b = table[index_integral + 1];
+ 1522              		.loc 3 73 3 is_stmt 1 view .LVU463
+  74:../../stmlib/dsp/dsp.h ****   return a + (b - a) * index_fractional;
+ 1523              		.loc 3 74 3 view .LVU464
+  71:../../stmlib/dsp/dsp.h ****   float a = table[index_integral];
+ 1524              		.loc 3 71 3 is_stmt 0 view .LVU465
+ 1525 028e 77EEE67A 		vsub.f32	s15, s15, s13
+ 1526              	.LVL148:
+ 1527              		.loc 3 74 17 view .LVU466
+ 1528 0292 D1ED016A 		vldr.32	s13, [r1, #4]
+ 1529              	.LBE298:
+ 1530              	.LBE300:
+ 131:dsp/engine/waveshaping_engine.cc ****     out[i] = fold;
+ 1531              		.loc 1 131 12 view .LVU467
+ 1532 0296 A5EC01CA 		vstmia.32	r5!, {s24}
+ 1533              	.LVL149:
+ 1534              	.LBB301:
+ 1535              	.LBB299:
+ 1536              		.loc 3 74 17 view .LVU468
+ 1537 029a 76EEC76A 		vsub.f32	s13, s13, s14
+ 1538              		.loc 3 74 24 view .LVU469
+ 1539 029e A7EEA67A 		vfma.f32	s14, s15, s13
+ 1540              	.LVL150:
+ 1541              		.loc 3 74 24 view .LVU470
+ 1542              	.LBE299:
+ 1543              	.LBE301:
+ 1544              		.loc 1 131 5 is_stmt 1 view .LVU471
+ 132:dsp/engine/waveshaping_engine.cc ****     aux[i] = sine + (fold_2 - sine) * overtone_gain_modulation.Next();
+ 1545              		.loc 1 132 5 view .LVU472
+ 1546              	.LBB302:
+ 1547              	.LBI292:
+  59:../../stmlib/dsp/parameter_interpolator.h ****     value_ += increment_;
+ 1548              		.loc 5 59 16 view .LVU473
+ 1549              	.LBB294:
+  60:../../stmlib/dsp/parameter_interpolator.h ****     return value_;
+ 1550              		.loc 5 60 5 view .LVU474
+ 1551              		.loc 5 61 5 view .LVU475
+ 1552              		.loc 5 61 5 is_stmt 0 view .LVU476
+ 1553              	.LBE294:
+ 1554              	.LBE302:
+ 1555              		.loc 1 132 29 view .LVU477
+ 1556 02a2 30EE470A 		vsub.f32	s0, s0, s14
+ 1557              	.LVL151:
+ 1558              		.loc 1 132 19 view .LVU478
+ 1559 02a6 A0EE0A7A 		vfma.f32	s14, s0, s20
+ 1560              	.LVL152:
+ 1561              		.loc 1 132 12 view .LVU479
+ 1562 02aa A6EC017A 		vstmia.32	r6!, {s14}
+ 1563              	.LBE284:
+ 104:dsp/engine/waveshaping_engine.cc ****     float shape = shape_modulation.Next() * 3.9999f;
+ 1564              		.loc 1 104 3 is_stmt 1 view .LVU480
+ 1565 02ae 5EE7     		b	.L39
+ 1566              	.LVL153:
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cczdDR8d.s 			page 44
+
+
+ 1567              	.L40:
+ 104:dsp/engine/waveshaping_engine.cc ****     float shape = shape_modulation.Next() * 3.9999f;
+ 1568              		.loc 1 104 3 is_stmt 0 view .LVU481
+ 1569              	.LBE283:
+ 1570              	.LBB303:
+ 1571              	.LBB227:
+  41:dsp/engine/engine.h ****   return a0 * 0.25f * stmlib::SemitonesToRatio(midi_note);
+ 1572              		.loc 6 41 3 view .LVU482
+ 1573 02b0 F0EE477A 		vmov.f32	s15, s14
+ 1574              	.LVL154:
+  41:dsp/engine/engine.h ****   return a0 * 0.25f * stmlib::SemitonesToRatio(midi_note);
+ 1575              		.loc 6 41 3 view .LVU483
+ 1576 02b4 C5E6     		b	.L36
+ 1577              	.LVL155:
+ 1578              	.L38:
+  41:dsp/engine/engine.h ****   return a0 * 0.25f * stmlib::SemitonesToRatio(midi_note);
+ 1579              		.loc 6 41 3 view .LVU484
+ 1580              	.LBE227:
+ 1581              	.LBE303:
+ 1582              	.LBB304:
+ 1583              	.LBI304:
+  49:../../stmlib/dsp/parameter_interpolator.h ****     *state_ = value_;
+ 1584              		.loc 5 49 3 is_stmt 1 view .LVU485
+ 1585              	.LBB305:
+  50:../../stmlib/dsp/parameter_interpolator.h ****   }
+ 1586              		.loc 5 50 5 view .LVU486
+  50:../../stmlib/dsp/parameter_interpolator.h ****   }
+ 1587              		.loc 5 50 13 is_stmt 0 view .LVU487
+ 1588 02b6 84ED14AA 		vstr.32	s20, [r4, #80]
+ 1589              	.LVL156:
+  50:../../stmlib/dsp/parameter_interpolator.h ****   }
+ 1590              		.loc 5 50 13 view .LVU488
+ 1591              	.LBE305:
+ 1592              	.LBE304:
+ 1593              	.LBB306:
+ 1594              	.LBI306:
+  49:../../stmlib/dsp/parameter_interpolator.h ****     *state_ = value_;
+ 1595              		.loc 5 49 3 is_stmt 1 view .LVU489
+ 1596              	.LBB307:
+  50:../../stmlib/dsp/parameter_interpolator.h ****   }
+ 1597              		.loc 5 50 5 view .LVU490
+  50:../../stmlib/dsp/parameter_interpolator.h ****   }
+ 1598              		.loc 5 50 13 is_stmt 0 view .LVU491
+ 1599 02ba C4ED139A 		vstr.32	s19, [r4, #76]
+ 1600              	.LVL157:
+  50:../../stmlib/dsp/parameter_interpolator.h ****   }
+ 1601              		.loc 5 50 13 view .LVU492
+ 1602              	.LBE307:
+ 1603              	.LBE306:
+ 1604              	.LBB308:
+ 1605              	.LBI308:
+  49:../../stmlib/dsp/parameter_interpolator.h ****     *state_ = value_;
+ 1606              		.loc 5 49 3 is_stmt 1 view .LVU493
+ 1607              	.LBB309:
+  50:../../stmlib/dsp/parameter_interpolator.h ****   }
+ 1608              		.loc 5 50 5 view .LVU494
+  50:../../stmlib/dsp/parameter_interpolator.h ****   }
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cczdDR8d.s 			page 45
+
+
+ 1609              		.loc 5 50 13 is_stmt 0 view .LVU495
+ 1610 02be C4ED128A 		vstr.32	s17, [r4, #72]
+ 1611              	.LVL158:
+  50:../../stmlib/dsp/parameter_interpolator.h ****   }
+ 1612              		.loc 5 50 13 view .LVU496
+ 1613              	.LBE309:
+ 1614              	.LBE308:
+ 133:dsp/engine/waveshaping_engine.cc ****   }
+ 134:dsp/engine/waveshaping_engine.cc **** }
+ 1615              		.loc 1 134 1 view .LVU497
+ 1616 02c2 02B0     		add	sp, sp, #8
+ 1617              		.cfi_def_cfa_offset 64
+ 1618              		@ sp needed
+ 1619 02c4 BDEC0A8B 		vldm	sp!, {d8-d12}
+ 1620              		.cfi_restore 88
+ 1621              		.cfi_restore 89
+ 1622              		.cfi_restore 86
+ 1623              		.cfi_restore 87
+ 1624              		.cfi_restore 84
+ 1625              		.cfi_restore 85
+ 1626              		.cfi_restore 82
+ 1627              		.cfi_restore 83
+ 1628              		.cfi_restore 80
+ 1629              		.cfi_restore 81
+ 1630              		.cfi_def_cfa_offset 24
+ 1631              	.LVL159:
+ 1632              		.loc 1 134 1 view .LVU498
+ 1633 02c8 BDE8F081 		pop	{r4, r5, r6, r7, r8, pc}
+ 1634              	.LVL160:
+ 1635              	.L43:
+ 1636              		.loc 1 134 1 view .LVU499
+ 1637              		.align	2
+ 1638              	.L42:
+ 1639 02cc 000000C3 		.word	-1023410176
+ 1640 02d0 0000FE42 		.word	1123942400
+ 1641 02d4 00000043 		.word	1124073472
+ 1642 02d8 00000000 		.word	_ZN6stmlib19lut_pitch_ratio_lowE
+ 1643 02dc 00000000 		.word	_ZN6stmlib20lut_pitch_ratio_highE
+ 1644 02e0 51969639 		.word	966170193
+ 1645 02e4 6666E63E 		.word	1055286886
+ 1646 02e8 1F85EB3E 		.word	1055622431
+ 1647 02ec 8FC2F53C 		.word	1022739087
+ 1648 02f0 5DFE7F40 		.word	1082130013
+ 1649 02f4 00000000 		.word	_ZN6plaits22lookup_table_i16_tableE
+ 1650 02f8 00000044 		.word	1140850688
+ 1651 02fc 00000038 		.word	939524096
+ 1652 0300 04000000 		.word	_ZN6plaits8lut_foldE+4
+ 1653 0304 04000000 		.word	_ZN6plaits10lut_fold_2E+4
+ 1654 0308 00000000 		.word	_ZN6plaits8lut_sineE
+ 1655 030c 00008044 		.word	1149239296
+ 1656              		.cfi_endproc
+ 1657              	.LFE1475:
+ 1659              		.global	_ZTVN6plaits17WaveshapingEngineE
+ 1660              		.section	.rodata._ZTVN6plaits17WaveshapingEngineE,"a"
+ 1661              		.align	2
+ 1664              	_ZTVN6plaits17WaveshapingEngineE:
+ 1665 0000 00000000 		.word	0
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cczdDR8d.s 			page 46
+
+
+ 1666 0004 00000000 		.word	0
+ 1667 0008 00000000 		.word	_ZN6plaits17WaveshapingEngine4InitEPN6stmlib15BufferAllocatorE
+ 1668 000c 00000000 		.word	_ZN6plaits17WaveshapingEngine5ResetEv
+ 1669 0010 00000000 		.word	_ZN6plaits17WaveshapingEngine6RenderERKNS_16EngineParametersEPfS4_jPb
+ 1670              		.text
+ 1671              	.Letext0:
+ 1672              		.file 8 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\inc
+ 1673              		.file 9 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\inc
+ 1674              		.file 10 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\lib\\gcc\\arm-non
+ 1675              		.file 11 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
+ 1676              		.file 12 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
+ 1677              		.file 13 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
+ 1678              		.file 14 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
+ 1679              		.file 15 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
+ 1680              		.file 16 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
+ 1681              		.file 17 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
+ 1682              		.file 18 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
+ 1683              		.file 19 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
+ 1684              		.file 20 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
+ 1685              		.file 21 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
+ 1686              		.file 22 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
+ 1687              		.file 23 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
+ 1688              		.file 24 "../../stmlib/stmlib.h"
+ 1689              		.file 25 "../../stmlib/utils/buffer_allocator.h"
+ 1690              		.file 26 "dsp/engine/../dsp.h"
+ 1691              		.file 27 "dsp/engine/../../resources.h"
+ 1692              		.file 28 "dsp/engine/waveshaping_engine.h"
+ 1693              		.file 29 "<built-in>"
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cczdDR8d.s 			page 47
+
+
+DEFINED SYMBOLS
+                            *ABS*:00000000 waveshaping_engine.cc
+C:\Users\tomoff\AppData\Local\Temp\cczdDR8d.s:17     .text._ZN6plaits17WaveshapingEngine5ResetEv:00000000 $t
+C:\Users\tomoff\AppData\Local\Temp\cczdDR8d.s:25     .text._ZN6plaits17WaveshapingEngine5ResetEv:00000000 _ZN6plaits17WaveshapingEngine5ResetEv
+C:\Users\tomoff\AppData\Local\Temp\cczdDR8d.s:40     .text._ZN6plaits17WaveshapingEngine4InitEPN6stmlib15BufferAllocatorE:00000000 $t
+C:\Users\tomoff\AppData\Local\Temp\cczdDR8d.s:47     .text._ZN6plaits17WaveshapingEngine4InitEPN6stmlib15BufferAllocatorE:00000000 _ZN6plaits17WaveshapingEngine4InitEPN6stmlib15BufferAllocatorE
+C:\Users\tomoff\AppData\Local\Temp\cczdDR8d.s:154    .text._ZN6plaits17WaveshapingEngine4InitEPN6stmlib15BufferAllocatorE:00000038 $d
+C:\Users\tomoff\AppData\Local\Temp\cczdDR8d.s:159    .text._ZN6stmlib18InterpolateHermiteEPKfff:00000000 $t
+C:\Users\tomoff\AppData\Local\Temp\cczdDR8d.s:166    .text._ZN6stmlib18InterpolateHermiteEPKfff:00000000 _ZN6stmlib18InterpolateHermiteEPKfff
+C:\Users\tomoff\AppData\Local\Temp\cczdDR8d.s:261    .text._ZN6stmlib24NextIntegratedBlepSampleEf:00000000 $t
+C:\Users\tomoff\AppData\Local\Temp\cczdDR8d.s:268    .text._ZN6stmlib24NextIntegratedBlepSampleEf:00000000 _ZN6stmlib24NextIntegratedBlepSampleEf
+C:\Users\tomoff\AppData\Local\Temp\cczdDR8d.s:305    .text._ZN6plaits10Oscillator6RenderILNS_15OscillatorShapeE3ELb0ELb0EEEvffPKfPfj.isra.0:00000000 $t
+C:\Users\tomoff\AppData\Local\Temp\cczdDR8d.s:311    .text._ZN6plaits10Oscillator6RenderILNS_15OscillatorShapeE3ELb0ELb0EEEvffPKfPfj.isra.0:00000000 _ZN6plaits10Oscillator6RenderILNS_15OscillatorShapeE3ELb0ELb0EEEvffPKfPfj.isra.0
+C:\Users\tomoff\AppData\Local\Temp\cczdDR8d.s:739    .text._ZN6plaits10Oscillator6RenderILNS_15OscillatorShapeE3ELb0ELb0EEEvffPKfPfj.isra.0:00000164 $d
+C:\Users\tomoff\AppData\Local\Temp\cczdDR8d.s:745    .text._ZN6plaits4TameEfff:00000000 $t
+C:\Users\tomoff\AppData\Local\Temp\cczdDR8d.s:752    .text._ZN6plaits4TameEfff:00000000 _ZN6plaits4TameEfff
+C:\Users\tomoff\AppData\Local\Temp\cczdDR8d.s:810    .text._ZN6plaits4TameEfff:00000048 $d
+C:\Users\tomoff\AppData\Local\Temp\cczdDR8d.s:815    .text._ZN6plaits17WaveshapingEngine6RenderERKNS_16EngineParametersEPfS4_jPb:00000000 $t
+C:\Users\tomoff\AppData\Local\Temp\cczdDR8d.s:822    .text._ZN6plaits17WaveshapingEngine6RenderERKNS_16EngineParametersEPfS4_jPb:00000000 _ZN6plaits17WaveshapingEngine6RenderERKNS_16EngineParametersEPfS4_jPb
+C:\Users\tomoff\AppData\Local\Temp\cczdDR8d.s:1639   .text._ZN6plaits17WaveshapingEngine6RenderERKNS_16EngineParametersEPfS4_jPb:000002cc $d
+C:\Users\tomoff\AppData\Local\Temp\cczdDR8d.s:1664   .rodata._ZTVN6plaits17WaveshapingEngineE:00000000 _ZTVN6plaits17WaveshapingEngineE
+C:\Users\tomoff\AppData\Local\Temp\cczdDR8d.s:1661   .rodata._ZTVN6plaits17WaveshapingEngineE:00000000 $d
+
+UNDEFINED SYMBOLS
+_ZN6stmlib19lut_pitch_ratio_lowE
+_ZN6stmlib20lut_pitch_ratio_highE
+_ZN6plaits22lookup_table_i16_tableE
+_ZN6plaits8lut_foldE
+_ZN6plaits10lut_fold_2E
+_ZN6plaits8lut_sineE

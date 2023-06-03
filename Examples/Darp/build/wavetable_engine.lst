@@ -1,0 +1,2730 @@
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cczlbqvO.s 			page 1
+
+
+   1              		.cpu cortex-m7
+   2              		.eabi_attribute 28, 1
+   3              		.eabi_attribute 20, 1
+   4              		.eabi_attribute 21, 1
+   5              		.eabi_attribute 23, 3
+   6              		.eabi_attribute 24, 1
+   7              		.eabi_attribute 25, 1
+   8              		.eabi_attribute 26, 1
+   9              		.eabi_attribute 30, 4
+  10              		.eabi_attribute 34, 1
+  11              		.eabi_attribute 18, 4
+  12              		.file	"wavetable_engine.cc"
+  13              		.text
+  14              	.Ltext0:
+  15              		.cfi_sections	.debug_frame
+  16              		.section	.text._ZN6plaits15WavetableEngine4InitEPN6stmlib15BufferAllocatorE,"ax",%progbits
+  17              		.align	1
+  18              		.global	_ZN6plaits15WavetableEngine4InitEPN6stmlib15BufferAllocatorE
+  19              		.arch armv7e-m
+  20              		.syntax unified
+  21              		.thumb
+  22              		.thumb_func
+  23              		.fpu fpv5-d16
+  25              	_ZN6plaits15WavetableEngine4InitEPN6stmlib15BufferAllocatorE:
+  26              	.LVL0:
+  27              	.LFB1496:
+  28              		.file 1 "dsp/engine/wavetable_engine.cc"
+   1:dsp/engine/wavetable_engine.cc **** // Copyright 2016 Emilie Gillet.
+   2:dsp/engine/wavetable_engine.cc **** //
+   3:dsp/engine/wavetable_engine.cc **** // Author: Emilie Gillet (emilie.o.gillet@gmail.com)
+   4:dsp/engine/wavetable_engine.cc **** //
+   5:dsp/engine/wavetable_engine.cc **** // Permission is hereby granted, free of charge, to any person obtaining a copy
+   6:dsp/engine/wavetable_engine.cc **** // of this software and associated documentation files (the "Software"), to deal
+   7:dsp/engine/wavetable_engine.cc **** // in the Software without restriction, including without limitation the rights
+   8:dsp/engine/wavetable_engine.cc **** // to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+   9:dsp/engine/wavetable_engine.cc **** // copies of the Software, and to permit persons to whom the Software is
+  10:dsp/engine/wavetable_engine.cc **** // furnished to do so, subject to the following conditions:
+  11:dsp/engine/wavetable_engine.cc **** // 
+  12:dsp/engine/wavetable_engine.cc **** // The above copyright notice and this permission notice shall be included in
+  13:dsp/engine/wavetable_engine.cc **** // all copies or substantial portions of the Software.
+  14:dsp/engine/wavetable_engine.cc **** // 
+  15:dsp/engine/wavetable_engine.cc **** // THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+  16:dsp/engine/wavetable_engine.cc **** // IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+  17:dsp/engine/wavetable_engine.cc **** // FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+  18:dsp/engine/wavetable_engine.cc **** // AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+  19:dsp/engine/wavetable_engine.cc **** // LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+  20:dsp/engine/wavetable_engine.cc **** // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+  21:dsp/engine/wavetable_engine.cc **** // THE SOFTWARE.
+  22:dsp/engine/wavetable_engine.cc **** // 
+  23:dsp/engine/wavetable_engine.cc **** // See http://creativecommons.org/licenses/MIT/ for more information.
+  24:dsp/engine/wavetable_engine.cc **** //
+  25:dsp/engine/wavetable_engine.cc **** // -----------------------------------------------------------------------------
+  26:dsp/engine/wavetable_engine.cc **** //
+  27:dsp/engine/wavetable_engine.cc **** // 8x8x3 wave terrain.
+  28:dsp/engine/wavetable_engine.cc **** 
+  29:dsp/engine/wavetable_engine.cc **** #include "wavetable_engine.h"
+  30:dsp/engine/wavetable_engine.cc **** 
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cczlbqvO.s 			page 2
+
+
+  31:dsp/engine/wavetable_engine.cc **** #include <algorithm>
+  32:dsp/engine/wavetable_engine.cc **** 
+  33:dsp/engine/wavetable_engine.cc **** #include "../../resources.h"
+  34:dsp/engine/wavetable_engine.cc **** 
+  35:dsp/engine/wavetable_engine.cc **** namespace plaits {
+  36:dsp/engine/wavetable_engine.cc **** 
+  37:dsp/engine/wavetable_engine.cc **** using namespace std;
+  38:dsp/engine/wavetable_engine.cc **** using namespace stmlib;
+  39:dsp/engine/wavetable_engine.cc **** 
+  40:dsp/engine/wavetable_engine.cc **** void WavetableEngine::Init(BufferAllocator* allocator) {
+  29              		.loc 1 40 56 view -0
+  30              		.cfi_startproc
+  31              		@ args = 0, pretend = 0, frame = 0
+  32              		@ frame_needed = 0, uses_anonymous_args = 0
+  33              		@ link register save eliminated.
+  41:dsp/engine/wavetable_engine.cc ****   phase_ = 0.0f;
+  34              		.loc 1 41 3 view .LVU1
+  35              		.loc 1 41 10 is_stmt 0 view .LVU2
+  36 0000 0023     		movs	r3, #0
+  42:dsp/engine/wavetable_engine.cc **** 
+  43:dsp/engine/wavetable_engine.cc ****   x_lp_ = 0.0f;
+  44:dsp/engine/wavetable_engine.cc ****   y_lp_ = 0.0f;
+  45:dsp/engine/wavetable_engine.cc ****   z_lp_ = 0.0f;
+  46:dsp/engine/wavetable_engine.cc ****   
+  47:dsp/engine/wavetable_engine.cc ****   x_pre_lp_ = 0.0f;
+  48:dsp/engine/wavetable_engine.cc ****   y_pre_lp_ = 0.0f;
+  49:dsp/engine/wavetable_engine.cc ****   z_pre_lp_ = 0.0f;
+  50:dsp/engine/wavetable_engine.cc **** 
+  51:dsp/engine/wavetable_engine.cc ****   previous_x_ = 0.0f;
+  52:dsp/engine/wavetable_engine.cc ****   previous_y_ = 0.0f;
+  53:dsp/engine/wavetable_engine.cc ****   previous_z_ = 0.0f;
+  54:dsp/engine/wavetable_engine.cc ****   previous_f0_ = a0;
+  37              		.loc 1 54 16 view .LVU3
+  38 0002 074A     		ldr	r2, .L2
+  41:dsp/engine/wavetable_engine.cc ****   phase_ = 0.0f;
+  39              		.loc 1 41 10 view .LVU4
+  40 0004 0361     		str	r3, [r0, #16]	@ float
+  43:dsp/engine/wavetable_engine.cc ****   y_lp_ = 0.0f;
+  41              		.loc 1 43 3 is_stmt 1 view .LVU5
+  43:dsp/engine/wavetable_engine.cc ****   y_lp_ = 0.0f;
+  42              		.loc 1 43 9 is_stmt 0 view .LVU6
+  43 0006 0362     		str	r3, [r0, #32]	@ float
+  44:dsp/engine/wavetable_engine.cc ****   z_lp_ = 0.0f;
+  44              		.loc 1 44 3 is_stmt 1 view .LVU7
+  44:dsp/engine/wavetable_engine.cc ****   z_lp_ = 0.0f;
+  45              		.loc 1 44 9 is_stmt 0 view .LVU8
+  46 0008 4362     		str	r3, [r0, #36]	@ float
+  45:dsp/engine/wavetable_engine.cc ****   
+  47              		.loc 1 45 3 is_stmt 1 view .LVU9
+  45:dsp/engine/wavetable_engine.cc ****   
+  48              		.loc 1 45 9 is_stmt 0 view .LVU10
+  49 000a 8362     		str	r3, [r0, #40]	@ float
+  47:dsp/engine/wavetable_engine.cc ****   y_pre_lp_ = 0.0f;
+  50              		.loc 1 47 3 is_stmt 1 view .LVU11
+  47:dsp/engine/wavetable_engine.cc ****   y_pre_lp_ = 0.0f;
+  51              		.loc 1 47 13 is_stmt 0 view .LVU12
+  52 000c 4361     		str	r3, [r0, #20]	@ float
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cczlbqvO.s 			page 3
+
+
+  48:dsp/engine/wavetable_engine.cc ****   z_pre_lp_ = 0.0f;
+  53              		.loc 1 48 3 is_stmt 1 view .LVU13
+  48:dsp/engine/wavetable_engine.cc ****   z_pre_lp_ = 0.0f;
+  54              		.loc 1 48 13 is_stmt 0 view .LVU14
+  55 000e 8361     		str	r3, [r0, #24]	@ float
+  49:dsp/engine/wavetable_engine.cc **** 
+  56              		.loc 1 49 3 is_stmt 1 view .LVU15
+  49:dsp/engine/wavetable_engine.cc **** 
+  57              		.loc 1 49 13 is_stmt 0 view .LVU16
+  58 0010 C361     		str	r3, [r0, #28]	@ float
+  51:dsp/engine/wavetable_engine.cc ****   previous_y_ = 0.0f;
+  59              		.loc 1 51 3 is_stmt 1 view .LVU17
+  51:dsp/engine/wavetable_engine.cc ****   previous_y_ = 0.0f;
+  60              		.loc 1 51 15 is_stmt 0 view .LVU18
+  61 0012 C362     		str	r3, [r0, #44]	@ float
+  52:dsp/engine/wavetable_engine.cc ****   previous_z_ = 0.0f;
+  62              		.loc 1 52 3 is_stmt 1 view .LVU19
+  52:dsp/engine/wavetable_engine.cc ****   previous_z_ = 0.0f;
+  63              		.loc 1 52 15 is_stmt 0 view .LVU20
+  64 0014 0363     		str	r3, [r0, #48]	@ float
+  53:dsp/engine/wavetable_engine.cc ****   previous_f0_ = a0;
+  65              		.loc 1 53 3 is_stmt 1 view .LVU21
+  53:dsp/engine/wavetable_engine.cc ****   previous_f0_ = a0;
+  66              		.loc 1 53 15 is_stmt 0 view .LVU22
+  67 0016 4363     		str	r3, [r0, #52]	@ float
+  68              		.loc 1 54 3 is_stmt 1 view .LVU23
+  69              		.loc 1 54 16 is_stmt 0 view .LVU24
+  70 0018 8263     		str	r2, [r0, #56]	@ float
+  55:dsp/engine/wavetable_engine.cc **** 
+  56:dsp/engine/wavetable_engine.cc ****   diff_out_.Init();
+  71              		.loc 1 56 3 is_stmt 1 view .LVU25
+  72              	.LVL1:
+  73              	.LBB48:
+  74              	.LBI48:
+  75              		.file 2 "dsp/engine/../oscillator/wavetable_oscillator.h"
+   1:dsp/engine/../oscillator/wavetable_oscillator.h **** // Copyright 2016 Emilie Gillet.
+   2:dsp/engine/../oscillator/wavetable_oscillator.h **** //
+   3:dsp/engine/../oscillator/wavetable_oscillator.h **** // Author: Emilie Gillet (emilie.o.gillet@gmail.com)
+   4:dsp/engine/../oscillator/wavetable_oscillator.h **** //
+   5:dsp/engine/../oscillator/wavetable_oscillator.h **** // Permission is hereby granted, free of charge, to any person obtaining a copy
+   6:dsp/engine/../oscillator/wavetable_oscillator.h **** // of this software and associated documentation files (the "Software"), to deal
+   7:dsp/engine/../oscillator/wavetable_oscillator.h **** // in the Software without restriction, including without limitation the rights
+   8:dsp/engine/../oscillator/wavetable_oscillator.h **** // to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+   9:dsp/engine/../oscillator/wavetable_oscillator.h **** // copies of the Software, and to permit persons to whom the Software is
+  10:dsp/engine/../oscillator/wavetable_oscillator.h **** // furnished to do so, subject to the following conditions:
+  11:dsp/engine/../oscillator/wavetable_oscillator.h **** // 
+  12:dsp/engine/../oscillator/wavetable_oscillator.h **** // The above copyright notice and this permission notice shall be included in
+  13:dsp/engine/../oscillator/wavetable_oscillator.h **** // all copies or substantial portions of the Software.
+  14:dsp/engine/../oscillator/wavetable_oscillator.h **** // 
+  15:dsp/engine/../oscillator/wavetable_oscillator.h **** // THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+  16:dsp/engine/../oscillator/wavetable_oscillator.h **** // IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+  17:dsp/engine/../oscillator/wavetable_oscillator.h **** // FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+  18:dsp/engine/../oscillator/wavetable_oscillator.h **** // AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+  19:dsp/engine/../oscillator/wavetable_oscillator.h **** // LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+  20:dsp/engine/../oscillator/wavetable_oscillator.h **** // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+  21:dsp/engine/../oscillator/wavetable_oscillator.h **** // THE SOFTWARE.
+  22:dsp/engine/../oscillator/wavetable_oscillator.h **** // 
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cczlbqvO.s 			page 4
+
+
+  23:dsp/engine/../oscillator/wavetable_oscillator.h **** // See http://creativecommons.org/licenses/MIT/ for more information.
+  24:dsp/engine/../oscillator/wavetable_oscillator.h **** //
+  25:dsp/engine/../oscillator/wavetable_oscillator.h **** // -----------------------------------------------------------------------------
+  26:dsp/engine/../oscillator/wavetable_oscillator.h **** //
+  27:dsp/engine/../oscillator/wavetable_oscillator.h **** // Integrated wavetable synthesis.
+  28:dsp/engine/../oscillator/wavetable_oscillator.h **** 
+  29:dsp/engine/../oscillator/wavetable_oscillator.h **** #ifndef PLAITS_DSP_OSCILLATOR_WAVETABLE_OSCILLATOR_H_
+  30:dsp/engine/../oscillator/wavetable_oscillator.h **** #define PLAITS_DSP_OSCILLATOR_WAVETABLE_OSCILLATOR_H_
+  31:dsp/engine/../oscillator/wavetable_oscillator.h **** 
+  32:dsp/engine/../oscillator/wavetable_oscillator.h **** #include <algorithm>
+  33:dsp/engine/../oscillator/wavetable_oscillator.h **** 
+  34:dsp/engine/../oscillator/wavetable_oscillator.h **** #include "stmlib/dsp/dsp.h"
+  35:dsp/engine/../oscillator/wavetable_oscillator.h **** #include "stmlib/dsp/parameter_interpolator.h"
+  36:dsp/engine/../oscillator/wavetable_oscillator.h **** 
+  37:dsp/engine/../oscillator/wavetable_oscillator.h **** #include "oscillator.h"
+  38:dsp/engine/../oscillator/wavetable_oscillator.h **** 
+  39:dsp/engine/../oscillator/wavetable_oscillator.h **** namespace plaits {
+  40:dsp/engine/../oscillator/wavetable_oscillator.h **** 
+  41:dsp/engine/../oscillator/wavetable_oscillator.h **** class Differentiator {
+  42:dsp/engine/../oscillator/wavetable_oscillator.h ****  public:
+  43:dsp/engine/../oscillator/wavetable_oscillator.h ****   Differentiator() { }
+  44:dsp/engine/../oscillator/wavetable_oscillator.h ****   ~Differentiator() { }
+  45:dsp/engine/../oscillator/wavetable_oscillator.h **** 
+  46:dsp/engine/../oscillator/wavetable_oscillator.h ****   void Init() {
+  76              		.loc 2 46 8 view .LVU26
+  77              	.LBB49:
+  47:dsp/engine/../oscillator/wavetable_oscillator.h ****     previous_ = 0.0f;
+  78              		.loc 2 47 5 view .LVU27
+  79              		.loc 2 47 15 is_stmt 0 view .LVU28
+  80 001a 0364     		str	r3, [r0, #64]	@ float
+  48:dsp/engine/../oscillator/wavetable_oscillator.h ****     lp_ = 0.0f;
+  81              		.loc 2 48 5 is_stmt 1 view .LVU29
+  82              		.loc 2 48 9 is_stmt 0 view .LVU30
+  83 001c C363     		str	r3, [r0, #60]	@ float
+  84              	.LVL2:
+  85              		.loc 2 48 9 view .LVU31
+  86              	.LBE49:
+  87              	.LBE48:
+  57:dsp/engine/wavetable_engine.cc **** }
+  88              		.loc 1 57 1 view .LVU32
+  89 001e 7047     		bx	lr
+  90              	.L3:
+  91              		.align	2
+  92              	.L2:
+  93 0020 5196963A 		.word	982947409
+  94              		.cfi_endproc
+  95              	.LFE1496:
+  97              		.section	.text._ZN6plaits15WavetableEngine5ResetEv,"ax",%progbits
+  98              		.align	1
+  99              		.global	_ZN6plaits15WavetableEngine5ResetEv
+ 100              		.syntax unified
+ 101              		.thumb
+ 102              		.thumb_func
+ 103              		.fpu fpv5-d16
+ 105              	_ZN6plaits15WavetableEngine5ResetEv:
+ 106              	.LVL3:
+ 107              	.LFB1497:
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cczlbqvO.s 			page 5
+
+
+  58:dsp/engine/wavetable_engine.cc **** 
+  59:dsp/engine/wavetable_engine.cc **** void WavetableEngine::Reset() {
+ 108              		.loc 1 59 31 is_stmt 1 view -0
+ 109              		.cfi_startproc
+ 110              		@ args = 0, pretend = 0, frame = 0
+ 111              		@ frame_needed = 0, uses_anonymous_args = 0
+ 112              		@ link register save eliminated.
+  60:dsp/engine/wavetable_engine.cc ****   
+  61:dsp/engine/wavetable_engine.cc **** }
+ 113              		.loc 1 61 1 is_stmt 0 view .LVU34
+ 114 0000 7047     		bx	lr
+ 115              		.cfi_endproc
+ 116              	.LFE1497:
+ 118              		.section	.text._ZN6plaits5ClampEff,"axG",%progbits,_ZN6plaits5ClampEff,comdat
+ 119              		.align	1
+ 120              		.weak	_ZN6plaits5ClampEff
+ 121              		.syntax unified
+ 122              		.thumb
+ 123              		.thumb_func
+ 124              		.fpu fpv5-d16
+ 126              	_ZN6plaits5ClampEff:
+ 127              	.LVL4:
+ 128              	.LFB1498:
+  62:dsp/engine/wavetable_engine.cc **** 
+  63:dsp/engine/wavetable_engine.cc **** inline float Clamp(float x, float amount) {
+ 129              		.loc 1 63 43 is_stmt 1 view -0
+ 130              		.cfi_startproc
+ 131              		@ args = 0, pretend = 0, frame = 0
+ 132              		@ frame_needed = 0, uses_anonymous_args = 0
+ 133              		@ link register save eliminated.
+  64:dsp/engine/wavetable_engine.cc ****   x = x - 0.5f;
+ 134              		.loc 1 64 3 view .LVU36
+ 135              		.loc 1 64 5 is_stmt 0 view .LVU37
+ 136 0000 F6EE007A 		vmov.f32	s15, #5.0e-1
+  65:dsp/engine/wavetable_engine.cc ****   x *= amount;
+  66:dsp/engine/wavetable_engine.cc ****   CONSTRAIN(x, -0.5f, 0.5f);
+ 137              		.loc 1 66 3 view .LVU38
+ 138 0004 BEEE007A 		vmov.f32	s14, #-5.0e-1
+  64:dsp/engine/wavetable_engine.cc ****   x = x - 0.5f;
+ 139              		.loc 1 64 5 view .LVU39
+ 140 0008 30EE670A 		vsub.f32	s0, s0, s15
+ 141              	.LVL5:
+  65:dsp/engine/wavetable_engine.cc ****   x *= amount;
+ 142              		.loc 1 65 3 is_stmt 1 view .LVU40
+  65:dsp/engine/wavetable_engine.cc ****   x *= amount;
+ 143              		.loc 1 65 5 is_stmt 0 view .LVU41
+ 144 000c 20EE200A 		vmul.f32	s0, s0, s1
+ 145              	.LVL6:
+ 146              		.loc 1 66 3 is_stmt 1 view .LVU42
+ 147 0010 B4EEC70A 		vcmpe.f32	s0, s14
+ 148 0014 F1EE10FA 		vmrs	APSR_nzcv, FPSCR
+ 149 0018 08D4     		bmi	.L8
+ 150              		.loc 1 66 3 discriminator 2 view .LVU43
+ 151 001a B4EE670A 		vcmp.f32	s0, s15
+ 152 001e F1EE10FA 		vmrs	APSR_nzcv, FPSCR
+ 153 0022 37FE800A 		vselgt.f32	s0, s15, s0
+ 154              	.LVL7:
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cczlbqvO.s 			page 6
+
+
+ 155              	.L6:
+ 156              		.loc 1 66 28 discriminator 6 view .LVU44
+  67:dsp/engine/wavetable_engine.cc ****   x += 0.5f;
+ 157              		.loc 1 67 3 discriminator 6 view .LVU45
+  68:dsp/engine/wavetable_engine.cc ****   return x;
+ 158              		.loc 1 68 3 discriminator 6 view .LVU46
+  69:dsp/engine/wavetable_engine.cc **** }
+ 159              		.loc 1 69 1 is_stmt 0 discriminator 6 view .LVU47
+ 160 0026 30EE270A 		vadd.f32	s0, s0, s15
+ 161              	.LVL8:
+ 162              		.loc 1 69 1 discriminator 6 view .LVU48
+ 163 002a 7047     		bx	lr
+ 164              	.LVL9:
+ 165              	.L8:
+  66:dsp/engine/wavetable_engine.cc ****   x += 0.5f;
+ 166              		.loc 1 66 3 view .LVU49
+ 167 002c B0EE470A 		vmov.f32	s0, s14
+ 168              	.LVL10:
+  66:dsp/engine/wavetable_engine.cc ****   x += 0.5f;
+ 169              		.loc 1 66 3 view .LVU50
+ 170 0030 F9E7     		b	.L6
+ 171              		.cfi_endproc
+ 172              	.LFE1498:
+ 174              		.section	.text._ZN6plaits8ReadWaveEiiiiif,"axG",%progbits,_ZN6plaits8ReadWaveEiiiiif,comdat
+ 175              		.align	1
+ 176              		.weak	_ZN6plaits8ReadWaveEiiiiif
+ 177              		.syntax unified
+ 178              		.thumb
+ 179              		.thumb_func
+ 180              		.fpu fpv5-d16
+ 182              	_ZN6plaits8ReadWaveEiiiiif:
+ 183              	.LVL11:
+ 184              	.LFB1499:
+  70:dsp/engine/wavetable_engine.cc **** 
+  71:dsp/engine/wavetable_engine.cc **** const size_t table_size = 256;
+  72:dsp/engine/wavetable_engine.cc **** const float table_size_f = float(table_size);
+  73:dsp/engine/wavetable_engine.cc **** 
+  74:dsp/engine/wavetable_engine.cc **** inline float ReadWave(
+  75:dsp/engine/wavetable_engine.cc ****     int x,
+  76:dsp/engine/wavetable_engine.cc ****     int y,
+  77:dsp/engine/wavetable_engine.cc ****     int z,
+  78:dsp/engine/wavetable_engine.cc ****     int randomize,
+  79:dsp/engine/wavetable_engine.cc ****     int phase_integral,
+  80:dsp/engine/wavetable_engine.cc ****     float phase_fractional) {
+ 185              		.loc 1 80 29 is_stmt 1 view -0
+ 186              		.cfi_startproc
+ 187              		@ args = 4, pretend = 0, frame = 0
+ 188              		@ frame_needed = 0, uses_anonymous_args = 0
+  81:dsp/engine/wavetable_engine.cc ****   int wave = ((x + y * 8 + z * 64) * randomize) % 192;
+ 189              		.loc 1 81 3 view .LVU52
+  82:dsp/engine/wavetable_engine.cc ****   return InterpolateWaveHermite(
+ 190              		.loc 1 82 3 view .LVU53
+  81:dsp/engine/wavetable_engine.cc ****   int wave = ((x + y * 8 + z * 64) * randomize) % 192;
+ 191              		.loc 1 81 18 is_stmt 0 view .LVU54
+ 192 0000 00EBC101 		add	r1, r0, r1, lsl #3
+ 193              	.LVL12:
+ 194              	.LBB52:
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cczlbqvO.s 			page 7
+
+
+ 195              	.LBB53:
+  49:dsp/engine/../oscillator/wavetable_oscillator.h ****   }
+  50:dsp/engine/../oscillator/wavetable_oscillator.h ****   
+  51:dsp/engine/../oscillator/wavetable_oscillator.h ****   float Process(float coefficient, float s) {
+  52:dsp/engine/../oscillator/wavetable_oscillator.h ****     ONE_POLE(lp_, s - previous_, coefficient);
+  53:dsp/engine/../oscillator/wavetable_oscillator.h ****     previous_ = s;
+  54:dsp/engine/../oscillator/wavetable_oscillator.h ****     return lp_;
+  55:dsp/engine/../oscillator/wavetable_oscillator.h ****   }
+  56:dsp/engine/../oscillator/wavetable_oscillator.h ****  private:
+  57:dsp/engine/../oscillator/wavetable_oscillator.h ****   float lp_;
+  58:dsp/engine/../oscillator/wavetable_oscillator.h ****   float previous_;
+  59:dsp/engine/../oscillator/wavetable_oscillator.h **** 
+  60:dsp/engine/../oscillator/wavetable_oscillator.h ****   DISALLOW_COPY_AND_ASSIGN(Differentiator);
+  61:dsp/engine/../oscillator/wavetable_oscillator.h **** };
+  62:dsp/engine/../oscillator/wavetable_oscillator.h **** 
+  63:dsp/engine/../oscillator/wavetable_oscillator.h **** inline float InterpolateWave(
+  64:dsp/engine/../oscillator/wavetable_oscillator.h ****     const int16_t* table,
+  65:dsp/engine/../oscillator/wavetable_oscillator.h ****     int32_t index_integral,
+  66:dsp/engine/../oscillator/wavetable_oscillator.h ****     float index_fractional) {
+  67:dsp/engine/../oscillator/wavetable_oscillator.h ****   float a = static_cast<float>(table[index_integral]);
+  68:dsp/engine/../oscillator/wavetable_oscillator.h ****   float b = static_cast<float>(table[index_integral + 1]);
+  69:dsp/engine/../oscillator/wavetable_oscillator.h ****   float t = index_fractional;
+  70:dsp/engine/../oscillator/wavetable_oscillator.h ****   return a + (b - a) * t;
+  71:dsp/engine/../oscillator/wavetable_oscillator.h **** }
+  72:dsp/engine/../oscillator/wavetable_oscillator.h **** 
+  73:dsp/engine/../oscillator/wavetable_oscillator.h **** inline float InterpolateWaveHermite(
+  74:dsp/engine/../oscillator/wavetable_oscillator.h ****     const int16_t* table,
+  75:dsp/engine/../oscillator/wavetable_oscillator.h ****     int32_t index_integral,
+  76:dsp/engine/../oscillator/wavetable_oscillator.h ****     float index_fractional) {
+  77:dsp/engine/../oscillator/wavetable_oscillator.h ****   const float xm1 = table[index_integral];
+  78:dsp/engine/../oscillator/wavetable_oscillator.h ****   const float x0 = table[index_integral + 1];
+  79:dsp/engine/../oscillator/wavetable_oscillator.h ****   const float x1 = table[index_integral + 2];
+  80:dsp/engine/../oscillator/wavetable_oscillator.h ****   const float x2 = table[index_integral + 3];
+  81:dsp/engine/../oscillator/wavetable_oscillator.h ****   const float c = (x1 - xm1) * 0.5f;
+  82:dsp/engine/../oscillator/wavetable_oscillator.h ****   const float v = x0 - x1;
+  83:dsp/engine/../oscillator/wavetable_oscillator.h ****   const float w = c + v;
+ 196              		.loc 2 83 15 view .LVU55
+ 197 0004 B6EE005A 		vmov.f32	s10, #5.0e-1
+ 198              	.LBE53:
+ 199              	.LBE52:
+  81:dsp/engine/wavetable_engine.cc ****   return InterpolateWaveHermite(
+ 200              		.loc 1 81 26 view .LVU56
+ 201 0008 01EB8212 		add	r2, r1, r2, lsl #6
+ 202              	.LVL13:
+  81:dsp/engine/wavetable_engine.cc ****   return InterpolateWaveHermite(
+ 203              		.loc 1 81 36 view .LVU57
+ 204 000c 5343     		muls	r3, r2, r3
+ 205              	.LVL14:
+  81:dsp/engine/wavetable_engine.cc ****   return InterpolateWaveHermite(
+ 206              		.loc 1 81 7 view .LVU58
+ 207 000e C022     		movs	r2, #192
+ 208 0010 93FBF2F1 		sdiv	r1, r3, r2
+ 209 0014 02FB1133 		mls	r3, r2, r1, r3
+ 210              		.loc 1 82 32 view .LVU59
+ 211 0018 4FF40271 		mov	r1, #520
+ 212 001c 1C4A     		ldr	r2, .L11
+  80:dsp/engine/wavetable_engine.cc ****   int wave = ((x + y * 8 + z * 64) * randomize) % 192;
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cczlbqvO.s 			page 8
+
+
+ 213              		.loc 1 80 29 view .LVU60
+ 214 001e 10B5     		push	{r4, lr}
+ 215              		.cfi_def_cfa_offset 8
+ 216              		.cfi_offset 4, -8
+ 217              		.cfi_offset 14, -4
+  80:dsp/engine/wavetable_engine.cc ****   int wave = ((x + y * 8 + z * 64) * randomize) % 192;
+ 218              		.loc 1 80 29 view .LVU61
+ 219 0020 029C     		ldr	r4, [sp, #8]
+ 220              		.loc 1 82 32 view .LVU62
+ 221 0022 01FB0323 		mla	r3, r1, r3, r2
+ 222              	.LVL15:
+ 223              	.LBB55:
+ 224              	.LBI52:
+  73:dsp/engine/../oscillator/wavetable_oscillator.h ****     const int16_t* table,
+ 225              		.loc 2 73 14 is_stmt 1 view .LVU63
+ 226              	.LBB54:
+  77:dsp/engine/../oscillator/wavetable_oscillator.h ****   const float x0 = table[index_integral + 1];
+ 227              		.loc 2 77 3 view .LVU64
+  78:dsp/engine/../oscillator/wavetable_oscillator.h ****   const float x1 = table[index_integral + 2];
+ 228              		.loc 2 78 3 view .LVU65
+  78:dsp/engine/../oscillator/wavetable_oscillator.h ****   const float x1 = table[index_integral + 2];
+ 229              		.loc 2 78 44 is_stmt 0 view .LVU66
+ 230 0026 03EB4402 		add	r2, r3, r4, lsl #1
+  77:dsp/engine/../oscillator/wavetable_oscillator.h ****   const float x0 = table[index_integral + 1];
+ 231              		.loc 2 77 15 view .LVU67
+ 232 002a 33F91430 		ldrsh	r3, [r3, r4, lsl #1]
+ 233              	.LVL16:
+  78:dsp/engine/../oscillator/wavetable_oscillator.h ****   const float x1 = table[index_integral + 2];
+ 234              		.loc 2 78 15 view .LVU68
+ 235 002e B2F90210 		ldrsh	r1, [r2, #2]
+ 236              	.LVL17:
+  77:dsp/engine/../oscillator/wavetable_oscillator.h ****   const float x0 = table[index_integral + 1];
+ 237              		.loc 2 77 15 view .LVU69
+ 238 0032 06EE903A 		vmov	s13, r3	@ int
+  80:dsp/engine/../oscillator/wavetable_oscillator.h ****   const float c = (x1 - xm1) * 0.5f;
+ 239              		.loc 2 80 15 view .LVU70
+ 240 0036 B2F90630 		ldrsh	r3, [r2, #6]
+ 241              	.LVL18:
+  78:dsp/engine/../oscillator/wavetable_oscillator.h ****   const float x1 = table[index_integral + 2];
+ 242              		.loc 2 78 15 view .LVU71
+ 243 003a 06EE101A 		vmov	s12, r1	@ int
+  79:dsp/engine/../oscillator/wavetable_oscillator.h ****   const float x2 = table[index_integral + 3];
+ 244              		.loc 2 79 15 view .LVU72
+ 245 003e B2F90410 		ldrsh	r1, [r2, #4]
+  77:dsp/engine/../oscillator/wavetable_oscillator.h ****   const float x0 = table[index_integral + 1];
+ 246              		.loc 2 77 15 view .LVU73
+ 247 0042 F8EEE66A 		vcvt.f32.s32	s13, s13
+ 248              	.LVL19:
+  80:dsp/engine/../oscillator/wavetable_oscillator.h ****   const float c = (x1 - xm1) * 0.5f;
+ 249              		.loc 2 80 15 view .LVU74
+ 250 0046 05EE903A 		vmov	s11, r3	@ int
+  79:dsp/engine/../oscillator/wavetable_oscillator.h ****   const float x2 = table[index_integral + 3];
+ 251              		.loc 2 79 15 view .LVU75
+ 252 004a 07EE901A 		vmov	s15, r1	@ int
+  78:dsp/engine/../oscillator/wavetable_oscillator.h ****   const float x1 = table[index_integral + 2];
+ 253              		.loc 2 78 15 view .LVU76
+ 254 004e B8EEC66A 		vcvt.f32.s32	s12, s12
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cczlbqvO.s 			page 9
+
+
+ 255              	.LVL20:
+  79:dsp/engine/../oscillator/wavetable_oscillator.h ****   const float x2 = table[index_integral + 3];
+ 256              		.loc 2 79 3 is_stmt 1 view .LVU77
+  80:dsp/engine/../oscillator/wavetable_oscillator.h ****   const float c = (x1 - xm1) * 0.5f;
+ 257              		.loc 2 80 15 is_stmt 0 view .LVU78
+ 258 0052 F8EEE55A 		vcvt.f32.s32	s11, s11
+  79:dsp/engine/../oscillator/wavetable_oscillator.h ****   const float x2 = table[index_integral + 3];
+ 259              		.loc 2 79 15 view .LVU79
+ 260 0056 F8EEE77A 		vcvt.f32.s32	s15, s15
+ 261              	.LVL21:
+  80:dsp/engine/../oscillator/wavetable_oscillator.h ****   const float c = (x1 - xm1) * 0.5f;
+ 262              		.loc 2 80 3 is_stmt 1 view .LVU80
+  81:dsp/engine/../oscillator/wavetable_oscillator.h ****   const float v = x0 - x1;
+ 263              		.loc 2 81 3 view .LVU81
+  84:dsp/engine/../oscillator/wavetable_oscillator.h ****   const float a = w + v + (x2 - x0) * 0.5f;
+ 264              		.loc 2 84 31 is_stmt 0 view .LVU82
+ 265 005a 75EEC65A 		vsub.f32	s11, s11, s12
+  81:dsp/engine/../oscillator/wavetable_oscillator.h ****   const float v = x0 - x1;
+ 266              		.loc 2 81 23 view .LVU83
+ 267 005e 77EEE66A 		vsub.f32	s13, s15, s13
+ 268              	.LVL22:
+  82:dsp/engine/../oscillator/wavetable_oscillator.h ****   const float w = c + v;
+ 269              		.loc 2 82 3 is_stmt 1 view .LVU84
+  82:dsp/engine/../oscillator/wavetable_oscillator.h ****   const float w = c + v;
+ 270              		.loc 2 82 15 is_stmt 0 view .LVU85
+ 271 0062 76EE677A 		vsub.f32	s15, s12, s15
+ 272              	.LVL23:
+  83:dsp/engine/../oscillator/wavetable_oscillator.h ****   const float a = w + v + (x2 - x0) * 0.5f;
+ 273              		.loc 2 83 3 is_stmt 1 view .LVU86
+  83:dsp/engine/../oscillator/wavetable_oscillator.h ****   const float a = w + v + (x2 - x0) * 0.5f;
+ 274              		.loc 2 83 15 is_stmt 0 view .LVU87
+ 275 0066 B0EE677A 		vmov.f32	s14, s15
+ 276 006a A6EE857A 		vfma.f32	s14, s13, s10
+ 277              	.LVL24:
+ 278              		.loc 2 84 3 is_stmt 1 view .LVU88
+ 279              		.loc 2 84 21 is_stmt 0 view .LVU89
+ 280 006e 77EE877A 		vadd.f32	s15, s15, s14
+ 281              	.LVL25:
+ 282              		.loc 2 84 15 view .LVU90
+ 283 0072 E5EE857A 		vfma.f32	s15, s11, s10
+ 284              	.LVL26:
+  85:dsp/engine/../oscillator/wavetable_oscillator.h ****   const float b_neg = w + a;
+ 285              		.loc 2 85 3 is_stmt 1 view .LVU91
+  86:dsp/engine/../oscillator/wavetable_oscillator.h ****   const float f = index_fractional;
+ 286              		.loc 2 86 3 view .LVU92
+  87:dsp/engine/../oscillator/wavetable_oscillator.h ****   return (((a * f) - b_neg) * f + c) * f + x0;
+ 287              		.loc 2 87 3 view .LVU93
+  85:dsp/engine/../oscillator/wavetable_oscillator.h ****   const float b_neg = w + a;
+ 288              		.loc 2 85 15 is_stmt 0 view .LVU94
+ 289 0076 37EE277A 		vadd.f32	s14, s14, s15
+ 290              		.loc 2 87 20 view .LVU95
+ 291 007a 90EE277A 		vfnms.f32	s14, s0, s15
+ 292              		.loc 2 87 29 view .LVU96
+ 293 007e 20EE077A 		vmul.f32	s14, s0, s14
+ 294              		.loc 2 87 33 view .LVU97
+ 295 0082 A6EE857A 		vfma.f32	s14, s13, s10
+ 296              	.LBE54:
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cczlbqvO.s 			page 10
+
+
+ 297              	.LBE55:
+  83:dsp/engine/wavetable_engine.cc ****       wav_integrated_waves + wave * (table_size + 4),
+  84:dsp/engine/wavetable_engine.cc ****       phase_integral,
+  85:dsp/engine/wavetable_engine.cc ****       phase_fractional);
+  86:dsp/engine/wavetable_engine.cc **** }
+ 298              		.loc 1 86 1 view .LVU98
+ 299 0086 A0EE076A 		vfma.f32	s12, s0, s14
+ 300 008a B0EE460A 		vmov.f32	s0, s12
+ 301              	.LVL27:
+ 302              		.loc 1 86 1 view .LVU99
+ 303 008e 10BD     		pop	{r4, pc}
+ 304              	.LVL28:
+ 305              	.L12:
+ 306              		.loc 1 86 1 view .LVU100
+ 307              		.align	2
+ 308              	.L11:
+ 309 0090 00000000 		.word	_ZN6plaits20wav_integrated_wavesE
+ 310              		.cfi_endproc
+ 311              	.LFE1499:
+ 313              		.section	.text._ZN6plaits15WavetableEngine6RenderERKNS_16EngineParametersEPfS4_jPb,"ax",%progbits
+ 314              		.align	1
+ 315              		.global	_ZN6plaits15WavetableEngine6RenderERKNS_16EngineParametersEPfS4_jPb
+ 316              		.syntax unified
+ 317              		.thumb
+ 318              		.thumb_func
+ 319              		.fpu fpv5-d16
+ 321              	_ZN6plaits15WavetableEngine6RenderERKNS_16EngineParametersEPfS4_jPb:
+ 322              	.LVL29:
+ 323              	.LFB1500:
+  87:dsp/engine/wavetable_engine.cc **** 
+  88:dsp/engine/wavetable_engine.cc **** void WavetableEngine::Render(
+  89:dsp/engine/wavetable_engine.cc ****     const EngineParameters& parameters,
+  90:dsp/engine/wavetable_engine.cc ****     float* out,
+  91:dsp/engine/wavetable_engine.cc ****     float* aux,
+  92:dsp/engine/wavetable_engine.cc ****     size_t size,
+  93:dsp/engine/wavetable_engine.cc ****     bool* already_enveloped) {
+ 324              		.loc 1 93 30 is_stmt 1 view -0
+ 325              		.cfi_startproc
+ 326              		@ args = 8, pretend = 0, frame = 48
+ 327              		@ frame_needed = 0, uses_anonymous_args = 0
+  94:dsp/engine/wavetable_engine.cc ****   const float f0 = NoteToFrequency(parameters.note);
+ 328              		.loc 1 94 3 view .LVU102
+ 329              	.LBB110:
+ 330              	.LBI110:
+ 331              		.file 3 "dsp/engine/engine.h"
+   1:dsp/engine/engine.h **** // Copyright 2016 Emilie Gillet.
+   2:dsp/engine/engine.h **** //
+   3:dsp/engine/engine.h **** // Author: Emilie Gillet (emilie.o.gillet@gmail.com)
+   4:dsp/engine/engine.h **** //
+   5:dsp/engine/engine.h **** // Permission is hereby granted, free of charge, to any person obtaining a copy
+   6:dsp/engine/engine.h **** // of this software and associated documentation files (the "Software"), to deal
+   7:dsp/engine/engine.h **** // in the Software without restriction, including without limitation the rights
+   8:dsp/engine/engine.h **** // to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+   9:dsp/engine/engine.h **** // copies of the Software, and to permit persons to whom the Software is
+  10:dsp/engine/engine.h **** // furnished to do so, subject to the following conditions:
+  11:dsp/engine/engine.h **** // 
+  12:dsp/engine/engine.h **** // The above copyright notice and this permission notice shall be included in
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cczlbqvO.s 			page 11
+
+
+  13:dsp/engine/engine.h **** // all copies or substantial portions of the Software.
+  14:dsp/engine/engine.h **** // 
+  15:dsp/engine/engine.h **** // THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+  16:dsp/engine/engine.h **** // IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+  17:dsp/engine/engine.h **** // FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+  18:dsp/engine/engine.h **** // AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+  19:dsp/engine/engine.h **** // LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+  20:dsp/engine/engine.h **** // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+  21:dsp/engine/engine.h **** // THE SOFTWARE.
+  22:dsp/engine/engine.h **** // 
+  23:dsp/engine/engine.h **** // See http://creativecommons.org/licenses/MIT/ for more information.
+  24:dsp/engine/engine.h **** //
+  25:dsp/engine/engine.h **** // -----------------------------------------------------------------------------
+  26:dsp/engine/engine.h **** //
+  27:dsp/engine/engine.h **** // Base class for all engines.
+  28:dsp/engine/engine.h **** 
+  29:dsp/engine/engine.h **** #ifndef PLAITS_DSP_ENGINE_ENGINE_H_
+  30:dsp/engine/engine.h **** #define PLAITS_DSP_ENGINE_ENGINE_H_
+  31:dsp/engine/engine.h **** 
+  32:dsp/engine/engine.h **** #include "../dsp.h"
+  33:dsp/engine/engine.h **** 
+  34:dsp/engine/engine.h **** #include "stmlib/dsp/units.h"
+  35:dsp/engine/engine.h **** #include "stmlib/utils/buffer_allocator.h"
+  36:dsp/engine/engine.h **** 
+  37:dsp/engine/engine.h **** namespace plaits {
+  38:dsp/engine/engine.h **** 
+  39:dsp/engine/engine.h **** inline float NoteToFrequency(float midi_note) {
+ 332              		.loc 3 39 14 view .LVU103
+ 333              	.LBB111:
+  40:dsp/engine/engine.h ****   midi_note -= 9.0f;
+ 334              		.loc 3 40 3 view .LVU104
+ 335              		.loc 3 40 13 is_stmt 0 view .LVU105
+ 336 0000 B2EE027A 		vmov.f32	s14, #9.0e+0
+ 337 0004 D1ED017A 		vldr.32	s15, [r1, #4]
+ 338              	.LBE111:
+ 339              	.LBE110:
+  93:dsp/engine/wavetable_engine.cc ****   const float f0 = NoteToFrequency(parameters.note);
+ 340              		.loc 1 93 30 view .LVU106
+ 341 0008 2DE9F04F 		push	{r4, r5, r6, r7, r8, r9, r10, fp, lr}
+ 342              		.cfi_def_cfa_offset 36
+ 343              		.cfi_offset 4, -36
+ 344              		.cfi_offset 5, -32
+ 345              		.cfi_offset 6, -28
+ 346              		.cfi_offset 7, -24
+ 347              		.cfi_offset 8, -20
+ 348              		.cfi_offset 9, -16
+ 349              		.cfi_offset 10, -12
+ 350              		.cfi_offset 11, -8
+ 351              		.cfi_offset 14, -4
+ 352              	.LBB141:
+ 353              	.LBB128:
+ 354              		.loc 3 40 13 view .LVU107
+ 355 000c 77EEC77A 		vsub.f32	s15, s15, s14
+ 356              	.LVL30:
+  41:dsp/engine/engine.h ****   CONSTRAIN(midi_note, -128.0f, 127.0f);
+ 357              		.loc 3 41 3 is_stmt 1 view .LVU108
+ 358 0010 9FEDF07A 		vldr.32	s14, .L47
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cczlbqvO.s 			page 12
+
+
+ 359              	.LBE128:
+ 360              	.LBE141:
+  93:dsp/engine/wavetable_engine.cc ****   const float f0 = NoteToFrequency(parameters.note);
+ 361              		.loc 1 93 30 is_stmt 0 view .LVU109
+ 362 0014 0446     		mov	r4, r0
+ 363              	.LBB142:
+ 364              	.LBB129:
+ 365              		.loc 3 41 3 view .LVU110
+ 366 0016 F4EEC77A 		vcmpe.f32	s15, s14
+ 367              	.LBE129:
+ 368              	.LBE142:
+  93:dsp/engine/wavetable_engine.cc ****   const float f0 = NoteToFrequency(parameters.note);
+ 369              		.loc 1 93 30 view .LVU111
+ 370 001a 2DED108B 		vpush.64	{d8, d9, d10, d11, d12, d13, d14, d15}
+ 371              		.cfi_def_cfa_offset 100
+ 372              		.cfi_offset 80, -100
+ 373              		.cfi_offset 81, -96
+ 374              		.cfi_offset 82, -92
+ 375              		.cfi_offset 83, -88
+ 376              		.cfi_offset 84, -84
+ 377              		.cfi_offset 85, -80
+ 378              		.cfi_offset 86, -76
+ 379              		.cfi_offset 87, -72
+ 380              		.cfi_offset 88, -68
+ 381              		.cfi_offset 89, -64
+ 382              		.cfi_offset 90, -60
+ 383              		.cfi_offset 91, -56
+ 384              		.cfi_offset 92, -52
+ 385              		.cfi_offset 93, -48
+ 386              		.cfi_offset 94, -44
+ 387              		.cfi_offset 95, -40
+ 388              	.LBB143:
+ 389              	.LBB130:
+ 390              		.loc 3 41 3 view .LVU112
+ 391 001e F1EE10FA 		vmrs	APSR_nzcv, FPSCR
+ 392              	.LBE130:
+ 393              	.LBE143:
+  93:dsp/engine/wavetable_engine.cc ****   const float f0 = NoteToFrequency(parameters.note);
+ 394              		.loc 1 93 30 view .LVU113
+ 395 0022 8FB0     		sub	sp, sp, #60
+ 396              		.cfi_def_cfa_offset 160
+  93:dsp/engine/wavetable_engine.cc ****   const float f0 = NoteToFrequency(parameters.note);
+ 397              		.loc 1 93 30 view .LVU114
+ 398 0024 CDE90223 		strd	r2, r3, [sp, #8]
+ 399              	.LBB144:
+ 400              	.LBB131:
+ 401              		.loc 3 41 3 view .LVU115
+ 402 0028 00F12582 		bmi	.L33
+ 403              		.loc 3 41 3 is_stmt 1 view .LVU116
+ 404 002c 9FEDEA7A 		vldr.32	s14, .L47+4
+ 405 0030 F4EE477A 		vcmp.f32	s15, s14
+ 406 0034 F1EE10FA 		vmrs	APSR_nzcv, FPSCR
+ 407 0038 77FE277A 		vselgt.f32	s15, s14, s15
+ 408              	.LVL31:
+ 409              	.L14:
+ 410              		.loc 3 41 40 view .LVU117
+  42:dsp/engine/engine.h ****   return a0 * 0.25f * stmlib::SemitonesToRatio(midi_note);
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cczlbqvO.s 			page 13
+
+
+ 411              		.loc 3 42 3 view .LVU118
+ 412              	.LBB112:
+ 413              	.LBI112:
+ 414              		.file 4 "../../stmlib/dsp/units.h"
+   1:../../stmlib/dsp/units.h **** // Copyright 2014 Emilie Gillet.
+   2:../../stmlib/dsp/units.h **** //
+   3:../../stmlib/dsp/units.h **** // Author: Emilie Gillet (emilie.o.gillet@gmail.com)
+   4:../../stmlib/dsp/units.h **** //
+   5:../../stmlib/dsp/units.h **** // Permission is hereby granted, free of charge, to any person obtaining a copy
+   6:../../stmlib/dsp/units.h **** // of this software and associated documentation files (the "Software"), to deal
+   7:../../stmlib/dsp/units.h **** // in the Software without restriction, including without limitation the rights
+   8:../../stmlib/dsp/units.h **** // to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+   9:../../stmlib/dsp/units.h **** // copies of the Software, and to permit persons to whom the Software is
+  10:../../stmlib/dsp/units.h **** // furnished to do so, subject to the following conditions:
+  11:../../stmlib/dsp/units.h **** // 
+  12:../../stmlib/dsp/units.h **** // The above copyright notice and this permission notice shall be included in
+  13:../../stmlib/dsp/units.h **** // all copies or substantial portions of the Software.
+  14:../../stmlib/dsp/units.h **** // 
+  15:../../stmlib/dsp/units.h **** // THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+  16:../../stmlib/dsp/units.h **** // IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+  17:../../stmlib/dsp/units.h **** // FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+  18:../../stmlib/dsp/units.h **** // AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+  19:../../stmlib/dsp/units.h **** // LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+  20:../../stmlib/dsp/units.h **** // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+  21:../../stmlib/dsp/units.h **** // THE SOFTWARE.
+  22:../../stmlib/dsp/units.h **** // 
+  23:../../stmlib/dsp/units.h **** // See http://creativecommons.org/licenses/MIT/ for more information.
+  24:../../stmlib/dsp/units.h **** //
+  25:../../stmlib/dsp/units.h **** // -----------------------------------------------------------------------------
+  26:../../stmlib/dsp/units.h **** //
+  27:../../stmlib/dsp/units.h **** // Conversion from semitones to frequency ratio.
+  28:../../stmlib/dsp/units.h **** 
+  29:../../stmlib/dsp/units.h **** #ifndef STMLIB_DSP_UNITS_H_
+  30:../../stmlib/dsp/units.h **** #define STMLIB_DSP_UNITS_H_
+  31:../../stmlib/dsp/units.h **** 
+  32:../../stmlib/dsp/units.h **** #include "stmlib/stmlib.h"
+  33:../../stmlib/dsp/units.h **** #include "stmlib/dsp/dsp.h"
+  34:../../stmlib/dsp/units.h **** 
+  35:../../stmlib/dsp/units.h **** namespace stmlib {
+  36:../../stmlib/dsp/units.h **** 
+  37:../../stmlib/dsp/units.h **** extern const float lut_pitch_ratio_high[257];
+  38:../../stmlib/dsp/units.h **** extern const float lut_pitch_ratio_low[257];
+  39:../../stmlib/dsp/units.h **** 
+  40:../../stmlib/dsp/units.h **** inline float SemitonesToRatio(float semitones) {
+ 415              		.loc 4 40 14 view .LVU119
+ 416              	.LBB113:
+  41:../../stmlib/dsp/units.h ****   float pitch = semitones + 128.0f;
+ 417              		.loc 4 41 3 view .LVU120
+ 418              		.loc 4 41 9 is_stmt 0 view .LVU121
+ 419 003c 9FEDE77A 		vldr.32	s14, .L47+8
+ 420              	.LBE113:
+ 421              	.LBE112:
+ 422              	.LBE131:
+ 423              	.LBE144:
+  95:dsp/engine/wavetable_engine.cc ****   
+  96:dsp/engine/wavetable_engine.cc ****   ONE_POLE(x_pre_lp_, parameters.timbre * 6.9999f, 0.2f);
+  97:dsp/engine/wavetable_engine.cc ****   ONE_POLE(y_pre_lp_, parameters.morph * 6.9999f, 0.2f);
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cczlbqvO.s 			page 14
+
+
+  98:dsp/engine/wavetable_engine.cc ****   ONE_POLE(z_pre_lp_, parameters.harmonics * 6.9999f, 0.05f);
+  99:dsp/engine/wavetable_engine.cc ****   
+ 100:dsp/engine/wavetable_engine.cc ****   const float x = x_pre_lp_;
+ 101:dsp/engine/wavetable_engine.cc ****   const float y = y_pre_lp_;
+ 102:dsp/engine/wavetable_engine.cc ****   const float z = z_pre_lp_;
+ 103:dsp/engine/wavetable_engine.cc ****   
+ 104:dsp/engine/wavetable_engine.cc ****   const float quantization = min(max(z - 3.0f, 0.0f), 1.0f);
+ 424              		.loc 1 104 55 view .LVU122
+ 425 0040 B7EE00BA 		vmov.f32	s22, #1.0e+0
+ 426              	.LBB145:
+ 427              	.LBB132:
+ 428              	.LBB121:
+ 429              	.LBB114:
+  42:../../stmlib/dsp/units.h ****   MAKE_INTEGRAL_FRACTIONAL(pitch)
+  43:../../stmlib/dsp/units.h **** 
+  44:../../stmlib/dsp/units.h ****   return lut_pitch_ratio_high[pitch_integral] * \
+  45:../../stmlib/dsp/units.h ****       lut_pitch_ratio_low[static_cast<int32_t>(pitch_fractional * 256.0f)];
+ 430              		.loc 4 45 74 view .LVU123
+ 431 0044 E64A     		ldr	r2, .L47+12
+ 432              	.LVL32:
+ 433              		.loc 4 45 74 view .LVU124
+ 434              	.LBE114:
+ 435              	.LBE121:
+ 436              	.LBE132:
+ 437              	.LBE145:
+ 105:dsp/engine/wavetable_engine.cc ****   const float lp_coefficient = min(
+ 106:dsp/engine/wavetable_engine.cc ****       max(2.0f * f0 * (4.0f - 3.0f * quantization), 0.01f), 0.1f);
+ 107:dsp/engine/wavetable_engine.cc ****   
+ 108:dsp/engine/wavetable_engine.cc ****   MAKE_INTEGRAL_FRACTIONAL(x);
+ 109:dsp/engine/wavetable_engine.cc ****   MAKE_INTEGRAL_FRACTIONAL(y);
+ 110:dsp/engine/wavetable_engine.cc ****   MAKE_INTEGRAL_FRACTIONAL(z);
+ 111:dsp/engine/wavetable_engine.cc ****   
+ 112:dsp/engine/wavetable_engine.cc ****   x_fractional += quantization * (Clamp(x_fractional, 16.0f) - x_fractional);
+ 438              		.loc 1 112 40 view .LVU125
+ 439 0046 F3EE000A 		vmov.f32	s1, #1.6e+1
+ 440              	.LBB146:
+ 441              	.LBB133:
+ 442              	.LBB122:
+ 443              	.LBB115:
+  41:../../stmlib/dsp/units.h ****   MAKE_INTEGRAL_FRACTIONAL(pitch)
+ 444              		.loc 4 41 9 view .LVU126
+ 445 004a 77EE877A 		vadd.f32	s15, s15, s14
+ 446              	.LVL33:
+  42:../../stmlib/dsp/units.h ****   MAKE_INTEGRAL_FRACTIONAL(pitch)
+ 447              		.loc 4 42 3 is_stmt 1 view .LVU127
+ 448              	.LBE115:
+ 449              	.LBE122:
+ 450              	.LBE133:
+ 451              	.LBE146:
+  96:dsp/engine/wavetable_engine.cc ****   ONE_POLE(y_pre_lp_, parameters.morph * 6.9999f, 0.2f);
+ 452              		.loc 1 96 3 is_stmt 0 view .LVU128
+ 453 004e 94ED059A 		vldr.32	s18, [r4, #20]
+  97:dsp/engine/wavetable_engine.cc ****   ONE_POLE(z_pre_lp_, parameters.harmonics * 6.9999f, 0.05f);
+ 454              		.loc 1 97 3 view .LVU129
+ 455 0052 D4ED068A 		vldr.32	s17, [r4, #24]
+ 456 0056 91ED036A 		vldr.32	s12, [r1, #12]
+ 457              	.LBB147:
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cczlbqvO.s 			page 15
+
+
+ 458              	.LBB134:
+ 459              	.LBB123:
+ 460              	.LBB116:
+  42:../../stmlib/dsp/units.h **** 
+ 461              		.loc 4 42 3 view .LVU130
+ 462 005a BDEEE77A 		vcvt.s32.f32	s14, s15
+ 463              	.LVL34:
+  42:../../stmlib/dsp/units.h **** 
+ 464              		.loc 4 42 3 is_stmt 1 view .LVU131
+  44:../../stmlib/dsp/units.h ****       lut_pitch_ratio_low[static_cast<int32_t>(pitch_fractional * 256.0f)];
+ 465              		.loc 4 44 3 view .LVU132
+  44:../../stmlib/dsp/units.h ****       lut_pitch_ratio_low[static_cast<int32_t>(pitch_fractional * 256.0f)];
+ 466              		.loc 4 44 3 is_stmt 0 view .LVU133
+ 467              	.LBE116:
+ 468              	.LBE123:
+ 469              	.LBE134:
+ 470              	.LBE147:
+ 104:dsp/engine/wavetable_engine.cc ****   const float lp_coefficient = min(
+ 471              		.loc 1 104 55 view .LVU134
+ 472 005e 8DED0DBA 		vstr.32	s22, [sp, #52]
+ 473              	.LBB148:
+ 474              	.LBB135:
+ 475              	.LBB124:
+ 476              	.LBB117:
+ 477              		.loc 4 45 65 view .LVU135
+ 478 0062 DFEDE09A 		vldr.32	s19, .L47+16
+  42:../../stmlib/dsp/units.h **** 
+ 479              		.loc 4 42 3 view .LVU136
+ 480 0066 F8EEC76A 		vcvt.f32.s32	s13, s14
+  44:../../stmlib/dsp/units.h ****       lut_pitch_ratio_low[static_cast<int32_t>(pitch_fractional * 256.0f)];
+ 481              		.loc 4 44 45 view .LVU137
+ 482 006a 17EE100A 		vmov	r0, s14	@ int
+ 483              	.LVL35:
+  44:../../stmlib/dsp/units.h ****       lut_pitch_ratio_low[static_cast<int32_t>(pitch_fractional * 256.0f)];
+ 484              		.loc 4 44 45 view .LVU138
+ 485              	.LBE117:
+ 486              	.LBE124:
+ 487              	.LBE135:
+ 488              	.LBE148:
+  96:dsp/engine/wavetable_engine.cc ****   ONE_POLE(y_pre_lp_, parameters.morph * 6.9999f, 0.2f);
+ 489              		.loc 1 96 3 view .LVU139
+ 490 006e 9FEDDE7A 		vldr.32	s14, .L47+20
+ 491              	.LBB149:
+ 492              	.LBB136:
+ 493              	.LBB125:
+ 494              	.LBB118:
+  42:../../stmlib/dsp/units.h **** 
+ 495              		.loc 4 42 3 view .LVU140
+ 496 0072 77EEE67A 		vsub.f32	s15, s15, s13
+ 497              	.LBE118:
+ 498              	.LBE125:
+ 499              	.LBE136:
+ 500              	.LBE149:
+  96:dsp/engine/wavetable_engine.cc ****   ONE_POLE(y_pre_lp_, parameters.morph * 6.9999f, 0.2f);
+ 501              		.loc 1 96 3 view .LVU141
+ 502 0076 F0EE496A 		vmov.f32	s13, s18
+ 503              	.LBB150:
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cczlbqvO.s 			page 16
+
+
+ 504              	.LBB137:
+ 505              	.LBB126:
+ 506              	.LBB119:
+ 507              		.loc 4 45 27 view .LVU142
+ 508 007a FEEECC7A 		vcvt.s32.f32	s15, s15, #8
+ 509              		.loc 4 45 74 view .LVU143
+ 510 007e 17EE903A 		vmov	r3, s15	@ int
+ 511              	.LVL36:
+ 512              		.loc 4 45 74 view .LVU144
+ 513 0082 02EB8302 		add	r2, r2, r3, lsl #2
+  44:../../stmlib/dsp/units.h ****       lut_pitch_ratio_low[static_cast<int32_t>(pitch_fractional * 256.0f)];
+ 514              		.loc 4 44 45 view .LVU145
+ 515 0086 D94B     		ldr	r3, .L47+24
+ 516 0088 03EB8003 		add	r3, r3, r0, lsl #2
+ 517              		.loc 4 45 74 view .LVU146
+ 518 008c D2ED00DA 		vldr.32	s27, [r2]
+ 519 0090 D3ED007A 		vldr.32	s15, [r3]
+ 520              	.LBE119:
+ 521              	.LBE126:
+ 522              	.LBE137:
+ 523              	.LBE150:
+ 104:dsp/engine/wavetable_engine.cc ****   const float lp_coefficient = min(
+ 524              		.loc 1 104 48 view .LVU147
+ 525 0094 0023     		movs	r3, #0
+ 526              	.LBB151:
+ 527              	.LBB138:
+ 528              	.LBB127:
+ 529              	.LBB120:
+ 530              		.loc 4 45 74 view .LVU148
+ 531 0096 6DEEA7DA 		vmul.f32	s27, s27, s15
+ 532              	.LBE120:
+ 533              	.LBE127:
+ 534              		.loc 3 42 57 view .LVU149
+ 535 009a DFEDD57A 		vldr.32	s15, .L47+28
+ 536              	.LBE138:
+ 537              	.LBE151:
+ 104:dsp/engine/wavetable_engine.cc ****   const float lp_coefficient = min(
+ 538              		.loc 1 104 48 view .LVU150
+ 539 009e 0C93     		str	r3, [sp, #48]	@ float
+ 540              	.LBB152:
+ 541              	.LBB139:
+ 542              		.loc 3 42 57 view .LVU151
+ 543 00a0 6DEEA7DA 		vmul.f32	s27, s27, s15
+ 544              	.LVL37:
+ 545              		.loc 3 42 57 view .LVU152
+ 546              	.LBE139:
+ 547              	.LBE152:
+  96:dsp/engine/wavetable_engine.cc ****   ONE_POLE(y_pre_lp_, parameters.morph * 6.9999f, 0.2f);
+ 548              		.loc 1 96 3 is_stmt 1 view .LVU153
+ 549 00a4 D1ED027A 		vldr.32	s15, [r1, #8]
+ 550 00a8 D7EE876A 		vfnms.f32	s13, s15, s14
+ 551 00ac DFEDD17A 		vldr.32	s15, .L47+32
+ 552 00b0 A6EEA79A 		vfma.f32	s18, s13, s15
+  97:dsp/engine/wavetable_engine.cc ****   ONE_POLE(z_pre_lp_, parameters.harmonics * 6.9999f, 0.05f);
+ 553              		.loc 1 97 3 is_stmt 0 view .LVU154
+ 554 00b4 F0EE686A 		vmov.f32	s13, s17
+ 555 00b8 D6EE076A 		vfnms.f32	s13, s12, s14
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cczlbqvO.s 			page 17
+
+
+  98:dsp/engine/wavetable_engine.cc ****   
+ 556              		.loc 1 98 3 view .LVU155
+ 557 00bc 91ED046A 		vldr.32	s12, [r1, #16]
+ 108:dsp/engine/wavetable_engine.cc ****   MAKE_INTEGRAL_FRACTIONAL(y);
+ 558              		.loc 1 108 3 view .LVU156
+ 559 00c0 FDEEC9CA 		vcvt.s32.f32	s25, s18
+  96:dsp/engine/wavetable_engine.cc ****   ONE_POLE(y_pre_lp_, parameters.morph * 6.9999f, 0.2f);
+ 560              		.loc 1 96 3 view .LVU157
+ 561 00c4 84ED059A 		vstr.32	s18, [r4, #20]
+  96:dsp/engine/wavetable_engine.cc ****   ONE_POLE(y_pre_lp_, parameters.morph * 6.9999f, 0.2f);
+ 562              		.loc 1 96 57 is_stmt 1 view .LVU158
+  97:dsp/engine/wavetable_engine.cc ****   ONE_POLE(z_pre_lp_, parameters.harmonics * 6.9999f, 0.05f);
+ 563              		.loc 1 97 3 view .LVU159
+ 108:dsp/engine/wavetable_engine.cc ****   MAKE_INTEGRAL_FRACTIONAL(y);
+ 564              		.loc 1 108 3 is_stmt 0 view .LVU160
+ 565 00c8 F8EEECCA 		vcvt.f32.s32	s25, s25
+  97:dsp/engine/wavetable_engine.cc ****   ONE_POLE(z_pre_lp_, parameters.harmonics * 6.9999f, 0.05f);
+ 566              		.loc 1 97 3 view .LVU161
+ 567 00cc E6EEA78A 		vfma.f32	s17, s13, s15
+  98:dsp/engine/wavetable_engine.cc ****   
+ 568              		.loc 1 98 3 view .LVU162
+ 569 00d0 D4ED077A 		vldr.32	s15, [r4, #28]
+ 570 00d4 F0EE676A 		vmov.f32	s13, s15
+ 108:dsp/engine/wavetable_engine.cc ****   MAKE_INTEGRAL_FRACTIONAL(y);
+ 571              		.loc 1 108 3 view .LVU163
+ 572 00d8 39EE6C9A 		vsub.f32	s18, s18, s25
+  98:dsp/engine/wavetable_engine.cc ****   
+ 573              		.loc 1 98 3 view .LVU164
+ 574 00dc D6EE076A 		vfnms.f32	s13, s12, s14
+ 575 00e0 9FEDC57A 		vldr.32	s14, .L47+36
+ 104:dsp/engine/wavetable_engine.cc ****   const float lp_coefficient = min(
+ 576              		.loc 1 104 40 view .LVU165
+ 577 00e4 B0EE086A 		vmov.f32	s12, #3.0e+0
+  97:dsp/engine/wavetable_engine.cc ****   ONE_POLE(z_pre_lp_, parameters.harmonics * 6.9999f, 0.05f);
+ 578              		.loc 1 97 3 view .LVU166
+ 579 00e8 C4ED068A 		vstr.32	s17, [r4, #24]
+  97:dsp/engine/wavetable_engine.cc ****   ONE_POLE(z_pre_lp_, parameters.harmonics * 6.9999f, 0.05f);
+ 580              		.loc 1 97 56 is_stmt 1 view .LVU167
+  98:dsp/engine/wavetable_engine.cc ****   
+ 581              		.loc 1 98 3 view .LVU168
+ 109:dsp/engine/wavetable_engine.cc ****   MAKE_INTEGRAL_FRACTIONAL(z);
+ 582              		.loc 1 109 3 is_stmt 0 view .LVU169
+ 583 00ec FDEEE8AA 		vcvt.s32.f32	s21, s17
+ 584              		.loc 1 112 40 view .LVU170
+ 585 00f0 B0EE490A 		vmov.f32	s0, s18
+ 109:dsp/engine/wavetable_engine.cc ****   MAKE_INTEGRAL_FRACTIONAL(z);
+ 586              		.loc 1 109 3 view .LVU171
+ 587 00f4 F8EEEAAA 		vcvt.f32.s32	s21, s21
+  98:dsp/engine/wavetable_engine.cc ****   
+ 588              		.loc 1 98 3 view .LVU172
+ 589 00f8 E6EE877A 		vfma.f32	s15, s13, s14
+ 109:dsp/engine/wavetable_engine.cc ****   MAKE_INTEGRAL_FRACTIONAL(z);
+ 590              		.loc 1 109 3 view .LVU173
+ 591 00fc 78EEEA8A 		vsub.f32	s17, s17, s21
+ 104:dsp/engine/wavetable_engine.cc ****   const float lp_coefficient = min(
+ 592              		.loc 1 104 40 view .LVU174
+ 593 0100 37EEC67A 		vsub.f32	s14, s15, s12
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cczlbqvO.s 			page 18
+
+
+  98:dsp/engine/wavetable_engine.cc ****   
+ 594              		.loc 1 98 3 view .LVU175
+ 595 0104 C4ED077A 		vstr.32	s15, [r4, #28]
+  98:dsp/engine/wavetable_engine.cc ****   
+ 596              		.loc 1 98 61 is_stmt 1 view .LVU176
+ 100:dsp/engine/wavetable_engine.cc ****   const float y = y_pre_lp_;
+ 597              		.loc 1 100 3 view .LVU177
+ 101:dsp/engine/wavetable_engine.cc ****   const float z = z_pre_lp_;
+ 598              		.loc 1 101 3 view .LVU178
+ 102:dsp/engine/wavetable_engine.cc ****   
+ 599              		.loc 1 102 3 view .LVU179
+ 600              	.LVL38:
+ 104:dsp/engine/wavetable_engine.cc ****   const float lp_coefficient = min(
+ 601              		.loc 1 104 3 view .LVU180
+ 602              	.LBB153:
+ 603              	.LBI153:
+ 604              		.file 5 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\inc
+   1:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** // Core algorithmic facilities -*- C++ -*-
+   2:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** 
+   3:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** // Copyright (C) 2001-2020 Free Software Foundation, Inc.
+   4:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** //
+   5:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** // This file is part of the GNU ISO C++ Library.  This library is free
+   6:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** // software; you can redistribute it and/or modify it under the
+   7:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** // terms of the GNU General Public License as published by the
+   8:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** // Free Software Foundation; either version 3, or (at your option)
+   9:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** // any later version.
+  10:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** 
+  11:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** // This library is distributed in the hope that it will be useful,
+  12:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** // but WITHOUT ANY WARRANTY; without even the implied warranty of
+  13:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** // MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+  14:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** // GNU General Public License for more details.
+  15:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** 
+  16:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** // Under Section 7 of GPL version 3, you are granted additional
+  17:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** // permissions described in the GCC Runtime Library Exception, version
+  18:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** // 3.1, as published by the Free Software Foundation.
+  19:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** 
+  20:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** // You should have received a copy of the GNU General Public License and
+  21:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** // a copy of the GCC Runtime Library Exception along with this program;
+  22:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** // see the files COPYING3 and COPYING.RUNTIME respectively.  If not, see
+  23:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** // <http://www.gnu.org/licenses/>.
+  24:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** 
+  25:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** /*
+  26:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****  *
+  27:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****  * Copyright (c) 1994
+  28:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****  * Hewlett-Packard Company
+  29:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****  *
+  30:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****  * Permission to use, copy, modify, distribute and sell this software
+  31:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****  * and its documentation for any purpose is hereby granted without fee,
+  32:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****  * provided that the above copyright notice appear in all copies and
+  33:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****  * that both that copyright notice and this permission notice appear
+  34:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****  * in supporting documentation.  Hewlett-Packard Company makes no
+  35:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****  * representations about the suitability of this software for any
+  36:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****  * purpose.  It is provided "as is" without express or implied warranty.
+  37:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****  *
+  38:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****  *
+  39:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****  * Copyright (c) 1996-1998
+  40:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****  * Silicon Graphics Computer Systems, Inc.
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cczlbqvO.s 			page 19
+
+
+  41:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****  *
+  42:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****  * Permission to use, copy, modify, distribute and sell this software
+  43:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****  * and its documentation for any purpose is hereby granted without fee,
+  44:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****  * provided that the above copyright notice appear in all copies and
+  45:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****  * that both that copyright notice and this permission notice appear
+  46:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****  * in supporting documentation.  Silicon Graphics makes no
+  47:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****  * representations about the suitability of this software for any
+  48:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****  * purpose.  It is provided "as is" without express or implied warranty.
+  49:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****  */
+  50:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** 
+  51:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** /** @file bits/stl_algobase.h
+  52:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****  *  This is an internal header file, included by other library headers.
+  53:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****  *  Do not attempt to use it directly. @headername{algorithm}
+  54:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****  */
+  55:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** 
+  56:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** #ifndef _STL_ALGOBASE_H
+  57:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** #define _STL_ALGOBASE_H 1
+  58:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** 
+  59:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** #include <bits/c++config.h>
+  60:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** #include <bits/functexcept.h>
+  61:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** #include <bits/cpp_type_traits.h>
+  62:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** #include <ext/type_traits.h>
+  63:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** #include <ext/numeric_traits.h>
+  64:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** #include <bits/stl_pair.h>
+  65:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** #include <bits/stl_iterator_base_types.h>
+  66:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** #include <bits/stl_iterator_base_funcs.h>
+  67:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** #include <bits/stl_iterator.h>
+  68:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** #include <bits/concept_check.h>
+  69:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** #include <debug/debug.h>
+  70:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** #include <bits/move.h> // For std::swap
+  71:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** #include <bits/predefined_ops.h>
+  72:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** #if __cplusplus >= 201103L
+  73:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** # include <type_traits>
+  74:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** #endif
+  75:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** #if __cplusplus > 201703L
+  76:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** # include <compare>
+  77:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** #endif
+  78:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** 
+  79:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** namespace std _GLIBCXX_VISIBILITY(default)
+  80:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** {
+  81:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** _GLIBCXX_BEGIN_NAMESPACE_VERSION
+  82:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** 
+  83:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****   /*
+  84:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****    * A constexpr wrapper for __builtin_memcmp.
+  85:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****    * @param __num The number of elements of type _Tp (not bytes).
+  86:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****    */
+  87:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****   template<typename _Tp, typename _Up>
+  88:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****     _GLIBCXX14_CONSTEXPR
+  89:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****     inline int
+  90:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****     __memcmp(const _Tp* __first1, const _Up* __first2, size_t __num)
+  91:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****     {
+  92:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** #if __cplusplus >= 201103L
+  93:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****       static_assert(sizeof(_Tp) == sizeof(_Up), "can be compared with memcmp");
+  94:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** #endif
+  95:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** #ifdef __cpp_lib_is_constant_evaluated
+  96:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****       if (std::is_constant_evaluated())
+  97:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** 	{
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cczlbqvO.s 			page 20
+
+
+  98:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** 	  for(; __num > 0; ++__first1, ++__first2, --__num)
+  99:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** 	    if (*__first1 != *__first2)
+ 100:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** 	      return *__first1 < *__first2 ? -1 : 1;
+ 101:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** 	  return 0;
+ 102:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** 	}
+ 103:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****       else
+ 104:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** #endif
+ 105:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** 	return __builtin_memcmp(__first1, __first2, sizeof(_Tp) * __num);
+ 106:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****     }
+ 107:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** 
+ 108:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** #if __cplusplus < 201103L
+ 109:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****   // See http://gcc.gnu.org/ml/libstdc++/2004-08/msg00167.html: in a
+ 110:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****   // nutshell, we are partially implementing the resolution of DR 187,
+ 111:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****   // when it's safe, i.e., the value_types are equal.
+ 112:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****   template<bool _BoolType>
+ 113:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****     struct __iter_swap
+ 114:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****     {
+ 115:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****       template<typename _ForwardIterator1, typename _ForwardIterator2>
+ 116:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** 	static void
+ 117:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** 	iter_swap(_ForwardIterator1 __a, _ForwardIterator2 __b)
+ 118:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** 	{
+ 119:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** 	  typedef typename iterator_traits<_ForwardIterator1>::value_type
+ 120:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** 	    _ValueType1;
+ 121:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** 	  _ValueType1 __tmp = *__a;
+ 122:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** 	  *__a = *__b;
+ 123:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** 	  *__b = __tmp;
+ 124:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** 	}
+ 125:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****     };
+ 126:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** 
+ 127:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****   template<>
+ 128:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****     struct __iter_swap<true>
+ 129:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****     {
+ 130:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****       template<typename _ForwardIterator1, typename _ForwardIterator2>
+ 131:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** 	static void
+ 132:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** 	iter_swap(_ForwardIterator1 __a, _ForwardIterator2 __b)
+ 133:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** 	{
+ 134:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** 	  swap(*__a, *__b);
+ 135:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** 	}
+ 136:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****     };
+ 137:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** #endif // C++03
+ 138:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** 
+ 139:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****   /**
+ 140:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****    *  @brief Swaps the contents of two iterators.
+ 141:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****    *  @ingroup mutating_algorithms
+ 142:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****    *  @param  __a  An iterator.
+ 143:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****    *  @param  __b  Another iterator.
+ 144:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****    *  @return   Nothing.
+ 145:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****    *
+ 146:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****    *  This function swaps the values pointed to by two iterators, not the
+ 147:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****    *  iterators themselves.
+ 148:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****   */
+ 149:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****   template<typename _ForwardIterator1, typename _ForwardIterator2>
+ 150:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****     _GLIBCXX20_CONSTEXPR
+ 151:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****     inline void
+ 152:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****     iter_swap(_ForwardIterator1 __a, _ForwardIterator2 __b)
+ 153:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****     {
+ 154:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****       // concept requirements
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cczlbqvO.s 			page 21
+
+
+ 155:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****       __glibcxx_function_requires(_Mutable_ForwardIteratorConcept<
+ 156:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** 				  _ForwardIterator1>)
+ 157:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****       __glibcxx_function_requires(_Mutable_ForwardIteratorConcept<
+ 158:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** 				  _ForwardIterator2>)
+ 159:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** 
+ 160:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** #if __cplusplus < 201103L
+ 161:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****       typedef typename iterator_traits<_ForwardIterator1>::value_type
+ 162:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** 	_ValueType1;
+ 163:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****       typedef typename iterator_traits<_ForwardIterator2>::value_type
+ 164:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** 	_ValueType2;
+ 165:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** 
+ 166:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****       __glibcxx_function_requires(_ConvertibleConcept<_ValueType1,
+ 167:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** 				  _ValueType2>)
+ 168:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****       __glibcxx_function_requires(_ConvertibleConcept<_ValueType2,
+ 169:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** 				  _ValueType1>)
+ 170:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** 
+ 171:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****       typedef typename iterator_traits<_ForwardIterator1>::reference
+ 172:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** 	_ReferenceType1;
+ 173:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****       typedef typename iterator_traits<_ForwardIterator2>::reference
+ 174:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** 	_ReferenceType2;
+ 175:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****       std::__iter_swap<__are_same<_ValueType1, _ValueType2>::__value
+ 176:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** 	&& __are_same<_ValueType1&, _ReferenceType1>::__value
+ 177:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** 	&& __are_same<_ValueType2&, _ReferenceType2>::__value>::
+ 178:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** 	iter_swap(__a, __b);
+ 179:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** #else
+ 180:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****       // _GLIBCXX_RESOLVE_LIB_DEFECTS
+ 181:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****       // 187. iter_swap underspecified
+ 182:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****       swap(*__a, *__b);
+ 183:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** #endif
+ 184:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****     }
+ 185:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** 
+ 186:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****   /**
+ 187:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****    *  @brief Swap the elements of two sequences.
+ 188:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****    *  @ingroup mutating_algorithms
+ 189:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****    *  @param  __first1  A forward iterator.
+ 190:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****    *  @param  __last1   A forward iterator.
+ 191:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****    *  @param  __first2  A forward iterator.
+ 192:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****    *  @return   An iterator equal to @p first2+(last1-first1).
+ 193:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****    *
+ 194:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****    *  Swaps each element in the range @p [first1,last1) with the
+ 195:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****    *  corresponding element in the range @p [first2,(last1-first1)).
+ 196:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****    *  The ranges must not overlap.
+ 197:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****   */
+ 198:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****   template<typename _ForwardIterator1, typename _ForwardIterator2>
+ 199:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****     _GLIBCXX20_CONSTEXPR
+ 200:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****     _ForwardIterator2
+ 201:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****     swap_ranges(_ForwardIterator1 __first1, _ForwardIterator1 __last1,
+ 202:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** 		_ForwardIterator2 __first2)
+ 203:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****     {
+ 204:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****       // concept requirements
+ 205:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****       __glibcxx_function_requires(_Mutable_ForwardIteratorConcept<
+ 206:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** 				  _ForwardIterator1>)
+ 207:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****       __glibcxx_function_requires(_Mutable_ForwardIteratorConcept<
+ 208:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** 				  _ForwardIterator2>)
+ 209:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****       __glibcxx_requires_valid_range(__first1, __last1);
+ 210:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** 
+ 211:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****       for (; __first1 != __last1; ++__first1, (void)++__first2)
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cczlbqvO.s 			page 22
+
+
+ 212:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** 	std::iter_swap(__first1, __first2);
+ 213:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****       return __first2;
+ 214:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****     }
+ 215:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** 
+ 216:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****   /**
+ 217:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****    *  @brief This does what you think it does.
+ 218:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****    *  @ingroup sorting_algorithms
+ 219:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****    *  @param  __a  A thing of arbitrary type.
+ 220:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****    *  @param  __b  Another thing of arbitrary type.
+ 221:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****    *  @return   The lesser of the parameters.
+ 222:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****    *
+ 223:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****    *  This is the simple classic generic implementation.  It will work on
+ 224:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****    *  temporary expressions, since they are only evaluated once, unlike a
+ 225:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****    *  preprocessor macro.
+ 226:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****   */
+ 227:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****   template<typename _Tp>
+ 228:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****     _GLIBCXX14_CONSTEXPR
+ 229:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****     inline const _Tp&
+ 230:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****     min(const _Tp& __a, const _Tp& __b)
+ 231:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****     {
+ 232:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****       // concept requirements
+ 233:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****       __glibcxx_function_requires(_LessThanComparableConcept<_Tp>)
+ 234:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****       //return __b < __a ? __b : __a;
+ 235:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****       if (__b < __a)
+ 236:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** 	return __b;
+ 237:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****       return __a;
+ 238:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****     }
+ 239:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** 
+ 240:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****   /**
+ 241:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****    *  @brief This does what you think it does.
+ 242:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****    *  @ingroup sorting_algorithms
+ 243:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****    *  @param  __a  A thing of arbitrary type.
+ 244:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****    *  @param  __b  Another thing of arbitrary type.
+ 245:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****    *  @return   The greater of the parameters.
+ 246:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****    *
+ 247:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****    *  This is the simple classic generic implementation.  It will work on
+ 248:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****    *  temporary expressions, since they are only evaluated once, unlike a
+ 249:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****    *  preprocessor macro.
+ 250:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****   */
+ 251:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****   template<typename _Tp>
+ 252:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****     _GLIBCXX14_CONSTEXPR
+ 253:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****     inline const _Tp&
+ 254:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****     max(const _Tp& __a, const _Tp& __b)
+ 605              		.loc 5 254 5 view .LVU181
+ 606              	.LBE153:
+ 110:dsp/engine/wavetable_engine.cc ****   
+ 607              		.loc 1 110 3 is_stmt 0 view .LVU182
+ 608 0108 BDEEE7AA 		vcvt.s32.f32	s20, s15
+ 609              	.LBB157:
+ 610              	.LBB154:
+ 255:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****     {
+ 256:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****       // concept requirements
+ 257:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****       __glibcxx_function_requires(_LessThanComparableConcept<_Tp>)
+ 258:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****       //return  __a < __b ? __b : __a;
+ 259:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****       if (__a < __b)
+ 611              		.loc 5 259 7 view .LVU183
+ 612 010c B5EEC07A 		vcmpe.f32	s14, #0
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cczlbqvO.s 			page 23
+
+
+ 613              	.LBE154:
+ 614              	.LBE157:
+ 104:dsp/engine/wavetable_engine.cc ****   const float lp_coefficient = min(
+ 615              		.loc 1 104 40 view .LVU184
+ 616 0110 8DED0B7A 		vstr.32	s14, [sp, #44]
+ 110:dsp/engine/wavetable_engine.cc ****   
+ 617              		.loc 1 110 3 view .LVU185
+ 618 0114 B8EECAAA 		vcvt.f32.s32	s20, s20
+ 619              	.LBB158:
+ 620              	.LBB155:
+ 621              		.loc 5 259 7 view .LVU186
+ 622 0118 F1EE10FA 		vmrs	APSR_nzcv, FPSCR
+ 623              	.LBE155:
+ 624              	.LBE158:
+ 110:dsp/engine/wavetable_engine.cc ****   
+ 625              		.loc 1 110 3 view .LVU187
+ 626 011c 37EECA8A 		vsub.f32	s16, s15, s20
+ 627              	.LBB159:
+ 628              	.LBB156:
+ 260:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** 	return __b;
+ 629              		.loc 5 260 9 view .LVU188
+ 630 0120 4CBF     		ite	mi
+ 631 0122 0CAB     		addmi	r3, sp, #48
+ 261:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****       return __a;
+ 632              		.loc 5 261 14 view .LVU189
+ 633 0124 0BAB     		addpl	r3, sp, #44
+ 634              	.LVL39:
+ 635              		.loc 5 261 14 view .LVU190
+ 636              	.LBE156:
+ 637              	.LBE159:
+ 638              	.LBB160:
+ 639              	.LBI160:
+ 230:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****     {
+ 640              		.loc 5 230 5 is_stmt 1 view .LVU191
+ 641              	.LBB161:
+ 235:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** 	return __b;
+ 642              		.loc 5 235 7 is_stmt 0 view .LVU192
+ 643 0126 93ED007A 		vldr.32	s14, [r3]
+ 644 012a B4EECB7A 		vcmpe.f32	s14, s22
+ 645              	.LBE161:
+ 646              	.LBE160:
+ 106:dsp/engine/wavetable_engine.cc ****   
+ 647              		.loc 1 106 29 view .LVU193
+ 648 012e B1EE007A 		vmov.f32	s14, #4.0e+0
+ 649              	.LBB163:
+ 650              	.LBB162:
+ 235:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** 	return __b;
+ 651              		.loc 5 235 7 view .LVU194
+ 652 0132 F1EE10FA 		vmrs	APSR_nzcv, FPSCR
+ 236:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****       return __a;
+ 653              		.loc 5 236 9 view .LVU195
+ 654 0136 C8BF     		it	gt
+ 655 0138 0DAB     		addgt	r3, sp, #52
+ 656              	.LVL40:
+ 236:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****       return __a;
+ 657              		.loc 5 236 9 view .LVU196
+ 658              	.LBE162:
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cczlbqvO.s 			page 24
+
+
+ 659              	.LBE163:
+ 104:dsp/engine/wavetable_engine.cc ****   const float lp_coefficient = min(
+ 660              		.loc 1 104 59 view .LVU197
+ 661 013a 93ED00CA 		vldr.32	s24, [r3]
+ 662              	.LVL41:
+ 105:dsp/engine/wavetable_engine.cc ****       max(2.0f * f0 * (4.0f - 3.0f * quantization), 0.01f), 0.1f);
+ 663              		.loc 1 105 3 is_stmt 1 view .LVU198
+ 106:dsp/engine/wavetable_engine.cc ****   
+ 664              		.loc 1 106 29 is_stmt 0 view .LVU199
+ 665 013e ACEE467A 		vfms.f32	s14, s24, s12
+ 666 0142 F0EE476A 		vmov.f32	s13, s14
+ 106:dsp/engine/wavetable_engine.cc ****   
+ 667              		.loc 1 106 16 view .LVU200
+ 668 0146 3DEEAD7A 		vadd.f32	s14, s27, s27
+ 106:dsp/engine/wavetable_engine.cc ****   
+ 669              		.loc 1 106 21 view .LVU201
+ 670 014a 27EE267A 		vmul.f32	s14, s14, s13
+ 106:dsp/engine/wavetable_engine.cc ****   
+ 671              		.loc 1 106 53 view .LVU202
+ 672 014e DFEDAB6A 		vldr.32	s13, .L47+40
+ 673 0152 CDED0C6A 		vstr.32	s13, [sp, #48]
+ 674              	.LVL42:
+ 675              	.LBB164:
+ 676              	.LBI164:
+ 254:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****     {
+ 677              		.loc 5 254 5 is_stmt 1 view .LVU203
+ 678              	.LBB165:
+ 259:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** 	return __b;
+ 679              		.loc 5 259 7 is_stmt 0 view .LVU204
+ 680 0156 B4EEE67A 		vcmpe.f32	s14, s13
+ 681              	.LBE165:
+ 682              	.LBE164:
+ 106:dsp/engine/wavetable_engine.cc ****   
+ 683              		.loc 1 106 21 view .LVU205
+ 684 015a 8DED0B7A 		vstr.32	s14, [sp, #44]
+ 106:dsp/engine/wavetable_engine.cc ****   
+ 685              		.loc 1 106 61 view .LVU206
+ 686 015e 9FEDA87A 		vldr.32	s14, .L47+44
+ 687              	.LBB168:
+ 688              	.LBB166:
+ 259:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** 	return __b;
+ 689              		.loc 5 259 7 view .LVU207
+ 690 0162 F1EE10FA 		vmrs	APSR_nzcv, FPSCR
+ 691              	.LBE166:
+ 692              	.LBE168:
+ 106:dsp/engine/wavetable_engine.cc ****   
+ 693              		.loc 1 106 61 view .LVU208
+ 694 0166 8DED0D7A 		vstr.32	s14, [sp, #52]
+ 695              	.LBB169:
+ 696              	.LBB167:
+ 260:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****       return __a;
+ 697              		.loc 5 260 9 view .LVU209
+ 698 016a 4CBF     		ite	mi
+ 699 016c 0CAB     		addmi	r3, sp, #48
+ 700              		.loc 5 261 14 view .LVU210
+ 701 016e 0BAB     		addpl	r3, sp, #44
+ 702              	.LVL43:
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cczlbqvO.s 			page 25
+
+
+ 703              		.loc 5 261 14 view .LVU211
+ 704              	.LBE167:
+ 705              	.LBE169:
+ 706              	.LBB170:
+ 707              	.LBI170:
+ 230:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****     {
+ 708              		.loc 5 230 5 is_stmt 1 view .LVU212
+ 709              	.LBB171:
+ 235:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** 	return __b;
+ 710              		.loc 5 235 7 is_stmt 0 view .LVU213
+ 711 0170 D3ED006A 		vldr.32	s13, [r3]
+ 712 0174 F4EEC76A 		vcmpe.f32	s13, s14
+ 713 0178 F1EE10FA 		vmrs	APSR_nzcv, FPSCR
+ 236:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****       return __a;
+ 714              		.loc 5 236 9 view .LVU214
+ 715 017c C8BF     		it	gt
+ 716 017e 0DAB     		addgt	r3, sp, #52
+ 717              	.LVL44:
+ 236:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****       return __a;
+ 718              		.loc 5 236 9 view .LVU215
+ 719              	.LBE171:
+ 720              	.LBE170:
+ 106:dsp/engine/wavetable_engine.cc ****   
+ 721              		.loc 1 106 65 view .LVU216
+ 722 0180 D3ED00BA 		vldr.32	s23, [r3]
+ 723              	.LVL45:
+ 108:dsp/engine/wavetable_engine.cc ****   MAKE_INTEGRAL_FRACTIONAL(y);
+ 724              		.loc 1 108 3 is_stmt 1 view .LVU217
+ 108:dsp/engine/wavetable_engine.cc ****   MAKE_INTEGRAL_FRACTIONAL(y);
+ 725              		.loc 1 108 3 view .LVU218
+ 108:dsp/engine/wavetable_engine.cc ****   MAKE_INTEGRAL_FRACTIONAL(y);
+ 726              		.loc 1 108 30 view .LVU219
+ 109:dsp/engine/wavetable_engine.cc ****   MAKE_INTEGRAL_FRACTIONAL(z);
+ 727              		.loc 1 109 3 view .LVU220
+ 109:dsp/engine/wavetable_engine.cc ****   MAKE_INTEGRAL_FRACTIONAL(z);
+ 728              		.loc 1 109 3 view .LVU221
+ 109:dsp/engine/wavetable_engine.cc ****   MAKE_INTEGRAL_FRACTIONAL(z);
+ 729              		.loc 1 109 30 view .LVU222
+ 110:dsp/engine/wavetable_engine.cc ****   
+ 730              		.loc 1 110 3 view .LVU223
+ 110:dsp/engine/wavetable_engine.cc ****   
+ 731              		.loc 1 110 3 view .LVU224
+ 110:dsp/engine/wavetable_engine.cc ****   
+ 732              		.loc 1 110 30 view .LVU225
+ 733              		.loc 1 112 3 view .LVU226
+ 734              		.loc 1 112 40 is_stmt 0 view .LVU227
+ 735 0184 FFF7FEFF 		bl	_ZN6plaits5ClampEff
+ 736              	.LVL46:
+ 737              		.loc 1 112 62 view .LVU228
+ 738 0188 30EE490A 		vsub.f32	s0, s0, s18
+ 113:dsp/engine/wavetable_engine.cc ****   y_fractional += quantization * (Clamp(y_fractional, 16.0f) - y_fractional);
+ 739              		.loc 1 113 40 view .LVU229
+ 740 018c F3EE000A 		vmov.f32	s1, #1.6e+1
+ 112:dsp/engine/wavetable_engine.cc ****   y_fractional += quantization * (Clamp(y_fractional, 16.0f) - y_fractional);
+ 741              		.loc 1 112 16 view .LVU230
+ 742 0190 A0EE0C9A 		vfma.f32	s18, s0, s24
+ 743              	.LVL47:
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cczlbqvO.s 			page 26
+
+
+ 744              		.loc 1 113 3 is_stmt 1 view .LVU231
+ 745              		.loc 1 113 40 is_stmt 0 view .LVU232
+ 746 0194 B0EE680A 		vmov.f32	s0, s17
+ 747 0198 FFF7FEFF 		bl	_ZN6plaits5ClampEff
+ 748              	.LVL48:
+ 749              		.loc 1 113 62 view .LVU233
+ 750 019c 30EE680A 		vsub.f32	s0, s0, s17
+ 114:dsp/engine/wavetable_engine.cc ****   z_fractional += quantization * (Clamp(z_fractional, 16.0f) - z_fractional);
+ 751              		.loc 1 114 40 view .LVU234
+ 752 01a0 F3EE000A 		vmov.f32	s1, #1.6e+1
+ 113:dsp/engine/wavetable_engine.cc ****   y_fractional += quantization * (Clamp(y_fractional, 16.0f) - y_fractional);
+ 753              		.loc 1 113 16 view .LVU235
+ 754 01a4 E0EE0C8A 		vfma.f32	s17, s0, s24
+ 755              	.LVL49:
+ 756              		.loc 1 114 3 is_stmt 1 view .LVU236
+ 757              		.loc 1 114 40 is_stmt 0 view .LVU237
+ 758 01a8 B0EE480A 		vmov.f32	s0, s16
+ 759 01ac FFF7FEFF 		bl	_ZN6plaits5ClampEff
+ 760              	.LVL50:
+ 761              		.loc 1 114 16 view .LVU238
+ 762 01b0 F0EE487A 		vmov.f32	s15, s16
+ 763              		.loc 1 114 62 view .LVU239
+ 764 01b4 30EE480A 		vsub.f32	s0, s0, s16
+ 765              	.LBB172:
+ 766              	.LBB173:
+ 767              	.LBB174:
+ 768              		.file 6 "../../stmlib/dsp/parameter_interpolator.h"
+   1:../../stmlib/dsp/parameter_interpolator.h **** // Copyright 2015 Emilie Gillet.
+   2:../../stmlib/dsp/parameter_interpolator.h **** //
+   3:../../stmlib/dsp/parameter_interpolator.h **** // Author: Emilie Gillet (emilie.o.gillet@gmail.com)
+   4:../../stmlib/dsp/parameter_interpolator.h **** //
+   5:../../stmlib/dsp/parameter_interpolator.h **** // Permission is hereby granted, free of charge, to any person obtaining a copy
+   6:../../stmlib/dsp/parameter_interpolator.h **** // of this software and associated documentation files (the "Software"), to deal
+   7:../../stmlib/dsp/parameter_interpolator.h **** // in the Software without restriction, including without limitation the rights
+   8:../../stmlib/dsp/parameter_interpolator.h **** // to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+   9:../../stmlib/dsp/parameter_interpolator.h **** // copies of the Software, and to permit persons to whom the Software is
+  10:../../stmlib/dsp/parameter_interpolator.h **** // furnished to do so, subject to the following conditions:
+  11:../../stmlib/dsp/parameter_interpolator.h **** // 
+  12:../../stmlib/dsp/parameter_interpolator.h **** // The above copyright notice and this permission notice shall be included in
+  13:../../stmlib/dsp/parameter_interpolator.h **** // all copies or substantial portions of the Software.
+  14:../../stmlib/dsp/parameter_interpolator.h **** // 
+  15:../../stmlib/dsp/parameter_interpolator.h **** // THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+  16:../../stmlib/dsp/parameter_interpolator.h **** // IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+  17:../../stmlib/dsp/parameter_interpolator.h **** // FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+  18:../../stmlib/dsp/parameter_interpolator.h **** // AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+  19:../../stmlib/dsp/parameter_interpolator.h **** // LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+  20:../../stmlib/dsp/parameter_interpolator.h **** // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+  21:../../stmlib/dsp/parameter_interpolator.h **** // THE SOFTWARE.
+  22:../../stmlib/dsp/parameter_interpolator.h **** // 
+  23:../../stmlib/dsp/parameter_interpolator.h **** // See http://creativecommons.org/licenses/MIT/ for more information.
+  24:../../stmlib/dsp/parameter_interpolator.h **** //
+  25:../../stmlib/dsp/parameter_interpolator.h **** // -----------------------------------------------------------------------------
+  26:../../stmlib/dsp/parameter_interpolator.h **** //
+  27:../../stmlib/dsp/parameter_interpolator.h **** // Linear interpolation of parameters in rendering loops.
+  28:../../stmlib/dsp/parameter_interpolator.h **** 
+  29:../../stmlib/dsp/parameter_interpolator.h **** #ifndef STMLIB_DSP_PARAMETER_INTERPOLATOR_H_
+  30:../../stmlib/dsp/parameter_interpolator.h **** #define STMLIB_DSP_PARAMETER_INTERPOLATOR_H_
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cczlbqvO.s 			page 27
+
+
+  31:../../stmlib/dsp/parameter_interpolator.h **** 
+  32:../../stmlib/dsp/parameter_interpolator.h **** #include "stmlib/stmlib.h"
+  33:../../stmlib/dsp/parameter_interpolator.h **** 
+  34:../../stmlib/dsp/parameter_interpolator.h **** namespace stmlib {
+  35:../../stmlib/dsp/parameter_interpolator.h **** 
+  36:../../stmlib/dsp/parameter_interpolator.h **** class ParameterInterpolator {
+  37:../../stmlib/dsp/parameter_interpolator.h ****  public:
+  38:../../stmlib/dsp/parameter_interpolator.h ****   ParameterInterpolator() { }
+  39:../../stmlib/dsp/parameter_interpolator.h ****   ParameterInterpolator(float* state, float new_value, size_t size) {
+  40:../../stmlib/dsp/parameter_interpolator.h ****     Init(state, new_value, size);
+  41:../../stmlib/dsp/parameter_interpolator.h ****   }
+  42:../../stmlib/dsp/parameter_interpolator.h **** 
+  43:../../stmlib/dsp/parameter_interpolator.h ****   ParameterInterpolator(float* state, float new_value, float step) {
+  44:../../stmlib/dsp/parameter_interpolator.h ****     state_ = state;
+  45:../../stmlib/dsp/parameter_interpolator.h ****     value_ = *state;
+  46:../../stmlib/dsp/parameter_interpolator.h ****     increment_ = (new_value - *state) * step;
+  47:../../stmlib/dsp/parameter_interpolator.h ****   }
+  48:../../stmlib/dsp/parameter_interpolator.h **** 
+  49:../../stmlib/dsp/parameter_interpolator.h ****   ~ParameterInterpolator() {
+  50:../../stmlib/dsp/parameter_interpolator.h ****     *state_ = value_;
+  51:../../stmlib/dsp/parameter_interpolator.h ****   }
+  52:../../stmlib/dsp/parameter_interpolator.h ****   
+  53:../../stmlib/dsp/parameter_interpolator.h ****   inline void Init(float* state, float new_value, size_t size) {
+  54:../../stmlib/dsp/parameter_interpolator.h ****     state_ = state;
+  55:../../stmlib/dsp/parameter_interpolator.h ****     value_ = *state;
+  56:../../stmlib/dsp/parameter_interpolator.h ****     increment_ = (new_value - *state) / static_cast<float>(size);
+ 769              		.loc 6 56 39 view .LVU240
+ 770 01b8 9DED287A 		vldr.32	s14, [sp, #160]	@ int
+ 771              	.LBE174:
+ 772              	.LBE173:
+ 773              	.LBE172:
+ 774              	.LBB183:
+ 775              	.LBB184:
+ 776              	.LBB185:
+  55:../../stmlib/dsp/parameter_interpolator.h ****     increment_ = (new_value - *state) / static_cast<float>(size);
+ 777              		.loc 6 55 14 view .LVU241
+ 778 01bc D4ED0DEA 		vldr.32	s29, [r4, #52]
+ 779              	.LBE185:
+ 780              	.LBE184:
+ 781              	.LBE183:
+ 115:dsp/engine/wavetable_engine.cc ****   
+ 116:dsp/engine/wavetable_engine.cc ****   ParameterInterpolator x_modulation(
+ 117:dsp/engine/wavetable_engine.cc ****       &previous_x_, static_cast<float>(x_integral) + x_fractional, size);
+ 782              		.loc 1 117 72 view .LVU242
+ 783 01c0 3CEE899A 		vadd.f32	s18, s25, s18
+ 784              	.LVL51:
+ 785              	.LBB190:
+ 786              	.LBB179:
+ 787              	.LBB175:
+ 788              		.loc 6 56 39 view .LVU243
+ 789 01c4 B8EE477A 		vcvt.f32.u32	s14, s14
+ 790              	.LBE175:
+ 791              	.LBE179:
+ 792              	.LBE190:
+ 793              	.LBB191:
+ 794              	.LBB192:
+ 795              	.LBB193:
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cczlbqvO.s 			page 28
+
+
+  55:../../stmlib/dsp/parameter_interpolator.h ****     increment_ = (new_value - *state) / static_cast<float>(size);
+ 796              		.loc 6 55 14 view .LVU244
+ 797 01c8 94ED0CDA 		vldr.32	s26, [r4, #48]
+ 798              	.LBE193:
+ 799              	.LBE192:
+ 800              	.LBE191:
+ 114:dsp/engine/wavetable_engine.cc ****   
+ 801              		.loc 1 114 16 view .LVU245
+ 802 01cc E0EE0C7A 		vfma.f32	s15, s0, s24
+ 803              	.LVL52:
+ 116:dsp/engine/wavetable_engine.cc ****       &previous_x_, static_cast<float>(x_integral) + x_fractional, size);
+ 804              		.loc 1 116 3 is_stmt 1 view .LVU246
+ 805              	.LBB200:
+ 806              	.LBI172:
+  39:../../stmlib/dsp/parameter_interpolator.h ****     Init(state, new_value, size);
+ 807              		.loc 6 39 3 view .LVU247
+ 808              	.LBE200:
+  40:../../stmlib/dsp/parameter_interpolator.h ****   }
+ 809              		.loc 6 40 5 view .LVU248
+ 810              	.LBB201:
+ 811              	.LBB180:
+ 812              	.LBI173:
+  53:../../stmlib/dsp/parameter_interpolator.h ****     state_ = state;
+ 813              		.loc 6 53 15 view .LVU249
+ 814              	.LBB176:
+  54:../../stmlib/dsp/parameter_interpolator.h ****     value_ = *state;
+ 815              		.loc 6 54 5 view .LVU250
+  55:../../stmlib/dsp/parameter_interpolator.h ****     increment_ = (new_value - *state) / static_cast<float>(size);
+ 816              		.loc 6 55 5 view .LVU251
+ 817              	.LBE176:
+ 818              	.LBE180:
+ 819              	.LBE201:
+ 820              	.LBB202:
+ 821              	.LBB203:
+ 822              	.LBB204:
+  55:../../stmlib/dsp/parameter_interpolator.h ****     increment_ = (new_value - *state) / static_cast<float>(size);
+ 823              		.loc 6 55 14 is_stmt 0 view .LVU252
+ 824 01d0 94ED0EFA 		vldr.32	s30, [r4, #56]
+ 825              	.LBE204:
+ 826              	.LBE203:
+ 827              	.LBE202:
+ 118:dsp/engine/wavetable_engine.cc ****   ParameterInterpolator y_modulation(
+ 119:dsp/engine/wavetable_engine.cc ****       &previous_y_, static_cast<float>(y_integral) + y_fractional, size);
+ 828              		.loc 1 119 72 view .LVU253
+ 829 01d4 7AEEA88A 		vadd.f32	s17, s21, s17
+ 830              	.LVL53:
+ 831              	.LBB207:
+ 832              	.LBB181:
+ 833              	.LBB177:
+  55:../../stmlib/dsp/parameter_interpolator.h ****     increment_ = (new_value - *state) / static_cast<float>(size);
+ 834              		.loc 6 55 14 view .LVU254
+ 835 01d8 94ED0BCA 		vldr.32	s24, [r4, #44]
+ 836              	.LVL54:
+ 837              		.loc 6 56 5 is_stmt 1 view .LVU255
+ 838              		.loc 6 56 29 is_stmt 0 view .LVU256
+ 839 01dc 39EE4C9A 		vsub.f32	s18, s18, s24
+ 840              	.LBE177:
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cczlbqvO.s 			page 29
+
+
+ 841              	.LBE181:
+ 842              	.LBE207:
+ 843              	.LBB208:
+ 844              	.LBB197:
+ 845              	.LBB194:
+ 846 01e0 78EECD8A 		vsub.f32	s17, s17, s26
+ 847              	.LBE194:
+ 848              	.LBE197:
+ 849              	.LBE208:
+ 120:dsp/engine/wavetable_engine.cc ****   ParameterInterpolator z_modulation(
+ 121:dsp/engine/wavetable_engine.cc ****       &previous_z_, static_cast<float>(z_integral) + z_fractional, size);
+ 850              		.loc 1 121 72 view .LVU257
+ 851 01e4 7AEE277A 		vadd.f32	s15, s20, s15
+ 852              	.LVL55:
+ 853              	.LBB209:
+ 854              	.LBB182:
+ 855              	.LBB178:
+ 856              		.loc 6 56 39 view .LVU258
+ 857 01e8 89EE075A 		vdiv.f32	s10, s18, s14
+ 858              	.LVL56:
+ 859              		.loc 6 56 39 view .LVU259
+ 860              	.LBE178:
+ 861              	.LBE182:
+ 862              	.LBE209:
+ 118:dsp/engine/wavetable_engine.cc ****   ParameterInterpolator y_modulation(
+ 863              		.loc 1 118 3 is_stmt 1 view .LVU260
+ 864              	.LBB210:
+ 865              	.LBI191:
+  39:../../stmlib/dsp/parameter_interpolator.h ****     Init(state, new_value, size);
+ 866              		.loc 6 39 3 view .LVU261
+ 867              	.LBE210:
+  40:../../stmlib/dsp/parameter_interpolator.h ****   }
+ 868              		.loc 6 40 5 view .LVU262
+ 869              	.LBB211:
+ 870              	.LBB198:
+ 871              	.LBI192:
+  53:../../stmlib/dsp/parameter_interpolator.h ****     state_ = state;
+ 872              		.loc 6 53 15 view .LVU263
+ 873              	.LBB195:
+  54:../../stmlib/dsp/parameter_interpolator.h ****     value_ = *state;
+ 874              		.loc 6 54 5 view .LVU264
+  55:../../stmlib/dsp/parameter_interpolator.h ****     increment_ = (new_value - *state) / static_cast<float>(size);
+ 875              		.loc 6 55 5 view .LVU265
+ 876              		.loc 6 56 5 view .LVU266
+ 877              	.LBE195:
+ 878              	.LBE198:
+ 879              	.LBE211:
+ 880              	.LBB212:
+ 881              	.LBB188:
+ 882              	.LBB186:
+ 883              		.loc 6 56 29 is_stmt 0 view .LVU267
+ 884 01ec 77EEEE7A 		vsub.f32	s15, s15, s29
+ 885              	.LBE186:
+ 886              	.LBE188:
+ 887              	.LBE212:
+ 888              	.LBB213:
+ 889              	.LBB199:
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cczlbqvO.s 			page 30
+
+
+ 890              	.LBB196:
+ 891              		.loc 6 56 39 view .LVU268
+ 892 01f0 88EE87EA 		vdiv.f32	s28, s17, s14
+ 893              	.LVL57:
+ 894              		.loc 6 56 39 view .LVU269
+ 895              	.LBE196:
+ 896              	.LBE199:
+ 897              	.LBE213:
+ 120:dsp/engine/wavetable_engine.cc ****       &previous_z_, static_cast<float>(z_integral) + z_fractional, size);
+ 898              		.loc 1 120 3 is_stmt 1 view .LVU270
+ 899              	.LBB214:
+ 900              	.LBI183:
+  39:../../stmlib/dsp/parameter_interpolator.h ****     Init(state, new_value, size);
+ 901              		.loc 6 39 3 view .LVU271
+ 902              	.LBE214:
+  40:../../stmlib/dsp/parameter_interpolator.h ****   }
+ 903              		.loc 6 40 5 view .LVU272
+ 904              	.LBB215:
+ 905              	.LBB189:
+ 906              	.LBI184:
+  53:../../stmlib/dsp/parameter_interpolator.h ****     state_ = state;
+ 907              		.loc 6 53 15 view .LVU273
+ 908              	.LBB187:
+  54:../../stmlib/dsp/parameter_interpolator.h ****     value_ = *state;
+ 909              		.loc 6 54 5 view .LVU274
+  55:../../stmlib/dsp/parameter_interpolator.h ****     increment_ = (new_value - *state) / static_cast<float>(size);
+ 910              		.loc 6 55 5 view .LVU275
+ 911              		.loc 6 56 5 view .LVU276
+ 912              		.loc 6 56 39 is_stmt 0 view .LVU277
+ 913 01f4 C7EE87FA 		vdiv.f32	s31, s15, s14
+ 914              	.LVL58:
+ 915              		.loc 6 56 39 view .LVU278
+ 916              	.LBE187:
+ 917              	.LBE189:
+ 918              	.LBE215:
+ 122:dsp/engine/wavetable_engine.cc **** 
+ 123:dsp/engine/wavetable_engine.cc ****   ParameterInterpolator f0_modulation(&previous_f0_, f0, size);
+ 919              		.loc 1 123 3 is_stmt 1 view .LVU279
+ 920              	.LBB216:
+ 921              	.LBI202:
+  39:../../stmlib/dsp/parameter_interpolator.h ****     Init(state, new_value, size);
+ 922              		.loc 6 39 3 view .LVU280
+ 923              	.LBE216:
+  40:../../stmlib/dsp/parameter_interpolator.h ****   }
+ 924              		.loc 6 40 5 view .LVU281
+ 925              	.LBB217:
+ 926              	.LBB206:
+ 927              	.LBI203:
+  53:../../stmlib/dsp/parameter_interpolator.h ****     state_ = state;
+ 928              		.loc 6 53 15 view .LVU282
+ 929              	.LBB205:
+  54:../../stmlib/dsp/parameter_interpolator.h ****     value_ = *state;
+ 930              		.loc 6 54 5 view .LVU283
+  55:../../stmlib/dsp/parameter_interpolator.h ****     increment_ = (new_value - *state) / static_cast<float>(size);
+ 931              		.loc 6 55 5 view .LVU284
+ 932              		.loc 6 56 5 view .LVU285
+ 933              		.loc 6 56 29 is_stmt 0 view .LVU286
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cczlbqvO.s 			page 31
+
+
+ 934 01f8 7DEECF7A 		vsub.f32	s15, s27, s30
+ 935              		.loc 6 56 39 view .LVU287
+ 936 01fc C7EE87DA 		vdiv.f32	s27, s15, s14
+ 937              	.LVL59:
+ 938              	.L32:
+ 939              		.loc 6 56 39 view .LVU288
+ 940              	.LBE205:
+ 941              	.LBE206:
+ 942              	.LBE217:
+ 124:dsp/engine/wavetable_engine.cc ****   
+ 125:dsp/engine/wavetable_engine.cc ****   while (size--) {
+ 943              		.loc 1 125 3 is_stmt 1 view .LVU289
+ 944              		.loc 1 125 14 view .LVU290
+ 945 0200 289B     		ldr	r3, [sp, #160]
+ 946 0202 013B     		subs	r3, r3, #1
+ 947 0204 5A1C     		adds	r2, r3, #1
+ 948 0206 2893     		str	r3, [sp, #160]
+ 949              	.LVL60:
+ 950              		.loc 1 125 14 is_stmt 0 view .LVU291
+ 951 0208 00F03881 		beq	.L24
+ 952              	.LBB218:
+ 126:dsp/engine/wavetable_engine.cc ****     const float f0 = f0_modulation.Next();
+ 953              		.loc 1 126 5 is_stmt 1 view .LVU292
+ 954              	.LVL61:
+ 955              	.LBB219:
+ 956              	.LBI219:
+  57:../../stmlib/dsp/parameter_interpolator.h ****   }
+  58:../../stmlib/dsp/parameter_interpolator.h **** 
+  59:../../stmlib/dsp/parameter_interpolator.h ****   inline float Next() {
+ 957              		.loc 6 59 16 view .LVU293
+ 958              	.LBB220:
+  60:../../stmlib/dsp/parameter_interpolator.h ****     value_ += increment_;
+ 959              		.loc 6 60 5 view .LVU294
+ 960              		.loc 6 60 12 is_stmt 0 view .LVU295
+ 961 020c 3FEE2DFA 		vadd.f32	s30, s30, s27
+ 962              	.LVL62:
+  61:../../stmlib/dsp/parameter_interpolator.h ****     return value_;
+ 963              		.loc 6 61 5 is_stmt 1 view .LVU296
+ 964              		.loc 6 61 5 is_stmt 0 view .LVU297
+ 965              	.LBE220:
+ 966              	.LBE219:
+ 127:dsp/engine/wavetable_engine.cc ****     
+ 128:dsp/engine/wavetable_engine.cc ****     const float gain = (1.0f / (f0 * 131072.0f)) * (0.95f - f0);
+ 967              		.loc 1 128 5 is_stmt 1 view .LVU298
+ 968              		.loc 1 128 36 is_stmt 0 view .LVU299
+ 969 0210 DFED7C6A 		vldr.32	s13, .L47+48
+ 970              		.loc 1 128 59 view .LVU300
+ 971 0214 DFED7C7A 		vldr.32	s15, .L47+52
+ 972              	.LBB221:
+ 973              	.LBB222:
+  60:../../stmlib/dsp/parameter_interpolator.h ****     return value_;
+ 974              		.loc 6 60 12 view .LVU301
+ 975 0218 3CEE05CA 		vadd.f32	s24, s24, s10
+ 976              	.LVL63:
+  60:../../stmlib/dsp/parameter_interpolator.h ****     return value_;
+ 977              		.loc 6 60 12 view .LVU302
+ 978              	.LBE222:
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cczlbqvO.s 			page 32
+
+
+ 979              	.LBE221:
+ 129:dsp/engine/wavetable_engine.cc ****     const float cutoff = min(table_size_f * f0, 1.0f);
+ 130:dsp/engine/wavetable_engine.cc ****     
+ 131:dsp/engine/wavetable_engine.cc ****     ONE_POLE(x_lp_, x_modulation.Next(), lp_coefficient);
+ 980              		.loc 1 131 5 view .LVU303
+ 981 021c 94ED089A 		vldr.32	s18, [r4, #32]
+ 982              	.LBB224:
+ 983              	.LBB225:
+  60:../../stmlib/dsp/parameter_interpolator.h ****     return value_;
+ 984              		.loc 6 60 12 view .LVU304
+ 985 0220 3DEE0EDA 		vadd.f32	s26, s26, s28
+ 986              	.LVL64:
+  60:../../stmlib/dsp/parameter_interpolator.h ****     return value_;
+ 987              		.loc 6 60 12 view .LVU305
+ 988              	.LBE225:
+ 989              	.LBE224:
+ 128:dsp/engine/wavetable_engine.cc ****     const float cutoff = min(table_size_f * f0, 1.0f);
+ 990              		.loc 1 128 36 view .LVU306
+ 991 0224 6FEE266A 		vmul.f32	s13, s30, s13
+ 132:dsp/engine/wavetable_engine.cc ****     ONE_POLE(y_lp_, y_modulation.Next(), lp_coefficient);
+ 992              		.loc 1 132 5 view .LVU307
+ 993 0228 94ED09AA 		vldr.32	s20, [r4, #36]
+ 128:dsp/engine/wavetable_engine.cc ****     const float cutoff = min(table_size_f * f0, 1.0f);
+ 994              		.loc 1 128 59 view .LVU308
+ 995 022c 77EECF7A 		vsub.f32	s15, s15, s30
+ 996 0230 8DED095A 		vstr.32	s10, [sp, #36]	@ int
+ 997              	.LBB227:
+ 998              	.LBB228:
+  60:../../stmlib/dsp/parameter_interpolator.h ****     return value_;
+ 999              		.loc 6 60 12 view .LVU309
+ 1000 0234 7EEEAFEA 		vadd.f32	s29, s29, s31
+ 1001              	.LVL65:
+  60:../../stmlib/dsp/parameter_interpolator.h ****     return value_;
+ 1002              		.loc 6 60 12 view .LVU310
+ 1003              	.LBE228:
+ 1004              	.LBE227:
+ 128:dsp/engine/wavetable_engine.cc ****     const float cutoff = min(table_size_f * f0, 1.0f);
+ 1005              		.loc 1 128 30 view .LVU311
+ 1006 0238 8BEE267A 		vdiv.f32	s14, s22, s13
+ 129:dsp/engine/wavetable_engine.cc ****     
+ 1007              		.loc 1 129 43 view .LVU312
+ 1008 023c 6FEE296A 		vmul.f32	s13, s30, s19
+ 1009              	.LBB230:
+ 1010              	.LBB231:
+ 236:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****       return __a;
+ 1011              		.loc 5 236 9 view .LVU313
+ 1012 0240 F4EE4B6A 		vcmp.f32	s13, s22
+ 1013 0244 F1EE10FA 		vmrs	APSR_nzcv, FPSCR
+ 1014              	.LBE231:
+ 1015              	.LBE230:
+ 128:dsp/engine/wavetable_engine.cc ****     const float cutoff = min(table_size_f * f0, 1.0f);
+ 1016              		.loc 1 128 17 view .LVU314
+ 1017 0248 27EE277A 		vmul.f32	s14, s14, s15
+ 1018              	.LVL66:
+ 129:dsp/engine/wavetable_engine.cc ****     
+ 1019              		.loc 1 129 5 is_stmt 1 view .LVU315
+ 1020              	.LBB233:
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cczlbqvO.s 			page 33
+
+
+ 1021              	.LBI230:
+ 230:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****     {
+ 1022              		.loc 5 230 5 view .LVU316
+ 1023              	.LBB232:
+ 236:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****       return __a;
+ 1024              		.loc 5 236 9 is_stmt 0 view .LVU317
+ 1025 024c F7EE007A 		vmov.f32	s15, #1.0e+0
+ 1026 0250 8DED077A 		vstr.32	s14, [sp, #28]	@ int
+ 1027 0254 77FEA66A 		vselgt.f32	s13, s15, s13
+ 1028              	.LVL67:
+ 236:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****       return __a;
+ 1029              		.loc 5 236 9 view .LVU318
+ 1030              	.LBE232:
+ 1031              	.LBE233:
+ 131:dsp/engine/wavetable_engine.cc ****     ONE_POLE(y_lp_, y_modulation.Next(), lp_coefficient);
+ 1032              		.loc 1 131 5 is_stmt 1 view .LVU319
+ 1033              	.LBB234:
+ 1034              	.LBI221:
+  59:../../stmlib/dsp/parameter_interpolator.h ****     value_ += increment_;
+ 1035              		.loc 6 59 16 view .LVU320
+ 1036              	.LBB223:
+  60:../../stmlib/dsp/parameter_interpolator.h ****     return value_;
+ 1037              		.loc 6 60 5 view .LVU321
+ 1038              		.loc 6 61 5 view .LVU322
+ 1039              		.loc 6 61 5 is_stmt 0 view .LVU323
+ 1040              	.LBE223:
+ 1041              	.LBE234:
+ 131:dsp/engine/wavetable_engine.cc ****     ONE_POLE(y_lp_, y_modulation.Next(), lp_coefficient);
+ 1042              		.loc 1 131 5 view .LVU324
+ 1043 0258 7CEE497A 		vsub.f32	s15, s24, s18
+ 1044 025c CDED066A 		vstr.32	s13, [sp, #24]	@ int
+ 1045 0260 A7EEAB9A 		vfma.f32	s18, s15, s23
+ 1046              		.loc 1 132 5 view .LVU325
+ 1047 0264 7DEE4A7A 		vsub.f32	s15, s26, s20
+ 1048 0268 A7EEABAA 		vfma.f32	s20, s15, s23
+ 133:dsp/engine/wavetable_engine.cc ****     ONE_POLE(z_lp_, z_modulation.Next(), lp_coefficient);
+ 1049              		.loc 1 133 5 view .LVU326
+ 1050 026c D4ED0A7A 		vldr.32	s15, [r4, #40]
+ 1051 0270 3EEEE76A 		vsub.f32	s12, s29, s15
+ 131:dsp/engine/wavetable_engine.cc ****     ONE_POLE(y_lp_, y_modulation.Next(), lp_coefficient);
+ 1052              		.loc 1 131 5 view .LVU327
+ 1053 0274 84ED089A 		vstr.32	s18, [r4, #32]
+ 131:dsp/engine/wavetable_engine.cc ****     ONE_POLE(y_lp_, y_modulation.Next(), lp_coefficient);
+ 1054              		.loc 1 131 57 is_stmt 1 view .LVU328
+ 132:dsp/engine/wavetable_engine.cc ****     ONE_POLE(z_lp_, z_modulation.Next(), lp_coefficient);
+ 1055              		.loc 1 132 5 view .LVU329
+ 1056              	.LVL68:
+ 1057              	.LBB235:
+ 1058              	.LBI224:
+  59:../../stmlib/dsp/parameter_interpolator.h ****     value_ += increment_;
+ 1059              		.loc 6 59 16 view .LVU330
+ 1060              	.LBB226:
+  60:../../stmlib/dsp/parameter_interpolator.h ****     return value_;
+ 1061              		.loc 6 60 5 view .LVU331
+ 1062              		.loc 6 61 5 view .LVU332
+ 1063              		.loc 6 61 5 is_stmt 0 view .LVU333
+ 1064              	.LBE226:
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cczlbqvO.s 			page 34
+
+
+ 1065              	.LBE235:
+ 1066              		.loc 1 133 5 view .LVU334
+ 1067 0278 E6EE2B7A 		vfma.f32	s15, s12, s23
+ 134:dsp/engine/wavetable_engine.cc ****     
+ 135:dsp/engine/wavetable_engine.cc ****     const float x = x_lp_;
+ 136:dsp/engine/wavetable_engine.cc ****     const float y = y_lp_;
+ 137:dsp/engine/wavetable_engine.cc ****     const float z = z_lp_;
+ 138:dsp/engine/wavetable_engine.cc **** 
+ 139:dsp/engine/wavetable_engine.cc ****     MAKE_INTEGRAL_FRACTIONAL(x);
+ 1068              		.loc 1 139 5 view .LVU335
+ 1069 027c BDEEC96A 		vcvt.s32.f32	s12, s18
+ 132:dsp/engine/wavetable_engine.cc ****     ONE_POLE(z_lp_, z_modulation.Next(), lp_coefficient);
+ 1070              		.loc 1 132 5 view .LVU336
+ 1071 0280 84ED09AA 		vstr.32	s20, [r4, #36]
+ 132:dsp/engine/wavetable_engine.cc ****     ONE_POLE(z_lp_, z_modulation.Next(), lp_coefficient);
+ 1072              		.loc 1 132 57 is_stmt 1 view .LVU337
+ 133:dsp/engine/wavetable_engine.cc ****     
+ 1073              		.loc 1 133 5 view .LVU338
+ 1074              	.LVL69:
+ 1075              	.LBB236:
+ 1076              	.LBI227:
+  59:../../stmlib/dsp/parameter_interpolator.h ****     value_ += increment_;
+ 1077              		.loc 6 59 16 view .LVU339
+ 1078              	.LBB229:
+  60:../../stmlib/dsp/parameter_interpolator.h ****     return value_;
+ 1079              		.loc 6 60 5 view .LVU340
+ 1080              		.loc 6 61 5 view .LVU341
+ 1081              		.loc 6 61 5 is_stmt 0 view .LVU342
+ 1082              	.LBE229:
+ 1083              	.LBE236:
+ 1084              		.loc 1 139 5 view .LVU343
+ 1085 0284 16EE107A 		vmov	r7, s12	@ int
+ 1086 0288 B8EEC66A 		vcvt.f32.s32	s12, s12
+ 133:dsp/engine/wavetable_engine.cc ****     
+ 1087              		.loc 1 133 5 view .LVU344
+ 1088 028c C4ED0A7A 		vstr.32	s15, [r4, #40]
+ 133:dsp/engine/wavetable_engine.cc ****     
+ 1089              		.loc 1 133 57 is_stmt 1 view .LVU345
+ 135:dsp/engine/wavetable_engine.cc ****     const float y = y_lp_;
+ 1090              		.loc 1 135 5 view .LVU346
+ 1091              	.LVL70:
+ 136:dsp/engine/wavetable_engine.cc ****     const float z = z_lp_;
+ 1092              		.loc 1 136 5 view .LVU347
+ 137:dsp/engine/wavetable_engine.cc **** 
+ 1093              		.loc 1 137 5 view .LVU348
+ 1094              		.loc 1 139 5 view .LVU349
+ 1095              		.loc 1 139 5 view .LVU350
+ 1096              	.LBB237:
+ 140:dsp/engine/wavetable_engine.cc ****     MAKE_INTEGRAL_FRACTIONAL(y);
+ 141:dsp/engine/wavetable_engine.cc ****     MAKE_INTEGRAL_FRACTIONAL(z);
+ 142:dsp/engine/wavetable_engine.cc **** 
+ 143:dsp/engine/wavetable_engine.cc ****     phase_ += f0;
+ 144:dsp/engine/wavetable_engine.cc ****     if (phase_ >= 1.0f) {
+ 145:dsp/engine/wavetable_engine.cc ****       phase_ -= 1.0f;
+ 146:dsp/engine/wavetable_engine.cc ****     }
+ 147:dsp/engine/wavetable_engine.cc ****     
+ 148:dsp/engine/wavetable_engine.cc ****     const float p = phase_ * table_size_f;
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cczlbqvO.s 			page 35
+
+
+ 149:dsp/engine/wavetable_engine.cc ****     MAKE_INTEGRAL_FRACTIONAL(p);
+ 150:dsp/engine/wavetable_engine.cc ****     
+ 151:dsp/engine/wavetable_engine.cc ****     {
+ 152:dsp/engine/wavetable_engine.cc ****       int x0 = x_integral;
+ 153:dsp/engine/wavetable_engine.cc ****       int x1 = x_integral + 1;
+ 154:dsp/engine/wavetable_engine.cc ****       int y0 = y_integral;
+ 155:dsp/engine/wavetable_engine.cc ****       int y1 = y_integral + 1;
+ 156:dsp/engine/wavetable_engine.cc ****       int z0 = z_integral;
+ 157:dsp/engine/wavetable_engine.cc ****       int z1 = z_integral + 1;
+ 158:dsp/engine/wavetable_engine.cc ****       
+ 159:dsp/engine/wavetable_engine.cc ****       if (z0 >= 4) {
+ 160:dsp/engine/wavetable_engine.cc ****         z0 = 7 - z0;
+ 161:dsp/engine/wavetable_engine.cc ****       }
+ 162:dsp/engine/wavetable_engine.cc ****       if (z1 >= 4) {
+ 163:dsp/engine/wavetable_engine.cc ****         z1 = 7 - z1;
+ 164:dsp/engine/wavetable_engine.cc ****       }
+ 165:dsp/engine/wavetable_engine.cc ****       
+ 166:dsp/engine/wavetable_engine.cc ****       int r0 = z0 == 3 ? 101 : 1;
+ 167:dsp/engine/wavetable_engine.cc ****       int r1 = z1 == 3 ? 101 : 1;
+ 168:dsp/engine/wavetable_engine.cc **** 
+ 169:dsp/engine/wavetable_engine.cc ****       float x0y0z0 = ReadWave(x0, y0, z0, r0, p_integral, p_fractional);
+ 1097              		.loc 1 169 30 is_stmt 0 view .LVU351
+ 1098 0290 3846     		mov	r0, r7
+ 1099              	.LBE237:
+ 139:dsp/engine/wavetable_engine.cc ****     MAKE_INTEGRAL_FRACTIONAL(y);
+ 1100              		.loc 1 139 5 view .LVU352
+ 1101 0292 39EE469A 		vsub.f32	s18, s18, s12
+ 1102              	.LVL71:
+ 139:dsp/engine/wavetable_engine.cc ****     MAKE_INTEGRAL_FRACTIONAL(y);
+ 1103              		.loc 1 139 32 is_stmt 1 view .LVU353
+ 140:dsp/engine/wavetable_engine.cc ****     MAKE_INTEGRAL_FRACTIONAL(y);
+ 1104              		.loc 1 140 5 view .LVU354
+ 1105              	.LBB244:
+ 153:dsp/engine/wavetable_engine.cc ****       int y0 = y_integral;
+ 1106              		.loc 1 153 11 is_stmt 0 view .LVU355
+ 1107 0296 07F10109 		add	r9, r7, #1
+ 1108              	.LBE244:
+ 140:dsp/engine/wavetable_engine.cc ****     MAKE_INTEGRAL_FRACTIONAL(y);
+ 1109              		.loc 1 140 5 view .LVU356
+ 1110 029a BDEECA6A 		vcvt.s32.f32	s12, s20
+ 1111 029e 16EE108A 		vmov	r8, s12	@ int
+ 1112              	.LVL72:
+ 140:dsp/engine/wavetable_engine.cc ****     MAKE_INTEGRAL_FRACTIONAL(y);
+ 1113              		.loc 1 140 5 is_stmt 1 view .LVU357
+ 1114 02a2 B8EEC66A 		vcvt.f32.s32	s12, s12
+ 1115              	.LBB245:
+ 1116              		.loc 1 169 30 is_stmt 0 view .LVU358
+ 1117 02a6 4146     		mov	r1, r8
+ 155:dsp/engine/wavetable_engine.cc ****       int z0 = z_integral;
+ 1118              		.loc 1 155 11 view .LVU359
+ 1119 02a8 08F1010A 		add	r10, r8, #1
+ 1120              	.LBE245:
+ 140:dsp/engine/wavetable_engine.cc ****     MAKE_INTEGRAL_FRACTIONAL(z);
+ 1121              		.loc 1 140 5 view .LVU360
+ 1122 02ac 3AEE46AA 		vsub.f32	s20, s20, s12
+ 1123              	.LVL73:
+ 140:dsp/engine/wavetable_engine.cc ****     MAKE_INTEGRAL_FRACTIONAL(z);
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cczlbqvO.s 			page 36
+
+
+ 1124              		.loc 1 140 32 is_stmt 1 view .LVU361
+ 141:dsp/engine/wavetable_engine.cc **** 
+ 1125              		.loc 1 141 5 view .LVU362
+ 1126 02b0 BDEEE76A 		vcvt.s32.f32	s12, s15
+ 1127 02b4 16EE102A 		vmov	r2, s12	@ int
+ 1128              	.LVL74:
+ 141:dsp/engine/wavetable_engine.cc **** 
+ 1129              		.loc 1 141 5 view .LVU363
+ 1130 02b8 B8EEC66A 		vcvt.f32.s32	s12, s12
+ 1131              	.LBB246:
+ 157:dsp/engine/wavetable_engine.cc ****       
+ 1132              		.loc 1 157 11 is_stmt 0 view .LVU364
+ 1133 02bc 561C     		adds	r6, r2, #1
+ 1134              	.LBE246:
+ 141:dsp/engine/wavetable_engine.cc **** 
+ 1135              		.loc 1 141 5 view .LVU365
+ 1136 02be 77EEC67A 		vsub.f32	s15, s15, s12
+ 1137              	.LVL75:
+ 141:dsp/engine/wavetable_engine.cc **** 
+ 1138              		.loc 1 141 32 is_stmt 1 view .LVU366
+ 143:dsp/engine/wavetable_engine.cc ****     if (phase_ >= 1.0f) {
+ 1139              		.loc 1 143 5 view .LVU367
+ 143:dsp/engine/wavetable_engine.cc ****     if (phase_ >= 1.0f) {
+ 1140              		.loc 1 143 12 is_stmt 0 view .LVU368
+ 1141 02c2 94ED046A 		vldr.32	s12, [r4, #16]
+ 1142 02c6 3FEE066A 		vadd.f32	s12, s30, s12
+ 144:dsp/engine/wavetable_engine.cc ****       phase_ -= 1.0f;
+ 1143              		.loc 1 144 5 is_stmt 1 view .LVU369
+ 1144 02ca CDED087A 		vstr.32	s15, [sp, #32]	@ int
+ 1145 02ce B4EECB6A 		vcmpe.f32	s12, s22
+ 1146 02d2 F1EE10FA 		vmrs	APSR_nzcv, FPSCR
+ 145:dsp/engine/wavetable_engine.cc ****     }
+ 1147              		.loc 1 145 7 view .LVU370
+ 145:dsp/engine/wavetable_engine.cc ****     }
+ 1148              		.loc 1 145 14 is_stmt 0 view .LVU371
+ 1149 02d6 A8BF     		it	ge
+ 1150 02d8 36EE4B6A 		vsubge.f32	s12, s12, s22
+ 1151              	.LBB247:
+ 159:dsp/engine/wavetable_engine.cc ****         z0 = 7 - z0;
+ 1152              		.loc 1 159 7 view .LVU372
+ 1153 02dc 032A     		cmp	r2, #3
+ 160:dsp/engine/wavetable_engine.cc ****       }
+ 1154              		.loc 1 160 12 view .LVU373
+ 1155 02de C8BF     		it	gt
+ 1156 02e0 C2F10702 		rsbgt	r2, r2, #7
+ 1157              	.LVL76:
+ 162:dsp/engine/wavetable_engine.cc ****         z1 = 7 - z1;
+ 1158              		.loc 1 162 7 view .LVU374
+ 1159 02e4 032E     		cmp	r6, #3
+ 1160              	.LBE247:
+ 145:dsp/engine/wavetable_engine.cc ****     }
+ 1161              		.loc 1 145 14 view .LVU375
+ 1162 02e6 84ED046A 		vstr.32	s12, [r4, #16]
+ 148:dsp/engine/wavetable_engine.cc ****     MAKE_INTEGRAL_FRACTIONAL(p);
+ 1163              		.loc 1 148 5 is_stmt 1 view .LVU376
+ 148:dsp/engine/wavetable_engine.cc ****     MAKE_INTEGRAL_FRACTIONAL(p);
+ 1164              		.loc 1 148 17 is_stmt 0 view .LVU377
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cczlbqvO.s 			page 37
+
+
+ 1165 02ea 94ED046A 		vldr.32	s12, [r4, #16]
+ 1166              	.LBB248:
+ 163:dsp/engine/wavetable_engine.cc ****       }
+ 1167              		.loc 1 163 12 view .LVU378
+ 1168 02ee C8BF     		it	gt
+ 1169 02f0 C6F10706 		rsbgt	r6, r6, #7
+ 1170              	.LVL77:
+ 166:dsp/engine/wavetable_engine.cc ****       int r1 = z1 == 3 ? 101 : 1;
+ 1171              		.loc 1 166 24 view .LVU379
+ 1172 02f4 032A     		cmp	r2, #3
+ 1173              	.LBE248:
+ 148:dsp/engine/wavetable_engine.cc ****     MAKE_INTEGRAL_FRACTIONAL(p);
+ 1174              		.loc 1 148 17 view .LVU380
+ 1175 02f6 26EE296A 		vmul.f32	s12, s12, s19
+ 1176              	.LVL78:
+ 149:dsp/engine/wavetable_engine.cc ****     
+ 1177              		.loc 1 149 5 is_stmt 1 view .LVU381
+ 1178              	.LBB249:
+ 166:dsp/engine/wavetable_engine.cc ****       int r1 = z1 == 3 ? 101 : 1;
+ 1179              		.loc 1 166 24 is_stmt 0 view .LVU382
+ 1180 02fa 0CBF     		ite	eq
+ 1181 02fc 6523     		moveq	r3, #101
+ 1182              	.LVL79:
+ 166:dsp/engine/wavetable_engine.cc ****       int r1 = z1 == 3 ? 101 : 1;
+ 1183              		.loc 1 166 24 view .LVU383
+ 1184 02fe 0123     		movne	r3, #1
+ 167:dsp/engine/wavetable_engine.cc **** 
+ 1185              		.loc 1 167 24 view .LVU384
+ 1186 0300 032E     		cmp	r6, #3
+ 1187              	.LBE249:
+ 149:dsp/engine/wavetable_engine.cc ****     
+ 1188              		.loc 1 149 5 view .LVU385
+ 1189 0302 FDEEC65A 		vcvt.s32.f32	s11, s12
+ 1190              	.LBB250:
+ 167:dsp/engine/wavetable_engine.cc **** 
+ 1191              		.loc 1 167 24 view .LVU386
+ 1192 0306 0CBF     		ite	eq
+ 1193 0308 4FF0650B 		moveq	fp, #101
+ 1194 030c 4FF0010B 		movne	fp, #1
+ 1195              	.LBE250:
+ 149:dsp/engine/wavetable_engine.cc ****     
+ 1196              		.loc 1 149 5 view .LVU387
+ 1197 0310 15EE905A 		vmov	r5, s11	@ int
+ 1198              	.LVL80:
+ 149:dsp/engine/wavetable_engine.cc ****     
+ 1199              		.loc 1 149 5 is_stmt 1 view .LVU388
+ 1200 0314 F8EEE55A 		vcvt.f32.s32	s11, s11
+ 1201              	.LBB251:
+ 1202              		.loc 1 169 30 is_stmt 0 view .LVU389
+ 1203 0318 0095     		str	r5, [sp]
+ 1204              	.LVL81:
+ 1205              		.loc 1 169 30 view .LVU390
+ 1206              	.LBE251:
+ 149:dsp/engine/wavetable_engine.cc ****     
+ 1207              		.loc 1 149 5 view .LVU391
+ 1208 031a 76EE65CA 		vsub.f32	s25, s12, s11
+ 1209              	.LVL82:
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cczlbqvO.s 			page 38
+
+
+ 149:dsp/engine/wavetable_engine.cc ****     
+ 1210              		.loc 1 149 32 is_stmt 1 view .LVU392
+ 151:dsp/engine/wavetable_engine.cc ****       int x0 = x_integral;
+ 1211              		.loc 1 151 5 view .LVU393
+ 1212              	.LBB252:
+ 152:dsp/engine/wavetable_engine.cc ****       int x1 = x_integral + 1;
+ 1213              		.loc 1 152 7 view .LVU394
+ 153:dsp/engine/wavetable_engine.cc ****       int y0 = y_integral;
+ 1214              		.loc 1 153 7 view .LVU395
+ 154:dsp/engine/wavetable_engine.cc ****       int y1 = y_integral + 1;
+ 1215              		.loc 1 154 7 view .LVU396
+ 155:dsp/engine/wavetable_engine.cc ****       int z0 = z_integral;
+ 1216              		.loc 1 155 7 view .LVU397
+ 156:dsp/engine/wavetable_engine.cc ****       int z1 = z_integral + 1;
+ 1217              		.loc 1 156 7 view .LVU398
+ 157:dsp/engine/wavetable_engine.cc ****       
+ 1218              		.loc 1 157 7 view .LVU399
+ 159:dsp/engine/wavetable_engine.cc ****         z0 = 7 - z0;
+ 1219              		.loc 1 159 7 view .LVU400
+ 160:dsp/engine/wavetable_engine.cc ****       }
+ 1220              		.loc 1 160 9 view .LVU401
+ 162:dsp/engine/wavetable_engine.cc ****         z1 = 7 - z1;
+ 1221              		.loc 1 162 7 view .LVU402
+ 163:dsp/engine/wavetable_engine.cc ****       }
+ 1222              		.loc 1 163 9 view .LVU403
+ 166:dsp/engine/wavetable_engine.cc ****       int r1 = z1 == 3 ? 101 : 1;
+ 1223              		.loc 1 166 7 view .LVU404
+ 167:dsp/engine/wavetable_engine.cc **** 
+ 1224              		.loc 1 167 7 view .LVU405
+ 1225              		.loc 1 169 7 view .LVU406
+ 1226              		.loc 1 169 30 is_stmt 0 view .LVU407
+ 1227 031e CDE90423 		strd	r2, r3, [sp, #16]
+ 1228 0322 B0EE6C0A 		vmov.f32	s0, s25
+ 1229 0326 FFF7FEFF 		bl	_ZN6plaits8ReadWaveEiiiiif
+ 1230              	.LVL83:
+ 1231              		.loc 1 169 30 view .LVU408
+ 1232 032a B0EE408A 		vmov.f32	s16, s0
+ 1233              	.LVL84:
+ 170:dsp/engine/wavetable_engine.cc ****       float x1y0z0 = ReadWave(x1, y0, z0, r0, p_integral, p_fractional);
+ 1234              		.loc 1 170 7 is_stmt 1 view .LVU409
+ 1235              		.loc 1 170 30 is_stmt 0 view .LVU410
+ 1236 032e 4146     		mov	r1, r8
+ 1237 0330 4846     		mov	r0, r9
+ 1238 0332 B0EE6C0A 		vmov.f32	s0, s25
+ 1239              	.LVL85:
+ 1240              		.loc 1 170 30 view .LVU411
+ 1241 0336 0095     		str	r5, [sp]
+ 1242 0338 DDE90423 		ldrd	r2, r3, [sp, #16]
+ 1243 033c FFF7FEFF 		bl	_ZN6plaits8ReadWaveEiiiiif
+ 1244              	.LVL86:
+ 171:dsp/engine/wavetable_engine.cc ****       float xy0z0 = x0y0z0 + (x1y0z0 - x0y0z0) * x_fractional;
+ 1245              		.loc 1 171 7 is_stmt 1 view .LVU412
+ 1246              		.loc 1 171 38 is_stmt 0 view .LVU413
+ 1247 0340 30EE480A 		vsub.f32	s0, s0, s16
+ 1248              	.LVL87:
+ 172:dsp/engine/wavetable_engine.cc **** 
+ 173:dsp/engine/wavetable_engine.cc ****       float x0y1z0 = ReadWave(x0, y1, z0, r0, p_integral, p_fractional); 
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cczlbqvO.s 			page 39
+
+
+ 1249              		.loc 1 173 30 view .LVU414
+ 1250 0344 5146     		mov	r1, r10
+ 1251 0346 3846     		mov	r0, r7
+ 1252 0348 0095     		str	r5, [sp]
+ 171:dsp/engine/wavetable_engine.cc ****       float xy0z0 = x0y0z0 + (x1y0z0 - x0y0z0) * x_fractional;
+ 1253              		.loc 1 171 13 view .LVU415
+ 1254 034a A0EE098A 		vfma.f32	s16, s0, s18
+ 1255              	.LVL88:
+ 1256              		.loc 1 173 7 is_stmt 1 view .LVU416
+ 1257              		.loc 1 173 30 is_stmt 0 view .LVU417
+ 1258 034e B0EE6C0A 		vmov.f32	s0, s25
+ 1259 0352 DDE90423 		ldrd	r2, r3, [sp, #16]
+ 1260 0356 FFF7FEFF 		bl	_ZN6plaits8ReadWaveEiiiiif
+ 1261              	.LVL89:
+ 1262 035a F0EE408A 		vmov.f32	s17, s0
+ 1263              	.LVL90:
+ 174:dsp/engine/wavetable_engine.cc ****       float x1y1z0 = ReadWave(x1, y1, z0, r0, p_integral, p_fractional);
+ 1264              		.loc 1 174 7 is_stmt 1 view .LVU418
+ 1265              		.loc 1 174 30 is_stmt 0 view .LVU419
+ 1266 035e 5146     		mov	r1, r10
+ 1267 0360 4846     		mov	r0, r9
+ 1268 0362 B0EE6C0A 		vmov.f32	s0, s25
+ 1269              	.LVL91:
+ 1270              		.loc 1 174 30 view .LVU420
+ 1271 0366 0095     		str	r5, [sp]
+ 1272 0368 DDE90423 		ldrd	r2, r3, [sp, #16]
+ 1273 036c FFF7FEFF 		bl	_ZN6plaits8ReadWaveEiiiiif
+ 1274              	.LVL92:
+ 175:dsp/engine/wavetable_engine.cc ****       float xy1z0 = x0y1z0 + (x1y1z0 - x0y1z0) * x_fractional;
+ 1275              		.loc 1 175 7 is_stmt 1 view .LVU421
+ 1276              		.loc 1 175 38 is_stmt 0 view .LVU422
+ 1277 0370 30EE680A 		vsub.f32	s0, s0, s17
+ 1278              	.LVL93:
+ 176:dsp/engine/wavetable_engine.cc **** 
+ 177:dsp/engine/wavetable_engine.cc ****       float xyz0 = xy0z0 + (xy1z0 - xy0z0) * y_fractional;
+ 178:dsp/engine/wavetable_engine.cc **** 
+ 179:dsp/engine/wavetable_engine.cc ****       float x0y0z1 = ReadWave(x0, y0, z1, r1, p_integral, p_fractional);
+ 1279              		.loc 1 179 30 view .LVU423
+ 1280 0374 5B46     		mov	r3, fp
+ 1281 0376 3246     		mov	r2, r6
+ 1282 0378 4146     		mov	r1, r8
+ 1283 037a 3846     		mov	r0, r7
+ 175:dsp/engine/wavetable_engine.cc ****       float xy1z0 = x0y1z0 + (x1y1z0 - x0y1z0) * x_fractional;
+ 1284              		.loc 1 175 13 view .LVU424
+ 1285 037c E0EE098A 		vfma.f32	s17, s0, s18
+ 1286              	.LVL94:
+ 177:dsp/engine/wavetable_engine.cc **** 
+ 1287              		.loc 1 177 7 is_stmt 1 view .LVU425
+ 1288              		.loc 1 179 30 is_stmt 0 view .LVU426
+ 1289 0380 0095     		str	r5, [sp]
+ 1290 0382 B0EE6C0A 		vmov.f32	s0, s25
+ 1291 0386 FFF7FEFF 		bl	_ZN6plaits8ReadWaveEiiiiif
+ 1292              	.LVL95:
+ 180:dsp/engine/wavetable_engine.cc ****       float x1y0z1 = ReadWave(x1, y0, z1, r1, p_integral, p_fractional);
+ 1293              		.loc 1 180 30 view .LVU427
+ 1294 038a 5B46     		mov	r3, fp
+ 1295 038c 3246     		mov	r2, r6
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cczlbqvO.s 			page 40
+
+
+ 1296 038e 4146     		mov	r1, r8
+ 1297 0390 4846     		mov	r0, r9
+ 1298 0392 0095     		str	r5, [sp]
+ 177:dsp/engine/wavetable_engine.cc **** 
+ 1299              		.loc 1 177 35 view .LVU428
+ 1300 0394 78EEC88A 		vsub.f32	s17, s17, s16
+ 1301              	.LVL96:
+ 177:dsp/engine/wavetable_engine.cc **** 
+ 1302              		.loc 1 177 13 view .LVU429
+ 1303 0398 A8EE8A8A 		vfma.f32	s16, s17, s20
+ 1304              	.LVL97:
+ 179:dsp/engine/wavetable_engine.cc ****       float x1y0z1 = ReadWave(x1, y0, z1, r1, p_integral, p_fractional);
+ 1305              		.loc 1 179 7 is_stmt 1 view .LVU430
+ 179:dsp/engine/wavetable_engine.cc ****       float x1y0z1 = ReadWave(x1, y0, z1, r1, p_integral, p_fractional);
+ 1306              		.loc 1 179 30 is_stmt 0 view .LVU431
+ 1307 039c F0EE408A 		vmov.f32	s17, s0
+ 1308              	.LVL98:
+ 1309              		.loc 1 180 7 is_stmt 1 view .LVU432
+ 1310              		.loc 1 180 30 is_stmt 0 view .LVU433
+ 1311 03a0 B0EE6C0A 		vmov.f32	s0, s25
+ 1312              	.LVL99:
+ 1313              		.loc 1 180 30 view .LVU434
+ 1314 03a4 FFF7FEFF 		bl	_ZN6plaits8ReadWaveEiiiiif
+ 1315              	.LVL100:
+ 181:dsp/engine/wavetable_engine.cc ****       float xy0z1 = x0y0z1 + (x1y0z1 - x0y0z1) * x_fractional;
+ 1316              		.loc 1 181 7 is_stmt 1 view .LVU435
+ 182:dsp/engine/wavetable_engine.cc **** 
+ 183:dsp/engine/wavetable_engine.cc ****       float x0y1z1 = ReadWave(x0, y1, z1, r1, p_integral, p_fractional);
+ 1317              		.loc 1 183 30 is_stmt 0 view .LVU436
+ 1318 03a8 5B46     		mov	r3, fp
+ 181:dsp/engine/wavetable_engine.cc ****       float xy0z1 = x0y0z1 + (x1y0z1 - x0y0z1) * x_fractional;
+ 1319              		.loc 1 181 38 view .LVU437
+ 1320 03aa 30EE680A 		vsub.f32	s0, s0, s17
+ 1321              	.LVL101:
+ 1322              		.loc 1 183 30 view .LVU438
+ 1323 03ae 3246     		mov	r2, r6
+ 1324 03b0 5146     		mov	r1, r10
+ 1325 03b2 3846     		mov	r0, r7
+ 1326 03b4 0095     		str	r5, [sp]
+ 181:dsp/engine/wavetable_engine.cc ****       float xy0z1 = x0y0z1 + (x1y0z1 - x0y0z1) * x_fractional;
+ 1327              		.loc 1 181 13 view .LVU439
+ 1328 03b6 E0EE098A 		vfma.f32	s17, s0, s18
+ 1329              	.LVL102:
+ 1330              		.loc 1 183 7 is_stmt 1 view .LVU440
+ 1331              		.loc 1 183 30 is_stmt 0 view .LVU441
+ 1332 03ba B0EE6C0A 		vmov.f32	s0, s25
+ 1333 03be FFF7FEFF 		bl	_ZN6plaits8ReadWaveEiiiiif
+ 1334              	.LVL103:
+ 1335 03c2 F0EE40AA 		vmov.f32	s21, s0
+ 1336              	.LVL104:
+ 184:dsp/engine/wavetable_engine.cc ****       float x1y1z1 = ReadWave(x1, y1, z1, r1, p_integral, p_fractional);
+ 1337              		.loc 1 184 7 is_stmt 1 view .LVU442
+ 1338              		.loc 1 184 30 is_stmt 0 view .LVU443
+ 1339 03c6 5B46     		mov	r3, fp
+ 1340 03c8 B0EE6C0A 		vmov.f32	s0, s25
+ 1341              	.LVL105:
+ 1342              		.loc 1 184 30 view .LVU444
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cczlbqvO.s 			page 41
+
+
+ 1343 03cc 3246     		mov	r2, r6
+ 1344 03ce 5146     		mov	r1, r10
+ 1345 03d0 1CE0     		b	.L48
+ 1346              	.L49:
+ 1347 03d2 00BF     		.align	2
+ 1348              	.L47:
+ 1349 03d4 000000C3 		.word	-1023410176
+ 1350 03d8 0000FE42 		.word	1123942400
+ 1351 03dc 00000043 		.word	1124073472
+ 1352 03e0 00000000 		.word	_ZN6stmlib19lut_pitch_ratio_lowE
+ 1353 03e4 00008043 		.word	1132462080
+ 1354 03e8 2EFFDF40 		.word	1088421678
+ 1355 03ec 00000000 		.word	_ZN6stmlib20lut_pitch_ratio_highE
+ 1356 03f0 51969639 		.word	966170193
+ 1357 03f4 CDCC4C3E 		.word	1045220557
+ 1358 03f8 CDCC4C3D 		.word	1028443341
+ 1359 03fc 0AD7233C 		.word	1008981770
+ 1360 0400 CDCCCC3D 		.word	1036831949
+ 1361 0404 00000048 		.word	1207959552
+ 1362 0408 3333733F 		.word	1064514355
+ 1363              	.L48:
+ 1364 040c 4846     		mov	r0, r9
+ 1365 040e 0095     		str	r5, [sp]
+ 1366 0410 FFF7FEFF 		bl	_ZN6plaits8ReadWaveEiiiiif
+ 1367              	.LVL106:
+ 185:dsp/engine/wavetable_engine.cc ****       float xy1z1 = x0y1z1 + (x1y1z1 - x0y1z1) * x_fractional;
+ 1368              		.loc 1 185 7 is_stmt 1 view .LVU445
+ 1369              		.loc 1 185 38 is_stmt 0 view .LVU446
+ 1370 0414 30EE6A0A 		vsub.f32	s0, s0, s21
+ 1371              	.LVL107:
+ 186:dsp/engine/wavetable_engine.cc ****       
+ 187:dsp/engine/wavetable_engine.cc ****       float xyz1 = xy0z1 + (xy1z1 - xy0z1) * y_fractional;
+ 188:dsp/engine/wavetable_engine.cc **** 
+ 189:dsp/engine/wavetable_engine.cc ****       float mix = xyz0 + (xyz1 - xyz0) * z_fractional;
+ 1372              		.loc 1 189 13 view .LVU447
+ 1373 0418 DDED087A 		vldr.32	s15, [sp, #32]	@ int
+ 1374              	.LBB238:
+ 1375              	.LBB239:
+  52:dsp/engine/../oscillator/wavetable_oscillator.h ****     previous_ = s;
+ 1376              		.loc 2 52 5 view .LVU448
+ 1377 041c 94ED106A 		vldr.32	s12, [r4, #64]
+ 1378              	.LBE239:
+ 1379              	.LBE238:
+ 185:dsp/engine/wavetable_engine.cc ****       float xy1z1 = x0y1z1 + (x1y1z1 - x0y1z1) * x_fractional;
+ 1380              		.loc 1 185 13 view .LVU449
+ 1381 0420 E0EE09AA 		vfma.f32	s21, s0, s18
+ 1382              	.LVL108:
+ 187:dsp/engine/wavetable_engine.cc **** 
+ 1383              		.loc 1 187 7 is_stmt 1 view .LVU450
+ 1384              	.LBB242:
+ 1385              	.LBB240:
+  52:dsp/engine/../oscillator/wavetable_oscillator.h ****     previous_ = s;
+ 1386              		.loc 2 52 5 is_stmt 0 view .LVU451
+ 1387 0424 DDED066A 		vldr.32	s13, [sp, #24]	@ int
+ 1388              	.LBE240:
+ 1389              	.LBE242:
+ 187:dsp/engine/wavetable_engine.cc **** 
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cczlbqvO.s 			page 42
+
+
+ 1390              		.loc 1 187 35 view .LVU452
+ 1391 0428 7AEEE8AA 		vsub.f32	s21, s21, s17
+ 1392              	.LVL109:
+ 187:dsp/engine/wavetable_engine.cc **** 
+ 1393              		.loc 1 187 13 view .LVU453
+ 1394 042c EAEE8A8A 		vfma.f32	s17, s21, s20
+ 1395              	.LVL110:
+ 1396              		.loc 1 189 7 is_stmt 1 view .LVU454
+ 1397              		.loc 1 189 32 is_stmt 0 view .LVU455
+ 1398 0430 78EEC88A 		vsub.f32	s17, s17, s16
+ 1399              	.LVL111:
+ 1400              		.loc 1 189 13 view .LVU456
+ 1401 0434 A8EEA78A 		vfma.f32	s16, s17, s15
+ 1402              	.LVL112:
+ 190:dsp/engine/wavetable_engine.cc ****       mix = diff_out_.Process(cutoff, mix) * gain;
+ 1403              		.loc 1 190 7 is_stmt 1 view .LVU457
+ 1404              	.LBB243:
+ 1405              	.LBI238:
+  51:dsp/engine/../oscillator/wavetable_oscillator.h ****     ONE_POLE(lp_, s - previous_, coefficient);
+ 1406              		.loc 2 51 9 view .LVU458
+ 1407              	.LBB241:
+  52:dsp/engine/../oscillator/wavetable_oscillator.h ****     previous_ = s;
+ 1408              		.loc 2 52 5 view .LVU459
+ 1409 0438 D4ED0F7A 		vldr.32	s15, [r4, #60]
+ 1410 043c 38EE466A 		vsub.f32	s12, s16, s12
+ 1411 0440 36EE676A 		vsub.f32	s12, s12, s15
+ 1412 0444 E6EE867A 		vfma.f32	s15, s13, s12
+ 1413 0448 C4ED0F7A 		vstr.32	s15, [r4, #60]
+  52:dsp/engine/../oscillator/wavetable_oscillator.h ****     previous_ = s;
+ 1414              		.loc 2 52 46 view .LVU460
+  53:dsp/engine/../oscillator/wavetable_oscillator.h ****     return lp_;
+ 1415              		.loc 2 53 5 view .LVU461
+  53:dsp/engine/../oscillator/wavetable_oscillator.h ****     return lp_;
+ 1416              		.loc 2 53 15 is_stmt 0 view .LVU462
+ 1417 044c 84ED108A 		vstr.32	s16, [r4, #64]
+  54:dsp/engine/../oscillator/wavetable_oscillator.h ****   }
+ 1418              		.loc 2 54 5 is_stmt 1 view .LVU463
+ 1419              	.LVL113:
+  54:dsp/engine/../oscillator/wavetable_oscillator.h ****   }
+ 1420              		.loc 2 54 5 is_stmt 0 view .LVU464
+ 1421              	.LBE241:
+ 1422              	.LBE243:
+ 1423              		.loc 1 190 11 view .LVU465
+ 1424 0450 9DED077A 		vldr.32	s14, [sp, #28]	@ int
+ 191:dsp/engine/wavetable_engine.cc ****       *out++ = mix;
+ 1425              		.loc 1 191 14 view .LVU466
+ 1426 0454 029B     		ldr	r3, [sp, #8]
+ 190:dsp/engine/wavetable_engine.cc ****       *out++ = mix;
+ 1427              		.loc 1 190 11 view .LVU467
+ 1428 0456 67EE277A 		vmul.f32	s15, s14, s15
+ 1429              	.LVL114:
+ 1430              		.loc 1 191 7 is_stmt 1 view .LVU468
+ 1431              		.loc 1 191 7 is_stmt 0 view .LVU469
+ 1432              	.LBE252:
+ 1433              	.LBE218:
+ 125:dsp/engine/wavetable_engine.cc ****     const float f0 = f0_modulation.Next();
+ 1434              		.loc 1 125 3 view .LVU470
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cczlbqvO.s 			page 43
+
+
+ 1435 045a 9DED095A 		vldr.32	s10, [sp, #36]	@ int
+ 1436              	.LBB254:
+ 1437              	.LBB253:
+ 1438              		.loc 1 191 14 view .LVU471
+ 1439 045e E3EC017A 		vstmia.32	r3!, {s15}
+ 1440              	.LVL115:
+ 192:dsp/engine/wavetable_engine.cc ****       *aux++ = static_cast<float>(static_cast<int>(mix * 32.0f)) / 32.0f;
+ 1441              		.loc 1 192 35 view .LVU472
+ 1442 0462 FEEEED7A 		vcvt.s32.f32	s15, s15, #5
+ 1443              	.LVL116:
+ 191:dsp/engine/wavetable_engine.cc ****       *aux++ = static_cast<float>(static_cast<int>(mix * 32.0f)) / 32.0f;
+ 1444              		.loc 1 191 14 view .LVU473
+ 1445 0466 0293     		str	r3, [sp, #8]
+ 1446              	.LVL117:
+ 1447              		.loc 1 192 7 is_stmt 1 view .LVU474
+ 1448              		.loc 1 192 14 is_stmt 0 view .LVU475
+ 1449 0468 039B     		ldr	r3, [sp, #12]
+ 1450              	.LVL118:
+ 1451              		.loc 1 192 66 view .LVU476
+ 1452 046a FAEEED7A 		vcvt.f32.s32	s15, s15, #5
+ 1453              		.loc 1 192 14 view .LVU477
+ 1454 046e E3EC017A 		vstmia.32	r3!, {s15}
+ 1455              	.LVL119:
+ 1456              		.loc 1 192 14 view .LVU478
+ 1457 0472 0393     		str	r3, [sp, #12]
+ 1458              	.LBE253:
+ 1459              	.LBE254:
+ 125:dsp/engine/wavetable_engine.cc ****     const float f0 = f0_modulation.Next();
+ 1460              		.loc 1 125 3 view .LVU479
+ 1461 0474 C4E6     		b	.L32
+ 1462              	.LVL120:
+ 1463              	.L33:
+ 1464              	.LBB255:
+ 1465              	.LBB140:
+  41:dsp/engine/engine.h ****   return a0 * 0.25f * stmlib::SemitonesToRatio(midi_note);
+ 1466              		.loc 3 41 3 view .LVU480
+ 1467 0476 F0EE477A 		vmov.f32	s15, s14
+ 1468              	.LVL121:
+  41:dsp/engine/engine.h ****   return a0 * 0.25f * stmlib::SemitonesToRatio(midi_note);
+ 1469              		.loc 3 41 3 view .LVU481
+ 1470 047a DFE5     		b	.L14
+ 1471              	.LVL122:
+ 1472              	.L24:
+  41:dsp/engine/engine.h ****   return a0 * 0.25f * stmlib::SemitonesToRatio(midi_note);
+ 1473              		.loc 3 41 3 view .LVU482
+ 1474              	.LBE140:
+ 1475              	.LBE255:
+ 1476              	.LBB256:
+ 1477              	.LBI256:
+  49:../../stmlib/dsp/parameter_interpolator.h ****     *state_ = value_;
+ 1478              		.loc 6 49 3 is_stmt 1 view .LVU483
+ 1479              	.LBB257:
+  50:../../stmlib/dsp/parameter_interpolator.h ****   }
+ 1480              		.loc 6 50 5 view .LVU484
+  50:../../stmlib/dsp/parameter_interpolator.h ****   }
+ 1481              		.loc 6 50 13 is_stmt 0 view .LVU485
+ 1482 047c 84ED0EFA 		vstr.32	s30, [r4, #56]
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cczlbqvO.s 			page 44
+
+
+ 1483              	.LVL123:
+  50:../../stmlib/dsp/parameter_interpolator.h ****   }
+ 1484              		.loc 6 50 13 view .LVU486
+ 1485              	.LBE257:
+ 1486              	.LBE256:
+ 1487              	.LBB258:
+ 1488              	.LBI258:
+  49:../../stmlib/dsp/parameter_interpolator.h ****     *state_ = value_;
+ 1489              		.loc 6 49 3 is_stmt 1 view .LVU487
+ 1490              	.LBB259:
+  50:../../stmlib/dsp/parameter_interpolator.h ****   }
+ 1491              		.loc 6 50 5 view .LVU488
+  50:../../stmlib/dsp/parameter_interpolator.h ****   }
+ 1492              		.loc 6 50 13 is_stmt 0 view .LVU489
+ 1493 0480 C4ED0DEA 		vstr.32	s29, [r4, #52]
+ 1494              	.LVL124:
+  50:../../stmlib/dsp/parameter_interpolator.h ****   }
+ 1495              		.loc 6 50 13 view .LVU490
+ 1496              	.LBE259:
+ 1497              	.LBE258:
+ 1498              	.LBB260:
+ 1499              	.LBI260:
+  49:../../stmlib/dsp/parameter_interpolator.h ****     *state_ = value_;
+ 1500              		.loc 6 49 3 is_stmt 1 view .LVU491
+ 1501              	.LBB261:
+  50:../../stmlib/dsp/parameter_interpolator.h ****   }
+ 1502              		.loc 6 50 5 view .LVU492
+  50:../../stmlib/dsp/parameter_interpolator.h ****   }
+ 1503              		.loc 6 50 13 is_stmt 0 view .LVU493
+ 1504 0484 84ED0CDA 		vstr.32	s26, [r4, #48]
+ 1505              	.LVL125:
+  50:../../stmlib/dsp/parameter_interpolator.h ****   }
+ 1506              		.loc 6 50 13 view .LVU494
+ 1507              	.LBE261:
+ 1508              	.LBE260:
+ 1509              	.LBB262:
+ 1510              	.LBI262:
+  49:../../stmlib/dsp/parameter_interpolator.h ****     *state_ = value_;
+ 1511              		.loc 6 49 3 is_stmt 1 view .LVU495
+ 1512              	.LBB263:
+  50:../../stmlib/dsp/parameter_interpolator.h ****   }
+ 1513              		.loc 6 50 5 view .LVU496
+  50:../../stmlib/dsp/parameter_interpolator.h ****   }
+ 1514              		.loc 6 50 13 is_stmt 0 view .LVU497
+ 1515 0488 84ED0BCA 		vstr.32	s24, [r4, #44]
+ 1516              	.LVL126:
+  50:../../stmlib/dsp/parameter_interpolator.h ****   }
+ 1517              		.loc 6 50 13 view .LVU498
+ 1518              	.LBE263:
+ 1519              	.LBE262:
+ 193:dsp/engine/wavetable_engine.cc ****     }
+ 194:dsp/engine/wavetable_engine.cc ****   }
+ 195:dsp/engine/wavetable_engine.cc **** }
+ 1520              		.loc 1 195 1 view .LVU499
+ 1521 048c 0FB0     		add	sp, sp, #60
+ 1522              		.cfi_def_cfa_offset 100
+ 1523              		@ sp needed
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cczlbqvO.s 			page 45
+
+
+ 1524 048e BDEC108B 		vldm	sp!, {d8-d15}
+ 1525              		.cfi_restore 94
+ 1526              		.cfi_restore 95
+ 1527              		.cfi_restore 92
+ 1528              		.cfi_restore 93
+ 1529              		.cfi_restore 90
+ 1530              		.cfi_restore 91
+ 1531              		.cfi_restore 88
+ 1532              		.cfi_restore 89
+ 1533              		.cfi_restore 86
+ 1534              		.cfi_restore 87
+ 1535              		.cfi_restore 84
+ 1536              		.cfi_restore 85
+ 1537              		.cfi_restore 82
+ 1538              		.cfi_restore 83
+ 1539              		.cfi_restore 80
+ 1540              		.cfi_restore 81
+ 1541              		.cfi_def_cfa_offset 36
+ 1542              	.LVL127:
+ 1543              		.loc 1 195 1 view .LVU500
+ 1544 0492 BDE8F08F 		pop	{r4, r5, r6, r7, r8, r9, r10, fp, pc}
+ 1545              		.loc 1 195 1 view .LVU501
+ 1546              		.cfi_endproc
+ 1547              	.LFE1500:
+ 1549              		.global	_ZTVN6plaits15WavetableEngineE
+ 1550 0496 00BF     		.section	.rodata._ZTVN6plaits15WavetableEngineE,"a"
+ 1551              		.align	2
+ 1554              	_ZTVN6plaits15WavetableEngineE:
+ 1555 0000 00000000 		.word	0
+ 1556 0004 00000000 		.word	0
+ 1557 0008 00000000 		.word	_ZN6plaits15WavetableEngine4InitEPN6stmlib15BufferAllocatorE
+ 1558 000c 00000000 		.word	_ZN6plaits15WavetableEngine5ResetEv
+ 1559 0010 00000000 		.word	_ZN6plaits15WavetableEngine6RenderERKNS_16EngineParametersEPfS4_jPb
+ 1560              		.text
+ 1561              	.Letext0:
+ 1562              		.file 7 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\inc
+ 1563              		.file 8 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\inc
+ 1564              		.file 9 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\lib\\gcc\\arm-none
+ 1565              		.file 10 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
+ 1566              		.file 11 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
+ 1567              		.file 12 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
+ 1568              		.file 13 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
+ 1569              		.file 14 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
+ 1570              		.file 15 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
+ 1571              		.file 16 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
+ 1572              		.file 17 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
+ 1573              		.file 18 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
+ 1574              		.file 19 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
+ 1575              		.file 20 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
+ 1576              		.file 21 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
+ 1577              		.file 22 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
+ 1578              		.file 23 "../../stmlib/stmlib.h"
+ 1579              		.file 24 "../../stmlib/utils/buffer_allocator.h"
+ 1580              		.file 25 "dsp/engine/../dsp.h"
+ 1581              		.file 26 "dsp/engine/../oscillator/oscillator.h"
+ 1582              		.file 27 "dsp/engine/../../resources.h"
+ 1583              		.file 28 "dsp/engine/wavetable_engine.h"
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cczlbqvO.s 			page 46
+
+
+ 1584              		.file 29 "<built-in>"
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cczlbqvO.s 			page 47
+
+
+DEFINED SYMBOLS
+                            *ABS*:00000000 wavetable_engine.cc
+C:\Users\tomoff\AppData\Local\Temp\cczlbqvO.s:17     .text._ZN6plaits15WavetableEngine4InitEPN6stmlib15BufferAllocatorE:00000000 $t
+C:\Users\tomoff\AppData\Local\Temp\cczlbqvO.s:25     .text._ZN6plaits15WavetableEngine4InitEPN6stmlib15BufferAllocatorE:00000000 _ZN6plaits15WavetableEngine4InitEPN6stmlib15BufferAllocatorE
+C:\Users\tomoff\AppData\Local\Temp\cczlbqvO.s:93     .text._ZN6plaits15WavetableEngine4InitEPN6stmlib15BufferAllocatorE:00000020 $d
+C:\Users\tomoff\AppData\Local\Temp\cczlbqvO.s:98     .text._ZN6plaits15WavetableEngine5ResetEv:00000000 $t
+C:\Users\tomoff\AppData\Local\Temp\cczlbqvO.s:105    .text._ZN6plaits15WavetableEngine5ResetEv:00000000 _ZN6plaits15WavetableEngine5ResetEv
+C:\Users\tomoff\AppData\Local\Temp\cczlbqvO.s:119    .text._ZN6plaits5ClampEff:00000000 $t
+C:\Users\tomoff\AppData\Local\Temp\cczlbqvO.s:126    .text._ZN6plaits5ClampEff:00000000 _ZN6plaits5ClampEff
+C:\Users\tomoff\AppData\Local\Temp\cczlbqvO.s:175    .text._ZN6plaits8ReadWaveEiiiiif:00000000 $t
+C:\Users\tomoff\AppData\Local\Temp\cczlbqvO.s:182    .text._ZN6plaits8ReadWaveEiiiiif:00000000 _ZN6plaits8ReadWaveEiiiiif
+C:\Users\tomoff\AppData\Local\Temp\cczlbqvO.s:309    .text._ZN6plaits8ReadWaveEiiiiif:00000090 $d
+C:\Users\tomoff\AppData\Local\Temp\cczlbqvO.s:314    .text._ZN6plaits15WavetableEngine6RenderERKNS_16EngineParametersEPfS4_jPb:00000000 $t
+C:\Users\tomoff\AppData\Local\Temp\cczlbqvO.s:321    .text._ZN6plaits15WavetableEngine6RenderERKNS_16EngineParametersEPfS4_jPb:00000000 _ZN6plaits15WavetableEngine6RenderERKNS_16EngineParametersEPfS4_jPb
+C:\Users\tomoff\AppData\Local\Temp\cczlbqvO.s:1349   .text._ZN6plaits15WavetableEngine6RenderERKNS_16EngineParametersEPfS4_jPb:000003d4 $d
+C:\Users\tomoff\AppData\Local\Temp\cczlbqvO.s:1364   .text._ZN6plaits15WavetableEngine6RenderERKNS_16EngineParametersEPfS4_jPb:0000040c $t
+C:\Users\tomoff\AppData\Local\Temp\cczlbqvO.s:1554   .rodata._ZTVN6plaits15WavetableEngineE:00000000 _ZTVN6plaits15WavetableEngineE
+C:\Users\tomoff\AppData\Local\Temp\cczlbqvO.s:1551   .rodata._ZTVN6plaits15WavetableEngineE:00000000 $d
+
+UNDEFINED SYMBOLS
+_ZN6plaits20wav_integrated_wavesE
+_ZN6stmlib19lut_pitch_ratio_lowE
+_ZN6stmlib20lut_pitch_ratio_highE
