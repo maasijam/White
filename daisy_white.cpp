@@ -125,6 +125,8 @@ void DaisyWhite::Init(bool boost)
     gate_out_2.pin  = seed.GetPin(PIN_GATE_OUT2);
     dsy_gpio_init(&gate_out_2);
 
+    LoadCalibrationData();
+
     
 }
 
@@ -188,6 +190,15 @@ void DaisyWhite::StopAdc()
 {
     seed.adc.Stop();
 }
+
+/** @brief Return a MIDI note number value from -60 to 60 corresponding to 
+ *      the -5V to 5V input range of the Warp CV input.
+ */
+float DaisyWhite::GetWarpVoct()
+{
+    return voct_cal.ProcessInput(cv[CV_1].Value());
+}
+
 
 /** Turns on the built-in 12-bit DAC on the Daisy Seed */
 void DaisyWhite::StartDac()
@@ -444,4 +455,15 @@ float DaisyWhite::CVKnobCombo(float CV_Val,float Pot_Val)
     }
 
     return output;
+}
+
+/** @brief Loads and sets calibration data */
+void DaisyWhite::LoadCalibrationData()
+{
+    daisy::PersistentStorage<CalibrationData> cal_storage(seed.qspi);
+    CalibrationData                           default_cal;
+    cal_storage.Init(default_cal, FLASH_BLOCK);
+    auto &cal_data = cal_storage.GetSettings();
+    SetWarpCalData(cal_data.warp_scale, cal_data.warp_offset);
+    //SetCvOffsetData(cal_data.cv_offset);
 }

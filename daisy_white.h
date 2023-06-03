@@ -15,6 +15,34 @@ using namespace daisy;
 
 #define FLASH_BLOCK 4096
 
+/** @brief Calibration data container for Margolis 
+*/
+struct CalibrationData
+{
+    CalibrationData() : warp_scale(60.f), warp_offset(0.f) {}
+    float warp_scale, warp_offset;
+    
+    
+
+    /** @brief checks sameness */
+    bool operator==(const CalibrationData &rhs)
+    {
+        if(warp_scale != rhs.warp_scale)
+        {
+            return false;
+        }
+        else if(warp_offset != rhs.warp_offset)
+        {
+            return false;
+        }
+        
+        return true;
+    }
+
+    /** @brief Not equal operator */
+    bool operator!=(const CalibrationData &rhs) { return !operator==(rhs); }
+};
+
 
 
 class DaisyWhite
@@ -312,6 +340,61 @@ enum Switches
     void SetRgbLeds(LeddriverLeds idx, float r, float g, float b);
     void SetRGBColor(LeddriverLeds idx, Colors c);
 
+    float GetWarpVoct(); 
+
+    /** @brief called during a customized calibration UI to record the 1V value */
+    inline void CalibrateV1(float v1) { warp_v1_ = v1; }
+
+    /** @brief called during a customized calibration UI to record the 3V value 
+     *         and set that calibraiton has completed and can be saved. 
+     */
+    inline void CalibrateV3(float v3)
+    {
+        warp_v3_ = v3;
+        voct_cal.Record(warp_v1_, warp_v3_);
+        cal_save_flag_ = true;
+    }
+
+    /** @brief Sets the calibration data for 1V/Octave over Warp CV 
+     *  typically set after reading stored data from external memory.
+     */
+    inline void SetWarpCalData(float scale, float offset)
+    {
+        voct_cal.SetData(scale, offset);
+    }
+
+    /** @brief Gets the current calibration data for 1V/Octave over Warp CV 
+     *  typically used to prepare data for storing after successful calibration
+     */
+    inline void GetWarpCalData(float &scale, float &offset)
+    {
+        voct_cal.GetData(scale, offset);
+    }
+
+    /** @brief Sets the cv offset from an externally array of data */
+    inline void SetCvOffsetData(float *data)
+    {
+        for(int i = 0; i < CV_LAST; i++)
+        {
+            cv_offsets_[i] = data[i];
+        }
+    }
+
+    /** @brief Fills an array with the offset data currently being used */
+    inline void GetCvOffsetData(float *data)
+    {
+        for(int i = 0; i < CV_LAST; i++)
+        {
+            data[i] = cv_offsets_[i];
+        }
+    }
+
+    /** @brief Checks to see if calibration has been completed and needs to be saved */
+    inline bool ReadyToSaveCal() const { return cal_save_flag_; }
+
+    /** @brief signal the cal-save flag to clear once calibration data has been written to ext. flash memory */
+    inline void ClearSaveCalFlag() { cal_save_flag_ = false; }
+
     /**
        Set Green LED driver LED
        \param idx Led Index
@@ -343,6 +426,16 @@ enum Switches
     void SetHidUpdateRates();
     ShiftRegister4021<2> switches_sr_; /**< Two 4021s daisy-chained. */
     uint8_t              switches_state_[16];
+
+    void LoadCalibrationData();
+
+    /** Cal data */
+    float                  warp_v1_, warp_v3_;
+    daisy::VoctCalibration voct_cal;
+    float                  cv_offsets_[CV_LAST];
+    
+
+    bool cal_save_flag_;
     
 };
 
