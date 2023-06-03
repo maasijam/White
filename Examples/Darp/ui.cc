@@ -143,7 +143,7 @@ void Ui::UpdateLEDs() {
           break;
       }
 
-      SetChordColor(static_cast<int>(arp_->arpsettings.slotChordIdx[arp_->arpsettings.chord_slot_idx] * numChords),DaisyWhite::RGB_LED_1);
+      SetChordColor(arp_->arpsettings.slotChordIdx[arp_->arpsettings.chord_slot_idx],DaisyWhite::RGB_LED_1);
        
 
       }
@@ -151,14 +151,34 @@ void Ui::UpdateLEDs() {
     
     case UI_MODE_SLOT_CHORD_LEFT:
       {
-          int chord1 = static_cast<int>(arp_->arpsettings.slotChordIdx[0] * numChords);
+          int chord1 = arp_->arpsettings.slotChordIdx[0];
           SetChordColor(chord1,DaisyWhite::RGB_LED_1);
-          int chord2 = static_cast<int>(arp_->arpsettings.slotChordIdx[1] * numChords);
+          int chord2 = arp_->arpsettings.slotChordIdx[1];
           SetChordColor(chord2,DaisyWhite::RGB_LED_2);
-          int chord3 = static_cast<int>(arp_->arpsettings.slotChordIdx[2] * numChords);
+          int chord3 = arp_->arpsettings.slotChordIdx[2];
           SetChordColor(chord3,DaisyWhite::RGB_LED_3);
-          int chord4 = static_cast<int>(arp_->arpsettings.slotChordIdx[3] * numChords);
+          int chord4 = arp_->arpsettings.slotChordIdx[3];
           SetChordColor(chord4,DaisyWhite::RGB_LED_4);
+
+          switch (mode_slotchord_count_[0])
+          {
+          case 0:
+              hw_->SetGreenLeds(hw_->GREEN_LED_3,1.f);
+              break;
+            case 1:
+              hw_->SetGreenLeds(hw_->GREEN_LED_4,1.f);
+              break;
+            case 2:
+              hw_->SetGreenDirectLeds(hw_->GREEN_D_LED_1,1.f);
+              break;
+            case 3:
+              hw_->SetGreenDirectLeds(hw_->GREEN_D_LED_2,1.f);
+              break;
+            
+            default:
+              
+              break;
+          }
           
         
       }
@@ -166,12 +186,30 @@ void Ui::UpdateLEDs() {
 
       case UI_MODE_CONFIG_LEFT:
       {
-        int scaleidx = static_cast<int>(arp_->arpsettings.scaleIdx * LAST_SCALE);
-        SetConfigColor(scaleidx, DaisyWhite::RGB_LED_1);
-        int directionidx = static_cast<int>(arp_->arpsettings.chordDirection * LAST_DIR);
-        SetConfigColor(directionidx, DaisyWhite::RGB_LED_2);
-        int repeatsidx = static_cast<int>(arp_->arpsettings.chordRepeats * maxRepeats);
-        SetConfigColor(repeatsidx, DaisyWhite::RGB_LED_3);
+        
+        SetConfigColor(arp_->arpsettings.scaleIdx, DaisyWhite::RGB_LED_1);
+        SetConfigColor(arp_->arpsettings.chordDirection, DaisyWhite::RGB_LED_2);
+        SetConfigColor(arp_->arpsettings.chordRepeats, DaisyWhite::RGB_LED_3);
+
+        switch (mode_slotchord_count_[0])
+          {
+          case 0:
+              hw_->SetGreenLeds(hw_->GREEN_LED_3,1.f);
+              break;
+            case 1:
+              hw_->SetGreenLeds(hw_->GREEN_LED_4,1.f);
+              break;
+            case 2:
+              hw_->SetGreenDirectLeds(hw_->GREEN_D_LED_1,1.f);
+              break;
+            case 3:
+              hw_->SetGreenDirectLeds(hw_->GREEN_D_LED_2,1.f);
+              break;
+            
+            default:
+              
+              break;
+          }
         
       
         
@@ -258,7 +296,14 @@ void Ui::ReadSwitches() {
 
         if (press_time_[1] >= kLongPressTime) {
           press_time_[1] = 0;
+          ignore_release_[1] = true;
           mode_ = UI_MODE_SLOT_CHORD_LEFT;
+        }
+
+        if (press_time_[2] >= kLongPressTime) {
+          press_time_[2] = 0;
+          ignore_release_[2] = true;
+          mode_ = UI_MODE_CONFIG_LEFT;
         }
 
 
@@ -276,17 +321,14 @@ void Ui::ReadSwitches() {
       break;
       
     case UI_MODE_SLOT_CHORD_LEFT:
-    
+        if (hw_->SwitchRisingEdge(hw_->S2)) {
+            press_time_[1] = 0;
+            ignore_release_[1] = false;
+          }
         
-        /*if (hw_->SwitchFallingEdge(hw_->S1)) {
-          pots_[DaisyWhite::KNOB_9].Unlock();
-          //pots_[DaisyHank::KNOB_4].Unlock();
-          //pots_[DaisyHank::KNOB_2].Unlock();
-          //pots_[DaisyHank::KNOB_1].Unlock();
-          press_time_ = 0;
-          readyToSaveState = true;
-          mode_ = UI_MODE_NORMAL;
-        }*/
+        if (hw_->SwitchFallingEdge(hw_->S2) && !ignore_release_[1]) {
+          mode_slotchord_count_[0] = (mode_slotchord_count_[0] + 1) % arpSlots;
+        }
         if (!hw_->SwitchState(hw_->S2)) {
             ++press_time_[1];
           } else {
@@ -295,23 +337,126 @@ void Ui::ReadSwitches() {
         if (press_time_[1] >= kLongPressTime) {
           press_time_[1] = 0;
           readyToSaveState = true;
+          mode_slotchord_count_[0] = 0;
           mode_ = UI_MODE_NORMAL;
         }
+        if (hw_->SwitchRisingEdge(hw_->S4)) {
+          if(arp_->arpsettings.slotChordIdx[mode_slotchord_count_[0]] > LAST_CHORD -1 ) 
+          { 
+              arp_->arpsettings.slotChordIdx[mode_slotchord_count_[0]] = 0;
+          } else {
+              arp_->arpsettings.slotChordIdx[mode_slotchord_count_[0]] = (arp_->arpsettings.slotChordIdx[mode_slotchord_count_[0]] + 1) % numChords; 
+          }
+        }
+        if (hw_->SwitchRisingEdge(hw_->S5)) {
+          if(arp_->arpsettings.slotChordIdx[mode_slotchord_count_[0]] == 0) 
+          {
+              arp_->arpsettings.slotChordIdx[mode_slotchord_count_[0]] = LAST_CHORD -1;
+          } else {
+            arp_->arpsettings.slotChordIdx[mode_slotchord_count_[0]] = (arp_->arpsettings.slotChordIdx[mode_slotchord_count_[0]] - 1) % numChords;
+          }
+            
+        }
+      
+      break;
+
+    case UI_MODE_SLOT_CHORD_RIGHT:
+        
       
       break;
 
     case UI_MODE_CONFIG_LEFT:
         
-        /*if (hw_->SwitchRisingEdge(hw_->S1)) {
-          pots_[DaisyWhite::KNOB_9].Unlock();
-          //pots_[DaisyHank::KNOB_4].Unlock();
-          //pots_[DaisyHank::KNOB_2].Unlock();
-          //pots_[DaisyHank::KNOB_1].Unlock();
-          press_time_ = 0;
-          ignore_release_ = true;
+        if (hw_->SwitchRisingEdge(hw_->S3)) {
+            press_time_[2] = 0;
+            ignore_release_[2] = false;
+          }
+        
+        if (hw_->SwitchFallingEdge(hw_->S3) && !ignore_release_[2]) {
+          mode_slotchord_count_[0] = (mode_slotchord_count_[0] + 1) % arpSlots;
+        }
+        if (!hw_->SwitchState(hw_->S3)) {
+            ++press_time_[2];
+          } else {
+            press_time_[2] = 0;
+          }
+        if (press_time_[2] >= kLongPressTime) {
+          press_time_[2] = 0;
           readyToSaveState = true;
+          mode_slotchord_count_[0] = 0;
           mode_ = UI_MODE_NORMAL;
-        }*/
+        }
+        if (hw_->SwitchRisingEdge(hw_->S4)) {
+          switch (mode_slotchord_count_[0])
+          {
+          case 0:
+            if(arp_->arpsettings.scaleIdx > LAST_SCALE-1 ) 
+            { 
+                arp_->arpsettings.scaleIdx = 0;
+            } else {
+                arp_->arpsettings.scaleIdx = (arp_->arpsettings.scaleIdx + 1) % LAST_SCALE; 
+            }
+            break;
+          case 1:
+            if(arp_->arpsettings.chordDirection > LAST_DIR-1 ) 
+            { 
+                arp_->arpsettings.chordDirection = 0;
+            } else {
+                arp_->arpsettings.chordDirection = (arp_->arpsettings.chordDirection + 1) % LAST_DIR; 
+            }
+            break;
+          case 2:
+            if(arp_->arpsettings.chordRepeats > maxRepeats-1 ) 
+            { 
+                arp_->arpsettings.chordRepeats = 0;
+            } else {
+                arp_->arpsettings.chordRepeats = (arp_->arpsettings.chordRepeats + 1) % maxRepeats; 
+            }
+            break;
+          case 3:
+            /* code */
+            break;
+          
+          default:
+            break;
+          }
+        }
+        if (hw_->SwitchRisingEdge(hw_->S5)) {
+          switch (mode_slotchord_count_[0])
+          {
+          case 0:
+            if(arp_->arpsettings.scaleIdx == 0) 
+            { 
+                arp_->arpsettings.scaleIdx = LAST_SCALE-1;
+            } else {
+                arp_->arpsettings.scaleIdx = (arp_->arpsettings.scaleIdx - 1) % LAST_SCALE; 
+            }
+            break;
+          case 1:
+            if(arp_->arpsettings.chordDirection == 0) 
+            { 
+                arp_->arpsettings.chordDirection = LAST_DIR-1;
+            } else {
+                arp_->arpsettings.chordDirection = (arp_->arpsettings.chordDirection - 1) % LAST_DIR; 
+            }
+            break;
+          case 2:
+            if(arp_->arpsettings.chordRepeats == 0) 
+            { 
+                arp_->arpsettings.chordRepeats =  maxRepeats-1;
+            } else {
+                arp_->arpsettings.chordRepeats = (arp_->arpsettings.chordRepeats - 1) % maxRepeats; 
+            }
+            break;
+          case 3:
+            /* code */
+            break;
+          
+          default:
+            break;
+          }
+            
+        }
       
       break;
     

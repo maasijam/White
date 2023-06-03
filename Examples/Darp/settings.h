@@ -57,10 +57,10 @@ struct State {
   direction(0)  {}
 
   
-  float scale;
-  float slotChord[4];
-  float repeats;
-  float direction;
+  int scale;
+  int slotChord[4];
+  int repeats;
+  int direction;
   
 
 

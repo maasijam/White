@@ -19,10 +19,10 @@ void Arp::Trig()
     if(arpsettings.slotChange) {
         arpsettings.chord_slot_idx = (arpsettings.chord_slot_idx + 1) % arpSlots;
     }
-    curChordLength_ = scaleChords[static_cast<int>(arpsettings.scaleIdx*LAST_SCALE)][static_cast<int>(arpsettings.slotChordIdx[arpsettings.chord_slot_idx]*numChords)].num_notes;
+    curChordLength_ = scaleChords[arpsettings.scaleIdx][arpsettings.slotChordIdx[arpsettings.chord_slot_idx]].num_notes;
     arpsettings.arp_idx = arpsettings.arp_idx % curChordLength_; // advance the kArpeggio, wrapping at the end.
     int arpDirIdx = GetIdxByDirection(arpsettings.arp_idx);
-    curArpNote_ = scaleChords[static_cast<int>(arpsettings.scaleIdx*LAST_SCALE)][static_cast<int>(arpsettings.slotChordIdx[arpsettings.chord_slot_idx]*numChords)].notes[arpDirIdx];
+    curArpNote_ = scaleChords[arpsettings.scaleIdx][arpsettings.slotChordIdx[arpsettings.chord_slot_idx]].notes[arpDirIdx];
     
     
 }
@@ -30,14 +30,14 @@ void Arp::Trig()
 int Arp::GetIdxByDirection(int idx)
 {
     arpsettings.slotChange = false;
-    intRepeats_ = static_cast<int>(arpsettings.chordRepeats*maxRepeats);
+    intRepeats_ = arpsettings.chordRepeats;
     if (curRepeats > intRepeats_)
     {
         curRepeats = 0;
     }
     
     
-    switch (static_cast<int>(arpsettings.chordDirection*LAST_DIR)) {
+    switch (arpsettings.chordDirection) {
     case DOWN:
     {
         if((curChordLength_-1) == idx) 

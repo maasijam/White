@@ -299,12 +299,12 @@ bool DaisyWhite::SwitchState(size_t idx) const
 
 bool DaisyWhite::SwitchRisingEdge(size_t idx) const
 {
-    return switches_state_[idx] == 0x80;
+    return switches_state_[idx] == 0x7F;
 }
 
 bool DaisyWhite::SwitchFallingEdge(size_t idx) const
 {
-    return switches_state_[idx] == 0x7F;
+    return switches_state_[idx] == 0x80;
 }
 
 void DaisyWhite::ClearLeds()

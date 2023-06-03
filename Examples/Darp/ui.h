@@ -150,6 +150,8 @@ class Ui {
   int pwm_counter_;
   int press_time_[kNumSWs];
   bool ignore_release_[kNumSWs];
+
+  int mode_slotchord_count_[2] = {0,0};
   
   int active_engine_;
   int engineCounter_;

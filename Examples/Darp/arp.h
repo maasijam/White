@@ -40,10 +40,10 @@ enum chordname {
 };
 
 struct ArpSettings {
-    float slotChordIdx[4];
-    float scaleIdx;
-    float chordRepeats;
-    float chordDirection;
+    int slotChordIdx[4];
+    int scaleIdx;
+    int chordRepeats;
+    int chordDirection;
     int chord_slot_idx;
     int arp_idx;
     bool slotChange;
