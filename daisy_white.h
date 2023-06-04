@@ -417,7 +417,7 @@ enum Switches
     AnalogControl   knob[KNOB_LAST]; /**< Array of AnalogControls */
     AnalogControl   cv[CV_LAST]; /**< Array of AnalogControls */
     LedDriverPca9685<1, true>   led_driver_;
-    GateIn        gate_in1, gate_in2;
+    GateIn        gate_in[2];
     dsy_gpio      gate_out_1, gate_out_2;
     Led    green_direct_leds[6]; /**< & */
     

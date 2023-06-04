@@ -50,8 +50,8 @@ void DaisyWhite::Init(bool boost)
     // gate in 
     dsy_gpio_pin gateIn1_gpio = seed.GetPin(PIN_GATE_IN1);
     dsy_gpio_pin gateIn2_gpio = seed.GetPin(PIN_GATE_IN2);
-    gate_in1.Init(&gateIn1_gpio,false);
-    gate_in2.Init(&gateIn2_gpio,false);
+    gate_in[0].Init(&gateIn1_gpio,false);
+    gate_in[1].Init(&gateIn2_gpio,false);
 
 
     // ADCs
@@ -220,19 +220,19 @@ void DaisyWhite::ProcessAnalogControls()
 
 bool DaisyWhite::GateIn1()
 {
-    return !gate_in1.State();
+    return !gate_in[0].State();
 }
 bool DaisyWhite::GateIn2()
 {
-    return !gate_in2.State();
+    return !gate_in[1].State();
 }
 bool DaisyWhite::TrigIn1()
 {
-    return gate_in1.Trig();
+    return gate_in[0].Trig();
 }
 bool DaisyWhite::TrigIn2()
 {
-    return gate_in2.Trig();
+    return gate_in[1].Trig();
 }
 
 void DaisyWhite::ProcessDigitalControls()

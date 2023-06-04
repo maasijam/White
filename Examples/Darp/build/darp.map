@@ -6396,87 +6396,87 @@ LOAD c:/program files (x86)/gnu arm embedded toolchain/10 2020-q4-major/bin/../l
 LOAD c:/program files (x86)/gnu arm embedded toolchain/10 2020-q4-major/bin/../lib/gcc/arm-none-eabi/10.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard\libm.a
 LOAD c:/program files (x86)/gnu arm embedded toolchain/10 2020-q4-major/bin/../lib/gcc/arm-none-eabi/10.2.1/thumb/v7e-m+dp/hard\libgcc.a
 
-.debug_info     0x00000000    0xfe997
+.debug_info     0x00000000    0xfe8b9
  .debug_info    0x00000000      0x1d0 build/startup_stm32h750xx.o
- .debug_info    0x000001d0     0xfbd8 build/darp.o
- .debug_info    0x0000fda8     0x99a0 build/daisy_white.o
- .debug_info    0x00019748     0x2182 build/arp.o
- .debug_info    0x0001b8ca     0x7622 build/voice.o
- .debug_info    0x00022eec     0x3992 build/additive_engine.o
- .debug_info    0x0002687e     0x5229 build/bass_drum_engine.o
- .debug_info    0x0002baa7     0x2cac build/fm_engine.o
- .debug_info    0x0002e753     0x482b build/grain_engine.o
- .debug_info    0x00032f7e     0x2f95 build/modal_engine.o
- .debug_info    0x00035f13     0x6691 build/particle_engine.o
- .debug_info    0x0003c5a4     0x4a0b build/snare_drum_engine.o
- .debug_info    0x00040faf     0x3aae build/string_engine.o
- .debug_info    0x00044a5d     0x4621 build/virtual_analog_engine.o
- .debug_info    0x0004907e     0x3b9f build/waveshaping_engine.o
- .debug_info    0x0004cc1d     0x311b build/modal_voice.o
- .debug_info    0x0004fd38     0x2f7a build/resonator.o
- .debug_info    0x00052cb2     0x49a4 build/string.o
- .debug_info    0x00057656     0x383d build/string_voice.o
- .debug_info    0x0005ae93     0x1c94 build/resources.o
- .debug_info    0x0005cb27     0xbaa5 build/ui.o
- .debug_info    0x000685cc     0x795b build/settings.o
- .debug_info    0x0006ff27     0x1910 build/units.o
- .debug_info    0x00071837     0x19a7 build/random.o
- .debug_info    0x000731de     0x56dd ../../libDaisy/build\libdaisy.a(daisy_seed.o)
- .debug_info    0x000788bb     0x1485 ../../libDaisy/build\libdaisy.a(codec_ak4556.o)
- .debug_info    0x00079d40     0x20f0 ../../libDaisy/build\libdaisy.a(codec_wm8731.o)
- .debug_info    0x0007be30     0x3336 ../../libDaisy/build\libdaisy.a(sdram.o)
- .debug_info    0x0007f166     0x31e3 ../../libDaisy/build\libdaisy.a(audio.o)
- .debug_info    0x00082349     0x1b37 ../../libDaisy/build\libdaisy.a(ctrl.o)
- .debug_info    0x00083e80      0xf11 ../../libDaisy/build\libdaisy.a(gatein.o)
- .debug_info    0x00084d91      0xebd ../../libDaisy/build\libdaisy.a(led.o)
- .debug_info    0x00085c4e     0x405c ../../libDaisy/build\libdaisy.a(adc.o)
- .debug_info    0x00089caa     0x5e88 ../../libDaisy/build\libdaisy.a(dac.o)
- .debug_info    0x0008fb32     0x3490 ../../libDaisy/build\libdaisy.a(gpio.o)
- .debug_info    0x00092fc2     0x6f26 ../../libDaisy/build\libdaisy.a(i2c.o)
- .debug_info    0x00099ee8     0x7e26 ../../libDaisy/build\libdaisy.a(qspi.o)
- .debug_info    0x000a1d0e     0x4962 ../../libDaisy/build\libdaisy.a(sai.o)
- .debug_info    0x000a6670     0x11ef ../../libDaisy/build\libdaisy.a(dma.o)
- .debug_info    0x000a785f     0x52c8 ../../libDaisy/build\libdaisy.a(system.o)
- .debug_info    0x000acb27      0xa4b ../../libDaisy/build\libdaisy.a(system_stm32h7xx.o)
- .debug_info    0x000ad572     0x2852 ../../libDaisy/build\libdaisy.a(usbd_conf.o)
- .debug_info    0x000afdc4     0x2805 ../../libDaisy/build\libdaisy.a(usbh_conf.o)
- .debug_info    0x000b25c9      0x80c ../../libDaisy/build\libdaisy.a(hal_map.o)
- .debug_info    0x000b2dd5     0x16d6 ../../libDaisy/build\libdaisy.a(stm32h7xx_hal.o)
- .debug_info    0x000b44ab     0x2f24 ../../libDaisy/build\libdaisy.a(stm32h7xx_hal_adc.o)
- .debug_info    0x000b73cf     0x2ecc ../../libDaisy/build\libdaisy.a(stm32h7xx_hal_adc_ex.o)
- .debug_info    0x000ba29b     0x13f0 ../../libDaisy/build\libdaisy.a(stm32h7xx_hal_cortex.o)
- .debug_info    0x000bb68b      0xd3e ../../libDaisy/build\libdaisy.a(stm32h7xx_hal_dac.o)
- .debug_info    0x000bc3c9      0xb29 ../../libDaisy/build\libdaisy.a(stm32h7xx_hal_dac_ex.o)
- .debug_info    0x000bcef2      0xf2f ../../libDaisy/build\libdaisy.a(stm32h7xx_hal_dma.o)
- .debug_info    0x000bde21      0xd4d ../../libDaisy/build\libdaisy.a(stm32h7xx_hal_gpio.o)
- .debug_info    0x000beb6e     0x1472 ../../libDaisy/build\libdaisy.a(stm32h7xx_hal_hcd.o)
- .debug_info    0x000bffe0     0x6323 ../../libDaisy/build\libdaisy.a(stm32h7xx_hal_i2c.o)
- .debug_info    0x000c6303      0xe5a ../../libDaisy/build\libdaisy.a(stm32h7xx_hal_i2c_ex.o)
- .debug_info    0x000c715d     0x1a92 ../../libDaisy/build\libdaisy.a(stm32h7xx_hal_pcd.o)
- .debug_info    0x000c8bef      0xa59 ../../libDaisy/build\libdaisy.a(stm32h7xx_hal_pcd_ex.o)
- .debug_info    0x000c9648      0xf42 ../../libDaisy/build\libdaisy.a(stm32h7xx_hal_pwr_ex.o)
- .debug_info    0x000ca58a     0x1ed9 ../../libDaisy/build\libdaisy.a(stm32h7xx_hal_qspi.o)
- .debug_info    0x000cc463     0x1267 ../../libDaisy/build\libdaisy.a(stm32h7xx_hal_rcc.o)
- .debug_info    0x000cd6ca     0x16c3 ../../libDaisy/build\libdaisy.a(stm32h7xx_hal_rcc_ex.o)
- .debug_info    0x000ced8d     0x2063 ../../libDaisy/build\libdaisy.a(stm32h7xx_hal_sai.o)
- .debug_info    0x000d0df0     0x12ab ../../libDaisy/build\libdaisy.a(stm32h7xx_hal_sdram.o)
- .debug_info    0x000d209b     0x4b86 ../../libDaisy/build\libdaisy.a(stm32h7xx_hal_tim.o)
- .debug_info    0x000d6c21     0x19e5 ../../libDaisy/build\libdaisy.a(stm32h7xx_hal_tim_ex.o)
- .debug_info    0x000d8606      0xd17 ../../libDaisy/build\libdaisy.a(stm32h7xx_ll_fmc.o)
- .debug_info    0x000d931d     0x22f2 ../../libDaisy/build\libdaisy.a(stm32h7xx_ll_usb.o)
- .debug_info    0x000db60f      0xe51 ../../libDaisy/build\libdaisy.a(usbd_core.o)
- .debug_info    0x000dc460      0xfd1 ../../libDaisy/build\libdaisy.a(usbd_ctlreq.o)
- .debug_info    0x000dd431      0x823 ../../libDaisy/build\libdaisy.a(usbd_ioreq.o)
- .debug_info    0x000ddc54     0x16cc ../../libDaisy/build\libdaisy.a(usbh_core.o)
- .debug_info    0x000df320      0xb92 ../../libDaisy/build\libdaisy.a(usbh_pipes.o)
- .debug_info    0x000dfeb2     0x2dbb ../../libDaisy/build\libdaisy.a(rng.o)
- .debug_info    0x000e2c6d     0x74c5 ../../libDaisy/build\libdaisy.a(spi.o)
- .debug_info    0x000ea132     0x4fed ../../libDaisy/build\libdaisy.a(tim.o)
- .debug_info    0x000ef11f     0x95cc ../../libDaisy/build\libdaisy.a(uart.o)
- .debug_info    0x000f86eb      0xffe ../../libDaisy/build\libdaisy.a(stm32h7xx_hal_mdma.o)
- .debug_info    0x000f96e9     0x1bc0 ../../libDaisy/build\libdaisy.a(stm32h7xx_hal_spi.o)
- .debug_info    0x000fb2a9     0x28fc ../../libDaisy/build\libdaisy.a(stm32h7xx_hal_uart.o)
- .debug_info    0x000fdba5      0xdf2 ../../libDaisy/build\libdaisy.a(stm32h7xx_hal_uart_ex.o)
+ .debug_info    0x000001d0     0xfafa build/darp.o
+ .debug_info    0x0000fcca     0x99a0 build/daisy_white.o
+ .debug_info    0x0001966a     0x2182 build/arp.o
+ .debug_info    0x0001b7ec     0x7622 build/voice.o
+ .debug_info    0x00022e0e     0x3992 build/additive_engine.o
+ .debug_info    0x000267a0     0x5229 build/bass_drum_engine.o
+ .debug_info    0x0002b9c9     0x2cac build/fm_engine.o
+ .debug_info    0x0002e675     0x482b build/grain_engine.o
+ .debug_info    0x00032ea0     0x2f95 build/modal_engine.o
+ .debug_info    0x00035e35     0x6691 build/particle_engine.o
+ .debug_info    0x0003c4c6     0x4a0b build/snare_drum_engine.o
+ .debug_info    0x00040ed1     0x3aae build/string_engine.o
+ .debug_info    0x0004497f     0x4621 build/virtual_analog_engine.o
+ .debug_info    0x00048fa0     0x3b9f build/waveshaping_engine.o
+ .debug_info    0x0004cb3f     0x311b build/modal_voice.o
+ .debug_info    0x0004fc5a     0x2f7a build/resonator.o
+ .debug_info    0x00052bd4     0x49a4 build/string.o
+ .debug_info    0x00057578     0x383d build/string_voice.o
+ .debug_info    0x0005adb5     0x1c94 build/resources.o
+ .debug_info    0x0005ca49     0xbaa5 build/ui.o
+ .debug_info    0x000684ee     0x795b build/settings.o
+ .debug_info    0x0006fe49     0x1910 build/units.o
+ .debug_info    0x00071759     0x19a7 build/random.o
+ .debug_info    0x00073100     0x56dd ../../libDaisy/build\libdaisy.a(daisy_seed.o)
+ .debug_info    0x000787dd     0x1485 ../../libDaisy/build\libdaisy.a(codec_ak4556.o)
+ .debug_info    0x00079c62     0x20f0 ../../libDaisy/build\libdaisy.a(codec_wm8731.o)
+ .debug_info    0x0007bd52     0x3336 ../../libDaisy/build\libdaisy.a(sdram.o)
+ .debug_info    0x0007f088     0x31e3 ../../libDaisy/build\libdaisy.a(audio.o)
+ .debug_info    0x0008226b     0x1b37 ../../libDaisy/build\libdaisy.a(ctrl.o)
+ .debug_info    0x00083da2      0xf11 ../../libDaisy/build\libdaisy.a(gatein.o)
+ .debug_info    0x00084cb3      0xebd ../../libDaisy/build\libdaisy.a(led.o)
+ .debug_info    0x00085b70     0x405c ../../libDaisy/build\libdaisy.a(adc.o)
+ .debug_info    0x00089bcc     0x5e88 ../../libDaisy/build\libdaisy.a(dac.o)
+ .debug_info    0x0008fa54     0x3490 ../../libDaisy/build\libdaisy.a(gpio.o)
+ .debug_info    0x00092ee4     0x6f26 ../../libDaisy/build\libdaisy.a(i2c.o)
+ .debug_info    0x00099e0a     0x7e26 ../../libDaisy/build\libdaisy.a(qspi.o)
+ .debug_info    0x000a1c30     0x4962 ../../libDaisy/build\libdaisy.a(sai.o)
+ .debug_info    0x000a6592     0x11ef ../../libDaisy/build\libdaisy.a(dma.o)
+ .debug_info    0x000a7781     0x52c8 ../../libDaisy/build\libdaisy.a(system.o)
+ .debug_info    0x000aca49      0xa4b ../../libDaisy/build\libdaisy.a(system_stm32h7xx.o)
+ .debug_info    0x000ad494     0x2852 ../../libDaisy/build\libdaisy.a(usbd_conf.o)
+ .debug_info    0x000afce6     0x2805 ../../libDaisy/build\libdaisy.a(usbh_conf.o)
+ .debug_info    0x000b24eb      0x80c ../../libDaisy/build\libdaisy.a(hal_map.o)
+ .debug_info    0x000b2cf7     0x16d6 ../../libDaisy/build\libdaisy.a(stm32h7xx_hal.o)
+ .debug_info    0x000b43cd     0x2f24 ../../libDaisy/build\libdaisy.a(stm32h7xx_hal_adc.o)
+ .debug_info    0x000b72f1     0x2ecc ../../libDaisy/build\libdaisy.a(stm32h7xx_hal_adc_ex.o)
+ .debug_info    0x000ba1bd     0x13f0 ../../libDaisy/build\libdaisy.a(stm32h7xx_hal_cortex.o)
+ .debug_info    0x000bb5ad      0xd3e ../../libDaisy/build\libdaisy.a(stm32h7xx_hal_dac.o)
+ .debug_info    0x000bc2eb      0xb29 ../../libDaisy/build\libdaisy.a(stm32h7xx_hal_dac_ex.o)
+ .debug_info    0x000bce14      0xf2f ../../libDaisy/build\libdaisy.a(stm32h7xx_hal_dma.o)
+ .debug_info    0x000bdd43      0xd4d ../../libDaisy/build\libdaisy.a(stm32h7xx_hal_gpio.o)
+ .debug_info    0x000bea90     0x1472 ../../libDaisy/build\libdaisy.a(stm32h7xx_hal_hcd.o)
+ .debug_info    0x000bff02     0x6323 ../../libDaisy/build\libdaisy.a(stm32h7xx_hal_i2c.o)
+ .debug_info    0x000c6225      0xe5a ../../libDaisy/build\libdaisy.a(stm32h7xx_hal_i2c_ex.o)
+ .debug_info    0x000c707f     0x1a92 ../../libDaisy/build\libdaisy.a(stm32h7xx_hal_pcd.o)
+ .debug_info    0x000c8b11      0xa59 ../../libDaisy/build\libdaisy.a(stm32h7xx_hal_pcd_ex.o)
+ .debug_info    0x000c956a      0xf42 ../../libDaisy/build\libdaisy.a(stm32h7xx_hal_pwr_ex.o)
+ .debug_info    0x000ca4ac     0x1ed9 ../../libDaisy/build\libdaisy.a(stm32h7xx_hal_qspi.o)
+ .debug_info    0x000cc385     0x1267 ../../libDaisy/build\libdaisy.a(stm32h7xx_hal_rcc.o)
+ .debug_info    0x000cd5ec     0x16c3 ../../libDaisy/build\libdaisy.a(stm32h7xx_hal_rcc_ex.o)
+ .debug_info    0x000cecaf     0x2063 ../../libDaisy/build\libdaisy.a(stm32h7xx_hal_sai.o)
+ .debug_info    0x000d0d12     0x12ab ../../libDaisy/build\libdaisy.a(stm32h7xx_hal_sdram.o)
+ .debug_info    0x000d1fbd     0x4b86 ../../libDaisy/build\libdaisy.a(stm32h7xx_hal_tim.o)
+ .debug_info    0x000d6b43     0x19e5 ../../libDaisy/build\libdaisy.a(stm32h7xx_hal_tim_ex.o)
+ .debug_info    0x000d8528      0xd17 ../../libDaisy/build\libdaisy.a(stm32h7xx_ll_fmc.o)
+ .debug_info    0x000d923f     0x22f2 ../../libDaisy/build\libdaisy.a(stm32h7xx_ll_usb.o)
+ .debug_info    0x000db531      0xe51 ../../libDaisy/build\libdaisy.a(usbd_core.o)
+ .debug_info    0x000dc382      0xfd1 ../../libDaisy/build\libdaisy.a(usbd_ctlreq.o)
+ .debug_info    0x000dd353      0x823 ../../libDaisy/build\libdaisy.a(usbd_ioreq.o)
+ .debug_info    0x000ddb76     0x16cc ../../libDaisy/build\libdaisy.a(usbh_core.o)
+ .debug_info    0x000df242      0xb92 ../../libDaisy/build\libdaisy.a(usbh_pipes.o)
+ .debug_info    0x000dfdd4     0x2dbb ../../libDaisy/build\libdaisy.a(rng.o)
+ .debug_info    0x000e2b8f     0x74c5 ../../libDaisy/build\libdaisy.a(spi.o)
+ .debug_info    0x000ea054     0x4fed ../../libDaisy/build\libdaisy.a(tim.o)
+ .debug_info    0x000ef041     0x95cc ../../libDaisy/build\libdaisy.a(uart.o)
+ .debug_info    0x000f860d      0xffe ../../libDaisy/build\libdaisy.a(stm32h7xx_hal_mdma.o)
+ .debug_info    0x000f960b     0x1bc0 ../../libDaisy/build\libdaisy.a(stm32h7xx_hal_spi.o)
+ .debug_info    0x000fb1cb     0x28fc ../../libDaisy/build\libdaisy.a(stm32h7xx_hal_uart.o)
+ .debug_info    0x000fdac7      0xdf2 ../../libDaisy/build\libdaisy.a(stm32h7xx_hal_uart_ex.o)
 
 .debug_abbrev   0x00000000    0x19bfd
  .debug_abbrev  0x00000000      0x136 build/startup_stm32h750xx.o
@@ -6722,327 +6722,327 @@ LOAD c:/program files (x86)/gnu arm embedded toolchain/10 2020-q4-major/bin/../l
  .debug_aranges
                 0x00003398       0x68 ../../libDaisy/build\libdaisy.a(stm32h7xx_hal_uart_ex.o)
 
-.debug_ranges   0x00000000    0x109a0
+.debug_ranges   0x00000000    0x109e0
  .debug_ranges  0x00000000       0x18 build/startup_stm32h750xx.o
- .debug_ranges  0x00000018      0x388 build/darp.o
- .debug_ranges  0x000003a0      0x410 build/daisy_white.o
- .debug_ranges  0x000007b0       0x30 build/arp.o
- .debug_ranges  0x000007e0      0x7d0 build/voice.o
- .debug_ranges  0x00000fb0      0x428 build/additive_engine.o
- .debug_ranges  0x000013d8      0x630 build/bass_drum_engine.o
- .debug_ranges  0x00001a08      0x2f8 build/fm_engine.o
- .debug_ranges  0x00001d00      0x5b8 build/grain_engine.o
- .debug_ranges  0x000022b8       0xd0 build/modal_engine.o
- .debug_ranges  0x00002388      0x968 build/particle_engine.o
- .debug_ranges  0x00002cf0      0x428 build/snare_drum_engine.o
- .debug_ranges  0x00003118      0x218 build/string_engine.o
- .debug_ranges  0x00003330      0x690 build/virtual_analog_engine.o
- .debug_ranges  0x000039c0      0x398 build/waveshaping_engine.o
- .debug_ranges  0x00003d58      0x190 build/modal_voice.o
- .debug_ranges  0x00003ee8      0x260 build/resonator.o
- .debug_ranges  0x00004148      0x430 build/string.o
- .debug_ranges  0x00004578      0x180 build/string_voice.o
- .debug_ranges  0x000046f8      0x360 build/ui.o
- .debug_ranges  0x00004a58       0xe8 build/settings.o
- .debug_ranges  0x00004b40      0x348 ../../libDaisy/build\libdaisy.a(daisy_seed.o)
- .debug_ranges  0x00004e88       0x18 ../../libDaisy/build\libdaisy.a(codec_ak4556.o)
- .debug_ranges  0x00004ea0       0x90 ../../libDaisy/build\libdaisy.a(codec_wm8731.o)
- .debug_ranges  0x00004f30      0x118 ../../libDaisy/build\libdaisy.a(sdram.o)
- .debug_ranges  0x00005048      0xb68 ../../libDaisy/build\libdaisy.a(audio.o)
- .debug_ranges  0x00005bb0       0x80 ../../libDaisy/build\libdaisy.a(ctrl.o)
- .debug_ranges  0x00005c30       0x38 ../../libDaisy/build\libdaisy.a(gatein.o)
- .debug_ranges  0x00005c68       0x38 ../../libDaisy/build\libdaisy.a(led.o)
- .debug_ranges  0x00005ca0      0x388 ../../libDaisy/build\libdaisy.a(adc.o)
- .debug_ranges  0x00006028      0x588 ../../libDaisy/build\libdaisy.a(dac.o)
- .debug_ranges  0x000065b0      0x260 ../../libDaisy/build\libdaisy.a(gpio.o)
- .debug_ranges  0x00006810      0xa48 ../../libDaisy/build\libdaisy.a(i2c.o)
- .debug_ranges  0x00007258      0xc78 ../../libDaisy/build\libdaisy.a(qspi.o)
- .debug_ranges  0x00007ed0      0x390 ../../libDaisy/build\libdaisy.a(sai.o)
- .debug_ranges  0x00008260       0x48 ../../libDaisy/build\libdaisy.a(dma.o)
- .debug_ranges  0x000082a8      0x1c8 ../../libDaisy/build\libdaisy.a(system.o)
- .debug_ranges  0x00008470       0x18 ../../libDaisy/build\libdaisy.a(system_stm32h7xx.o)
- .debug_ranges  0x00008488      0x278 ../../libDaisy/build\libdaisy.a(usbd_conf.o)
- .debug_ranges  0x00008700      0x1c8 ../../libDaisy/build\libdaisy.a(usbh_conf.o)
- .debug_ranges  0x000088c8       0x20 ../../libDaisy/build\libdaisy.a(hal_map.o)
- .debug_ranges  0x000088e8      0x188 ../../libDaisy/build\libdaisy.a(stm32h7xx_hal.o)
- .debug_ranges  0x00008a70      0x6e0 ../../libDaisy/build\libdaisy.a(stm32h7xx_hal_adc.o)
- .debug_ranges  0x00009150      0x450 ../../libDaisy/build\libdaisy.a(stm32h7xx_hal_adc_ex.o)
- .debug_ranges  0x000095a0      0x158 ../../libDaisy/build\libdaisy.a(stm32h7xx_hal_cortex.o)
- .debug_ranges  0x000096f8       0x88 ../../libDaisy/build\libdaisy.a(stm32h7xx_hal_dac.o)
- .debug_ranges  0x00009780       0x60 ../../libDaisy/build\libdaisy.a(stm32h7xx_hal_dac_ex.o)
- .debug_ranges  0x000097e0      0x138 ../../libDaisy/build\libdaisy.a(stm32h7xx_hal_dma.o)
- .debug_ranges  0x00009918       0x68 ../../libDaisy/build\libdaisy.a(stm32h7xx_hal_gpio.o)
- .debug_ranges  0x00009980      0x208 ../../libDaisy/build\libdaisy.a(stm32h7xx_hal_hcd.o)
- .debug_ranges  0x00009b88     0x1368 ../../libDaisy/build\libdaisy.a(stm32h7xx_hal_i2c.o)
- .debug_ranges  0x0000aef0       0x88 ../../libDaisy/build\libdaisy.a(stm32h7xx_hal_i2c_ex.o)
- .debug_ranges  0x0000af78      0x180 ../../libDaisy/build\libdaisy.a(stm32h7xx_hal_pcd.o)
- .debug_ranges  0x0000b0f8       0x60 ../../libDaisy/build\libdaisy.a(stm32h7xx_hal_pcd_ex.o)
- .debug_ranges  0x0000b158      0x130 ../../libDaisy/build\libdaisy.a(stm32h7xx_hal_pwr_ex.o)
- .debug_ranges  0x0000b288      0x2e0 ../../libDaisy/build\libdaisy.a(stm32h7xx_hal_qspi.o)
- .debug_ranges  0x0000b568      0x1b8 ../../libDaisy/build\libdaisy.a(stm32h7xx_hal_rcc.o)
- .debug_ranges  0x0000b720       0xf0 ../../libDaisy/build\libdaisy.a(stm32h7xx_hal_rcc_ex.o)
- .debug_ranges  0x0000b810      0x5b8 ../../libDaisy/build\libdaisy.a(stm32h7xx_hal_sai.o)
- .debug_ranges  0x0000bdc8       0xb8 ../../libDaisy/build\libdaisy.a(stm32h7xx_hal_sdram.o)
- .debug_ranges  0x0000be80      0xa10 ../../libDaisy/build\libdaisy.a(stm32h7xx_hal_tim.o)
- .debug_ranges  0x0000c890      0x208 ../../libDaisy/build\libdaisy.a(stm32h7xx_hal_tim_ex.o)
- .debug_ranges  0x0000ca98       0xb8 ../../libDaisy/build\libdaisy.a(stm32h7xx_ll_fmc.o)
- .debug_ranges  0x0000cb50      0x270 ../../libDaisy/build\libdaisy.a(stm32h7xx_ll_usb.o)
- .debug_ranges  0x0000cdc0       0x98 ../../libDaisy/build\libdaisy.a(usbd_core.o)
- .debug_ranges  0x0000ce58       0xf0 ../../libDaisy/build\libdaisy.a(usbd_ctlreq.o)
- .debug_ranges  0x0000cf48       0x40 ../../libDaisy/build\libdaisy.a(usbd_ioreq.o)
- .debug_ranges  0x0000cf88      0x178 ../../libDaisy/build\libdaisy.a(usbh_core.o)
- .debug_ranges  0x0000d100       0x48 ../../libDaisy/build\libdaisy.a(usbh_pipes.o)
- .debug_ranges  0x0000d148       0xb0 ../../libDaisy/build\libdaisy.a(rng.o)
- .debug_ranges  0x0000d1f8     0x12a8 ../../libDaisy/build\libdaisy.a(spi.o)
- .debug_ranges  0x0000e4a0      0x5d0 ../../libDaisy/build\libdaisy.a(tim.o)
- .debug_ranges  0x0000ea70     0x1780 ../../libDaisy/build\libdaisy.a(uart.o)
- .debug_ranges  0x000101f0      0x178 ../../libDaisy/build\libdaisy.a(stm32h7xx_hal_mdma.o)
- .debug_ranges  0x00010368      0x200 ../../libDaisy/build\libdaisy.a(stm32h7xx_hal_spi.o)
- .debug_ranges  0x00010568      0x358 ../../libDaisy/build\libdaisy.a(stm32h7xx_hal_uart.o)
- .debug_ranges  0x000108c0       0xe0 ../../libDaisy/build\libdaisy.a(stm32h7xx_hal_uart_ex.o)
+ .debug_ranges  0x00000018      0x3c8 build/darp.o
+ .debug_ranges  0x000003e0      0x410 build/daisy_white.o
+ .debug_ranges  0x000007f0       0x30 build/arp.o
+ .debug_ranges  0x00000820      0x7d0 build/voice.o
+ .debug_ranges  0x00000ff0      0x428 build/additive_engine.o
+ .debug_ranges  0x00001418      0x630 build/bass_drum_engine.o
+ .debug_ranges  0x00001a48      0x2f8 build/fm_engine.o
+ .debug_ranges  0x00001d40      0x5b8 build/grain_engine.o
+ .debug_ranges  0x000022f8       0xd0 build/modal_engine.o
+ .debug_ranges  0x000023c8      0x968 build/particle_engine.o
+ .debug_ranges  0x00002d30      0x428 build/snare_drum_engine.o
+ .debug_ranges  0x00003158      0x218 build/string_engine.o
+ .debug_ranges  0x00003370      0x690 build/virtual_analog_engine.o
+ .debug_ranges  0x00003a00      0x398 build/waveshaping_engine.o
+ .debug_ranges  0x00003d98      0x190 build/modal_voice.o
+ .debug_ranges  0x00003f28      0x260 build/resonator.o
+ .debug_ranges  0x00004188      0x430 build/string.o
+ .debug_ranges  0x000045b8      0x180 build/string_voice.o
+ .debug_ranges  0x00004738      0x360 build/ui.o
+ .debug_ranges  0x00004a98       0xe8 build/settings.o
+ .debug_ranges  0x00004b80      0x348 ../../libDaisy/build\libdaisy.a(daisy_seed.o)
+ .debug_ranges  0x00004ec8       0x18 ../../libDaisy/build\libdaisy.a(codec_ak4556.o)
+ .debug_ranges  0x00004ee0       0x90 ../../libDaisy/build\libdaisy.a(codec_wm8731.o)
+ .debug_ranges  0x00004f70      0x118 ../../libDaisy/build\libdaisy.a(sdram.o)
+ .debug_ranges  0x00005088      0xb68 ../../libDaisy/build\libdaisy.a(audio.o)
+ .debug_ranges  0x00005bf0       0x80 ../../libDaisy/build\libdaisy.a(ctrl.o)
+ .debug_ranges  0x00005c70       0x38 ../../libDaisy/build\libdaisy.a(gatein.o)
+ .debug_ranges  0x00005ca8       0x38 ../../libDaisy/build\libdaisy.a(led.o)
+ .debug_ranges  0x00005ce0      0x388 ../../libDaisy/build\libdaisy.a(adc.o)
+ .debug_ranges  0x00006068      0x588 ../../libDaisy/build\libdaisy.a(dac.o)
+ .debug_ranges  0x000065f0      0x260 ../../libDaisy/build\libdaisy.a(gpio.o)
+ .debug_ranges  0x00006850      0xa48 ../../libDaisy/build\libdaisy.a(i2c.o)
+ .debug_ranges  0x00007298      0xc78 ../../libDaisy/build\libdaisy.a(qspi.o)
+ .debug_ranges  0x00007f10      0x390 ../../libDaisy/build\libdaisy.a(sai.o)
+ .debug_ranges  0x000082a0       0x48 ../../libDaisy/build\libdaisy.a(dma.o)
+ .debug_ranges  0x000082e8      0x1c8 ../../libDaisy/build\libdaisy.a(system.o)
+ .debug_ranges  0x000084b0       0x18 ../../libDaisy/build\libdaisy.a(system_stm32h7xx.o)
+ .debug_ranges  0x000084c8      0x278 ../../libDaisy/build\libdaisy.a(usbd_conf.o)
+ .debug_ranges  0x00008740      0x1c8 ../../libDaisy/build\libdaisy.a(usbh_conf.o)
+ .debug_ranges  0x00008908       0x20 ../../libDaisy/build\libdaisy.a(hal_map.o)
+ .debug_ranges  0x00008928      0x188 ../../libDaisy/build\libdaisy.a(stm32h7xx_hal.o)
+ .debug_ranges  0x00008ab0      0x6e0 ../../libDaisy/build\libdaisy.a(stm32h7xx_hal_adc.o)
+ .debug_ranges  0x00009190      0x450 ../../libDaisy/build\libdaisy.a(stm32h7xx_hal_adc_ex.o)
+ .debug_ranges  0x000095e0      0x158 ../../libDaisy/build\libdaisy.a(stm32h7xx_hal_cortex.o)
+ .debug_ranges  0x00009738       0x88 ../../libDaisy/build\libdaisy.a(stm32h7xx_hal_dac.o)
+ .debug_ranges  0x000097c0       0x60 ../../libDaisy/build\libdaisy.a(stm32h7xx_hal_dac_ex.o)
+ .debug_ranges  0x00009820      0x138 ../../libDaisy/build\libdaisy.a(stm32h7xx_hal_dma.o)
+ .debug_ranges  0x00009958       0x68 ../../libDaisy/build\libdaisy.a(stm32h7xx_hal_gpio.o)
+ .debug_ranges  0x000099c0      0x208 ../../libDaisy/build\libdaisy.a(stm32h7xx_hal_hcd.o)
+ .debug_ranges  0x00009bc8     0x1368 ../../libDaisy/build\libdaisy.a(stm32h7xx_hal_i2c.o)
+ .debug_ranges  0x0000af30       0x88 ../../libDaisy/build\libdaisy.a(stm32h7xx_hal_i2c_ex.o)
+ .debug_ranges  0x0000afb8      0x180 ../../libDaisy/build\libdaisy.a(stm32h7xx_hal_pcd.o)
+ .debug_ranges  0x0000b138       0x60 ../../libDaisy/build\libdaisy.a(stm32h7xx_hal_pcd_ex.o)
+ .debug_ranges  0x0000b198      0x130 ../../libDaisy/build\libdaisy.a(stm32h7xx_hal_pwr_ex.o)
+ .debug_ranges  0x0000b2c8      0x2e0 ../../libDaisy/build\libdaisy.a(stm32h7xx_hal_qspi.o)
+ .debug_ranges  0x0000b5a8      0x1b8 ../../libDaisy/build\libdaisy.a(stm32h7xx_hal_rcc.o)
+ .debug_ranges  0x0000b760       0xf0 ../../libDaisy/build\libdaisy.a(stm32h7xx_hal_rcc_ex.o)
+ .debug_ranges  0x0000b850      0x5b8 ../../libDaisy/build\libdaisy.a(stm32h7xx_hal_sai.o)
+ .debug_ranges  0x0000be08       0xb8 ../../libDaisy/build\libdaisy.a(stm32h7xx_hal_sdram.o)
+ .debug_ranges  0x0000bec0      0xa10 ../../libDaisy/build\libdaisy.a(stm32h7xx_hal_tim.o)
+ .debug_ranges  0x0000c8d0      0x208 ../../libDaisy/build\libdaisy.a(stm32h7xx_hal_tim_ex.o)
+ .debug_ranges  0x0000cad8       0xb8 ../../libDaisy/build\libdaisy.a(stm32h7xx_ll_fmc.o)
+ .debug_ranges  0x0000cb90      0x270 ../../libDaisy/build\libdaisy.a(stm32h7xx_ll_usb.o)
+ .debug_ranges  0x0000ce00       0x98 ../../libDaisy/build\libdaisy.a(usbd_core.o)
+ .debug_ranges  0x0000ce98       0xf0 ../../libDaisy/build\libdaisy.a(usbd_ctlreq.o)
+ .debug_ranges  0x0000cf88       0x40 ../../libDaisy/build\libdaisy.a(usbd_ioreq.o)
+ .debug_ranges  0x0000cfc8      0x178 ../../libDaisy/build\libdaisy.a(usbh_core.o)
+ .debug_ranges  0x0000d140       0x48 ../../libDaisy/build\libdaisy.a(usbh_pipes.o)
+ .debug_ranges  0x0000d188       0xb0 ../../libDaisy/build\libdaisy.a(rng.o)
+ .debug_ranges  0x0000d238     0x12a8 ../../libDaisy/build\libdaisy.a(spi.o)
+ .debug_ranges  0x0000e4e0      0x5d0 ../../libDaisy/build\libdaisy.a(tim.o)
+ .debug_ranges  0x0000eab0     0x1780 ../../libDaisy/build\libdaisy.a(uart.o)
+ .debug_ranges  0x00010230      0x178 ../../libDaisy/build\libdaisy.a(stm32h7xx_hal_mdma.o)
+ .debug_ranges  0x000103a8      0x200 ../../libDaisy/build\libdaisy.a(stm32h7xx_hal_spi.o)
+ .debug_ranges  0x000105a8      0x358 ../../libDaisy/build\libdaisy.a(stm32h7xx_hal_uart.o)
+ .debug_ranges  0x00010900       0xe0 ../../libDaisy/build\libdaisy.a(stm32h7xx_hal_uart_ex.o)
 
-.debug_line     0x00000000    0x5be72
+.debug_line     0x00000000    0x5be7d
  .debug_line    0x00000000      0x1e8 build/startup_stm32h750xx.o
- .debug_line    0x000001e8     0x12fe build/darp.o
- .debug_line    0x000014e6     0x1568 build/daisy_white.o
- .debug_line    0x00002a4e      0x5da build/arp.o
- .debug_line    0x00003028     0x1615 build/voice.o
- .debug_line    0x0000463d      0xe78 build/additive_engine.o
- .debug_line    0x000054b5     0x1560 build/bass_drum_engine.o
- .debug_line    0x00006a15      0xbb4 build/fm_engine.o
- .debug_line    0x000075c9     0x1286 build/grain_engine.o
- .debug_line    0x0000884f      0x6c9 build/modal_engine.o
- .debug_line    0x00008f18     0x123e build/particle_engine.o
- .debug_line    0x0000a156     0x14e0 build/snare_drum_engine.o
- .debug_line    0x0000b636      0x8eb build/string_engine.o
- .debug_line    0x0000bf21     0x165d build/virtual_analog_engine.o
- .debug_line    0x0000d57e      0xd31 build/waveshaping_engine.o
- .debug_line    0x0000e2af      0x89b build/modal_voice.o
- .debug_line    0x0000eb4a      0xa7f build/resonator.o
- .debug_line    0x0000f5c9      0xf8c build/string.o
- .debug_line    0x00010555      0x91d build/string_voice.o
- .debug_line    0x00010e72      0x3e4 build/resources.o
- .debug_line    0x00011256     0x1a4d build/ui.o
- .debug_line    0x00012ca3      0x969 build/settings.o
- .debug_line    0x0001360c      0x3ed build/units.o
- .debug_line    0x000139f9      0x3f1 build/random.o
- .debug_line    0x00013dea      0xdbe ../../libDaisy/build\libdaisy.a(daisy_seed.o)
- .debug_line    0x00014ba8      0x482 ../../libDaisy/build\libdaisy.a(codec_ak4556.o)
- .debug_line    0x0001502a      0x75b ../../libDaisy/build\libdaisy.a(codec_wm8731.o)
- .debug_line    0x00015785      0xa07 ../../libDaisy/build\libdaisy.a(sdram.o)
- .debug_line    0x0001618c     0x1f29 ../../libDaisy/build\libdaisy.a(audio.o)
- .debug_line    0x000180b5      0x552 ../../libDaisy/build\libdaisy.a(ctrl.o)
- .debug_line    0x00018607      0x4ae ../../libDaisy/build\libdaisy.a(gatein.o)
- .debug_line    0x00018ab5      0x4bd ../../libDaisy/build\libdaisy.a(led.o)
- .debug_line    0x00018f72      0xf65 ../../libDaisy/build\libdaisy.a(adc.o)
- .debug_line    0x00019ed7     0x14c5 ../../libDaisy/build\libdaisy.a(dac.o)
- .debug_line    0x0001b39c      0xc55 ../../libDaisy/build\libdaisy.a(gpio.o)
- .debug_line    0x0001bff1     0x1dd1 ../../libDaisy/build\libdaisy.a(i2c.o)
- .debug_line    0x0001ddc2     0x30c2 ../../libDaisy/build\libdaisy.a(qspi.o)
- .debug_line    0x00020e84     0x144d ../../libDaisy/build\libdaisy.a(sai.o)
- .debug_line    0x000222d1      0x3c5 ../../libDaisy/build\libdaisy.a(dma.o)
- .debug_line    0x00022696     0x1110 ../../libDaisy/build\libdaisy.a(system.o)
- .debug_line    0x000237a6      0x448 ../../libDaisy/build\libdaisy.a(system_stm32h7xx.o)
- .debug_line    0x00023bee      0xa77 ../../libDaisy/build\libdaisy.a(usbd_conf.o)
- .debug_line    0x00024665      0x82a ../../libDaisy/build\libdaisy.a(usbh_conf.o)
- .debug_line    0x00024e8f      0x23a ../../libDaisy/build\libdaisy.a(hal_map.o)
- .debug_line    0x000250c9      0x968 ../../libDaisy/build\libdaisy.a(stm32h7xx_hal.o)
- .debug_line    0x00025a31     0x2ae5 ../../libDaisy/build\libdaisy.a(stm32h7xx_hal_adc.o)
- .debug_line    0x00028516     0x24ed ../../libDaisy/build\libdaisy.a(stm32h7xx_hal_adc_ex.o)
- .debug_line    0x0002aa03      0x810 ../../libDaisy/build\libdaisy.a(stm32h7xx_hal_cortex.o)
- .debug_line    0x0002b213      0x9f8 ../../libDaisy/build\libdaisy.a(stm32h7xx_hal_dac.o)
- .debug_line    0x0002bc0b      0x725 ../../libDaisy/build\libdaisy.a(stm32h7xx_hal_dac_ex.o)
- .debug_line    0x0002c330     0x1a70 ../../libDaisy/build\libdaisy.a(stm32h7xx_hal_dma.o)
- .debug_line    0x0002dda0      0x7cc ../../libDaisy/build\libdaisy.a(stm32h7xx_hal_gpio.o)
- .debug_line    0x0002e56c     0x1071 ../../libDaisy/build\libdaisy.a(stm32h7xx_hal_hcd.o)
- .debug_line    0x0002f5dd     0x6eeb ../../libDaisy/build\libdaisy.a(stm32h7xx_hal_i2c.o)
- .debug_line    0x000364c8      0x578 ../../libDaisy/build\libdaisy.a(stm32h7xx_hal_i2c_ex.o)
- .debug_line    0x00036a40     0x1506 ../../libDaisy/build\libdaisy.a(stm32h7xx_hal_pcd.o)
- .debug_line    0x00037f46      0x56b ../../libDaisy/build\libdaisy.a(stm32h7xx_hal_pcd_ex.o)
- .debug_line    0x000384b1      0x9d2 ../../libDaisy/build\libdaisy.a(stm32h7xx_hal_pwr_ex.o)
- .debug_line    0x00038e83     0x1ca0 ../../libDaisy/build\libdaisy.a(stm32h7xx_hal_qspi.o)
- .debug_line    0x0003ab23     0x1285 ../../libDaisy/build\libdaisy.a(stm32h7xx_hal_rcc.o)
- .debug_line    0x0003bda8     0x1a3f ../../libDaisy/build\libdaisy.a(stm32h7xx_hal_rcc_ex.o)
- .debug_line    0x0003d7e7     0x2727 ../../libDaisy/build\libdaisy.a(stm32h7xx_hal_sai.o)
- .debug_line    0x0003ff0e      0xdc7 ../../libDaisy/build\libdaisy.a(stm32h7xx_hal_sdram.o)
- .debug_line    0x00040cd5     0x5117 ../../libDaisy/build\libdaisy.a(stm32h7xx_hal_tim.o)
- .debug_line    0x00045dec     0x138e ../../libDaisy/build\libdaisy.a(stm32h7xx_hal_tim_ex.o)
- .debug_line    0x0004717a      0x7dd ../../libDaisy/build\libdaisy.a(stm32h7xx_ll_fmc.o)
- .debug_line    0x00047957     0x2972 ../../libDaisy/build\libdaisy.a(stm32h7xx_ll_usb.o)
- .debug_line    0x0004a2c9      0x797 ../../libDaisy/build\libdaisy.a(usbd_core.o)
- .debug_line    0x0004aa60      0x825 ../../libDaisy/build\libdaisy.a(usbd_ctlreq.o)
- .debug_line    0x0004b285      0x2bb ../../libDaisy/build\libdaisy.a(usbd_ioreq.o)
- .debug_line    0x0004b540      0xcd2 ../../libDaisy/build\libdaisy.a(usbh_core.o)
- .debug_line    0x0004c212      0x319 ../../libDaisy/build\libdaisy.a(usbh_pipes.o)
- .debug_line    0x0004c52b      0x572 ../../libDaisy/build\libdaisy.a(rng.o)
- .debug_line    0x0004ca9d     0x2b34 ../../libDaisy/build\libdaisy.a(spi.o)
- .debug_line    0x0004f5d1     0x12d4 ../../libDaisy/build\libdaisy.a(tim.o)
- .debug_line    0x000508a5     0x35e7 ../../libDaisy/build\libdaisy.a(uart.o)
- .debug_line    0x00053e8c     0x182a ../../libDaisy/build\libdaisy.a(stm32h7xx_hal_mdma.o)
- .debug_line    0x000556b6     0x28c7 ../../libDaisy/build\libdaisy.a(stm32h7xx_hal_spi.o)
- .debug_line    0x00057f7d     0x3466 ../../libDaisy/build\libdaisy.a(stm32h7xx_hal_uart.o)
- .debug_line    0x0005b3e3      0xa8f ../../libDaisy/build\libdaisy.a(stm32h7xx_hal_uart_ex.o)
+ .debug_line    0x000001e8     0x1309 build/darp.o
+ .debug_line    0x000014f1     0x1568 build/daisy_white.o
+ .debug_line    0x00002a59      0x5da build/arp.o
+ .debug_line    0x00003033     0x1615 build/voice.o
+ .debug_line    0x00004648      0xe78 build/additive_engine.o
+ .debug_line    0x000054c0     0x1560 build/bass_drum_engine.o
+ .debug_line    0x00006a20      0xbb4 build/fm_engine.o
+ .debug_line    0x000075d4     0x1286 build/grain_engine.o
+ .debug_line    0x0000885a      0x6c9 build/modal_engine.o
+ .debug_line    0x00008f23     0x123e build/particle_engine.o
+ .debug_line    0x0000a161     0x14e0 build/snare_drum_engine.o
+ .debug_line    0x0000b641      0x8eb build/string_engine.o
+ .debug_line    0x0000bf2c     0x165d build/virtual_analog_engine.o
+ .debug_line    0x0000d589      0xd31 build/waveshaping_engine.o
+ .debug_line    0x0000e2ba      0x89b build/modal_voice.o
+ .debug_line    0x0000eb55      0xa7f build/resonator.o
+ .debug_line    0x0000f5d4      0xf8c build/string.o
+ .debug_line    0x00010560      0x91d build/string_voice.o
+ .debug_line    0x00010e7d      0x3e4 build/resources.o
+ .debug_line    0x00011261     0x1a4d build/ui.o
+ .debug_line    0x00012cae      0x969 build/settings.o
+ .debug_line    0x00013617      0x3ed build/units.o
+ .debug_line    0x00013a04      0x3f1 build/random.o
+ .debug_line    0x00013df5      0xdbe ../../libDaisy/build\libdaisy.a(daisy_seed.o)
+ .debug_line    0x00014bb3      0x482 ../../libDaisy/build\libdaisy.a(codec_ak4556.o)
+ .debug_line    0x00015035      0x75b ../../libDaisy/build\libdaisy.a(codec_wm8731.o)
+ .debug_line    0x00015790      0xa07 ../../libDaisy/build\libdaisy.a(sdram.o)
+ .debug_line    0x00016197     0x1f29 ../../libDaisy/build\libdaisy.a(audio.o)
+ .debug_line    0x000180c0      0x552 ../../libDaisy/build\libdaisy.a(ctrl.o)
+ .debug_line    0x00018612      0x4ae ../../libDaisy/build\libdaisy.a(gatein.o)
+ .debug_line    0x00018ac0      0x4bd ../../libDaisy/build\libdaisy.a(led.o)
+ .debug_line    0x00018f7d      0xf65 ../../libDaisy/build\libdaisy.a(adc.o)
+ .debug_line    0x00019ee2     0x14c5 ../../libDaisy/build\libdaisy.a(dac.o)
+ .debug_line    0x0001b3a7      0xc55 ../../libDaisy/build\libdaisy.a(gpio.o)
+ .debug_line    0x0001bffc     0x1dd1 ../../libDaisy/build\libdaisy.a(i2c.o)
+ .debug_line    0x0001ddcd     0x30c2 ../../libDaisy/build\libdaisy.a(qspi.o)
+ .debug_line    0x00020e8f     0x144d ../../libDaisy/build\libdaisy.a(sai.o)
+ .debug_line    0x000222dc      0x3c5 ../../libDaisy/build\libdaisy.a(dma.o)
+ .debug_line    0x000226a1     0x1110 ../../libDaisy/build\libdaisy.a(system.o)
+ .debug_line    0x000237b1      0x448 ../../libDaisy/build\libdaisy.a(system_stm32h7xx.o)
+ .debug_line    0x00023bf9      0xa77 ../../libDaisy/build\libdaisy.a(usbd_conf.o)
+ .debug_line    0x00024670      0x82a ../../libDaisy/build\libdaisy.a(usbh_conf.o)
+ .debug_line    0x00024e9a      0x23a ../../libDaisy/build\libdaisy.a(hal_map.o)
+ .debug_line    0x000250d4      0x968 ../../libDaisy/build\libdaisy.a(stm32h7xx_hal.o)
+ .debug_line    0x00025a3c     0x2ae5 ../../libDaisy/build\libdaisy.a(stm32h7xx_hal_adc.o)
+ .debug_line    0x00028521     0x24ed ../../libDaisy/build\libdaisy.a(stm32h7xx_hal_adc_ex.o)
+ .debug_line    0x0002aa0e      0x810 ../../libDaisy/build\libdaisy.a(stm32h7xx_hal_cortex.o)
+ .debug_line    0x0002b21e      0x9f8 ../../libDaisy/build\libdaisy.a(stm32h7xx_hal_dac.o)
+ .debug_line    0x0002bc16      0x725 ../../libDaisy/build\libdaisy.a(stm32h7xx_hal_dac_ex.o)
+ .debug_line    0x0002c33b     0x1a70 ../../libDaisy/build\libdaisy.a(stm32h7xx_hal_dma.o)
+ .debug_line    0x0002ddab      0x7cc ../../libDaisy/build\libdaisy.a(stm32h7xx_hal_gpio.o)
+ .debug_line    0x0002e577     0x1071 ../../libDaisy/build\libdaisy.a(stm32h7xx_hal_hcd.o)
+ .debug_line    0x0002f5e8     0x6eeb ../../libDaisy/build\libdaisy.a(stm32h7xx_hal_i2c.o)
+ .debug_line    0x000364d3      0x578 ../../libDaisy/build\libdaisy.a(stm32h7xx_hal_i2c_ex.o)
+ .debug_line    0x00036a4b     0x1506 ../../libDaisy/build\libdaisy.a(stm32h7xx_hal_pcd.o)
+ .debug_line    0x00037f51      0x56b ../../libDaisy/build\libdaisy.a(stm32h7xx_hal_pcd_ex.o)
+ .debug_line    0x000384bc      0x9d2 ../../libDaisy/build\libdaisy.a(stm32h7xx_hal_pwr_ex.o)
+ .debug_line    0x00038e8e     0x1ca0 ../../libDaisy/build\libdaisy.a(stm32h7xx_hal_qspi.o)
+ .debug_line    0x0003ab2e     0x1285 ../../libDaisy/build\libdaisy.a(stm32h7xx_hal_rcc.o)
+ .debug_line    0x0003bdb3     0x1a3f ../../libDaisy/build\libdaisy.a(stm32h7xx_hal_rcc_ex.o)
+ .debug_line    0x0003d7f2     0x2727 ../../libDaisy/build\libdaisy.a(stm32h7xx_hal_sai.o)
+ .debug_line    0x0003ff19      0xdc7 ../../libDaisy/build\libdaisy.a(stm32h7xx_hal_sdram.o)
+ .debug_line    0x00040ce0     0x5117 ../../libDaisy/build\libdaisy.a(stm32h7xx_hal_tim.o)
+ .debug_line    0x00045df7     0x138e ../../libDaisy/build\libdaisy.a(stm32h7xx_hal_tim_ex.o)
+ .debug_line    0x00047185      0x7dd ../../libDaisy/build\libdaisy.a(stm32h7xx_ll_fmc.o)
+ .debug_line    0x00047962     0x2972 ../../libDaisy/build\libdaisy.a(stm32h7xx_ll_usb.o)
+ .debug_line    0x0004a2d4      0x797 ../../libDaisy/build\libdaisy.a(usbd_core.o)
+ .debug_line    0x0004aa6b      0x825 ../../libDaisy/build\libdaisy.a(usbd_ctlreq.o)
+ .debug_line    0x0004b290      0x2bb ../../libDaisy/build\libdaisy.a(usbd_ioreq.o)
+ .debug_line    0x0004b54b      0xcd2 ../../libDaisy/build\libdaisy.a(usbh_core.o)
+ .debug_line    0x0004c21d      0x319 ../../libDaisy/build\libdaisy.a(usbh_pipes.o)
+ .debug_line    0x0004c536      0x572 ../../libDaisy/build\libdaisy.a(rng.o)
+ .debug_line    0x0004caa8     0x2b34 ../../libDaisy/build\libdaisy.a(spi.o)
+ .debug_line    0x0004f5dc     0x12d4 ../../libDaisy/build\libdaisy.a(tim.o)
+ .debug_line    0x000508b0     0x35e7 ../../libDaisy/build\libdaisy.a(uart.o)
+ .debug_line    0x00053e97     0x182a ../../libDaisy/build\libdaisy.a(stm32h7xx_hal_mdma.o)
+ .debug_line    0x000556c1     0x28c7 ../../libDaisy/build\libdaisy.a(stm32h7xx_hal_spi.o)
+ .debug_line    0x00057f88     0x3466 ../../libDaisy/build\libdaisy.a(stm32h7xx_hal_uart.o)
+ .debug_line    0x0005b3ee      0xa8f ../../libDaisy/build\libdaisy.a(stm32h7xx_hal_uart_ex.o)
 
-.debug_str      0x00000000    0x25ef5
+.debug_str      0x00000000    0x25eeb
  .debug_str     0x00000000      0x213 build/startup_stm32h750xx.o
                                 0x26f (size before relaxing)
- .debug_str     0x00000213     0xa441 build/darp.o
-                               0xaed7 (size before relaxing)
- .debug_str     0x0000a654      0x85f build/daisy_white.o
-                               0x60b9 (size before relaxing)
- .debug_str     0x0000aeb3       0x60 build/arp.o
+ .debug_str     0x00000213     0xa437 build/darp.o
+                               0xaecd (size before relaxing)
+ .debug_str     0x0000a64a      0x85f build/daisy_white.o
+                               0x60af (size before relaxing)
+ .debug_str     0x0000aea9       0x60 build/arp.o
                                 0xf2e (size before relaxing)
- .debug_str     0x0000af13      0x811 build/voice.o
+ .debug_str     0x0000af09      0x811 build/voice.o
                                0x3d20 (size before relaxing)
- .debug_str     0x0000b724      0x347 build/additive_engine.o
+ .debug_str     0x0000b71a      0x347 build/additive_engine.o
                                0x1e76 (size before relaxing)
- .debug_str     0x0000ba6b      0xdc8 build/bass_drum_engine.o
+ .debug_str     0x0000ba61      0xdc8 build/bass_drum_engine.o
                                0x2c91 (size before relaxing)
- .debug_str     0x0000c833      0x3fe build/fm_engine.o
+ .debug_str     0x0000c829      0x3fe build/fm_engine.o
                                0x1826 (size before relaxing)
- .debug_str     0x0000cc31      0x3ea build/grain_engine.o
+ .debug_str     0x0000cc27      0x3ea build/grain_engine.o
                                0x2261 (size before relaxing)
- .debug_str     0x0000d01b      0x157 build/modal_engine.o
+ .debug_str     0x0000d011      0x157 build/modal_engine.o
                                0x1cb6 (size before relaxing)
- .debug_str     0x0000d172     0x52d0 build/particle_engine.o
+ .debug_str     0x0000d168     0x52d0 build/particle_engine.o
                                0x79dc (size before relaxing)
- .debug_str     0x00012442      0x5b0 build/snare_drum_engine.o
+ .debug_str     0x00012438      0x5b0 build/snare_drum_engine.o
                                0x29b0 (size before relaxing)
- .debug_str     0x000129f2      0x113 build/string_engine.o
+ .debug_str     0x000129e8      0x113 build/string_engine.o
                                0x23e1 (size before relaxing)
- .debug_str     0x00012b05      0x478 build/virtual_analog_engine.o
+ .debug_str     0x00012afb      0x478 build/virtual_analog_engine.o
                                0x2181 (size before relaxing)
- .debug_str     0x00012f7d      0x518 build/waveshaping_engine.o
+ .debug_str     0x00012f73      0x518 build/waveshaping_engine.o
                                0x2016 (size before relaxing)
- .debug_str     0x00013495       0xfb build/modal_voice.o
+ .debug_str     0x0001348b       0xfb build/modal_voice.o
                                0x1ba1 (size before relaxing)
- .debug_str     0x00013590      0x1a3 build/resonator.o
+ .debug_str     0x00013586      0x1a3 build/resonator.o
                                0x1b1a (size before relaxing)
- .debug_str     0x00013733      0x2bb build/string.o
+ .debug_str     0x00013729      0x2bb build/string.o
                                0x2702 (size before relaxing)
- .debug_str     0x000139ee       0x5d build/string_voice.o
+ .debug_str     0x000139e4       0x5d build/string_voice.o
                                0x22a2 (size before relaxing)
- .debug_str     0x00013a4b      0x394 build/resources.o
+ .debug_str     0x00013a41      0x394 build/resources.o
                                0x115e (size before relaxing)
- .debug_str     0x00013ddf      0x274 build/ui.o
-                               0x8486 (size before relaxing)
- .debug_str     0x00014053      0x2f3 build/settings.o
-                               0x5d70 (size before relaxing)
- .debug_str     0x00014346       0x1a build/units.o
+ .debug_str     0x00013dd5      0x274 build/ui.o
+                               0x847c (size before relaxing)
+ .debug_str     0x00014049      0x2f3 build/settings.o
+                               0x5d66 (size before relaxing)
+ .debug_str     0x0001433c       0x1a build/units.o
                                 0xe87 (size before relaxing)
- .debug_str     0x00014360       0x3c build/random.o
+ .debug_str     0x00014356       0x3c build/random.o
                                 0xf4f (size before relaxing)
- .debug_str     0x0001439c      0x427 ../../libDaisy/build\libdaisy.a(daisy_seed.o)
+ .debug_str     0x00014392      0x427 ../../libDaisy/build\libdaisy.a(daisy_seed.o)
                                0x3898 (size before relaxing)
- .debug_str     0x000147c3       0x29 ../../libDaisy/build\libdaisy.a(codec_ak4556.o)
+ .debug_str     0x000147b9       0x29 ../../libDaisy/build\libdaisy.a(codec_ak4556.o)
                                0x1058 (size before relaxing)
- .debug_str     0x000147ec      0x4d4 ../../libDaisy/build\libdaisy.a(codec_wm8731.o)
+ .debug_str     0x000147e2      0x4d4 ../../libDaisy/build\libdaisy.a(codec_wm8731.o)
                                0x1771 (size before relaxing)
- .debug_str     0x00014cc0      0x914 ../../libDaisy/build\libdaisy.a(sdram.o)
+ .debug_str     0x00014cb6      0x914 ../../libDaisy/build\libdaisy.a(sdram.o)
                                0x1adc (size before relaxing)
- .debug_str     0x000155d4      0x4a2 ../../libDaisy/build\libdaisy.a(audio.o)
+ .debug_str     0x000155ca      0x4a2 ../../libDaisy/build\libdaisy.a(audio.o)
                                0x1153 (size before relaxing)
- .debug_str     0x00015a76       0x42 ../../libDaisy/build\libdaisy.a(ctrl.o)
+ .debug_str     0x00015a6c       0x42 ../../libDaisy/build\libdaisy.a(ctrl.o)
                                 0xe1e (size before relaxing)
- .debug_str     0x00015ab8       0x1b ../../libDaisy/build\libdaisy.a(gatein.o)
+ .debug_str     0x00015aae       0x1b ../../libDaisy/build\libdaisy.a(gatein.o)
                                 0x867 (size before relaxing)
- .debug_str     0x00015ad3       0x1e ../../libDaisy/build\libdaisy.a(led.o)
+ .debug_str     0x00015ac9       0x1e ../../libDaisy/build\libdaisy.a(led.o)
                                 0x867 (size before relaxing)
- .debug_str     0x00015af1      0x81e ../../libDaisy/build\libdaisy.a(adc.o)
+ .debug_str     0x00015ae7      0x81e ../../libDaisy/build\libdaisy.a(adc.o)
                                0x24a1 (size before relaxing)
- .debug_str     0x0001630f     0x115a ../../libDaisy/build\libdaisy.a(dac.o)
+ .debug_str     0x00016305     0x115a ../../libDaisy/build\libdaisy.a(dac.o)
                                0x3954 (size before relaxing)
- .debug_str     0x00017469       0xc6 ../../libDaisy/build\libdaisy.a(gpio.o)
+ .debug_str     0x0001745f       0xc6 ../../libDaisy/build\libdaisy.a(gpio.o)
                                0x15ab (size before relaxing)
- .debug_str     0x0001752f      0xcb7 ../../libDaisy/build\libdaisy.a(i2c.o)
+ .debug_str     0x00017525      0xcb7 ../../libDaisy/build\libdaisy.a(i2c.o)
                                0x3905 (size before relaxing)
- .debug_str     0x000181e6      0x9ed ../../libDaisy/build\libdaisy.a(qspi.o)
+ .debug_str     0x000181dc      0x9ed ../../libDaisy/build\libdaisy.a(qspi.o)
                                0x357e (size before relaxing)
- .debug_str     0x00018bd3      0x6bd ../../libDaisy/build\libdaisy.a(sai.o)
+ .debug_str     0x00018bc9      0x6bd ../../libDaisy/build\libdaisy.a(sai.o)
                                0x22ca (size before relaxing)
- .debug_str     0x00019290      0x265 ../../libDaisy/build\libdaisy.a(dma.o)
+ .debug_str     0x00019286      0x265 ../../libDaisy/build\libdaisy.a(dma.o)
                                 0xe53 (size before relaxing)
- .debug_str     0x000194f5      0xf5f ../../libDaisy/build\libdaisy.a(system.o)
+ .debug_str     0x000194eb      0xf5f ../../libDaisy/build\libdaisy.a(system.o)
                                0x32a2 (size before relaxing)
- .debug_str     0x0001a454       0xd5 ../../libDaisy/build\libdaisy.a(system_stm32h7xx.o)
+ .debug_str     0x0001a44a       0xd5 ../../libDaisy/build\libdaisy.a(system_stm32h7xx.o)
                                 0x5dc (size before relaxing)
- .debug_str     0x0001a529      0x7fe ../../libDaisy/build\libdaisy.a(usbd_conf.o)
+ .debug_str     0x0001a51f      0x7fe ../../libDaisy/build\libdaisy.a(usbd_conf.o)
                                0x1aaa (size before relaxing)
- .debug_str     0x0001ad27      0xb81 ../../libDaisy/build\libdaisy.a(usbh_conf.o)
+ .debug_str     0x0001ad1d      0xb81 ../../libDaisy/build\libdaisy.a(usbh_conf.o)
                                0x217c (size before relaxing)
- .debug_str     0x0001b8a8       0x52 ../../libDaisy/build\libdaisy.a(hal_map.o)
+ .debug_str     0x0001b89e       0x52 ../../libDaisy/build\libdaisy.a(hal_map.o)
                                 0x53e (size before relaxing)
- .debug_str     0x0001b8fa      0x6f4 ../../libDaisy/build\libdaisy.a(stm32h7xx_hal.o)
+ .debug_str     0x0001b8f0      0x6f4 ../../libDaisy/build\libdaisy.a(stm32h7xx_hal.o)
                                0x14ef (size before relaxing)
- .debug_str     0x0001bfee      0x900 ../../libDaisy/build\libdaisy.a(stm32h7xx_hal_adc.o)
+ .debug_str     0x0001bfe4      0x900 ../../libDaisy/build\libdaisy.a(stm32h7xx_hal_adc.o)
                                0x12ef (size before relaxing)
- .debug_str     0x0001c8ee      0x6be ../../libDaisy/build\libdaisy.a(stm32h7xx_hal_adc_ex.o)
+ .debug_str     0x0001c8e4      0x6be ../../libDaisy/build\libdaisy.a(stm32h7xx_hal_adc_ex.o)
                                0x13bf (size before relaxing)
- .debug_str     0x0001cfac      0x323 ../../libDaisy/build\libdaisy.a(stm32h7xx_hal_cortex.o)
+ .debug_str     0x0001cfa2      0x323 ../../libDaisy/build\libdaisy.a(stm32h7xx_hal_cortex.o)
                                0x1050 (size before relaxing)
- .debug_str     0x0001d2cf      0x127 ../../libDaisy/build\libdaisy.a(stm32h7xx_hal_dac.o)
+ .debug_str     0x0001d2c5      0x127 ../../libDaisy/build\libdaisy.a(stm32h7xx_hal_dac.o)
                                 0x965 (size before relaxing)
- .debug_str     0x0001d3f6      0x17e ../../libDaisy/build\libdaisy.a(stm32h7xx_hal_dac_ex.o)
+ .debug_str     0x0001d3ec      0x17e ../../libDaisy/build\libdaisy.a(stm32h7xx_hal_dac_ex.o)
                                 0x910 (size before relaxing)
- .debug_str     0x0001d574      0x366 ../../libDaisy/build\libdaisy.a(stm32h7xx_hal_dma.o)
+ .debug_str     0x0001d56a      0x366 ../../libDaisy/build\libdaisy.a(stm32h7xx_hal_dma.o)
                                 0x955 (size before relaxing)
- .debug_str     0x0001d8da       0xaa ../../libDaisy/build\libdaisy.a(stm32h7xx_hal_gpio.o)
+ .debug_str     0x0001d8d0       0xaa ../../libDaisy/build\libdaisy.a(stm32h7xx_hal_gpio.o)
                                 0x6d0 (size before relaxing)
- .debug_str     0x0001d984      0x2d4 ../../libDaisy/build\libdaisy.a(stm32h7xx_hal_hcd.o)
+ .debug_str     0x0001d97a      0x2d4 ../../libDaisy/build\libdaisy.a(stm32h7xx_hal_hcd.o)
                                 0xb33 (size before relaxing)
- .debug_str     0x0001dc58      0x69f ../../libDaisy/build\libdaisy.a(stm32h7xx_hal_i2c.o)
+ .debug_str     0x0001dc4e      0x69f ../../libDaisy/build\libdaisy.a(stm32h7xx_hal_i2c.o)
                                0x10f1 (size before relaxing)
- .debug_str     0x0001e2f7       0xb5 ../../libDaisy/build\libdaisy.a(stm32h7xx_hal_i2c_ex.o)
+ .debug_str     0x0001e2ed       0xb5 ../../libDaisy/build\libdaisy.a(stm32h7xx_hal_i2c_ex.o)
                                 0xb3b (size before relaxing)
- .debug_str     0x0001e3ac      0x4b0 ../../libDaisy/build\libdaisy.a(stm32h7xx_hal_pcd.o)
+ .debug_str     0x0001e3a2      0x4b0 ../../libDaisy/build\libdaisy.a(stm32h7xx_hal_pcd.o)
                                 0xd9e (size before relaxing)
- .debug_str     0x0001e85c      0x17f ../../libDaisy/build\libdaisy.a(stm32h7xx_hal_pcd_ex.o)
+ .debug_str     0x0001e852      0x17f ../../libDaisy/build\libdaisy.a(stm32h7xx_hal_pcd_ex.o)
                                 0x7ef (size before relaxing)
- .debug_str     0x0001e9db      0x510 ../../libDaisy/build\libdaisy.a(stm32h7xx_hal_pwr_ex.o)
+ .debug_str     0x0001e9d1      0x510 ../../libDaisy/build\libdaisy.a(stm32h7xx_hal_pwr_ex.o)
                                 0x9e2 (size before relaxing)
- .debug_str     0x0001eeeb      0x2f3 ../../libDaisy/build\libdaisy.a(stm32h7xx_hal_qspi.o)
+ .debug_str     0x0001eee1      0x2f3 ../../libDaisy/build\libdaisy.a(stm32h7xx_hal_qspi.o)
                                 0xc57 (size before relaxing)
- .debug_str     0x0001f1de      0x26f ../../libDaisy/build\libdaisy.a(stm32h7xx_hal_rcc.o)
+ .debug_str     0x0001f1d4      0x26f ../../libDaisy/build\libdaisy.a(stm32h7xx_hal_rcc.o)
                                 0x9f5 (size before relaxing)
- .debug_str     0x0001f44d      0x51f ../../libDaisy/build\libdaisy.a(stm32h7xx_hal_rcc_ex.o)
+ .debug_str     0x0001f443      0x51f ../../libDaisy/build\libdaisy.a(stm32h7xx_hal_rcc_ex.o)
                                 0xddd (size before relaxing)
- .debug_str     0x0001f96c      0x359 ../../libDaisy/build\libdaisy.a(stm32h7xx_hal_sai.o)
+ .debug_str     0x0001f962      0x359 ../../libDaisy/build\libdaisy.a(stm32h7xx_hal_sai.o)
                                 0xd02 (size before relaxing)
- .debug_str     0x0001fcc5      0x331 ../../libDaisy/build\libdaisy.a(stm32h7xx_hal_sdram.o)
+ .debug_str     0x0001fcbb      0x331 ../../libDaisy/build\libdaisy.a(stm32h7xx_hal_sdram.o)
                                 0xbb0 (size before relaxing)
- .debug_str     0x0001fff6      0xe41 ../../libDaisy/build\libdaisy.a(stm32h7xx_hal_tim.o)
+ .debug_str     0x0001ffec      0xe41 ../../libDaisy/build\libdaisy.a(stm32h7xx_hal_tim.o)
                                0x165d (size before relaxing)
- .debug_str     0x00020e37      0x5d7 ../../libDaisy/build\libdaisy.a(stm32h7xx_hal_tim_ex.o)
+ .debug_str     0x00020e2d      0x5d7 ../../libDaisy/build\libdaisy.a(stm32h7xx_hal_tim_ex.o)
                                 0xf4c (size before relaxing)
- .debug_str     0x0002140e      0x3b1 ../../libDaisy/build\libdaisy.a(stm32h7xx_ll_fmc.o)
+ .debug_str     0x00021404      0x3b1 ../../libDaisy/build\libdaisy.a(stm32h7xx_ll_fmc.o)
                                 0x8a7 (size before relaxing)
- .debug_str     0x000217bf      0x164 ../../libDaisy/build\libdaisy.a(stm32h7xx_ll_usb.o)
+ .debug_str     0x000217b5      0x164 ../../libDaisy/build\libdaisy.a(stm32h7xx_ll_usb.o)
                                 0xc81 (size before relaxing)
- .debug_str     0x00021923      0x178 ../../libDaisy/build\libdaisy.a(usbd_core.o)
+ .debug_str     0x00021919      0x178 ../../libDaisy/build\libdaisy.a(usbd_core.o)
                                 0x87a (size before relaxing)
- .debug_str     0x00021a9b       0xf1 ../../libDaisy/build\libdaisy.a(usbd_ctlreq.o)
+ .debug_str     0x00021a91       0xf1 ../../libDaisy/build\libdaisy.a(usbd_ctlreq.o)
                                 0x773 (size before relaxing)
- .debug_str     0x00021b8c       0x60 ../../libDaisy/build\libdaisy.a(usbd_ioreq.o)
+ .debug_str     0x00021b82       0x60 ../../libDaisy/build\libdaisy.a(usbd_ioreq.o)
                                 0x6a0 (size before relaxing)
- .debug_str     0x00021bec      0x1f9 ../../libDaisy/build\libdaisy.a(usbh_core.o)
+ .debug_str     0x00021be2      0x1f9 ../../libDaisy/build\libdaisy.a(usbh_core.o)
                                 0xd09 (size before relaxing)
- .debug_str     0x00021de5       0x5c ../../libDaisy/build\libdaisy.a(usbh_pipes.o)
+ .debug_str     0x00021ddb       0x5c ../../libDaisy/build\libdaisy.a(usbh_pipes.o)
                                 0xa90 (size before relaxing)
- .debug_str     0x00021e41       0x1e ../../libDaisy/build\libdaisy.a(rng.o)
+ .debug_str     0x00021e37       0x1e ../../libDaisy/build\libdaisy.a(rng.o)
                                0x1aab (size before relaxing)
- .debug_str     0x00021e5f     0x11ae ../../libDaisy/build\libdaisy.a(spi.o)
+ .debug_str     0x00021e55     0x11ae ../../libDaisy/build\libdaisy.a(spi.o)
                                0x33b7 (size before relaxing)
- .debug_str     0x0002300d      0x3ab ../../libDaisy/build\libdaisy.a(tim.o)
+ .debug_str     0x00023003      0x3ab ../../libDaisy/build\libdaisy.a(tim.o)
                                0x2f01 (size before relaxing)
- .debug_str     0x000233b8     0x1b47 ../../libDaisy/build\libdaisy.a(uart.o)
+ .debug_str     0x000233ae     0x1b47 ../../libDaisy/build\libdaisy.a(uart.o)
                                0x42e9 (size before relaxing)
- .debug_str     0x00024eff      0x43a ../../libDaisy/build\libdaisy.a(stm32h7xx_hal_mdma.o)
+ .debug_str     0x00024ef5      0x43a ../../libDaisy/build\libdaisy.a(stm32h7xx_hal_mdma.o)
                                 0xa29 (size before relaxing)
- .debug_str     0x00025339      0x37c ../../libDaisy/build\libdaisy.a(stm32h7xx_hal_spi.o)
+ .debug_str     0x0002532f      0x37c ../../libDaisy/build\libdaisy.a(stm32h7xx_hal_spi.o)
                                 0xd73 (size before relaxing)
- .debug_str     0x000256b5      0x673 ../../libDaisy/build\libdaisy.a(stm32h7xx_hal_uart.o)
+ .debug_str     0x000256ab      0x673 ../../libDaisy/build\libdaisy.a(stm32h7xx_hal_uart.o)
                                0x1313 (size before relaxing)
- .debug_str     0x00025d28      0x1cd ../../libDaisy/build\libdaisy.a(stm32h7xx_hal_uart_ex.o)
+ .debug_str     0x00025d1e      0x1cd ../../libDaisy/build\libdaisy.a(stm32h7xx_hal_uart_ex.o)
                                 0xa57 (size before relaxing)
 
 .comment        0x00000000       0x4d
@@ -7252,82 +7252,82 @@ LOAD c:/program files (x86)/gnu arm embedded toolchain/10 2020-q4-major/bin/../l
  .debug_frame   0x0000b9dc       0x20 c:/program files (x86)/gnu arm embedded toolchain/10 2020-q4-major/bin/../lib/gcc/arm-none-eabi/10.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard\libnosys.a(write.o)
  .debug_frame   0x0000b9fc       0x20 c:/program files (x86)/gnu arm embedded toolchain/10 2020-q4-major/bin/../lib/gcc/arm-none-eabi/10.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard\libnosys.a(_exit.o)
 
-.debug_loc      0x00000000    0x5ff5e
- .debug_loc     0x00000000      0xdfb build/darp.o
- .debug_loc     0x00000dfb     0x1991 build/daisy_white.o
- .debug_loc     0x0000278c      0x1a2 build/arp.o
- .debug_loc     0x0000292e     0x218d build/voice.o
- .debug_loc     0x00004abb     0x11ed build/additive_engine.o
- .debug_loc     0x00005ca8     0x1ccb build/bass_drum_engine.o
- .debug_loc     0x00007973      0xbb4 build/fm_engine.o
- .debug_loc     0x00008527     0x1f17 build/grain_engine.o
- .debug_loc     0x0000a43e      0x411 build/modal_engine.o
- .debug_loc     0x0000a84f     0x2163 build/particle_engine.o
- .debug_loc     0x0000c9b2     0x15dd build/snare_drum_engine.o
- .debug_loc     0x0000df8f      0x76b build/string_engine.o
- .debug_loc     0x0000e6fa     0x1e7a build/virtual_analog_engine.o
- .debug_loc     0x00010574     0x14c2 build/waveshaping_engine.o
- .debug_loc     0x00011a36      0xa77 build/modal_voice.o
- .debug_loc     0x000124ad      0xa0a build/resonator.o
- .debug_loc     0x00012eb7     0x1dfa build/string.o
- .debug_loc     0x00014cb1      0xa20 build/string_voice.o
- .debug_loc     0x000156d1     0x12ca build/ui.o
- .debug_loc     0x0001699b      0x4d1 build/settings.o
- .debug_loc     0x00016e6c      0x755 ../../libDaisy/build\libdaisy.a(daisy_seed.o)
- .debug_loc     0x000175c1      0x708 ../../libDaisy/build\libdaisy.a(codec_wm8731.o)
- .debug_loc     0x00017cc9      0x1bb ../../libDaisy/build\libdaisy.a(sdram.o)
- .debug_loc     0x00017e84     0x2021 ../../libDaisy/build\libdaisy.a(audio.o)
- .debug_loc     0x00019ea5      0x1f6 ../../libDaisy/build\libdaisy.a(ctrl.o)
- .debug_loc     0x0001a09b      0x132 ../../libDaisy/build\libdaisy.a(gatein.o)
- .debug_loc     0x0001a1cd       0xe9 ../../libDaisy/build\libdaisy.a(led.o)
- .debug_loc     0x0001a2b6      0xd1b ../../libDaisy/build\libdaisy.a(adc.o)
- .debug_loc     0x0001afd1     0x1b05 ../../libDaisy/build\libdaisy.a(dac.o)
- .debug_loc     0x0001cad6      0x645 ../../libDaisy/build\libdaisy.a(gpio.o)
- .debug_loc     0x0001d11b     0x2d4a ../../libDaisy/build\libdaisy.a(i2c.o)
- .debug_loc     0x0001fe65     0x38a0 ../../libDaisy/build\libdaisy.a(qspi.o)
- .debug_loc     0x00023705     0x157e ../../libDaisy/build\libdaisy.a(sai.o)
- .debug_loc     0x00024c83      0x250 ../../libDaisy/build\libdaisy.a(dma.o)
- .debug_loc     0x00024ed3      0x546 ../../libDaisy/build\libdaisy.a(system.o)
- .debug_loc     0x00025419      0x170 ../../libDaisy/build\libdaisy.a(system_stm32h7xx.o)
- .debug_loc     0x00025589     0x112f ../../libDaisy/build\libdaisy.a(usbd_conf.o)
- .debug_loc     0x000266b8      0xdbf ../../libDaisy/build\libdaisy.a(usbh_conf.o)
- .debug_loc     0x00027477       0x4a ../../libDaisy/build\libdaisy.a(hal_map.o)
- .debug_loc     0x000274c1      0x59e ../../libDaisy/build\libdaisy.a(stm32h7xx_hal.o)
- .debug_loc     0x00027a5f     0x2352 ../../libDaisy/build\libdaisy.a(stm32h7xx_hal_adc.o)
- .debug_loc     0x00029db1     0x25e1 ../../libDaisy/build\libdaisy.a(stm32h7xx_hal_adc_ex.o)
- .debug_loc     0x0002c392      0x7af ../../libDaisy/build\libdaisy.a(stm32h7xx_hal_cortex.o)
- .debug_loc     0x0002cb41      0x9b7 ../../libDaisy/build\libdaisy.a(stm32h7xx_hal_dac.o)
- .debug_loc     0x0002d4f8      0x59f ../../libDaisy/build\libdaisy.a(stm32h7xx_hal_dac_ex.o)
- .debug_loc     0x0002da97     0x1273 ../../libDaisy/build\libdaisy.a(stm32h7xx_hal_dma.o)
- .debug_loc     0x0002ed0a      0x482 ../../libDaisy/build\libdaisy.a(stm32h7xx_hal_gpio.o)
- .debug_loc     0x0002f18c      0xf49 ../../libDaisy/build\libdaisy.a(stm32h7xx_hal_hcd.o)
- .debug_loc     0x000300d5     0x7f88 ../../libDaisy/build\libdaisy.a(stm32h7xx_hal_i2c.o)
- .debug_loc     0x0003805d      0x228 ../../libDaisy/build\libdaisy.a(stm32h7xx_hal_i2c_ex.o)
- .debug_loc     0x00038285     0x149d ../../libDaisy/build\libdaisy.a(stm32h7xx_hal_pcd.o)
- .debug_loc     0x00039722      0x24d ../../libDaisy/build\libdaisy.a(stm32h7xx_hal_pcd_ex.o)
- .debug_loc     0x0003996f      0x3fa ../../libDaisy/build\libdaisy.a(stm32h7xx_hal_pwr_ex.o)
- .debug_loc     0x00039d69     0x2023 ../../libDaisy/build\libdaisy.a(stm32h7xx_hal_qspi.o)
- .debug_loc     0x0003bd8c      0x7c3 ../../libDaisy/build\libdaisy.a(stm32h7xx_hal_rcc.o)
- .debug_loc     0x0003c54f     0x10d1 ../../libDaisy/build\libdaisy.a(stm32h7xx_hal_rcc_ex.o)
- .debug_loc     0x0003d620     0x2314 ../../libDaisy/build\libdaisy.a(stm32h7xx_hal_sai.o)
- .debug_loc     0x0003f934      0xf5a ../../libDaisy/build\libdaisy.a(stm32h7xx_hal_sdram.o)
- .debug_loc     0x0004088e     0x637e ../../libDaisy/build\libdaisy.a(stm32h7xx_hal_tim.o)
- .debug_loc     0x00046c0c     0x1711 ../../libDaisy/build\libdaisy.a(stm32h7xx_hal_tim_ex.o)
- .debug_loc     0x0004831d      0x736 ../../libDaisy/build\libdaisy.a(stm32h7xx_ll_fmc.o)
- .debug_loc     0x00048a53     0x28de ../../libDaisy/build\libdaisy.a(stm32h7xx_ll_usb.o)
- .debug_loc     0x0004b331      0x952 ../../libDaisy/build\libdaisy.a(usbd_core.o)
- .debug_loc     0x0004bc83      0xf27 ../../libDaisy/build\libdaisy.a(usbd_ctlreq.o)
- .debug_loc     0x0004cbaa      0x284 ../../libDaisy/build\libdaisy.a(usbd_ioreq.o)
- .debug_loc     0x0004ce2e      0xc65 ../../libDaisy/build\libdaisy.a(usbh_core.o)
- .debug_loc     0x0004da93      0x309 ../../libDaisy/build\libdaisy.a(usbh_pipes.o)
- .debug_loc     0x0004dd9c       0xe4 ../../libDaisy/build\libdaisy.a(rng.o)
- .debug_loc     0x0004de80     0x49d6 ../../libDaisy/build\libdaisy.a(spi.o)
- .debug_loc     0x00052856     0x1447 ../../libDaisy/build\libdaisy.a(tim.o)
- .debug_loc     0x00053c9d     0x5d78 ../../libDaisy/build\libdaisy.a(uart.o)
- .debug_loc     0x00059a15     0x13dd ../../libDaisy/build\libdaisy.a(stm32h7xx_hal_mdma.o)
- .debug_loc     0x0005adf2     0x1dc9 ../../libDaisy/build\libdaisy.a(stm32h7xx_hal_spi.o)
- .debug_loc     0x0005cbbb     0x2c4e ../../libDaisy/build\libdaisy.a(stm32h7xx_hal_uart.o)
- .debug_loc     0x0005f809      0x755 ../../libDaisy/build\libdaisy.a(stm32h7xx_hal_uart_ex.o)
+.debug_loc      0x00000000    0x5ff0e
+ .debug_loc     0x00000000      0xdab build/darp.o
+ .debug_loc     0x00000dab     0x1991 build/daisy_white.o
+ .debug_loc     0x0000273c      0x1a2 build/arp.o
+ .debug_loc     0x000028de     0x218d build/voice.o
+ .debug_loc     0x00004a6b     0x11ed build/additive_engine.o
+ .debug_loc     0x00005c58     0x1ccb build/bass_drum_engine.o
+ .debug_loc     0x00007923      0xbb4 build/fm_engine.o
+ .debug_loc     0x000084d7     0x1f17 build/grain_engine.o
+ .debug_loc     0x0000a3ee      0x411 build/modal_engine.o
+ .debug_loc     0x0000a7ff     0x2163 build/particle_engine.o
+ .debug_loc     0x0000c962     0x15dd build/snare_drum_engine.o
+ .debug_loc     0x0000df3f      0x76b build/string_engine.o
+ .debug_loc     0x0000e6aa     0x1e7a build/virtual_analog_engine.o
+ .debug_loc     0x00010524     0x14c2 build/waveshaping_engine.o
+ .debug_loc     0x000119e6      0xa77 build/modal_voice.o
+ .debug_loc     0x0001245d      0xa0a build/resonator.o
+ .debug_loc     0x00012e67     0x1dfa build/string.o
+ .debug_loc     0x00014c61      0xa20 build/string_voice.o
+ .debug_loc     0x00015681     0x12ca build/ui.o
+ .debug_loc     0x0001694b      0x4d1 build/settings.o
+ .debug_loc     0x00016e1c      0x755 ../../libDaisy/build\libdaisy.a(daisy_seed.o)
+ .debug_loc     0x00017571      0x708 ../../libDaisy/build\libdaisy.a(codec_wm8731.o)
+ .debug_loc     0x00017c79      0x1bb ../../libDaisy/build\libdaisy.a(sdram.o)
+ .debug_loc     0x00017e34     0x2021 ../../libDaisy/build\libdaisy.a(audio.o)
+ .debug_loc     0x00019e55      0x1f6 ../../libDaisy/build\libdaisy.a(ctrl.o)
+ .debug_loc     0x0001a04b      0x132 ../../libDaisy/build\libdaisy.a(gatein.o)
+ .debug_loc     0x0001a17d       0xe9 ../../libDaisy/build\libdaisy.a(led.o)
+ .debug_loc     0x0001a266      0xd1b ../../libDaisy/build\libdaisy.a(adc.o)
+ .debug_loc     0x0001af81     0x1b05 ../../libDaisy/build\libdaisy.a(dac.o)
+ .debug_loc     0x0001ca86      0x645 ../../libDaisy/build\libdaisy.a(gpio.o)
+ .debug_loc     0x0001d0cb     0x2d4a ../../libDaisy/build\libdaisy.a(i2c.o)
+ .debug_loc     0x0001fe15     0x38a0 ../../libDaisy/build\libdaisy.a(qspi.o)
+ .debug_loc     0x000236b5     0x157e ../../libDaisy/build\libdaisy.a(sai.o)
+ .debug_loc     0x00024c33      0x250 ../../libDaisy/build\libdaisy.a(dma.o)
+ .debug_loc     0x00024e83      0x546 ../../libDaisy/build\libdaisy.a(system.o)
+ .debug_loc     0x000253c9      0x170 ../../libDaisy/build\libdaisy.a(system_stm32h7xx.o)
+ .debug_loc     0x00025539     0x112f ../../libDaisy/build\libdaisy.a(usbd_conf.o)
+ .debug_loc     0x00026668      0xdbf ../../libDaisy/build\libdaisy.a(usbh_conf.o)
+ .debug_loc     0x00027427       0x4a ../../libDaisy/build\libdaisy.a(hal_map.o)
+ .debug_loc     0x00027471      0x59e ../../libDaisy/build\libdaisy.a(stm32h7xx_hal.o)
+ .debug_loc     0x00027a0f     0x2352 ../../libDaisy/build\libdaisy.a(stm32h7xx_hal_adc.o)
+ .debug_loc     0x00029d61     0x25e1 ../../libDaisy/build\libdaisy.a(stm32h7xx_hal_adc_ex.o)
+ .debug_loc     0x0002c342      0x7af ../../libDaisy/build\libdaisy.a(stm32h7xx_hal_cortex.o)
+ .debug_loc     0x0002caf1      0x9b7 ../../libDaisy/build\libdaisy.a(stm32h7xx_hal_dac.o)
+ .debug_loc     0x0002d4a8      0x59f ../../libDaisy/build\libdaisy.a(stm32h7xx_hal_dac_ex.o)
+ .debug_loc     0x0002da47     0x1273 ../../libDaisy/build\libdaisy.a(stm32h7xx_hal_dma.o)
+ .debug_loc     0x0002ecba      0x482 ../../libDaisy/build\libdaisy.a(stm32h7xx_hal_gpio.o)
+ .debug_loc     0x0002f13c      0xf49 ../../libDaisy/build\libdaisy.a(stm32h7xx_hal_hcd.o)
+ .debug_loc     0x00030085     0x7f88 ../../libDaisy/build\libdaisy.a(stm32h7xx_hal_i2c.o)
+ .debug_loc     0x0003800d      0x228 ../../libDaisy/build\libdaisy.a(stm32h7xx_hal_i2c_ex.o)
+ .debug_loc     0x00038235     0x149d ../../libDaisy/build\libdaisy.a(stm32h7xx_hal_pcd.o)
+ .debug_loc     0x000396d2      0x24d ../../libDaisy/build\libdaisy.a(stm32h7xx_hal_pcd_ex.o)
+ .debug_loc     0x0003991f      0x3fa ../../libDaisy/build\libdaisy.a(stm32h7xx_hal_pwr_ex.o)
+ .debug_loc     0x00039d19     0x2023 ../../libDaisy/build\libdaisy.a(stm32h7xx_hal_qspi.o)
+ .debug_loc     0x0003bd3c      0x7c3 ../../libDaisy/build\libdaisy.a(stm32h7xx_hal_rcc.o)
+ .debug_loc     0x0003c4ff     0x10d1 ../../libDaisy/build\libdaisy.a(stm32h7xx_hal_rcc_ex.o)
+ .debug_loc     0x0003d5d0     0x2314 ../../libDaisy/build\libdaisy.a(stm32h7xx_hal_sai.o)
+ .debug_loc     0x0003f8e4      0xf5a ../../libDaisy/build\libdaisy.a(stm32h7xx_hal_sdram.o)
+ .debug_loc     0x0004083e     0x637e ../../libDaisy/build\libdaisy.a(stm32h7xx_hal_tim.o)
+ .debug_loc     0x00046bbc     0x1711 ../../libDaisy/build\libdaisy.a(stm32h7xx_hal_tim_ex.o)
+ .debug_loc     0x000482cd      0x736 ../../libDaisy/build\libdaisy.a(stm32h7xx_ll_fmc.o)
+ .debug_loc     0x00048a03     0x28de ../../libDaisy/build\libdaisy.a(stm32h7xx_ll_usb.o)
+ .debug_loc     0x0004b2e1      0x952 ../../libDaisy/build\libdaisy.a(usbd_core.o)
+ .debug_loc     0x0004bc33      0xf27 ../../libDaisy/build\libdaisy.a(usbd_ctlreq.o)
+ .debug_loc     0x0004cb5a      0x284 ../../libDaisy/build\libdaisy.a(usbd_ioreq.o)
+ .debug_loc     0x0004cdde      0xc65 ../../libDaisy/build\libdaisy.a(usbh_core.o)
+ .debug_loc     0x0004da43      0x309 ../../libDaisy/build\libdaisy.a(usbh_pipes.o)
+ .debug_loc     0x0004dd4c       0xe4 ../../libDaisy/build\libdaisy.a(rng.o)
+ .debug_loc     0x0004de30     0x49d6 ../../libDaisy/build\libdaisy.a(spi.o)
+ .debug_loc     0x00052806     0x1447 ../../libDaisy/build\libdaisy.a(tim.o)
+ .debug_loc     0x00053c4d     0x5d78 ../../libDaisy/build\libdaisy.a(uart.o)
+ .debug_loc     0x000599c5     0x13dd ../../libDaisy/build\libdaisy.a(stm32h7xx_hal_mdma.o)
+ .debug_loc     0x0005ada2     0x1dc9 ../../libDaisy/build\libdaisy.a(stm32h7xx_hal_spi.o)
+ .debug_loc     0x0005cb6b     0x2c4e ../../libDaisy/build\libdaisy.a(stm32h7xx_hal_uart.o)
+ .debug_loc     0x0005f7b9      0x755 ../../libDaisy/build\libdaisy.a(stm32h7xx_hal_uart_ex.o)
 
 .stab           0x00000000       0xcc
  .stab          0x00000000       0x24 c:/program files (x86)/gnu arm embedded toolchain/10 2020-q4-major/bin/../lib/gcc/arm-none-eabi/10.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard\libnosys.a(close.o)

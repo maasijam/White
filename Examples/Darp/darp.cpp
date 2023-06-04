@@ -75,12 +75,12 @@ void AudioCallback(AudioHandle::InputBuffer in, AudioHandle::OutputBuffer out, s
   modulations.trigger_patched = true;
   modulations.level_patched = false;
 
-  if(hw.gate_in1.Trig())
+  if(hw.gate_in[0].Trig())
     {
         arpeggiator.Trig();
     }
   modulations.note = arpeggiator.GetArpNote(modulations.note);
-  modulations.trigger = 5.f * (hw.gate_in1.State() ? 1.f : 0.f);
+  modulations.trigger = 5.f * (hw.gate_in[0].State() ? 1.f : 0.f);
   
   voice.Render(patch, modulations, outputPlaits, BLOCK_SIZE);
 

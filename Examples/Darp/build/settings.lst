@@ -1,4 +1,4 @@
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc4oLBby.s 			page 1
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccDrXLOV.s 			page 1
 
 
    1              		.cpu cortex-m7
@@ -58,7 +58,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc4oLBby.s 			page 1
   28:settings.h    **** 
   29:settings.h    **** #ifndef PLAITS_SETTINGS_H_
   30:settings.h    **** #define PLAITS_SETTINGS_H_
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc4oLBby.s 			page 2
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccDrXLOV.s 			page 2
 
 
   31:settings.h    **** 
@@ -118,7 +118,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc4oLBby.s 			page 1
   55              	.LBE20:
   56              		.loc 1 57 18 view .LVU6
   57 0012 2046     		mov	r0, r4
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc4oLBby.s 			page 3
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccDrXLOV.s 			page 3
 
 
   58              	.LBB21:
@@ -178,7 +178,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc4oLBby.s 			page 1
   33:../../libDaisy/src/util/PersistentStorage.h ****      * 
   34:../../libDaisy/src/util/PersistentStorage.h ****      *  Once the first user-trigger save has been made, the state will be 
   35:../../libDaisy/src/util/PersistentStorage.h ****      *  updated to USER to indicate that the defaults have overwritten.
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc4oLBby.s 			page 4
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccDrXLOV.s 			page 4
 
 
   36:../../libDaisy/src/util/PersistentStorage.h ****      */
@@ -238,7 +238,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc4oLBby.s 			page 1
   52:../../libDaisy/src/util/PersistentStorage.h ****     {
  116              		.loc 2 52 28 view .LVU18
  117 001c 2564     		str	r5, [r4, #64]
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc4oLBby.s 			page 5
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccDrXLOV.s 			page 5
 
 
  118              	.LBE24:
@@ -298,7 +298,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc4oLBby.s 			page 1
   91:../../libDaisy/src/util/PersistentStorage.h **** 
   92:../../libDaisy/src/util/PersistentStorage.h ****     /** Returns a reference to the setting struct */
   93:../../libDaisy/src/util/PersistentStorage.h ****     SettingStruct &GetSettings() { return settings_; }
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc4oLBby.s 			page 6
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccDrXLOV.s 			page 6
 
 
   94:../../libDaisy/src/util/PersistentStorage.h **** 
@@ -358,7 +358,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc4oLBby.s 			page 1
  165              	.LBE44:
  118:../../libDaisy/src/util/PersistentStorage.h ****     {
  119:../../libDaisy/src/util/PersistentStorage.h ****         SaveStruct s;
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc4oLBby.s 			page 7
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccDrXLOV.s 			page 7
 
 
  120:../../libDaisy/src/util/PersistentStorage.h ****         s.storage_state = state_;
@@ -418,7 +418,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc4oLBby.s 			page 1
  203              	.L4:
  204              	.LBB46:
  205              	.LBI46:
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc4oLBby.s 			page 8
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccDrXLOV.s 			page 8
 
 
   58:settings.h    **** 
@@ -478,7 +478,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc4oLBby.s 			page 1
  224              	.LBE56:
  225              	.LBE60:
   73:settings.h    ****         {
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc4oLBby.s 			page 9
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccDrXLOV.s 			page 9
 
 
  226              		.loc 1 73 16 view .LVU42
@@ -538,7 +538,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc4oLBby.s 			page 1
  271              		.loc 1 81 30 view .LVU51
  272 0068 9342     		cmp	r3, r2
  273 006a F7D1     		bne	.L7
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc4oLBby.s 			page 10
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccDrXLOV.s 			page 10
 
 
  274              	.LVL17:
@@ -598,7 +598,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc4oLBby.s 			page 1
  313              		.fpu fpv5-d16
  315              	_ZN5daisy17PersistentStorageIN6plaits5StateEE4InitERKS2_m:
  316              	.LVL21:
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc4oLBby.s 			page 11
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccDrXLOV.s 			page 11
 
 
  317              	.LFB2620:
@@ -658,7 +658,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc4oLBby.s 			page 1
  359 0030 55F8240B 		ldr	r0, [r5], #36
   70:../../libDaisy/src/util/PersistentStorage.h ****         auto storage_data
  360              		.loc 2 70 27 view .LVU69
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc4oLBby.s 			page 12
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccDrXLOV.s 			page 12
 
 
  361 0034 7160     		str	r1, [r6, #4]
@@ -718,7 +718,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc4oLBby.s 			page 1
  401 005c 85E80700 		stm	r5, {r0, r1, r2}
   87:../../libDaisy/src/util/PersistentStorage.h **** 
  402              		.loc 2 87 5 view .LVU84
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc4oLBby.s 			page 13
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccDrXLOV.s 			page 13
 
 
  403 0060 F5E7     		b	.L12
@@ -778,7 +778,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc4oLBby.s 			page 1
   41:settings.cc   ****   hw_ = hw; 
   42:settings.cc   ****   LoadState();
   43:settings.cc   **** }
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc4oLBby.s 			page 14
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccDrXLOV.s 			page 14
 
 
   44:settings.cc   **** 
@@ -838,7 +838,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc4oLBby.s 			page 1
  448              	.LVL34:
   67:settings.cc   ****     state_storage.Init(default_state, FLASH_BLOCK*2);
  449              		.loc 3 67 5 is_stmt 1 view .LVU94
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc4oLBby.s 			page 15
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccDrXLOV.s 			page 15
 
 
  450              		.loc 3 67 23 is_stmt 0 view .LVU95
@@ -898,7 +898,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc4oLBby.s 			page 1
  496              		.thumb
  497              		.thumb_func
  498              		.fpu fpv5-d16
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc4oLBby.s 			page 16
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccDrXLOV.s 			page 16
 
 
  500              	_ZN6plaits8Settings4InitEPN5white10DaisyWhiteE:
@@ -958,7 +958,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc4oLBby.s 			page 1
  543              		.loc 3 77 65 view .LVU116
  544 0004 C169     		ldr	r1, [r0, #28]
   76:settings.cc   ****     daisy::PersistentStorage<State> state_storage(hw_->seed.qspi);
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc4oLBby.s 			page 17
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccDrXLOV.s 			page 17
 
 
  545              		.loc 3 76 1 view .LVU117
@@ -1018,7 +1018,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc4oLBby.s 			page 1
  588              	.LBB75:
  589              	.LBB76:
   98:../../libDaisy/src/util/PersistentStorage.h ****         StoreSettingsIfChanged();
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc4oLBby.s 			page 18
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccDrXLOV.s 			page 18
 
 
  590              		.loc 2 98 16 view .LVU132
@@ -1078,7 +1078,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc4oLBby.s 			page 1
  635              	_ZN6plaits8Settings12RestoreStateEv:
  636              	.LVL51:
  637              	.LFB2601:
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc4oLBby.s 			page 19
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccDrXLOV.s 			page 19
 
 
   87:settings.cc   **** 
@@ -1138,7 +1138,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc4oLBby.s 			page 1
  682              	.LBI84:
  103:../../libDaisy/src/util/PersistentStorage.h ****     {
  683              		.loc 2 103 10 view .LVU156
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc4oLBby.s 			page 20
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccDrXLOV.s 			page 20
 
 
  684              	.LBB86:
@@ -1198,7 +1198,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc4oLBby.s 			page 1
   48:settings.cc   ****       
  726              		.loc 3 48 12 view .LVU171
  727 0050 95E80700 		ldm	r5, {r0, r1, r2}
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc4oLBby.s 			page 21
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccDrXLOV.s 			page 21
 
 
  728 0054 84E80700 		stm	r4, {r0, r1, r2}
@@ -1258,7 +1258,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc4oLBby.s 			page 1
  780              		.file 40 "../../libDaisy/src/hid/usb.h"
  781              		.file 41 "../../libDaisy/src/hid/ctrl.h"
  782              		.file 42 "../../libDaisy/src/hid/gatein.h"
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc4oLBby.s 			page 22
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccDrXLOV.s 			page 22
 
 
  783              		.file 43 "../../libDaisy/src/util/wav_format.h"
@@ -1276,29 +1276,29 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc4oLBby.s 			page 1
  795              		.file 55 "../../libDaisy/src/dev/sr_595.h"
  796              		.file 56 "<built-in>"
  797              		.file 57 "../../libDaisy/src/sys/dma.h"
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc4oLBby.s 			page 23
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccDrXLOV.s 			page 23
 
 
 DEFINED SYMBOLS
                             *ABS*:00000000 settings.cc
-C:\Users\tomoff\AppData\Local\Temp\cc4oLBby.s:17     .text._ZN6plaits5StateC2Ev:00000000 $t
-C:\Users\tomoff\AppData\Local\Temp\cc4oLBby.s:25     .text._ZN6plaits5StateC2Ev:00000000 _ZN6plaits5StateC2Ev
-C:\Users\tomoff\AppData\Local\Temp\cc4oLBby.s:25     .text._ZN6plaits5StateC2Ev:00000000 _ZN6plaits5StateC1Ev
-C:\Users\tomoff\AppData\Local\Temp\cc4oLBby.s:71     .text._ZN5daisy17PersistentStorageIN6plaits5StateEEC2ERNS_10QSPIHandleE:00000000 $t
-C:\Users\tomoff\AppData\Local\Temp\cc4oLBby.s:78     .text._ZN5daisy17PersistentStorageIN6plaits5StateEEC2ERNS_10QSPIHandleE:00000000 _ZN5daisy17PersistentStorageIN6plaits5StateEEC2ERNS_10QSPIHandleE
-C:\Users\tomoff\AppData\Local\Temp\cc4oLBby.s:78     .text._ZN5daisy17PersistentStorageIN6plaits5StateEEC2ERNS_10QSPIHandleE:00000000 _ZN5daisy17PersistentStorageIN6plaits5StateEEC1ERNS_10QSPIHandleE
-C:\Users\tomoff\AppData\Local\Temp\cc4oLBby.s:128    .text._ZN5daisy17PersistentStorageIN6plaits5StateEE22StoreSettingsIfChangedEv:00000000 $t
-C:\Users\tomoff\AppData\Local\Temp\cc4oLBby.s:135    .text._ZN5daisy17PersistentStorageIN6plaits5StateEE22StoreSettingsIfChangedEv:00000000 _ZN5daisy17PersistentStorageIN6plaits5StateEE22StoreSettingsIfChangedEv
-C:\Users\tomoff\AppData\Local\Temp\cc4oLBby.s:308    .text._ZN5daisy17PersistentStorageIN6plaits5StateEE4InitERKS2_m:00000000 $t
-C:\Users\tomoff\AppData\Local\Temp\cc4oLBby.s:315    .text._ZN5daisy17PersistentStorageIN6plaits5StateEE4InitERKS2_m:00000000 _ZN5daisy17PersistentStorageIN6plaits5StateEE4InitERKS2_m
-C:\Users\tomoff\AppData\Local\Temp\cc4oLBby.s:408    .text._ZN6plaits8Settings9LoadStateEv:00000000 $t
-C:\Users\tomoff\AppData\Local\Temp\cc4oLBby.s:415    .text._ZN6plaits8Settings9LoadStateEv:00000000 _ZN6plaits8Settings9LoadStateEv
-C:\Users\tomoff\AppData\Local\Temp\cc4oLBby.s:493    .text._ZN6plaits8Settings4InitEPN5white10DaisyWhiteE:00000000 $t
-C:\Users\tomoff\AppData\Local\Temp\cc4oLBby.s:500    .text._ZN6plaits8Settings4InitEPN5white10DaisyWhiteE:00000000 _ZN6plaits8Settings4InitEPN5white10DaisyWhiteE
-C:\Users\tomoff\AppData\Local\Temp\cc4oLBby.s:520    .text._ZN6plaits8Settings9SaveStateEv:00000000 $t
-C:\Users\tomoff\AppData\Local\Temp\cc4oLBby.s:527    .text._ZN6plaits8Settings9SaveStateEv:00000000 _ZN6plaits8Settings9SaveStateEv
-C:\Users\tomoff\AppData\Local\Temp\cc4oLBby.s:628    .text._ZN6plaits8Settings12RestoreStateEv:00000000 $t
-C:\Users\tomoff\AppData\Local\Temp\cc4oLBby.s:635    .text._ZN6plaits8Settings12RestoreStateEv:00000000 _ZN6plaits8Settings12RestoreStateEv
+C:\Users\tomoff\AppData\Local\Temp\ccDrXLOV.s:17     .text._ZN6plaits5StateC2Ev:00000000 $t
+C:\Users\tomoff\AppData\Local\Temp\ccDrXLOV.s:25     .text._ZN6plaits5StateC2Ev:00000000 _ZN6plaits5StateC2Ev
+C:\Users\tomoff\AppData\Local\Temp\ccDrXLOV.s:25     .text._ZN6plaits5StateC2Ev:00000000 _ZN6plaits5StateC1Ev
+C:\Users\tomoff\AppData\Local\Temp\ccDrXLOV.s:71     .text._ZN5daisy17PersistentStorageIN6plaits5StateEEC2ERNS_10QSPIHandleE:00000000 $t
+C:\Users\tomoff\AppData\Local\Temp\ccDrXLOV.s:78     .text._ZN5daisy17PersistentStorageIN6plaits5StateEEC2ERNS_10QSPIHandleE:00000000 _ZN5daisy17PersistentStorageIN6plaits5StateEEC2ERNS_10QSPIHandleE
+C:\Users\tomoff\AppData\Local\Temp\ccDrXLOV.s:78     .text._ZN5daisy17PersistentStorageIN6plaits5StateEEC2ERNS_10QSPIHandleE:00000000 _ZN5daisy17PersistentStorageIN6plaits5StateEEC1ERNS_10QSPIHandleE
+C:\Users\tomoff\AppData\Local\Temp\ccDrXLOV.s:128    .text._ZN5daisy17PersistentStorageIN6plaits5StateEE22StoreSettingsIfChangedEv:00000000 $t
+C:\Users\tomoff\AppData\Local\Temp\ccDrXLOV.s:135    .text._ZN5daisy17PersistentStorageIN6plaits5StateEE22StoreSettingsIfChangedEv:00000000 _ZN5daisy17PersistentStorageIN6plaits5StateEE22StoreSettingsIfChangedEv
+C:\Users\tomoff\AppData\Local\Temp\ccDrXLOV.s:308    .text._ZN5daisy17PersistentStorageIN6plaits5StateEE4InitERKS2_m:00000000 $t
+C:\Users\tomoff\AppData\Local\Temp\ccDrXLOV.s:315    .text._ZN5daisy17PersistentStorageIN6plaits5StateEE4InitERKS2_m:00000000 _ZN5daisy17PersistentStorageIN6plaits5StateEE4InitERKS2_m
+C:\Users\tomoff\AppData\Local\Temp\ccDrXLOV.s:408    .text._ZN6plaits8Settings9LoadStateEv:00000000 $t
+C:\Users\tomoff\AppData\Local\Temp\ccDrXLOV.s:415    .text._ZN6plaits8Settings9LoadStateEv:00000000 _ZN6plaits8Settings9LoadStateEv
+C:\Users\tomoff\AppData\Local\Temp\ccDrXLOV.s:493    .text._ZN6plaits8Settings4InitEPN5white10DaisyWhiteE:00000000 $t
+C:\Users\tomoff\AppData\Local\Temp\ccDrXLOV.s:500    .text._ZN6plaits8Settings4InitEPN5white10DaisyWhiteE:00000000 _ZN6plaits8Settings4InitEPN5white10DaisyWhiteE
+C:\Users\tomoff\AppData\Local\Temp\ccDrXLOV.s:520    .text._ZN6plaits8Settings9SaveStateEv:00000000 $t
+C:\Users\tomoff\AppData\Local\Temp\ccDrXLOV.s:527    .text._ZN6plaits8Settings9SaveStateEv:00000000 _ZN6plaits8Settings9SaveStateEv
+C:\Users\tomoff\AppData\Local\Temp\ccDrXLOV.s:628    .text._ZN6plaits8Settings12RestoreStateEv:00000000 $t
+C:\Users\tomoff\AppData\Local\Temp\ccDrXLOV.s:635    .text._ZN6plaits8Settings12RestoreStateEv:00000000 _ZN6plaits8Settings12RestoreStateEv
                            .group:00000000 _ZN6plaits5StateC5Ev
                            .group:00000000 _ZN5daisy17PersistentStorageIN6plaits5StateEEC5ERNS_10QSPIHandleE
 
