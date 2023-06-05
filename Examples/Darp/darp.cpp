@@ -53,6 +53,7 @@ Voice voiceL;
 Voice voiceR;
 Arp arpeggiatorL;
 Arp arpeggiatorR;
+CrossFade panL, panR;
 
 char shared_bufferL[16384] = {};
 char shared_bufferR[16384] = {};
@@ -172,6 +173,9 @@ void Init() {
 
   muteL = muteR = false;
   monoL = monoR = false;
+
+  panL.Init();
+  panR.Init();
   
   
   stmlib::BufferAllocator allocatorL(shared_bufferL, sizeof(shared_bufferL));
