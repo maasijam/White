@@ -60,7 +60,9 @@ struct State {
   directionL(0),
   directionR(0),
   engineL(0),
-  engineR(0)  {}
+  engineR(0),
+  panL(0.5),
+  panR(0.5)  {}
 
   
   int scaleL;
@@ -73,6 +75,8 @@ struct State {
   int directionR;
   int engineL;
   int engineR;
+  float panL;
+  float panR;
   
 
 
@@ -101,6 +105,12 @@ struct State {
         {
             return false;
         } else if(engineR != rhs.engineR)
+        {
+            return false;
+        } else if(panL != rhs.panL)
+        {
+            return false;
+        } else if(panR != rhs.panR)
         {
             return false;
         }else

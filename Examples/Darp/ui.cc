@@ -114,12 +114,13 @@ void Ui::LoadState() {
   arpL_->arpsettings.chordRepeats = state.repeatsL;
   arpL_->arpsettings.chordDirection = state.directionL;
   engineCounter_[0] = state.engineL;
+  panL = state.panL;
 
   arpR_->arpsettings.scaleIdx = state.scaleR;
   arpR_->arpsettings.chordRepeats = state.repeatsR;
   arpR_->arpsettings.chordDirection = state.directionR;
   engineCounter_[1] = state.engineR;
-
+  panR = state.panR;
 
   for(int i = 0; i < arpSlots; i++)
   {
@@ -136,11 +137,13 @@ void Ui::SaveState() {
   state->directionL = arpL_->arpsettings.chordDirection;
   state->repeatsL = arpL_->arpsettings.chordRepeats;
   state->engineL = engineCounter_[0];
+  state->panL = panL;
 
   state->scaleR = arpR_->arpsettings.scaleIdx;
   state->directionR = arpR_->arpsettings.chordDirection;
   state->repeatsR = arpR_->arpsettings.chordRepeats;
   state->engineR = engineCounter_[1];
+  state->panR = panR;
 
   for(int i = 0; i < arpSlots; i++)
   {

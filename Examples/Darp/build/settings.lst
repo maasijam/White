@@ -1,4 +1,4 @@
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccu61fNa.s 			page 1
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccSEKgRP.s 			page 1
 
 
    1              		.cpu cortex-m7
@@ -58,7 +58,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccu61fNa.s 			page 1
   28:settings.h    **** 
   29:settings.h    **** #ifndef PLAITS_SETTINGS_H_
   30:settings.h    **** #define PLAITS_SETTINGS_H_
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccu61fNa.s 			page 2
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccSEKgRP.s 			page 2
 
 
   31:settings.h    **** 
@@ -95,7 +95,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccu61fNa.s 			page 1
   37              		.cfi_offset 4, -12
   38              		.cfi_offset 5, -8
   39              		.cfi_offset 14, -4
-  40              	.LBB24:
+  40              	.LBB26:
   54:settings.h    ****   scaleL(0),
   55:settings.h    ****   scaleR(0), 
   56:settings.h    ****   slotChordL{0,0,0,0}, 
@@ -105,24 +105,26 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccu61fNa.s 			page 1
   60:settings.h    ****   directionL(0),
   61:settings.h    ****   directionR(0),
   62:settings.h    ****   engineL(0),
-  63:settings.h    ****   engineR(0)  {}
-  41              		.loc 1 63 12 view .LVU2
+  63:settings.h    ****   engineR(0),
+  64:settings.h    ****   panL(0.5),
+  65:settings.h    ****   panR(0.5)  {}
+  41              		.loc 1 65 11 view .LVU2
   42 0002 0025     		movs	r5, #0
-  43              	.LBE24:
+  43              	.LBE26:
   53:settings.h    ****   scaleL(0),
   44              		.loc 1 53 3 view .LVU3
   45 0004 0446     		mov	r4, r0
-  46              	.LBB25:
-  47              		.loc 1 63 12 view .LVU4
+  46              	.LBB27:
+  47              		.loc 1 65 11 view .LVU4
   48 0006 1022     		movs	r2, #16
   49 0008 2946     		mov	r1, r5
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccSEKgRP.s 			page 3
+
+
   50 000a C0E90055 		strd	r5, r5, [r0]
   51 000e 0830     		adds	r0, r0, #8
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccu61fNa.s 			page 3
-
-
   52              	.LVL1:
-  53              		.loc 1 63 12 view .LVU5
+  53              		.loc 1 65 11 view .LVU5
   54 0010 FFF7FEFF 		bl	memset
   55              	.LVL2:
   56 0014 1022     		movs	r2, #16
@@ -130,33 +132,36 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccu61fNa.s 			page 1
   58 0018 04F11800 		add	r0, r4, #24
   59 001c FFF7FEFF 		bl	memset
   60              	.LVL3:
-  61              	.LBE25:
-  62              		.loc 1 63 16 view .LVU6
-  63 0020 2046     		mov	r0, r4
-  64              	.LBB26:
-  65              		.loc 1 63 12 view .LVU7
-  66 0022 C4E90A55 		strd	r5, r5, [r4, #40]
-  67 0026 C4E90C55 		strd	r5, r5, [r4, #48]
-  68 002a C4E90E55 		strd	r5, r5, [r4, #56]
-  69              	.LBE26:
-  70              		.loc 1 63 16 view .LVU8
-  71 002e 38BD     		pop	{r3, r4, r5, pc}
-  72              		.loc 1 63 16 view .LVU9
-  73              		.cfi_endproc
-  74              	.LFE2584:
-  76              		.weak	_ZN6plaits5StateC1Ev
-  77              		.thumb_set _ZN6plaits5StateC1Ev,_ZN6plaits5StateC2Ev
-  78              		.section	.text._ZN5daisy17PersistentStorageIN6plaits5StateEEC2ERNS_10QSPIHandleE,"axG",%progbits,_
-  79              		.align	1
-  80              		.weak	_ZN5daisy17PersistentStorageIN6plaits5StateEEC2ERNS_10QSPIHandleE
-  81              		.syntax unified
-  82              		.thumb
-  83              		.thumb_func
-  84              		.fpu fpv5-d16
-  86              	_ZN5daisy17PersistentStorageIN6plaits5StateEEC2ERNS_10QSPIHandleE:
-  87              	.LVL4:
-  88              	.LFB2618:
-  89              		.file 2 "../../libDaisy/src/util/PersistentStorage.h"
+  61 0020 4FF07C53 		mov	r3, #1056964608
+  62              	.LBE27:
+  63              		.loc 1 65 15 view .LVU6
+  64 0024 2046     		mov	r0, r4
+  65              	.LBB28:
+  66              		.loc 1 65 11 view .LVU7
+  67 0026 2364     		str	r3, [r4, #64]	@ float
+  68 0028 6364     		str	r3, [r4, #68]	@ float
+  69 002a C4E90A55 		strd	r5, r5, [r4, #40]
+  70 002e C4E90C55 		strd	r5, r5, [r4, #48]
+  71 0032 C4E90E55 		strd	r5, r5, [r4, #56]
+  72              	.LBE28:
+  73              		.loc 1 65 15 view .LVU8
+  74 0036 38BD     		pop	{r3, r4, r5, pc}
+  75              		.loc 1 65 15 view .LVU9
+  76              		.cfi_endproc
+  77              	.LFE2584:
+  79              		.weak	_ZN6plaits5StateC1Ev
+  80              		.thumb_set _ZN6plaits5StateC1Ev,_ZN6plaits5StateC2Ev
+  81              		.section	.text._ZN5daisy17PersistentStorageIN6plaits5StateEEC2ERNS_10QSPIHandleE,"axG",%progbits,_
+  82              		.align	1
+  83              		.weak	_ZN5daisy17PersistentStorageIN6plaits5StateEEC2ERNS_10QSPIHandleE
+  84              		.syntax unified
+  85              		.thumb
+  86              		.thumb_func
+  87              		.fpu fpv5-d16
+  89              	_ZN5daisy17PersistentStorageIN6plaits5StateEEC2ERNS_10QSPIHandleE:
+  90              	.LVL4:
+  91              	.LFB2618:
+  92              		.file 2 "../../libDaisy/src/util/PersistentStorage.h"
    1:../../libDaisy/src/util/PersistentStorage.h **** #pragma once
    2:../../libDaisy/src/util/PersistentStorage.h **** 
    3:../../libDaisy/src/util/PersistentStorage.h **** #include "daisy_core.h"
@@ -173,14 +178,14 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccu61fNa.s 			page 1
   14:../../libDaisy/src/util/PersistentStorage.h ****  *  state of the data, and whether it's been overwritten or not.
   15:../../libDaisy/src/util/PersistentStorage.h ****  * 
   16:../../libDaisy/src/util/PersistentStorage.h ****  *  \todo - Make Save() non-blocking
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccSEKgRP.s 			page 4
+
+
   17:../../libDaisy/src/util/PersistentStorage.h ****  *  \todo - Add wear leveling
   18:../../libDaisy/src/util/PersistentStorage.h ****  * 
   19:../../libDaisy/src/util/PersistentStorage.h ****  **/
   20:../../libDaisy/src/util/PersistentStorage.h **** template <typename SettingStruct>
   21:../../libDaisy/src/util/PersistentStorage.h **** class PersistentStorage
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccu61fNa.s 			page 4
-
-
   22:../../libDaisy/src/util/PersistentStorage.h **** {
   23:../../libDaisy/src/util/PersistentStorage.h ****   public:
   24:../../libDaisy/src/util/PersistentStorage.h ****     /** State of the storage. 
@@ -207,72 +212,72 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccu61fNa.s 			page 1
   45:../../libDaisy/src/util/PersistentStorage.h ****      *  \param qspi reference to the hardware qspi peripheral.
   46:../../libDaisy/src/util/PersistentStorage.h ****      */
   47:../../libDaisy/src/util/PersistentStorage.h ****     PersistentStorage(QSPIHandle &qspi)
-  90              		.loc 2 47 5 is_stmt 1 view -0
-  91              		.cfi_startproc
-  92              		@ args = 0, pretend = 0, frame = 0
-  93              		@ frame_needed = 0, uses_anonymous_args = 0
-  94              		.loc 2 47 5 is_stmt 0 view .LVU11
-  95 0000 38B5     		push	{r3, r4, r5, lr}
-  96              		.cfi_def_cfa_offset 16
-  97              		.cfi_offset 3, -16
-  98              		.cfi_offset 4, -12
-  99              		.cfi_offset 5, -8
- 100              		.cfi_offset 14, -4
- 101              	.LBB27:
+  93              		.loc 2 47 5 is_stmt 1 view -0
+  94              		.cfi_startproc
+  95              		@ args = 0, pretend = 0, frame = 0
+  96              		@ frame_needed = 0, uses_anonymous_args = 0
+  97              		.loc 2 47 5 is_stmt 0 view .LVU11
+  98 0000 38B5     		push	{r3, r4, r5, lr}
+  99              		.cfi_def_cfa_offset 16
+ 100              		.cfi_offset 3, -16
+ 101              		.cfi_offset 4, -12
+ 102              		.cfi_offset 5, -8
+ 103              		.cfi_offset 14, -4
+ 104              	.LBB29:
   48:../../libDaisy/src/util/PersistentStorage.h ****     : qspi_(qspi),
   49:../../libDaisy/src/util/PersistentStorage.h ****       address_offset_(0),
   50:../../libDaisy/src/util/PersistentStorage.h ****       default_settings_(),
   51:../../libDaisy/src/util/PersistentStorage.h ****       settings_(),
   52:../../libDaisy/src/util/PersistentStorage.h ****       state_(State::UNKNOWN)
- 102              		.loc 2 52 28 view .LVU12
- 103 0002 0025     		movs	r5, #0
- 104              	.LBE27:
+ 105              		.loc 2 52 28 view .LVU12
+ 106 0002 0025     		movs	r5, #0
+ 107              	.LBE29:
   47:../../libDaisy/src/util/PersistentStorage.h ****     : qspi_(qspi),
- 105              		.loc 2 47 5 view .LVU13
- 106 0004 0446     		mov	r4, r0
- 107              	.LBB28:
- 108              		.loc 2 52 28 view .LVU14
- 109 0006 0160     		str	r1, [r0]
- 110 0008 0830     		adds	r0, r0, #8
- 111              	.LVL5:
- 112              		.loc 2 52 28 view .LVU15
- 113 000a 40F8045C 		str	r5, [r0, #-4]
- 114 000e FFF7FEFF 		bl	_ZN6plaits5StateC1Ev
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccu61fNa.s 			page 5
+ 108              		.loc 2 47 5 view .LVU13
+ 109 0004 0446     		mov	r4, r0
+ 110              	.LBB30:
+ 111              		.loc 2 52 28 view .LVU14
+ 112 0006 0160     		str	r1, [r0]
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccSEKgRP.s 			page 5
 
 
- 115              	.LVL6:
- 116              		.loc 2 52 28 view .LVU16
- 117 0012 04F14800 		add	r0, r4, #72
- 118 0016 FFF7FEFF 		bl	_ZN6plaits5StateC1Ev
- 119              	.LVL7:
- 120              	.LBE28:
+ 113 0008 0830     		adds	r0, r0, #8
+ 114              	.LVL5:
+ 115              		.loc 2 52 28 view .LVU15
+ 116 000a 40F8045C 		str	r5, [r0, #-4]
+ 117 000e FFF7FEFF 		bl	_ZN6plaits5StateC1Ev
+ 118              	.LVL6:
+ 119              		.loc 2 52 28 view .LVU16
+ 120 0012 04F15000 		add	r0, r4, #80
+ 121 0016 FFF7FEFF 		bl	_ZN6plaits5StateC1Ev
+ 122              	.LVL7:
+ 123              	.LBE30:
   53:../../libDaisy/src/util/PersistentStorage.h ****     {
   54:../../libDaisy/src/util/PersistentStorage.h ****     }
- 121              		.loc 2 54 5 view .LVU17
- 122 001a 2046     		mov	r0, r4
- 123              	.LBB29:
+ 124              		.loc 2 54 5 view .LVU17
+ 125 001a 2046     		mov	r0, r4
+ 126              	.LBB31:
   52:../../libDaisy/src/util/PersistentStorage.h ****     {
- 124              		.loc 2 52 28 view .LVU18
- 125 001c C4F88850 		str	r5, [r4, #136]
- 126              	.LBE29:
- 127              		.loc 2 54 5 view .LVU19
- 128 0020 38BD     		pop	{r3, r4, r5, pc}
- 129              		.loc 2 54 5 view .LVU20
- 130              		.cfi_endproc
- 131              	.LFE2618:
- 133              		.weak	_ZN5daisy17PersistentStorageIN6plaits5StateEEC1ERNS_10QSPIHandleE
- 134              		.thumb_set _ZN5daisy17PersistentStorageIN6plaits5StateEEC1ERNS_10QSPIHandleE,_ZN5daisy17Persistent
- 135              		.section	.text._ZN5daisy17PersistentStorageIN6plaits5StateEE22StoreSettingsIfChangedEv,"axG",%prog
- 136              		.align	1
- 137              		.weak	_ZN5daisy17PersistentStorageIN6plaits5StateEE22StoreSettingsIfChangedEv
- 138              		.syntax unified
- 139              		.thumb
- 140              		.thumb_func
- 141              		.fpu fpv5-d16
- 143              	_ZN5daisy17PersistentStorageIN6plaits5StateEE22StoreSettingsIfChangedEv:
- 144              	.LVL8:
- 145              	.LFB2628:
+ 127              		.loc 2 52 28 view .LVU18
+ 128 001c C4F89850 		str	r5, [r4, #152]
+ 129              	.LBE31:
+ 130              		.loc 2 54 5 view .LVU19
+ 131 0020 38BD     		pop	{r3, r4, r5, pc}
+ 132              		.loc 2 54 5 view .LVU20
+ 133              		.cfi_endproc
+ 134              	.LFE2618:
+ 136              		.weak	_ZN5daisy17PersistentStorageIN6plaits5StateEEC1ERNS_10QSPIHandleE
+ 137              		.thumb_set _ZN5daisy17PersistentStorageIN6plaits5StateEEC1ERNS_10QSPIHandleE,_ZN5daisy17Persistent
+ 138              		.section	.text._ZN5daisy17PersistentStorageIN6plaits5StateEE22StoreSettingsIfChangedEv,"axG",%prog
+ 139              		.align	1
+ 140              		.weak	_ZN5daisy17PersistentStorageIN6plaits5StateEE22StoreSettingsIfChangedEv
+ 141              		.syntax unified
+ 142              		.thumb
+ 143              		.thumb_func
+ 144              		.fpu fpv5-d16
+ 146              	_ZN5daisy17PersistentStorageIN6plaits5StateEE22StoreSettingsIfChangedEv:
+ 147              	.LVL8:
+ 148              	.LFB2628:
   55:../../libDaisy/src/util/PersistentStorage.h **** 
   56:../../libDaisy/src/util/PersistentStorage.h ****     /** Initialize Storage class
   57:../../libDaisy/src/util/PersistentStorage.h ****      *
@@ -293,14 +298,14 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccu61fNa.s 			page 1
   72:../../libDaisy/src/util/PersistentStorage.h ****             = reinterpret_cast<SaveStruct *>(qspi_.GetData(address_offset_));
   73:../../libDaisy/src/util/PersistentStorage.h **** 
   74:../../libDaisy/src/util/PersistentStorage.h ****         // check to see if the state is already in use.
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccSEKgRP.s 			page 6
+
+
   75:../../libDaisy/src/util/PersistentStorage.h ****         State cur_state = storage_data->storage_state;
   76:../../libDaisy/src/util/PersistentStorage.h ****         if(cur_state != State::FACTORY && cur_state != State::USER)
   77:../../libDaisy/src/util/PersistentStorage.h ****         {
   78:../../libDaisy/src/util/PersistentStorage.h ****             // Initialize the Data store State::FACTORY, and the DefaultSettings
   79:../../libDaisy/src/util/PersistentStorage.h ****             state_ = State::FACTORY;
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccu61fNa.s 			page 6
-
-
   80:../../libDaisy/src/util/PersistentStorage.h ****             StoreSettingsIfChanged();
   81:../../libDaisy/src/util/PersistentStorage.h ****         }
   82:../../libDaisy/src/util/PersistentStorage.h ****         else
@@ -339,388 +344,445 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccu61fNa.s 			page 1
  115:../../libDaisy/src/util/PersistentStorage.h ****     };
  116:../../libDaisy/src/util/PersistentStorage.h **** 
  117:../../libDaisy/src/util/PersistentStorage.h ****     void StoreSettingsIfChanged()
- 146              		.loc 2 117 10 is_stmt 1 view -0
- 147              		.cfi_startproc
- 148              		@ args = 0, pretend = 0, frame = 72
- 149              		@ frame_needed = 0, uses_anonymous_args = 0
- 150              		.loc 2 117 10 is_stmt 0 view .LVU22
- 151 0000 70B5     		push	{r4, r5, r6, lr}
- 152              		.cfi_def_cfa_offset 16
- 153              		.cfi_offset 4, -16
- 154              		.cfi_offset 5, -12
- 155              		.cfi_offset 6, -8
- 156              		.cfi_offset 14, -4
- 157 0002 92B0     		sub	sp, sp, #72
- 158              		.cfi_def_cfa_offset 88
- 159              	.LVL9:
- 160              	.LBB56:
- 161              	.LBI56:
- 111:../../libDaisy/src/util/PersistentStorage.h ****     {
- 162              		.loc 2 111 12 is_stmt 1 view .LVU23
- 163              	.LBE56:
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccu61fNa.s 			page 7
+ 149              		.loc 2 117 10 is_stmt 1 view -0
+ 150              		.cfi_startproc
+ 151              		@ args = 0, pretend = 0, frame = 80
+ 152              		@ frame_needed = 0, uses_anonymous_args = 0
+ 153              		.loc 2 117 10 is_stmt 0 view .LVU22
+ 154 0000 30B5     		push	{r4, r5, lr}
+ 155              		.cfi_def_cfa_offset 12
+ 156              		.cfi_offset 4, -12
+ 157              		.cfi_offset 5, -8
+ 158              		.cfi_offset 14, -4
+ 159 0002 95B0     		sub	sp, sp, #84
+ 160              		.cfi_def_cfa_offset 96
+ 161              	.LVL9:
+ 162              	.LBB62:
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccSEKgRP.s 			page 7
 
 
- 164              		.loc 2 117 10 is_stmt 0 view .LVU24
- 165 0004 0646     		mov	r6, r0
- 166              	.LBB59:
- 167              	.LBB57:
+ 163              	.LBI62:
  111:../../libDaisy/src/util/PersistentStorage.h ****     {
- 168              		.loc 2 111 12 view .LVU25
- 169 0006 02A8     		add	r0, sp, #8
- 170              	.LVL10:
+ 164              		.loc 2 111 12 is_stmt 1 view .LVU23
+ 165              	.LBE62:
+ 166              		.loc 2 117 10 is_stmt 0 view .LVU24
+ 167 0004 0446     		mov	r4, r0
+ 168              	.LBB64:
+ 169              	.LBB63:
  111:../../libDaisy/src/util/PersistentStorage.h ****     {
- 171              		.loc 2 111 12 view .LVU26
- 172              	.LBE57:
- 173              	.LBE59:
+ 170              		.loc 2 111 12 view .LVU25
+ 171 0006 02A8     		add	r0, sp, #8
+ 172              	.LVL10:
+ 111:../../libDaisy/src/util/PersistentStorage.h ****     {
+ 173              		.loc 2 111 12 view .LVU26
+ 174 0008 FFF7FEFF 		bl	_ZN6plaits5StateC1Ev
+ 175              	.LVL11:
+ 111:../../libDaisy/src/util/PersistentStorage.h ****     {
+ 176              		.loc 2 111 12 view .LVU27
+ 177              	.LBE63:
+ 178              	.LBE64:
  118:../../libDaisy/src/util/PersistentStorage.h ****     {
  119:../../libDaisy/src/util/PersistentStorage.h ****         SaveStruct s;
  120:../../libDaisy/src/util/PersistentStorage.h ****         s.storage_state = state_;
+ 179              		.loc 2 120 25 view .LVU28
+ 180 000c D4F89830 		ldr	r3, [r4, #152]
  121:../../libDaisy/src/util/PersistentStorage.h ****         s.user_data     = settings_;
- 174              		.loc 2 121 9 view .LVU27
- 175 0008 06F14805 		add	r5, r6, #72
- 176              	.LBB60:
- 177              	.LBB58:
- 111:../../libDaisy/src/util/PersistentStorage.h ****     {
- 178              		.loc 2 111 12 view .LVU28
- 179 000c FFF7FEFF 		bl	_ZN6plaits5StateC1Ev
- 180              	.LVL11:
- 111:../../libDaisy/src/util/PersistentStorage.h ****     {
- 181              		.loc 2 111 12 view .LVU29
- 182              	.LBE58:
- 183              	.LBE60:
+ 181              		.loc 2 121 9 view .LVU29
+ 182 0010 4822     		movs	r2, #72
+ 183 0012 04F15001 		add	r1, r4, #80
+ 184 0016 02A8     		add	r0, sp, #8
  120:../../libDaisy/src/util/PersistentStorage.h ****         s.user_data     = settings_;
- 184              		.loc 2 120 25 view .LVU30
- 185 0010 D6F88830 		ldr	r3, [r6, #136]
- 186              		.loc 2 121 9 view .LVU31
- 187 0014 02AC     		add	r4, sp, #8
- 120:../../libDaisy/src/util/PersistentStorage.h ****         s.user_data     = settings_;
- 188              		.loc 2 120 25 view .LVU32
- 189 0016 0193     		str	r3, [sp, #4]
- 190              		.loc 2 121 9 view .LVU33
- 191 0018 0FCD     		ldmia	r5!, {r0, r1, r2, r3}
- 192 001a 0FC4     		stmia	r4!, {r0, r1, r2, r3}
- 193 001c 0FCD     		ldmia	r5!, {r0, r1, r2, r3}
- 194 001e 0FC4     		stmia	r4!, {r0, r1, r2, r3}
- 195 0020 0FCD     		ldmia	r5!, {r0, r1, r2, r3}
- 196 0022 0FC4     		stmia	r4!, {r0, r1, r2, r3}
- 197 0024 95E80F00 		ldm	r5, {r0, r1, r2, r3}
- 198 0028 84E80F00 		stm	r4, {r0, r1, r2, r3}
+ 185              		.loc 2 120 25 view .LVU30
+ 186 0018 0193     		str	r3, [sp, #4]
+ 187              		.loc 2 121 9 view .LVU31
+ 188 001a FFF7FEFF 		bl	memcpy
+ 189              	.LVL12:
  122:../../libDaisy/src/util/PersistentStorage.h **** 
  123:../../libDaisy/src/util/PersistentStorage.h ****         void *data_ptr = qspi_.GetData(address_offset_);
- 199              		.loc 2 123 39 view .LVU34
- 200 002c D6E90001 		ldrd	r0, r1, [r6]
- 201 0030 FFF7FEFF 		bl	_ZN5daisy10QSPIHandle7GetDataEm
- 202              	.LVL12:
- 203 0034 0446     		mov	r4, r0
- 204              	.LVL13:
+ 190              		.loc 2 123 39 view .LVU32
+ 191 001e D4E90001 		ldrd	r0, r1, [r4]
+ 192 0022 FFF7FEFF 		bl	_ZN5daisy10QSPIHandle7GetDataEm
+ 193              	.LVL13:
+ 194 0026 0546     		mov	r5, r0
+ 195              	.LVL14:
  124:../../libDaisy/src/util/PersistentStorage.h **** 
  125:../../libDaisy/src/util/PersistentStorage.h **** #if !UNIT_TEST
  126:../../libDaisy/src/util/PersistentStorage.h ****         // Caching behavior is different when running programs outside internal flash
  127:../../libDaisy/src/util/PersistentStorage.h ****         // so we need to explicitly invalidate the QSPI mapped memory to ensure we are
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccu61fNa.s 			page 8
-
-
  128:../../libDaisy/src/util/PersistentStorage.h ****         // comparing the local settings with the most recently persisted settings.
  129:../../libDaisy/src/util/PersistentStorage.h ****         if(System::GetProgramMemoryRegion()
- 205              		.loc 2 129 42 view .LVU35
- 206 0036 FFF7FEFF 		bl	_ZN5daisy6System22GetProgramMemoryRegionEv
- 207              	.LVL14:
- 208              		.loc 2 129 9 view .LVU36
- 209 003a 18B1     		cbz	r0, .L4
+ 196              		.loc 2 129 42 view .LVU33
+ 197 0028 FFF7FEFF 		bl	_ZN5daisy6System22GetProgramMemoryRegionEv
+ 198              	.LVL15:
+ 199              		.loc 2 129 9 view .LVU34
+ 200 002c 18B1     		cbz	r0, .L4
  130:../../libDaisy/src/util/PersistentStorage.h ****            != System::MemoryRegion::INTERNAL_FLASH)
  131:../../libDaisy/src/util/PersistentStorage.h ****         {
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccSEKgRP.s 			page 8
+
+
  132:../../libDaisy/src/util/PersistentStorage.h ****             dsy_dma_invalidate_cache_for_buffer((uint8_t *)data_ptr, sizeof(s));
- 210              		.loc 2 132 48 view .LVU37
- 211 003c 4421     		movs	r1, #68
- 212 003e 2046     		mov	r0, r4
- 213 0040 FFF7FEFF 		bl	dsy_dma_invalidate_cache_for_buffer
- 214              	.LVL15:
- 215              	.L4:
- 216              	.LBB61:
- 217              	.LBI61:
-  64:settings.h    **** 
-  65:settings.h    ****   
-  66:settings.h    ****   int scaleL;
-  67:settings.h    ****   int scaleR;
-  68:settings.h    ****   int slotChordL[4];
-  69:settings.h    ****   int slotChordR[4];
-  70:settings.h    ****   int repeatsL;
-  71:settings.h    ****   int repeatsR;
-  72:settings.h    ****   int directionL;
-  73:settings.h    ****   int directionR;
-  74:settings.h    ****   int engineL;
-  75:settings.h    ****   int engineR;
-  76:settings.h    ****   
-  77:settings.h    **** 
-  78:settings.h    **** 
-  79:settings.h    ****   /**@brief checks sameness */
-  80:settings.h    ****     bool operator==(const State &rhs)
-  81:settings.h    ****     {
-  82:settings.h    ****         if(scaleL != rhs.scaleL)
-  83:settings.h    ****         {
-  84:settings.h    ****             return false;
-  85:settings.h    ****         } else if(repeatsL != rhs.repeatsL)
+ 201              		.loc 2 132 48 view .LVU35
+ 202 002e 4C21     		movs	r1, #76
+ 203 0030 2846     		mov	r0, r5
+ 204 0032 FFF7FEFF 		bl	dsy_dma_invalidate_cache_for_buffer
+ 205              	.LVL16:
+ 206              	.L4:
+ 207              	.LBB65:
+ 208              	.LBI65:
+  66:settings.h    **** 
+  67:settings.h    ****   
+  68:settings.h    ****   int scaleL;
+  69:settings.h    ****   int scaleR;
+  70:settings.h    ****   int slotChordL[4];
+  71:settings.h    ****   int slotChordR[4];
+  72:settings.h    ****   int repeatsL;
+  73:settings.h    ****   int repeatsR;
+  74:settings.h    ****   int directionL;
+  75:settings.h    ****   int directionR;
+  76:settings.h    ****   int engineL;
+  77:settings.h    ****   int engineR;
+  78:settings.h    ****   float panL;
+  79:settings.h    ****   float panR;
+  80:settings.h    ****   
+  81:settings.h    **** 
+  82:settings.h    **** 
+  83:settings.h    ****   /**@brief checks sameness */
+  84:settings.h    ****     bool operator==(const State &rhs)
+  85:settings.h    ****     {
+  86:settings.h    ****         if(scaleL != rhs.scaleL)
+  87:settings.h    ****         {
+  88:settings.h    ****             return false;
+  89:settings.h    ****         } else if(repeatsL != rhs.repeatsL)
+  90:settings.h    ****         {
+  91:settings.h    ****             return false;
+  92:settings.h    ****         } else if(directionL != rhs.directionL)
+  93:settings.h    ****         {
+  94:settings.h    ****             return false;
+  95:settings.h    ****         } else if(scaleR != rhs.scaleR)
+  96:settings.h    ****         {
+  97:settings.h    ****             return false;
+  98:settings.h    ****         } else if(repeatsR != rhs.repeatsR)
+  99:settings.h    ****         {
+ 100:settings.h    ****             return false;
+ 101:settings.h    ****         } else if(directionR != rhs.directionR)
+ 102:settings.h    ****         {
+ 103:settings.h    ****             return false;
+ 104:settings.h    ****         } else if(engineL != rhs.engineL)
+ 105:settings.h    ****         {
+ 106:settings.h    ****             return false;
+ 107:settings.h    ****         } else if(engineR != rhs.engineR)
+ 108:settings.h    ****         {
+ 109:settings.h    ****             return false;
+ 110:settings.h    ****         } else if(panL != rhs.panL)
+ 111:settings.h    ****         {
+ 112:settings.h    ****             return false;
+ 113:settings.h    ****         } else if(panR != rhs.panR)
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccSEKgRP.s 			page 9
+
+
+ 114:settings.h    ****         {
+ 115:settings.h    ****             return false;
+ 116:settings.h    ****         }else
+ 117:settings.h    ****         {
+ 118:settings.h    ****             for(int i = 0; i < 4; i++)
+ 119:settings.h    ****             {
+ 120:settings.h    ****                 if(slotChordL[i] != rhs.slotChordL[i])
+ 121:settings.h    ****                     return false;
+ 122:settings.h    ****                 if(slotChordR[i] != rhs.slotChordR[i])
+ 123:settings.h    ****                     return false;
+ 124:settings.h    ****             }
+ 125:settings.h    ****         }
+ 126:settings.h    ****         return true;
+ 127:settings.h    ****     }
+ 128:settings.h    **** 
+ 129:settings.h    ****     /** @brief Not equal operator */
+ 130:settings.h    ****     bool operator!=(const State &rhs) { return !operator==(rhs); }
+ 209              		.loc 1 130 10 is_stmt 1 view .LVU36
+ 210              	.LBE65:
+ 211              		.loc 1 130 41 view .LVU37
+ 212              	.LBB134:
+ 213              	.LBB66:
+ 214              	.LBI66:
+  84:settings.h    ****     {
+ 215              		.loc 1 84 10 view .LVU38
+ 216              	.LBE66:
+ 217              	.LBE134:
   86:settings.h    ****         {
-  87:settings.h    ****             return false;
-  88:settings.h    ****         } else if(directionL != rhs.directionL)
+ 218              		.loc 1 86 9 view .LVU39
+ 219              	.LBB135:
+ 220              	.LBB124:
+ 221              	.LBB67:
+ 222 0036 226D     		ldr	r2, [r4, #80]
+ 223 0038 6B68     		ldr	r3, [r5, #4]
+ 224 003a 9A42     		cmp	r2, r3
+ 225 003c 44D1     		bne	.L5
+ 226              	.LBE67:
+ 227              	.LBE124:
+ 228              	.LBE135:
   89:settings.h    ****         {
-  90:settings.h    ****             return false;
-  91:settings.h    ****         } else if(scaleR != rhs.scaleR)
+ 229              		.loc 1 89 16 view .LVU40
+ 230              	.LBB136:
+ 231              	.LBB125:
+ 232              	.LBB113:
+ 233              	.LBB68:
+ 234 003e A26F     		ldr	r2, [r4, #120]
+ 235 0040 EB6A     		ldr	r3, [r5, #44]
+ 236 0042 9A42     		cmp	r2, r3
+ 237 0044 40D1     		bne	.L5
+ 238              	.LBE68:
+ 239              	.LBE113:
+ 240              	.LBE125:
+ 241              	.LBE136:
   92:settings.h    ****         {
-  93:settings.h    ****             return false;
-  94:settings.h    ****         } else if(repeatsR != rhs.repeatsR)
+ 242              		.loc 1 92 16 view .LVU41
+ 243              	.LBB137:
+ 244              	.LBB126:
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccSEKgRP.s 			page 10
+
+
+ 245              	.LBB114:
+ 246              	.LBB105:
+ 247              	.LBB69:
+ 248 0046 D4F88020 		ldr	r2, [r4, #128]
+ 249 004a 6B6B     		ldr	r3, [r5, #52]
+ 250 004c 9A42     		cmp	r2, r3
+ 251 004e 3BD1     		bne	.L5
+ 252              	.LBE69:
+ 253              	.LBE105:
+ 254              	.LBE114:
+ 255              	.LBE126:
+ 256              	.LBE137:
   95:settings.h    ****         {
-  96:settings.h    ****             return false;
-  97:settings.h    ****         } else if(directionR != rhs.directionR)
+ 257              		.loc 1 95 16 view .LVU42
+ 258              	.LBB138:
+ 259              	.LBB127:
+ 260              	.LBB115:
+ 261              	.LBB106:
+ 262              	.LBB98:
+ 263              	.LBB70:
+ 264 0050 626D     		ldr	r2, [r4, #84]
+ 265 0052 AB68     		ldr	r3, [r5, #8]
+ 266 0054 9A42     		cmp	r2, r3
+ 267 0056 37D1     		bne	.L5
+ 268              	.LBE70:
+ 269              	.LBE98:
+ 270              	.LBE106:
+ 271              	.LBE115:
+ 272              	.LBE127:
+ 273              	.LBE138:
   98:settings.h    ****         {
-  99:settings.h    ****             return false;
- 100:settings.h    ****         } else if(engineL != rhs.engineL)
+ 274              		.loc 1 98 16 view .LVU43
+ 275              	.LBB139:
+ 276              	.LBB128:
+ 277              	.LBB116:
+ 278              	.LBB107:
+ 279              	.LBB99:
+ 280              	.LBB92:
+ 281              	.LBB71:
+ 282 0058 E26F     		ldr	r2, [r4, #124]
+ 283 005a 2B6B     		ldr	r3, [r5, #48]
+ 284 005c 9A42     		cmp	r2, r3
+ 285 005e 33D1     		bne	.L5
+ 286              	.LBE71:
+ 287              	.LBE92:
+ 288              	.LBE99:
+ 289              	.LBE107:
+ 290              	.LBE116:
+ 291              	.LBE128:
+ 292              	.LBE139:
  101:settings.h    ****         {
- 102:settings.h    ****             return false;
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccu61fNa.s 			page 9
+ 293              		.loc 1 101 16 view .LVU44
+ 294              	.LBB140:
+ 295              	.LBB129:
+ 296              	.LBB117:
+ 297              	.LBB108:
+ 298              	.LBB100:
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccSEKgRP.s 			page 11
 
 
- 103:settings.h    ****         } else if(engineR != rhs.engineR)
+ 299              	.LBB93:
+ 300              	.LBB87:
+ 301              	.LBB72:
+ 302 0060 D4F88420 		ldr	r2, [r4, #132]
+ 303 0064 AB6B     		ldr	r3, [r5, #56]
+ 304 0066 9A42     		cmp	r2, r3
+ 305 0068 2ED1     		bne	.L5
+ 306              	.LBE72:
+ 307              	.LBE87:
+ 308              	.LBE93:
+ 309              	.LBE100:
+ 310              	.LBE108:
+ 311              	.LBE117:
+ 312              	.LBE129:
+ 313              	.LBE140:
  104:settings.h    ****         {
- 105:settings.h    ****             return false;
- 106:settings.h    ****         }else
+ 314              		.loc 1 104 16 view .LVU45
+ 315              	.LBB141:
+ 316              	.LBB130:
+ 317              	.LBB118:
+ 318              	.LBB109:
+ 319              	.LBB101:
+ 320              	.LBB94:
+ 321              	.LBB88:
+ 322              	.LBB83:
+ 323              	.LBB73:
+ 324 006a D4F88820 		ldr	r2, [r4, #136]
+ 325 006e EB6B     		ldr	r3, [r5, #60]
+ 326 0070 9A42     		cmp	r2, r3
+ 327 0072 29D1     		bne	.L5
+ 328              	.LBE73:
+ 329              	.LBE83:
+ 330              	.LBE88:
+ 331              	.LBE94:
+ 332              	.LBE101:
+ 333              	.LBE109:
+ 334              	.LBE118:
+ 335              	.LBE130:
+ 336              	.LBE141:
  107:settings.h    ****         {
- 108:settings.h    ****             for(int i = 0; i < 4; i++)
- 109:settings.h    ****             {
- 110:settings.h    ****                 if(slotChordL[i] != rhs.slotChordL[i])
- 111:settings.h    ****                     return false;
- 112:settings.h    ****                 if(slotChordR[i] != rhs.slotChordR[i])
- 113:settings.h    ****                     return false;
- 114:settings.h    ****             }
- 115:settings.h    ****         }
- 116:settings.h    ****         return true;
- 117:settings.h    ****     }
- 118:settings.h    **** 
- 119:settings.h    ****     /** @brief Not equal operator */
- 120:settings.h    ****     bool operator!=(const State &rhs) { return !operator==(rhs); }
- 218              		.loc 1 120 10 is_stmt 1 view .LVU38
- 219              	.LBE61:
- 220              		.loc 1 120 41 view .LVU39
- 221              	.LBB109:
- 222              	.LBB62:
- 223              	.LBI62:
-  80:settings.h    ****     {
- 224              		.loc 1 80 10 view .LVU40
- 225              	.LBE62:
- 226              	.LBE109:
-  82:settings.h    ****         {
- 227              		.loc 1 82 9 view .LVU41
- 228              	.LBB110:
- 229              	.LBB101:
- 230              	.LBB63:
- 231 0044 B26C     		ldr	r2, [r6, #72]
- 232 0046 6368     		ldr	r3, [r4, #4]
- 233 0048 9A42     		cmp	r2, r3
- 234 004a 30D1     		bne	.L5
- 235              	.LBE63:
- 236              	.LBE101:
- 237              	.LBE110:
-  85:settings.h    ****         {
- 238              		.loc 1 85 16 view .LVU42
- 239              	.LBB111:
- 240              	.LBB102:
- 241              	.LBB92:
- 242              	.LBB64:
- 243 004c 326F     		ldr	r2, [r6, #112]
- 244 004e E36A     		ldr	r3, [r4, #44]
- 245 0050 9A42     		cmp	r2, r3
- 246 0052 2CD1     		bne	.L5
- 247              	.LBE64:
- 248              	.LBE92:
- 249              	.LBE102:
- 250              	.LBE111:
-  88:settings.h    ****         {
- 251              		.loc 1 88 16 view .LVU43
- 252              	.LBB112:
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccu61fNa.s 			page 10
+ 337              		.loc 1 107 16 view .LVU46
+ 338              	.LBB142:
+ 339              	.LBB131:
+ 340              	.LBB119:
+ 341              	.LBB110:
+ 342              	.LBB102:
+ 343              	.LBB95:
+ 344              	.LBB89:
+ 345              	.LBB84:
+ 346              	.LBB80:
+ 347              	.LBB74:
+ 348 0074 D4F88C20 		ldr	r2, [r4, #140]
+ 349 0078 2B6C     		ldr	r3, [r5, #64]
+ 350 007a 9A42     		cmp	r2, r3
+ 351 007c 24D1     		bne	.L5
+ 352              	.LBE74:
+ 353              	.LBE80:
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccSEKgRP.s 			page 12
 
 
- 253              	.LBB103:
- 254              	.LBB93:
- 255              	.LBB86:
- 256              	.LBB65:
- 257 0054 B26F     		ldr	r2, [r6, #120]
- 258 0056 636B     		ldr	r3, [r4, #52]
- 259 0058 9A42     		cmp	r2, r3
- 260 005a 28D1     		bne	.L5
- 261              	.LBE65:
- 262              	.LBE86:
- 263              	.LBE93:
- 264              	.LBE103:
- 265              	.LBE112:
-  91:settings.h    ****         {
- 266              		.loc 1 91 16 view .LVU44
- 267              	.LBB113:
- 268              	.LBB104:
- 269              	.LBB94:
- 270              	.LBB87:
- 271              	.LBB81:
- 272              	.LBB66:
- 273 005c F26C     		ldr	r2, [r6, #76]
- 274 005e A368     		ldr	r3, [r4, #8]
- 275 0060 9A42     		cmp	r2, r3
- 276 0062 24D1     		bne	.L5
- 277              	.LBE66:
- 278              	.LBE81:
- 279              	.LBE87:
- 280              	.LBE94:
- 281              	.LBE104:
- 282              	.LBE113:
-  94:settings.h    ****         {
- 283              		.loc 1 94 16 view .LVU45
- 284              	.LBB114:
- 285              	.LBB105:
- 286              	.LBB95:
- 287              	.LBB88:
- 288              	.LBB82:
- 289              	.LBB77:
- 290              	.LBB67:
- 291 0064 726F     		ldr	r2, [r6, #116]
- 292 0066 236B     		ldr	r3, [r4, #48]
- 293 0068 9A42     		cmp	r2, r3
- 294 006a 20D1     		bne	.L5
- 295              	.LBE67:
- 296              	.LBE77:
- 297              	.LBE82:
- 298              	.LBE88:
- 299              	.LBE95:
- 300              	.LBE105:
- 301              	.LBE114:
-  97:settings.h    ****         {
- 302              		.loc 1 97 16 view .LVU46
- 303              	.LBB115:
- 304              	.LBB106:
- 305              	.LBB96:
- 306              	.LBB89:
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccu61fNa.s 			page 11
+ 354              	.LBE84:
+ 355              	.LBE89:
+ 356              	.LBE95:
+ 357              	.LBE102:
+ 358              	.LBE110:
+ 359              	.LBE119:
+ 360              	.LBE131:
+ 361              	.LBE142:
+ 110:settings.h    ****         {
+ 362              		.loc 1 110 16 view .LVU47
+ 363              	.LBB143:
+ 364              	.LBB132:
+ 365              	.LBB120:
+ 366              	.LBB111:
+ 367              	.LBB103:
+ 368              	.LBB96:
+ 369              	.LBB90:
+ 370              	.LBB85:
+ 371              	.LBB81:
+ 372              	.LBB78:
+ 373              	.LBB75:
+ 374 007e 94ED247A 		vldr.32	s14, [r4, #144]
+ 375 0082 D5ED117A 		vldr.32	s15, [r5, #68]
+ 376 0086 B4EE677A 		vcmp.f32	s14, s15
+ 377 008a F1EE10FA 		vmrs	APSR_nzcv, FPSCR
+ 378 008e 1BD1     		bne	.L5
+ 379              	.LBE75:
+ 380              	.LBE78:
+ 381              	.LBE81:
+ 382              	.LBE85:
+ 383              	.LBE90:
+ 384              	.LBE96:
+ 385              	.LBE103:
+ 386              	.LBE111:
+ 387              	.LBE120:
+ 388              	.LBE132:
+ 389              	.LBE143:
+ 113:settings.h    ****         {
+ 390              		.loc 1 113 16 view .LVU48
+ 391              	.LBB144:
+ 392              	.LBB133:
+ 393              	.LBB121:
+ 394              	.LBB112:
+ 395              	.LBB104:
+ 396              	.LBB97:
+ 397              	.LBB91:
+ 398              	.LBB86:
+ 399              	.LBB82:
+ 400              	.LBB79:
+ 401              	.LBB77:
+ 402              	.LBB76:
+ 403 0090 94ED257A 		vldr.32	s14, [r4, #148]
+ 404 0094 D5ED127A 		vldr.32	s15, [r5, #72]
+ 405 0098 B4EE677A 		vcmp.f32	s14, s15
+ 406 009c F1EE10FA 		vmrs	APSR_nzcv, FPSCR
+ 407 00a0 12D1     		bne	.L5
+ 408 00a2 04F15803 		add	r3, r4, #88
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccSEKgRP.s 			page 13
 
 
- 307              	.LBB83:
- 308              	.LBB78:
- 309              	.LBB74:
- 310              	.LBB68:
- 311 006c F26F     		ldr	r2, [r6, #124]
- 312 006e A36B     		ldr	r3, [r4, #56]
- 313 0070 9A42     		cmp	r2, r3
- 314 0072 1CD1     		bne	.L5
- 315              	.LBE68:
- 316              	.LBE74:
- 317              	.LBE78:
- 318              	.LBE83:
- 319              	.LBE89:
- 320              	.LBE96:
- 321              	.LBE106:
- 322              	.LBE115:
- 100:settings.h    ****         {
- 323              		.loc 1 100 16 view .LVU47
- 324              	.LBB116:
- 325              	.LBB107:
- 326              	.LBB97:
- 327              	.LBB90:
- 328              	.LBB84:
- 329              	.LBB79:
- 330              	.LBB75:
- 331              	.LBB72:
- 332              	.LBB69:
- 333 0074 D6F88020 		ldr	r2, [r6, #128]
- 334 0078 E36B     		ldr	r3, [r4, #60]
- 335 007a 9A42     		cmp	r2, r3
- 336 007c 17D1     		bne	.L5
- 337              	.LBE69:
- 338              	.LBE72:
- 339              	.LBE75:
- 340              	.LBE79:
- 341              	.LBE84:
- 342              	.LBE90:
- 343              	.LBE97:
- 344              	.LBE107:
- 345              	.LBE116:
- 103:settings.h    ****         {
- 346              		.loc 1 103 16 view .LVU48
- 347              	.LBB117:
- 348              	.LBB108:
- 349              	.LBB98:
- 350              	.LBB91:
- 351              	.LBB85:
- 352              	.LBB80:
- 353              	.LBB76:
- 354              	.LBB73:
- 355              	.LBB71:
- 356              	.LBB70:
- 357 007e D6F88420 		ldr	r2, [r6, #132]
- 358 0082 236C     		ldr	r3, [r4, #64]
- 359 0084 9A42     		cmp	r2, r3
- 360 0086 12D1     		bne	.L5
- 361 0088 06F15003 		add	r3, r6, #80
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccu61fNa.s 			page 12
-
-
- 362 008c 0C34     		adds	r4, r4, #12
- 363              	.LVL16:
- 103:settings.h    ****         {
- 364              		.loc 1 103 16 is_stmt 0 view .LVU49
- 365 008e 06F16002 		add	r2, r6, #96
- 366              	.LVL17:
- 367              	.L7:
- 103:settings.h    ****         {
- 368              		.loc 1 103 16 view .LVU50
- 369              	.LBE70:
- 370              	.LBE71:
- 371              	.LBE73:
- 372              	.LBE76:
- 373              	.LBE80:
- 374              	.LBE85:
- 375              	.LBE91:
- 376              	.LBE98:
- 377              	.LBB99:
- 378              	.LBB100:
- 110:settings.h    ****                     return false;
- 379              		.loc 1 110 17 is_stmt 1 view .LVU51
- 110:settings.h    ****                     return false;
- 380              		.loc 1 110 32 is_stmt 0 view .LVU52
- 381 0092 53F8040B 		ldr	r0, [r3], #4
- 110:settings.h    ****                     return false;
- 382              		.loc 1 110 53 view .LVU53
- 383 0096 54F8041B 		ldr	r1, [r4], #4
- 110:settings.h    ****                     return false;
- 384              		.loc 1 110 17 view .LVU54
- 385 009a 8842     		cmp	r0, r1
- 386 009c 07D1     		bne	.L5
- 112:settings.h    ****                     return false;
- 387              		.loc 1 112 17 is_stmt 1 view .LVU55
- 388 009e D868     		ldr	r0, [r3, #12]
- 389 00a0 E168     		ldr	r1, [r4, #12]
- 390 00a2 8842     		cmp	r0, r1
- 391 00a4 03D1     		bne	.L5
- 108:settings.h    ****             {
- 392              		.loc 1 108 13 view .LVU56
- 108:settings.h    ****             {
- 393              		.loc 1 108 30 view .LVU57
- 394 00a6 9342     		cmp	r3, r2
- 395 00a8 F3D1     		bne	.L7
- 396              	.LVL18:
- 397              	.L3:
- 108:settings.h    ****             {
- 398              		.loc 1 108 30 is_stmt 0 view .LVU58
- 399              	.LBE100:
- 400              	.LBE99:
- 401              	.LBE108:
- 402              	.LBE117:
+ 409 00a6 0C35     		adds	r5, r5, #12
+ 410              	.LVL17:
+ 113:settings.h    ****         {
+ 411              		.loc 1 113 16 is_stmt 0 view .LVU49
+ 412 00a8 04F16802 		add	r2, r4, #104
+ 413              	.LVL18:
+ 414              	.L7:
+ 113:settings.h    ****         {
+ 415              		.loc 1 113 16 view .LVU50
+ 416              	.LBE76:
+ 417              	.LBE77:
+ 418              	.LBE79:
+ 419              	.LBE82:
+ 420              	.LBE86:
+ 421              	.LBE91:
+ 422              	.LBE97:
+ 423              	.LBE104:
+ 424              	.LBE112:
+ 425              	.LBE121:
+ 426              	.LBB122:
+ 427              	.LBB123:
+ 120:settings.h    ****                     return false;
+ 428              		.loc 1 120 17 is_stmt 1 view .LVU51
+ 120:settings.h    ****                     return false;
+ 429              		.loc 1 120 32 is_stmt 0 view .LVU52
+ 430 00ac 53F8040B 		ldr	r0, [r3], #4
+ 120:settings.h    ****                     return false;
+ 431              		.loc 1 120 53 view .LVU53
+ 432 00b0 55F8041B 		ldr	r1, [r5], #4
+ 120:settings.h    ****                     return false;
+ 433              		.loc 1 120 17 view .LVU54
+ 434 00b4 8842     		cmp	r0, r1
+ 435 00b6 07D1     		bne	.L5
+ 122:settings.h    ****                     return false;
+ 436              		.loc 1 122 17 is_stmt 1 view .LVU55
+ 437 00b8 D868     		ldr	r0, [r3, #12]
+ 438 00ba E968     		ldr	r1, [r5, #12]
+ 439 00bc 8842     		cmp	r0, r1
+ 440 00be 03D1     		bne	.L5
+ 118:settings.h    ****             {
+ 441              		.loc 1 118 13 view .LVU56
+ 118:settings.h    ****             {
+ 442              		.loc 1 118 30 view .LVU57
+ 443 00c0 9342     		cmp	r3, r2
+ 444 00c2 F3D1     		bne	.L7
+ 445              	.LVL19:
+ 446              	.L3:
+ 118:settings.h    ****             {
+ 447              		.loc 1 118 30 is_stmt 0 view .LVU58
+ 448              	.LBE123:
+ 449              	.LBE122:
+ 450              	.LBE133:
+ 451              	.LBE144:
  133:../../libDaisy/src/util/PersistentStorage.h ****         }
  134:../../libDaisy/src/util/PersistentStorage.h **** #endif
  135:../../libDaisy/src/util/PersistentStorage.h **** 
  136:../../libDaisy/src/util/PersistentStorage.h ****         // Only actually save if the new data is different
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccSEKgRP.s 			page 14
+
+
  137:../../libDaisy/src/util/PersistentStorage.h ****         // Use the `==operator` in custom SettingStruct to fine tune
  138:../../libDaisy/src/util/PersistentStorage.h ****         // what may or may not trigger the erase/save.
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccu61fNa.s 			page 13
-
-
  139:../../libDaisy/src/util/PersistentStorage.h ****         auto storage_data = reinterpret_cast<SaveStruct *>(data_ptr);
  140:../../libDaisy/src/util/PersistentStorage.h ****         if(settings_ != storage_data->user_data)
  141:../../libDaisy/src/util/PersistentStorage.h ****         {
@@ -728,201 +790,165 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccu61fNa.s 			page 1
  143:../../libDaisy/src/util/PersistentStorage.h ****             qspi_.Write(address_offset_, sizeof(s), (uint8_t *)&s);
  144:../../libDaisy/src/util/PersistentStorage.h ****         }
  145:../../libDaisy/src/util/PersistentStorage.h ****     }
- 403              		.loc 2 145 5 view .LVU59
- 404 00aa 12B0     		add	sp, sp, #72
- 405              		.cfi_remember_state
- 406              		.cfi_def_cfa_offset 16
- 407              		@ sp needed
- 408 00ac 70BD     		pop	{r4, r5, r6, pc}
- 409              	.LVL19:
- 410              	.L5:
- 411              		.cfi_restore_state
+ 452              		.loc 2 145 5 view .LVU59
+ 453 00c4 15B0     		add	sp, sp, #84
+ 454              		.cfi_remember_state
+ 455              		.cfi_def_cfa_offset 12
+ 456              		@ sp needed
+ 457 00c6 30BD     		pop	{r4, r5, pc}
+ 458              	.LVL20:
+ 459              	.L5:
+ 460              		.cfi_restore_state
  142:../../libDaisy/src/util/PersistentStorage.h ****             qspi_.Write(address_offset_, sizeof(s), (uint8_t *)&s);
- 412              		.loc 2 142 24 view .LVU60
- 413 00ae 7168     		ldr	r1, [r6, #4]
- 414 00b0 3068     		ldr	r0, [r6]
- 415 00b2 01F14402 		add	r2, r1, #68
- 416 00b6 FFF7FEFF 		bl	_ZN5daisy10QSPIHandle5EraseEmm
- 417              	.LVL20:
+ 461              		.loc 2 142 24 view .LVU60
+ 462 00c8 6168     		ldr	r1, [r4, #4]
+ 463 00ca 2068     		ldr	r0, [r4]
+ 464 00cc 01F14C02 		add	r2, r1, #76
+ 465 00d0 FFF7FEFF 		bl	_ZN5daisy10QSPIHandle5EraseEmm
+ 466              	.LVL21:
  143:../../libDaisy/src/util/PersistentStorage.h ****         }
- 418              		.loc 2 143 24 view .LVU61
- 419 00ba 01AB     		add	r3, sp, #4
- 420 00bc 4422     		movs	r2, #68
- 421 00be D6E90001 		ldrd	r0, r1, [r6]
- 422 00c2 FFF7FEFF 		bl	_ZN5daisy10QSPIHandle5WriteEmmPh
- 423              	.LVL21:
- 424              		.loc 2 145 5 view .LVU62
- 425 00c6 F0E7     		b	.L3
- 426              		.cfi_endproc
- 427              	.LFE2628:
- 429              		.section	.text._ZN5daisy17PersistentStorageIN6plaits5StateEE4InitERKS2_m,"axG",%progbits,_ZN5daisy
- 430              		.align	1
- 431              		.weak	_ZN5daisy17PersistentStorageIN6plaits5StateEE4InitERKS2_m
- 432              		.syntax unified
- 433              		.thumb
- 434              		.thumb_func
- 435              		.fpu fpv5-d16
- 437              	_ZN5daisy17PersistentStorageIN6plaits5StateEE4InitERKS2_m:
- 438              	.LVL22:
- 439              	.LFB2620:
+ 467              		.loc 2 143 24 view .LVU61
+ 468 00d4 01AB     		add	r3, sp, #4
+ 469 00d6 4C22     		movs	r2, #76
+ 470 00d8 D4E90001 		ldrd	r0, r1, [r4]
+ 471 00dc FFF7FEFF 		bl	_ZN5daisy10QSPIHandle5WriteEmmPh
+ 472              	.LVL22:
+ 473              		.loc 2 145 5 view .LVU62
+ 474 00e0 F0E7     		b	.L3
+ 475              		.cfi_endproc
+ 476              	.LFE2628:
+ 478              		.section	.text._ZN5daisy17PersistentStorageIN6plaits5StateEE4InitERKS2_m,"axG",%progbits,_ZN5daisy
+ 479              		.align	1
+ 480              		.weak	_ZN5daisy17PersistentStorageIN6plaits5StateEE4InitERKS2_m
+ 481              		.syntax unified
+ 482              		.thumb
+ 483              		.thumb_func
+ 484              		.fpu fpv5-d16
+ 486              	_ZN5daisy17PersistentStorageIN6plaits5StateEE4InitERKS2_m:
+ 487              	.LVL23:
+ 488              	.LFB2620:
   66:../../libDaisy/src/util/PersistentStorage.h ****     {
- 440              		.loc 2 66 10 is_stmt 1 view -0
- 441              		.cfi_startproc
- 442              		@ args = 0, pretend = 0, frame = 0
- 443              		@ frame_needed = 0, uses_anonymous_args = 0
+ 489              		.loc 2 66 10 is_stmt 1 view -0
+ 490              		.cfi_startproc
+ 491              		@ args = 0, pretend = 0, frame = 0
+ 492              		@ frame_needed = 0, uses_anonymous_args = 0
   66:../../libDaisy/src/util/PersistentStorage.h ****     {
- 444              		.loc 2 66 10 is_stmt 0 view .LVU64
- 445 0000 F8B5     		push	{r3, r4, r5, r6, r7, lr}
- 446              		.cfi_def_cfa_offset 24
- 447              		.cfi_offset 3, -24
- 448              		.cfi_offset 4, -20
- 449              		.cfi_offset 5, -16
- 450              		.cfi_offset 6, -12
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccu61fNa.s 			page 14
+ 493              		.loc 2 66 10 is_stmt 0 view .LVU64
+ 494 0000 F8B5     		push	{r3, r4, r5, r6, r7, lr}
+ 495              		.cfi_def_cfa_offset 24
+ 496              		.cfi_offset 3, -24
+ 497              		.cfi_offset 4, -20
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccSEKgRP.s 			page 15
 
 
- 451              		.cfi_offset 7, -8
- 452              		.cfi_offset 14, -4
-  68:../../libDaisy/src/util/PersistentStorage.h ****         settings_         = defaults;
- 453              		.loc 2 68 9 view .LVU65
- 454 0002 0C46     		mov	r4, r1
+ 498              		.cfi_offset 5, -16
+ 499              		.cfi_offset 6, -12
+ 500              		.cfi_offset 7, -8
+ 501              		.cfi_offset 14, -4
   66:../../libDaisy/src/util/PersistentStorage.h ****     {
- 455              		.loc 2 66 10 view .LVU66
- 456 0004 0646     		mov	r6, r0
- 457 0006 9446     		mov	ip, r2
- 458 0008 0D46     		mov	r5, r1
+ 502              		.loc 2 66 10 view .LVU65
+ 503 0002 0446     		mov	r4, r0
+ 504 0004 0E46     		mov	r6, r1
+ 505 0006 1546     		mov	r5, r2
   68:../../libDaisy/src/util/PersistentStorage.h ****         settings_         = defaults;
- 459              		.loc 2 68 9 view .LVU67
- 460 000a 00F10807 		add	r7, r0, #8
- 461 000e 0FCC     		ldmia	r4!, {r0, r1, r2, r3}
- 462              	.LVL23:
+ 506              		.loc 2 68 9 view .LVU66
+ 507 0008 0830     		adds	r0, r0, #8
+ 508              	.LVL24:
+  69:../../libDaisy/src/util/PersistentStorage.h ****         address_offset_   = address_offset & (uint32_t)(~0xff);
+ 509              		.loc 2 69 9 view .LVU67
+ 510 000a 04F15007 		add	r7, r4, #80
   68:../../libDaisy/src/util/PersistentStorage.h ****         settings_         = defaults;
- 463              		.loc 2 68 9 view .LVU68
- 464 0010 0FC7     		stmia	r7!, {r0, r1, r2, r3}
- 465 0012 0FCC     		ldmia	r4!, {r0, r1, r2, r3}
- 466 0014 0FC7     		stmia	r7!, {r0, r1, r2, r3}
- 467 0016 0FCC     		ldmia	r4!, {r0, r1, r2, r3}
- 468 0018 0FC7     		stmia	r7!, {r0, r1, r2, r3}
- 469 001a 94E80F00 		ldm	r4, {r0, r1, r2, r3}
- 470 001e 87E80F00 		stm	r7, {r0, r1, r2, r3}
+ 511              		.loc 2 68 9 view .LVU68
+ 512 000e 4822     		movs	r2, #72
+ 513              	.LVL25:
+  68:../../libDaisy/src/util/PersistentStorage.h ****         settings_         = defaults;
+ 514              		.loc 2 68 9 view .LVU69
+ 515 0010 FFF7FEFF 		bl	memcpy
+ 516              	.LVL26:
   69:../../libDaisy/src/util/PersistentStorage.h ****         address_offset_   = address_offset & (uint32_t)(~0xff);
- 471              		.loc 2 69 9 view .LVU69
- 472 0022 0FCD     		ldmia	r5!, {r0, r1, r2, r3}
- 473              	.LVL24:
-  69:../../libDaisy/src/util/PersistentStorage.h ****         address_offset_   = address_offset & (uint32_t)(~0xff);
- 474              		.loc 2 69 9 view .LVU70
- 475 0024 06F14807 		add	r7, r6, #72
- 476 0028 0FC7     		stmia	r7!, {r0, r1, r2, r3}
- 477 002a 0FCD     		ldmia	r5!, {r0, r1, r2, r3}
- 478              	.LVL25:
-  69:../../libDaisy/src/util/PersistentStorage.h ****         address_offset_   = address_offset & (uint32_t)(~0xff);
- 479              		.loc 2 69 9 view .LVU71
- 480 002c 0FC7     		stmia	r7!, {r0, r1, r2, r3}
- 481 002e 0FCD     		ldmia	r5!, {r0, r1, r2, r3}
- 482              	.LVL26:
-  69:../../libDaisy/src/util/PersistentStorage.h ****         address_offset_   = address_offset & (uint32_t)(~0xff);
- 483              		.loc 2 69 9 view .LVU72
- 484 0030 0FC7     		stmia	r7!, {r0, r1, r2, r3}
- 485 0032 94E80F00 		ldm	r4, {r0, r1, r2, r3}
-  72:../../libDaisy/src/util/PersistentStorage.h **** 
- 486              		.loc 2 72 59 view .LVU73
- 487 0036 3546     		mov	r5, r6
-  69:../../libDaisy/src/util/PersistentStorage.h ****         address_offset_   = address_offset & (uint32_t)(~0xff);
- 488              		.loc 2 69 9 view .LVU74
- 489 0038 87E80F00 		stm	r7, {r0, r1, r2, r3}
+ 517              		.loc 2 69 9 view .LVU70
+ 518 0014 4822     		movs	r2, #72
+ 519 0016 3146     		mov	r1, r6
+ 520 0018 3846     		mov	r0, r7
+ 521 001a FFF7FEFF 		bl	memcpy
+ 522              	.LVL27:
   70:../../libDaisy/src/util/PersistentStorage.h ****         auto storage_data
- 490              		.loc 2 70 44 view .LVU75
- 491 003c 2CF0FF01 		bic	r1, ip, #255
-  70:../../libDaisy/src/util/PersistentStorage.h ****         auto storage_data
- 492              		.loc 2 70 27 view .LVU76
- 493 0040 7160     		str	r1, [r6, #4]
+ 523              		.loc 2 70 44 view .LVU71
+ 524 001e 25F0FF01 		bic	r1, r5, #255
   72:../../libDaisy/src/util/PersistentStorage.h **** 
- 494              		.loc 2 72 59 view .LVU77
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccu61fNa.s 			page 15
-
-
- 495 0042 55F8480B 		ldr	r0, [r5], #72
- 496 0046 FFF7FEFF 		bl	_ZN5daisy10QSPIHandle7GetDataEm
- 497              	.LVL27:
+ 525              		.loc 2 72 59 view .LVU72
+ 526 0022 2068     		ldr	r0, [r4]
+  70:../../libDaisy/src/util/PersistentStorage.h ****         auto storage_data
+ 527              		.loc 2 70 27 view .LVU73
+ 528 0024 6160     		str	r1, [r4, #4]
+  72:../../libDaisy/src/util/PersistentStorage.h **** 
+ 529              		.loc 2 72 59 view .LVU74
+ 530 0026 FFF7FEFF 		bl	_ZN5daisy10QSPIHandle7GetDataEm
+ 531              	.LVL28:
   75:../../libDaisy/src/util/PersistentStorage.h ****         if(cur_state != State::FACTORY && cur_state != State::USER)
- 498              		.loc 2 75 15 view .LVU78
- 499 004a 0368     		ldr	r3, [r0]
-  72:../../libDaisy/src/util/PersistentStorage.h **** 
- 500              		.loc 2 72 59 view .LVU79
- 501 004c 0446     		mov	r4, r0
- 502              	.LVL28:
+ 532              		.loc 2 75 15 view .LVU75
+ 533 002a 0368     		ldr	r3, [r0]
+ 534              	.LVL29:
   76:../../libDaisy/src/util/PersistentStorage.h ****         {
- 503              		.loc 2 76 40 view .LVU80
- 504 004e 5A1E     		subs	r2, r3, #1
+ 535              		.loc 2 76 40 view .LVU76
+ 536 002c 5A1E     		subs	r2, r3, #1
   76:../../libDaisy/src/util/PersistentStorage.h ****         {
- 505              		.loc 2 76 9 view .LVU81
- 506 0050 012A     		cmp	r2, #1
- 507 0052 06D9     		bls	.L13
+ 537              		.loc 2 76 9 view .LVU77
+ 538 002e 012A     		cmp	r2, #1
+ 539 0030 06D9     		bls	.L13
   79:../../libDaisy/src/util/PersistentStorage.h ****             StoreSettingsIfChanged();
- 508              		.loc 2 79 20 view .LVU82
- 509 0054 0123     		movs	r3, #1
- 510              	.LVL29:
+ 540              		.loc 2 79 20 view .LVU78
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccSEKgRP.s 			page 16
+
+
+ 541 0032 0123     		movs	r3, #1
+ 542              	.LVL30:
   80:../../libDaisy/src/util/PersistentStorage.h ****         }
- 511              		.loc 2 80 35 view .LVU83
- 512 0056 3046     		mov	r0, r6
- 513              	.LVL30:
+ 543              		.loc 2 80 35 view .LVU79
+ 544 0034 2046     		mov	r0, r4
+ 545              	.LVL31:
   79:../../libDaisy/src/util/PersistentStorage.h ****             StoreSettingsIfChanged();
- 514              		.loc 2 79 20 view .LVU84
- 515 0058 C6F88830 		str	r3, [r6, #136]
+ 546              		.loc 2 79 20 view .LVU80
+ 547 0036 C4F89830 		str	r3, [r4, #152]
   80:../../libDaisy/src/util/PersistentStorage.h ****         }
- 516              		.loc 2 80 35 view .LVU85
- 517 005c FFF7FEFF 		bl	_ZN5daisy17PersistentStorageIN6plaits5StateEE22StoreSettingsIfChangedEv
- 518              	.LVL31:
- 519              	.L12:
+ 548              		.loc 2 80 35 view .LVU81
+ 549 003a FFF7FEFF 		bl	_ZN5daisy17PersistentStorageIN6plaits5StateEE22StoreSettingsIfChangedEv
+ 550              	.LVL32:
+ 551              	.L12:
   87:../../libDaisy/src/util/PersistentStorage.h **** 
- 520              		.loc 2 87 5 view .LVU86
- 521 0060 F8BD     		pop	{r3, r4, r5, r6, r7, pc}
- 522              	.LVL32:
- 523              	.L13:
+ 552              		.loc 2 87 5 view .LVU82
+ 553 003e F8BD     		pop	{r3, r4, r5, r6, r7, pc}
+ 554              	.LVL33:
+ 555              	.L13:
   85:../../libDaisy/src/util/PersistentStorage.h ****         }
- 524              		.loc 2 85 13 view .LVU87
- 525 0062 0434     		adds	r4, r4, #4
+ 556              		.loc 2 85 13 view .LVU83
+ 557 0040 011D     		adds	r1, r0, #4
+ 558 0042 4822     		movs	r2, #72
+ 559 0044 3846     		mov	r0, r7
+ 560              	.LVL34:
   84:../../libDaisy/src/util/PersistentStorage.h ****             settings_ = storage_data->user_data;
- 526              		.loc 2 84 23 view .LVU88
- 527 0064 C6F88830 		str	r3, [r6, #136]
+ 561              		.loc 2 84 23 view .LVU84
+ 562 0046 C4F89830 		str	r3, [r4, #152]
   85:../../libDaisy/src/util/PersistentStorage.h ****         }
- 528              		.loc 2 85 13 view .LVU89
- 529 0068 0FCC     		ldmia	r4!, {r0, r1, r2, r3}
- 530              	.LVL33:
-  85:../../libDaisy/src/util/PersistentStorage.h ****         }
- 531              		.loc 2 85 13 view .LVU90
- 532 006a 0FC5     		stmia	r5!, {r0, r1, r2, r3}
- 533 006c 0FCC     		ldmia	r4!, {r0, r1, r2, r3}
- 534              	.LVL34:
-  85:../../libDaisy/src/util/PersistentStorage.h ****         }
- 535              		.loc 2 85 13 view .LVU91
- 536 006e 0FC5     		stmia	r5!, {r0, r1, r2, r3}
- 537 0070 0FCC     		ldmia	r4!, {r0, r1, r2, r3}
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccu61fNa.s 			page 16
-
-
- 538              	.LVL35:
-  85:../../libDaisy/src/util/PersistentStorage.h ****         }
- 539              		.loc 2 85 13 view .LVU92
- 540 0072 0FC5     		stmia	r5!, {r0, r1, r2, r3}
- 541 0074 94E80F00 		ldm	r4, {r0, r1, r2, r3}
- 542 0078 85E80F00 		stm	r5, {r0, r1, r2, r3}
+ 563              		.loc 2 85 13 view .LVU85
+ 564 004a FFF7FEFF 		bl	memcpy
+ 565              	.LVL35:
   87:../../libDaisy/src/util/PersistentStorage.h **** 
- 543              		.loc 2 87 5 view .LVU93
- 544 007c F0E7     		b	.L12
- 545              		.cfi_endproc
- 546              	.LFE2620:
- 548              		.section	.text._ZN6plaits8Settings9LoadStateEv,"ax",%progbits
- 549              		.align	1
- 550              		.global	_ZN6plaits8Settings9LoadStateEv
- 551              		.syntax unified
- 552              		.thumb
- 553              		.thumb_func
- 554              		.fpu fpv5-d16
- 556              	_ZN6plaits8Settings9LoadStateEv:
- 557              	.LVL36:
- 558              	.LFB2599:
- 559              		.file 3 "settings.cc"
+ 566              		.loc 2 87 5 view .LVU86
+ 567 004e F6E7     		b	.L12
+ 568              		.cfi_endproc
+ 569              	.LFE2620:
+ 571              		.section	.text._ZN6plaits8Settings9LoadStateEv,"ax",%progbits
+ 572              		.align	1
+ 573              		.global	_ZN6plaits8Settings9LoadStateEv
+ 574              		.syntax unified
+ 575              		.thumb
+ 576              		.thumb_func
+ 577              		.fpu fpv5-d16
+ 579              	_ZN6plaits8Settings9LoadStateEv:
+ 580              	.LVL36:
+ 581              	.LFB2599:
+ 582              		.file 3 "settings.cc"
    1:settings.cc   **** // Copyright 2016 Emilie Gillet.
    2:settings.cc   **** //
    3:settings.cc   **** // Author: Emilie Gillet (emilie.o.gillet@gmail.com)
@@ -932,6 +958,9 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccu61fNa.s 			page 1
    7:settings.cc   **** // in the Software without restriction, including without limitation the rights
    8:settings.cc   **** // to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
    9:settings.cc   **** // copies of the Software, and to permit persons to whom the Software is
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccSEKgRP.s 			page 17
+
+
   10:settings.cc   **** // furnished to do so, subject to the following conditions:
   11:settings.cc   **** // 
   12:settings.cc   **** // The above copyright notice and this permission notice shall be included in
@@ -958,9 +987,6 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccu61fNa.s 			page 1
   33:settings.cc   **** 
   34:settings.cc   **** namespace plaits {
   35:settings.cc   **** 
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccu61fNa.s 			page 17
-
-
   36:settings.cc   **** using namespace std;
   37:settings.cc   **** using namespace daisy;
   38:settings.cc   **** using namespace white;
@@ -990,557 +1016,465 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccu61fNa.s 			page 1
   62:settings.cc   **** /** @brief Loads and sets settings data */
   63:settings.cc   **** void Settings::LoadState()
   64:settings.cc   **** {
- 560              		.loc 3 64 1 is_stmt 1 view -0
- 561              		.cfi_startproc
- 562              		@ args = 0, pretend = 0, frame = 272
- 563              		@ frame_needed = 0, uses_anonymous_args = 0
+ 583              		.loc 3 64 1 is_stmt 1 view -0
+ 584              		.cfi_startproc
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccSEKgRP.s 			page 18
+
+
+ 585              		@ args = 0, pretend = 0, frame = 304
+ 586              		@ frame_needed = 0, uses_anonymous_args = 0
   65:settings.cc   ****     daisy::PersistentStorage<State> state_storage(hw_->seed.qspi);
- 564              		.loc 3 65 5 view .LVU95
+ 587              		.loc 3 65 5 view .LVU88
   64:settings.cc   ****     daisy::PersistentStorage<State> state_storage(hw_->seed.qspi);
- 565              		.loc 3 64 1 is_stmt 0 view .LVU96
- 566 0000 70B5     		push	{r4, r5, r6, lr}
- 567              		.cfi_def_cfa_offset 16
- 568              		.cfi_offset 4, -16
- 569              		.cfi_offset 5, -12
- 570              		.cfi_offset 6, -8
- 571              		.cfi_offset 14, -4
- 572 0002 C4B0     		sub	sp, sp, #272
- 573              		.cfi_def_cfa_offset 288
- 574              		.loc 3 65 65 view .LVU97
- 575 0004 016C     		ldr	r1, [r0, #64]
+ 588              		.loc 3 64 1 is_stmt 0 view .LVU89
+ 589 0000 10B5     		push	{r4, lr}
+ 590              		.cfi_def_cfa_offset 8
+ 591              		.cfi_offset 4, -8
+ 592              		.cfi_offset 14, -4
+ 593 0002 CCB0     		sub	sp, sp, #304
+ 594              		.cfi_def_cfa_offset 312
+ 595              		.loc 3 65 65 view .LVU90
+ 596 0004 816C     		ldr	r1, [r0, #72]
   64:settings.cc   ****     daisy::PersistentStorage<State> state_storage(hw_->seed.qspi);
- 576              		.loc 3 64 1 view .LVU98
- 577 0006 0446     		mov	r4, r0
- 578              		.loc 3 65 65 view .LVU99
- 579 0008 21A8     		add	r0, sp, #132
- 580              	.LVL37:
- 581              		.loc 3 65 65 view .LVU100
- 582 000a 33AE     		add	r6, sp, #204
- 583 000c FFF7FEFF 		bl	_ZN5daisy17PersistentStorageIN6plaits5StateEEC1ERNS_10QSPIHandleE
- 584              	.LVL38:
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccu61fNa.s 			page 18
-
-
+ 597              		.loc 3 64 1 view .LVU91
+ 598 0006 0446     		mov	r4, r0
+ 599              		.loc 3 65 65 view .LVU92
+ 600 0008 25A8     		add	r0, sp, #148
+ 601              	.LVL37:
+ 602              		.loc 3 65 65 view .LVU93
+ 603 000a FFF7FEFF 		bl	_ZN5daisy17PersistentStorageIN6plaits5StateEEC1ERNS_10QSPIHandleE
+ 604              	.LVL38:
   66:settings.cc   ****     State default_state;
- 585              		.loc 3 66 5 is_stmt 1 view .LVU101
- 586              		.loc 3 66 11 is_stmt 0 view .LVU102
- 587 0010 01A8     		add	r0, sp, #4
- 588 0012 FFF7FEFF 		bl	_ZN6plaits5StateC1Ev
- 589              	.LVL39:
+ 605              		.loc 3 66 5 is_stmt 1 view .LVU94
+ 606              		.loc 3 66 11 is_stmt 0 view .LVU95
+ 607 000e 01A8     		add	r0, sp, #4
+ 608 0010 FFF7FEFF 		bl	_ZN6plaits5StateC1Ev
+ 609              	.LVL39:
   67:settings.cc   ****     state_storage.Init(default_state, FLASH_BLOCK*2);
- 590              		.loc 3 67 5 is_stmt 1 view .LVU103
- 591              		.loc 3 67 23 is_stmt 0 view .LVU104
- 592 0016 01A9     		add	r1, sp, #4
- 593 0018 21A8     		add	r0, sp, #132
- 594 001a 4FF40052 		mov	r2, #8192
- 595 001e FFF7FEFF 		bl	_ZN5daisy17PersistentStorageIN6plaits5StateEE4InitERKS2_m
- 596              	.LVL40:
+ 610              		.loc 3 67 5 is_stmt 1 view .LVU96
+ 611              		.loc 3 67 23 is_stmt 0 view .LVU97
+ 612 0014 01A9     		add	r1, sp, #4
+ 613 0016 25A8     		add	r0, sp, #148
+ 614 0018 4FF40052 		mov	r2, #8192
+ 615 001c FFF7FEFF 		bl	_ZN5daisy17PersistentStorageIN6plaits5StateEE4InitERKS2_m
+ 616              	.LVL40:
   68:settings.cc   ****     State &state_data = state_storage.GetSettings();
- 597              		.loc 3 68 5 is_stmt 1 view .LVU105
+ 617              		.loc 3 68 5 is_stmt 1 view .LVU98
   69:settings.cc   ****     SetStateData(state_data);
- 598              		.loc 3 69 5 view .LVU106
- 599              		.loc 3 69 5 is_stmt 0 view .LVU107
- 600 0022 11AD     		add	r5, sp, #68
- 601 0024 0FCE     		ldmia	r6!, {r0, r1, r2, r3}
- 602              	.LVL41:
- 603              		.loc 3 69 5 view .LVU108
- 604 0026 0FC5     		stmia	r5!, {r0, r1, r2, r3}
- 605 0028 0FCE     		ldmia	r6!, {r0, r1, r2, r3}
- 606              	.LVL42:
- 607              		.loc 3 69 5 view .LVU109
- 608 002a 0FC5     		stmia	r5!, {r0, r1, r2, r3}
- 609 002c 0FCE     		ldmia	r6!, {r0, r1, r2, r3}
- 610              	.LVL43:
- 611              		.loc 3 69 5 view .LVU110
- 612 002e 0FC5     		stmia	r5!, {r0, r1, r2, r3}
- 613 0030 96E80F00 		ldm	r6, {r0, r1, r2, r3}
- 614 0034 85E80F00 		stm	r5, {r0, r1, r2, r3}
- 615              	.LBB118:
- 616              	.LBI118:
+ 618              		.loc 3 69 5 view .LVU99
+ 619              		.loc 3 69 5 is_stmt 0 view .LVU100
+ 620 0020 39A9     		add	r1, sp, #228
+ 621              	.LVL41:
+ 622              		.loc 3 69 5 view .LVU101
+ 623 0022 4822     		movs	r2, #72
+ 624 0024 13A8     		add	r0, sp, #76
+ 625 0026 FFF7FEFF 		bl	memcpy
+ 626              	.LVL42:
+ 627              	.LBB145:
+ 628              	.LBI145:
   46:settings.cc   **** {
- 617              		.loc 3 46 13 is_stmt 1 view .LVU111
- 618              	.LBB119:
+ 629              		.loc 3 46 13 is_stmt 1 view .LVU102
+ 630              	.LBB146:
   48:settings.cc   ****       
- 619              		.loc 3 48 5 view .LVU112
+ 631              		.loc 3 48 5 view .LVU103
   48:settings.cc   ****       
- 620              		.loc 3 48 12 is_stmt 0 view .LVU113
- 621 0038 11AD     		add	r5, sp, #68
- 622 003a 0FCD     		ldmia	r5!, {r0, r1, r2, r3}
- 623 003c 0FC4     		stmia	r4!, {r0, r1, r2, r3}
- 624              	.LVL44:
-  48:settings.cc   ****       
- 625              		.loc 3 48 12 view .LVU114
- 626 003e 0FCD     		ldmia	r5!, {r0, r1, r2, r3}
- 627 0040 0FC4     		stmia	r4!, {r0, r1, r2, r3}
- 628              	.LVL45:
-  48:settings.cc   ****       
- 629              		.loc 3 48 12 view .LVU115
- 630 0042 0FCD     		ldmia	r5!, {r0, r1, r2, r3}
- 631 0044 0FC4     		stmia	r4!, {r0, r1, r2, r3}
- 632              	.LVL46:
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccu61fNa.s 			page 19
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccSEKgRP.s 			page 19
 
 
+ 632              		.loc 3 48 12 is_stmt 0 view .LVU104
+ 633 002a 4822     		movs	r2, #72
+ 634 002c 13A9     		add	r1, sp, #76
+ 635 002e 2046     		mov	r0, r4
+ 636 0030 FFF7FEFF 		bl	memcpy
+ 637              	.LVL43:
   48:settings.cc   ****       
- 633              		.loc 3 48 12 view .LVU116
- 634 0046 95E80F00 		ldm	r5, {r0, r1, r2, r3}
- 635 004a 84E80F00 		stm	r4, {r0, r1, r2, r3}
- 636              	.LVL47:
-  48:settings.cc   ****       
- 637              		.loc 3 48 12 view .LVU117
- 638              	.LBE119:
- 639              	.LBE118:
+ 638              		.loc 3 48 12 view .LVU105
+ 639              	.LBE146:
+ 640              	.LBE145:
   70:settings.cc   ****         
   71:settings.cc   **** }
- 640              		.loc 3 71 1 view .LVU118
- 641 004e 44B0     		add	sp, sp, #272
- 642              		.cfi_def_cfa_offset 16
- 643              		@ sp needed
- 644 0050 70BD     		pop	{r4, r5, r6, pc}
- 645              		.loc 3 71 1 view .LVU119
- 646              		.cfi_endproc
- 647              	.LFE2599:
- 649              		.section	.text._ZN6plaits8Settings4InitEPN5white10DaisyWhiteE,"ax",%progbits
- 650              		.align	1
- 651              		.global	_ZN6plaits8Settings4InitEPN5white10DaisyWhiteE
- 652              		.syntax unified
- 653              		.thumb
- 654              		.thumb_func
- 655              		.fpu fpv5-d16
- 657              	_ZN6plaits8Settings4InitEPN5white10DaisyWhiteE:
- 658              	.LVL48:
- 659              	.LFB2596:
+ 641              		.loc 3 71 1 view .LVU106
+ 642 0034 4CB0     		add	sp, sp, #304
+ 643              		.cfi_def_cfa_offset 8
+ 644              		@ sp needed
+ 645 0036 10BD     		pop	{r4, pc}
+ 646              		.loc 3 71 1 view .LVU107
+ 647              		.cfi_endproc
+ 648              	.LFE2599:
+ 650              		.section	.text._ZN6plaits8Settings4InitEPN5white10DaisyWhiteE,"ax",%progbits
+ 651              		.align	1
+ 652              		.global	_ZN6plaits8Settings4InitEPN5white10DaisyWhiteE
+ 653              		.syntax unified
+ 654              		.thumb
+ 655              		.thumb_func
+ 656              		.fpu fpv5-d16
+ 658              	_ZN6plaits8Settings4InitEPN5white10DaisyWhiteE:
+ 659              	.LVL44:
+ 660              	.LFB2596:
   40:settings.cc   ****   hw_ = hw; 
- 660              		.loc 3 40 37 is_stmt 1 view -0
- 661              		.cfi_startproc
- 662              		@ args = 0, pretend = 0, frame = 0
- 663              		@ frame_needed = 0, uses_anonymous_args = 0
- 664              		@ link register save eliminated.
+ 661              		.loc 3 40 37 is_stmt 1 view -0
+ 662              		.cfi_startproc
+ 663              		@ args = 0, pretend = 0, frame = 0
+ 664              		@ frame_needed = 0, uses_anonymous_args = 0
+ 665              		@ link register save eliminated.
   41:settings.cc   ****   LoadState();
- 665              		.loc 3 41 3 view .LVU121
+ 666              		.loc 3 41 3 view .LVU109
   41:settings.cc   ****   LoadState();
- 666              		.loc 3 41 7 is_stmt 0 view .LVU122
- 667 0000 0164     		str	r1, [r0, #64]
+ 667              		.loc 3 41 7 is_stmt 0 view .LVU110
+ 668 0000 8164     		str	r1, [r0, #72]
   42:settings.cc   **** }
- 668              		.loc 3 42 3 is_stmt 1 view .LVU123
+ 669              		.loc 3 42 3 is_stmt 1 view .LVU111
   42:settings.cc   **** }
- 669              		.loc 3 42 12 is_stmt 0 view .LVU124
- 670 0002 FFF7FEBF 		b	_ZN6plaits8Settings9LoadStateEv
- 671              	.LVL49:
+ 670              		.loc 3 42 12 is_stmt 0 view .LVU112
+ 671 0002 FFF7FEBF 		b	_ZN6plaits8Settings9LoadStateEv
+ 672              	.LVL45:
   42:settings.cc   **** }
- 672              		.loc 3 42 12 view .LVU125
- 673              		.cfi_endproc
- 674              	.LFE2596:
- 676              		.section	.text._ZN6plaits8Settings9SaveStateEv,"ax",%progbits
- 677              		.align	1
- 678              		.global	_ZN6plaits8Settings9SaveStateEv
- 679              		.syntax unified
- 680              		.thumb
- 681              		.thumb_func
- 682              		.fpu fpv5-d16
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccu61fNa.s 			page 20
+ 673              		.loc 3 42 12 view .LVU113
+ 674              		.cfi_endproc
+ 675              	.LFE2596:
+ 677              		.section	.text._ZN6plaits8Settings9SaveStateEv,"ax",%progbits
+ 678              		.align	1
+ 679              		.global	_ZN6plaits8Settings9SaveStateEv
+ 680              		.syntax unified
+ 681              		.thumb
+ 682              		.thumb_func
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccSEKgRP.s 			page 20
 
 
- 684              	_ZN6plaits8Settings9SaveStateEv:
- 685              	.LVL50:
- 686              	.LFB2600:
+ 683              		.fpu fpv5-d16
+ 685              	_ZN6plaits8Settings9SaveStateEv:
+ 686              	.LVL46:
+ 687              	.LFB2600:
   72:settings.cc   **** 
   73:settings.cc   **** 
   74:settings.cc   **** 
   75:settings.cc   **** void Settings::SaveState()
   76:settings.cc   **** {
- 687              		.loc 3 76 1 is_stmt 1 view -0
- 688              		.cfi_startproc
- 689              		@ args = 0, pretend = 0, frame = 208
- 690              		@ frame_needed = 0, uses_anonymous_args = 0
+ 688              		.loc 3 76 1 is_stmt 1 view -0
+ 689              		.cfi_startproc
+ 690              		@ args = 0, pretend = 0, frame = 232
+ 691              		@ frame_needed = 0, uses_anonymous_args = 0
   77:settings.cc   ****     daisy::PersistentStorage<State> state_storage(hw_->seed.qspi);
- 691              		.loc 3 77 5 view .LVU127
+ 692              		.loc 3 77 5 view .LVU115
   76:settings.cc   ****     daisy::PersistentStorage<State> state_storage(hw_->seed.qspi);
- 692              		.loc 3 76 1 is_stmt 0 view .LVU128
- 693 0000 30B5     		push	{r4, r5, lr}
- 694              		.cfi_def_cfa_offset 12
- 695              		.cfi_offset 4, -12
- 696              		.cfi_offset 5, -8
+ 693              		.loc 3 76 1 is_stmt 0 view .LVU116
+ 694 0000 10B5     		push	{r4, lr}
+ 695              		.cfi_def_cfa_offset 8
+ 696              		.cfi_offset 4, -8
  697              		.cfi_offset 14, -4
- 698 0002 B5B0     		sub	sp, sp, #212
- 699              		.cfi_def_cfa_offset 224
- 700              		.loc 3 77 65 view .LVU129
- 701 0004 016C     		ldr	r1, [r0, #64]
+ 698 0002 BAB0     		sub	sp, sp, #232
+ 699              		.cfi_def_cfa_offset 240
+ 700              		.loc 3 77 65 view .LVU117
+ 701 0004 816C     		ldr	r1, [r0, #72]
   76:settings.cc   ****     daisy::PersistentStorage<State> state_storage(hw_->seed.qspi);
- 702              		.loc 3 76 1 view .LVU130
+ 702              		.loc 3 76 1 view .LVU118
  703 0006 0446     		mov	r4, r0
- 704              		.loc 3 77 65 view .LVU131
- 705 0008 11A8     		add	r0, sp, #68
- 706              	.LVL51:
- 707              	.LBB125:
- 708              	.LBB126:
-  57:settings.cc   ****        
- 709              		.loc 3 57 16 view .LVU132
- 710 000a 23AD     		add	r5, sp, #140
- 711              	.LBE126:
- 712              	.LBE125:
- 713              		.loc 3 77 65 view .LVU133
- 714 000c FFF7FEFF 		bl	_ZN5daisy17PersistentStorageIN6plaits5StateEEC1ERNS_10QSPIHandleE
- 715              	.LVL52:
+ 704              		.loc 3 77 65 view .LVU119
+ 705 0008 13A8     		add	r0, sp, #76
+ 706              	.LVL47:
+ 707              		.loc 3 77 65 view .LVU120
+ 708 000a FFF7FEFF 		bl	_ZN5daisy17PersistentStorageIN6plaits5StateEEC1ERNS_10QSPIHandleE
+ 709              	.LVL48:
   78:settings.cc   ****     State default_settings;
- 716              		.loc 3 78 5 is_stmt 1 view .LVU134
- 717              		.loc 3 78 11 is_stmt 0 view .LVU135
- 718 0010 01A8     		add	r0, sp, #4
- 719 0012 FFF7FEFF 		bl	_ZN6plaits5StateC1Ev
- 720              	.LVL53:
+ 710              		.loc 3 78 5 is_stmt 1 view .LVU121
+ 711              		.loc 3 78 11 is_stmt 0 view .LVU122
+ 712 000e 01A8     		add	r0, sp, #4
+ 713 0010 FFF7FEFF 		bl	_ZN6plaits5StateC1Ev
+ 714              	.LVL49:
   79:settings.cc   ****     state_storage.Init(default_settings, FLASH_BLOCK*2);
- 721              		.loc 3 79 5 is_stmt 1 view .LVU136
- 722              		.loc 3 79 23 is_stmt 0 view .LVU137
- 723 0016 01A9     		add	r1, sp, #4
- 724 0018 11A8     		add	r0, sp, #68
- 725 001a 4FF40052 		mov	r2, #8192
- 726 001e FFF7FEFF 		bl	_ZN5daisy17PersistentStorageIN6plaits5StateEE4InitERKS2_m
- 727              	.LVL54:
+ 715              		.loc 3 79 5 is_stmt 1 view .LVU123
+ 716              		.loc 3 79 23 is_stmt 0 view .LVU124
+ 717 0014 01A9     		add	r1, sp, #4
+ 718 0016 13A8     		add	r0, sp, #76
+ 719 0018 4FF40052 		mov	r2, #8192
+ 720 001c FFF7FEFF 		bl	_ZN5daisy17PersistentStorageIN6plaits5StateEE4InitERKS2_m
+ 721              	.LVL50:
   80:settings.cc   ****     State &state_data = state_storage.GetSettings();
- 728              		.loc 3 80 5 is_stmt 1 view .LVU138
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccu61fNa.s 			page 21
-
-
+ 722              		.loc 3 80 5 is_stmt 1 view .LVU125
   81:settings.cc   ****     
   82:settings.cc   ****     GetStateData(state_data);
- 729              		.loc 3 82 5 view .LVU139
- 730              	.LBB128:
- 731              	.LBI125:
+ 723              		.loc 3 82 5 view .LVU126
+ 724              	.LBB152:
+ 725              	.LBI152:
   55:settings.cc   **** {
- 732              		.loc 3 55 13 view .LVU140
- 733              	.LBB127:
+ 726              		.loc 3 55 13 view .LVU127
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccSEKgRP.s 			page 21
+
+
+ 727              	.LBB153:
   57:settings.cc   ****        
- 734              		.loc 3 57 5 view .LVU141
+ 728              		.loc 3 57 5 view .LVU128
   57:settings.cc   ****        
- 735              		.loc 3 57 16 is_stmt 0 view .LVU142
- 736 0022 0FCC     		ldmia	r4!, {r0, r1, r2, r3}
- 737              	.LVL55:
+ 729              		.loc 3 57 16 is_stmt 0 view .LVU129
+ 730 0020 4822     		movs	r2, #72
+ 731 0022 2146     		mov	r1, r4
+ 732 0024 27A8     		add	r0, sp, #156
+ 733              	.LVL51:
   57:settings.cc   ****        
- 738              		.loc 3 57 16 view .LVU143
- 739 0024 0FC5     		stmia	r5!, {r0, r1, r2, r3}
- 740              	.LVL56:
+ 734              		.loc 3 57 16 view .LVU130
+ 735 0026 FFF7FEFF 		bl	memcpy
+ 736              	.LVL52:
   57:settings.cc   ****        
- 741              		.loc 3 57 16 view .LVU144
- 742 0026 0FCC     		ldmia	r4!, {r0, r1, r2, r3}
- 743              	.LVL57:
-  57:settings.cc   ****        
- 744              		.loc 3 57 16 view .LVU145
- 745 0028 0FC5     		stmia	r5!, {r0, r1, r2, r3}
- 746              	.LVL58:
-  57:settings.cc   ****        
- 747              		.loc 3 57 16 view .LVU146
- 748 002a 0FCC     		ldmia	r4!, {r0, r1, r2, r3}
- 749              	.LVL59:
-  57:settings.cc   ****        
- 750              		.loc 3 57 16 view .LVU147
- 751 002c 0FC5     		stmia	r5!, {r0, r1, r2, r3}
- 752              	.LVL60:
-  57:settings.cc   ****        
- 753              		.loc 3 57 16 view .LVU148
- 754 002e 94E80F00 		ldm	r4, {r0, r1, r2, r3}
- 755 0032 85E80F00 		stm	r5, {r0, r1, r2, r3}
- 756              	.LVL61:
-  57:settings.cc   ****        
- 757              		.loc 3 57 16 view .LVU149
- 758              	.LBE127:
- 759              	.LBE128:
+ 737              		.loc 3 57 16 view .LVU131
+ 738              	.LBE153:
+ 739              	.LBE152:
   83:settings.cc   ****    
   84:settings.cc   ****     state_storage.Save();
- 760              		.loc 3 84 5 is_stmt 1 view .LVU150
- 761              	.LBB129:
- 762              	.LBI129:
+ 740              		.loc 3 84 5 is_stmt 1 view .LVU132
+ 741              	.LBB154:
+ 742              	.LBI154:
   96:../../libDaisy/src/util/PersistentStorage.h ****     {
- 763              		.loc 2 96 10 view .LVU151
- 764              	.LBB130:
+ 743              		.loc 2 96 10 view .LVU133
+ 744              	.LBB155:
   98:../../libDaisy/src/util/PersistentStorage.h ****         StoreSettingsIfChanged();
- 765              		.loc 2 98 16 is_stmt 0 view .LVU152
- 766 0036 0223     		movs	r3, #2
+ 745              		.loc 2 98 16 is_stmt 0 view .LVU134
+ 746 002a 0223     		movs	r3, #2
   99:../../libDaisy/src/util/PersistentStorage.h ****     }
- 767              		.loc 2 99 31 view .LVU153
- 768 0038 11A8     		add	r0, sp, #68
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccu61fNa.s 			page 22
-
-
- 769              	.LVL62:
+ 747              		.loc 2 99 31 view .LVU135
+ 748 002c 13A8     		add	r0, sp, #76
+ 749              	.LVL53:
   98:../../libDaisy/src/util/PersistentStorage.h ****         StoreSettingsIfChanged();
- 770              		.loc 2 98 16 view .LVU154
- 771 003a 3393     		str	r3, [sp, #204]
+ 750              		.loc 2 98 16 view .LVU136
+ 751 002e 3993     		str	r3, [sp, #228]
   99:../../libDaisy/src/util/PersistentStorage.h ****     }
- 772              		.loc 2 99 31 view .LVU155
- 773 003c FFF7FEFF 		bl	_ZN5daisy17PersistentStorageIN6plaits5StateEE22StoreSettingsIfChangedEv
- 774              	.LVL63:
+ 752              		.loc 2 99 31 view .LVU137
+ 753 0030 FFF7FEFF 		bl	_ZN5daisy17PersistentStorageIN6plaits5StateEE22StoreSettingsIfChangedEv
+ 754              	.LVL54:
   99:../../libDaisy/src/util/PersistentStorage.h ****     }
- 775              		.loc 2 99 31 view .LVU156
- 776              	.LBE130:
- 777              	.LBE129:
+ 755              		.loc 2 99 31 view .LVU138
+ 756              	.LBE155:
+ 757              	.LBE154:
   85:settings.cc   ****     
   86:settings.cc   **** }
- 778              		.loc 3 86 1 view .LVU157
- 779 0040 35B0     		add	sp, sp, #212
- 780              		.cfi_def_cfa_offset 12
- 781              		@ sp needed
- 782 0042 30BD     		pop	{r4, r5, pc}
- 783              		.loc 3 86 1 view .LVU158
- 784              		.cfi_endproc
- 785              	.LFE2600:
- 787              		.section	.text._ZN6plaits8Settings12RestoreStateEv,"ax",%progbits
- 788              		.align	1
- 789              		.global	_ZN6plaits8Settings12RestoreStateEv
- 790              		.syntax unified
- 791              		.thumb
- 792              		.thumb_func
- 793              		.fpu fpv5-d16
- 795              	_ZN6plaits8Settings12RestoreStateEv:
- 796              	.LVL64:
- 797              	.LFB2601:
+ 758              		.loc 3 86 1 view .LVU139
+ 759 0034 3AB0     		add	sp, sp, #232
+ 760              		.cfi_def_cfa_offset 8
+ 761              		@ sp needed
+ 762 0036 10BD     		pop	{r4, pc}
+ 763              		.loc 3 86 1 view .LVU140
+ 764              		.cfi_endproc
+ 765              	.LFE2600:
+ 767              		.section	.text._ZN6plaits8Settings12RestoreStateEv,"ax",%progbits
+ 768              		.align	1
+ 769              		.global	_ZN6plaits8Settings12RestoreStateEv
+ 770              		.syntax unified
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccSEKgRP.s 			page 22
+
+
+ 771              		.thumb
+ 772              		.thumb_func
+ 773              		.fpu fpv5-d16
+ 775              	_ZN6plaits8Settings12RestoreStateEv:
+ 776              	.LVL55:
+ 777              	.LFB2601:
   87:settings.cc   **** 
   88:settings.cc   **** void Settings::RestoreState()
   89:settings.cc   **** {
- 798              		.loc 3 89 1 is_stmt 1 view -0
- 799              		.cfi_startproc
- 800              		@ args = 0, pretend = 0, frame = 272
- 801              		@ frame_needed = 0, uses_anonymous_args = 0
+ 778              		.loc 3 89 1 is_stmt 1 view -0
+ 779              		.cfi_startproc
+ 780              		@ args = 0, pretend = 0, frame = 304
+ 781              		@ frame_needed = 0, uses_anonymous_args = 0
   90:settings.cc   ****     daisy::PersistentStorage<State> settings_storage(hw_->seed.qspi);
- 802              		.loc 3 90 5 view .LVU160
+ 782              		.loc 3 90 5 view .LVU142
   89:settings.cc   ****     daisy::PersistentStorage<State> settings_storage(hw_->seed.qspi);
- 803              		.loc 3 89 1 is_stmt 0 view .LVU161
- 804 0000 70B5     		push	{r4, r5, r6, lr}
- 805              		.cfi_def_cfa_offset 16
- 806              		.cfi_offset 4, -16
- 807              		.cfi_offset 5, -12
- 808              		.cfi_offset 6, -8
- 809              		.cfi_offset 14, -4
- 810 0002 C4B0     		sub	sp, sp, #272
- 811              		.cfi_def_cfa_offset 288
- 812              		.loc 3 90 68 view .LVU162
- 813 0004 016C     		ldr	r1, [r0, #64]
+ 783              		.loc 3 89 1 is_stmt 0 view .LVU143
+ 784 0000 10B5     		push	{r4, lr}
+ 785              		.cfi_def_cfa_offset 8
+ 786              		.cfi_offset 4, -8
+ 787              		.cfi_offset 14, -4
+ 788 0002 CCB0     		sub	sp, sp, #304
+ 789              		.cfi_def_cfa_offset 312
+ 790              		.loc 3 90 68 view .LVU144
+ 791 0004 816C     		ldr	r1, [r0, #72]
   89:settings.cc   ****     daisy::PersistentStorage<State> settings_storage(hw_->seed.qspi);
- 814              		.loc 3 89 1 view .LVU163
- 815 0006 0446     		mov	r4, r0
- 816              		.loc 3 90 68 view .LVU164
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccu61fNa.s 			page 23
-
-
- 817 0008 21A8     		add	r0, sp, #132
- 818              	.LVL65:
- 819              	.LBB135:
- 820              	.LBB136:
- 105:../../libDaisy/src/util/PersistentStorage.h ****         state_    = State::FACTORY;
- 821              		.loc 2 105 9 view .LVU165
- 822 000a 23AE     		add	r6, sp, #140
- 823              	.LBE136:
- 824              	.LBE135:
- 825              		.loc 3 90 68 view .LVU166
- 826 000c FFF7FEFF 		bl	_ZN5daisy17PersistentStorageIN6plaits5StateEEC1ERNS_10QSPIHandleE
- 827              	.LVL66:
+ 792              		.loc 3 89 1 view .LVU145
+ 793 0006 0446     		mov	r4, r0
+ 794              		.loc 3 90 68 view .LVU146
+ 795 0008 25A8     		add	r0, sp, #148
+ 796              	.LVL56:
+ 797              		.loc 3 90 68 view .LVU147
+ 798 000a FFF7FEFF 		bl	_ZN5daisy17PersistentStorageIN6plaits5StateEEC1ERNS_10QSPIHandleE
+ 799              	.LVL57:
   91:settings.cc   ****     State default_settings;
- 828              		.loc 3 91 5 is_stmt 1 view .LVU167
- 829              		.loc 3 91 11 is_stmt 0 view .LVU168
- 830 0010 01A8     		add	r0, sp, #4
- 831 0012 FFF7FEFF 		bl	_ZN6plaits5StateC1Ev
- 832              	.LVL67:
+ 800              		.loc 3 91 5 is_stmt 1 view .LVU148
+ 801              		.loc 3 91 11 is_stmt 0 view .LVU149
+ 802 000e 01A8     		add	r0, sp, #4
+ 803 0010 FFF7FEFF 		bl	_ZN6plaits5StateC1Ev
+ 804              	.LVL58:
   92:settings.cc   ****     settings_storage.Init(default_settings, FLASH_BLOCK*2);
- 833              		.loc 3 92 5 is_stmt 1 view .LVU169
- 834              		.loc 3 92 26 is_stmt 0 view .LVU170
- 835 0016 01A9     		add	r1, sp, #4
- 836 0018 21A8     		add	r0, sp, #132
- 837 001a 4FF40052 		mov	r2, #8192
- 838 001e FFF7FEFF 		bl	_ZN5daisy17PersistentStorageIN6plaits5StateEE4InitERKS2_m
- 839              	.LVL68:
+ 805              		.loc 3 92 5 is_stmt 1 view .LVU150
+ 806              		.loc 3 92 26 is_stmt 0 view .LVU151
+ 807 0014 01A9     		add	r1, sp, #4
+ 808 0016 25A8     		add	r0, sp, #148
+ 809 0018 4FF40052 		mov	r2, #8192
+ 810 001c FFF7FEFF 		bl	_ZN5daisy17PersistentStorageIN6plaits5StateEE4InitERKS2_m
+ 811              	.LVL59:
   93:settings.cc   ****     settings_storage.RestoreDefaults();
- 840              		.loc 3 93 5 is_stmt 1 view .LVU171
- 841              	.LBB138:
- 842              	.LBI135:
+ 812              		.loc 3 93 5 is_stmt 1 view .LVU152
+ 813              	.LBB160:
+ 814              	.LBI160:
  103:../../libDaisy/src/util/PersistentStorage.h ****     {
- 843              		.loc 2 103 10 view .LVU172
- 844              	.LBB137:
+ 815              		.loc 2 103 10 view .LVU153
+ 816              	.LBB161:
  105:../../libDaisy/src/util/PersistentStorage.h ****         state_    = State::FACTORY;
- 845              		.loc 2 105 9 is_stmt 0 view .LVU173
- 846 0022 33AD     		add	r5, sp, #204
- 847 0024 0FCE     		ldmia	r6!, {r0, r1, r2, r3}
- 848 0026 0FC5     		stmia	r5!, {r0, r1, r2, r3}
- 849 0028 0FCE     		ldmia	r6!, {r0, r1, r2, r3}
- 850 002a 0FC5     		stmia	r5!, {r0, r1, r2, r3}
- 851 002c 0FCE     		ldmia	r6!, {r0, r1, r2, r3}
- 852 002e 0FC5     		stmia	r5!, {r0, r1, r2, r3}
- 853 0030 96E80F00 		ldm	r6, {r0, r1, r2, r3}
- 854 0034 33AE     		add	r6, sp, #204
- 855 0036 85E80F00 		stm	r5, {r0, r1, r2, r3}
- 106:../../libDaisy/src/util/PersistentStorage.h ****         StoreSettingsIfChanged();
- 856              		.loc 2 106 19 view .LVU174
- 857 003a 0123     		movs	r3, #1
- 107:../../libDaisy/src/util/PersistentStorage.h ****     }
- 858              		.loc 2 107 31 view .LVU175
- 859 003c 21A8     		add	r0, sp, #132
- 860              	.LVL69:
- 107:../../libDaisy/src/util/PersistentStorage.h ****     }
- 861              		.loc 2 107 31 view .LVU176
- 862 003e 11AD     		add	r5, sp, #68
- 106:../../libDaisy/src/util/PersistentStorage.h ****         StoreSettingsIfChanged();
- 863              		.loc 2 106 19 view .LVU177
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccu61fNa.s 			page 24
+ 817              		.loc 2 105 9 is_stmt 0 view .LVU154
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccSEKgRP.s 			page 23
 
 
- 864 0040 4393     		str	r3, [sp, #268]
+ 818 0020 27A9     		add	r1, sp, #156
+ 819 0022 4822     		movs	r2, #72
+ 820 0024 39A8     		add	r0, sp, #228
+ 821 0026 FFF7FEFF 		bl	memcpy
+ 822              	.LVL60:
+ 106:../../libDaisy/src/util/PersistentStorage.h ****         StoreSettingsIfChanged();
+ 823              		.loc 2 106 19 view .LVU155
+ 824 002a 0123     		movs	r3, #1
  107:../../libDaisy/src/util/PersistentStorage.h ****     }
- 865              		.loc 2 107 31 view .LVU178
- 866 0042 FFF7FEFF 		bl	_ZN5daisy17PersistentStorageIN6plaits5StateEE22StoreSettingsIfChangedEv
- 867              	.LVL70:
+ 825              		.loc 2 107 31 view .LVU156
+ 826 002c 25A8     		add	r0, sp, #148
+ 827              	.LVL61:
+ 106:../../libDaisy/src/util/PersistentStorage.h ****         StoreSettingsIfChanged();
+ 828              		.loc 2 106 19 view .LVU157
+ 829 002e 4B93     		str	r3, [sp, #300]
  107:../../libDaisy/src/util/PersistentStorage.h ****     }
- 868              		.loc 2 107 31 view .LVU179
- 869              	.LBE137:
- 870              	.LBE138:
+ 830              		.loc 2 107 31 view .LVU158
+ 831 0030 FFF7FEFF 		bl	_ZN5daisy17PersistentStorageIN6plaits5StateEE22StoreSettingsIfChangedEv
+ 832              	.LVL62:
+ 107:../../libDaisy/src/util/PersistentStorage.h ****     }
+ 833              		.loc 2 107 31 view .LVU159
+ 834              	.LBE161:
+ 835              	.LBE160:
   94:settings.cc   ****     State &settings_data = settings_storage.GetSettings();
- 871              		.loc 3 94 5 is_stmt 1 view .LVU180
+ 836              		.loc 3 94 5 is_stmt 1 view .LVU160
   95:settings.cc   ****     SetStateData(settings_data);
- 872              		.loc 3 95 5 view .LVU181
- 873              		.loc 3 95 5 is_stmt 0 view .LVU182
- 874 0046 0FCE     		ldmia	r6!, {r0, r1, r2, r3}
- 875              	.LVL71:
- 876              		.loc 3 95 5 view .LVU183
- 877 0048 0FC5     		stmia	r5!, {r0, r1, r2, r3}
- 878 004a 0FCE     		ldmia	r6!, {r0, r1, r2, r3}
- 879              	.LVL72:
- 880              		.loc 3 95 5 view .LVU184
- 881 004c 0FC5     		stmia	r5!, {r0, r1, r2, r3}
- 882 004e 0FCE     		ldmia	r6!, {r0, r1, r2, r3}
- 883              	.LVL73:
- 884              		.loc 3 95 5 view .LVU185
- 885 0050 0FC5     		stmia	r5!, {r0, r1, r2, r3}
- 886 0052 96E80F00 		ldm	r6, {r0, r1, r2, r3}
- 887 0056 85E80F00 		stm	r5, {r0, r1, r2, r3}
- 888              	.LBB139:
- 889              	.LBI139:
+ 837              		.loc 3 95 5 view .LVU161
+ 838              		.loc 3 95 5 is_stmt 0 view .LVU162
+ 839 0034 39A9     		add	r1, sp, #228
+ 840              	.LVL63:
+ 841              		.loc 3 95 5 view .LVU163
+ 842 0036 4822     		movs	r2, #72
+ 843 0038 13A8     		add	r0, sp, #76
+ 844 003a FFF7FEFF 		bl	memcpy
+ 845              	.LVL64:
+ 846              	.LBB162:
+ 847              	.LBI162:
   46:settings.cc   **** {
- 890              		.loc 3 46 13 is_stmt 1 view .LVU186
- 891              	.LBB140:
+ 848              		.loc 3 46 13 is_stmt 1 view .LVU164
+ 849              	.LBB163:
   48:settings.cc   ****       
- 892              		.loc 3 48 5 view .LVU187
+ 850              		.loc 3 48 5 view .LVU165
   48:settings.cc   ****       
- 893              		.loc 3 48 12 is_stmt 0 view .LVU188
- 894 005a 11AD     		add	r5, sp, #68
- 895 005c 0FCD     		ldmia	r5!, {r0, r1, r2, r3}
- 896 005e 0FC4     		stmia	r4!, {r0, r1, r2, r3}
- 897              	.LVL74:
+ 851              		.loc 3 48 12 is_stmt 0 view .LVU166
+ 852 003e 4822     		movs	r2, #72
+ 853 0040 13A9     		add	r1, sp, #76
+ 854 0042 2046     		mov	r0, r4
+ 855 0044 FFF7FEFF 		bl	memcpy
+ 856              	.LVL65:
   48:settings.cc   ****       
- 898              		.loc 3 48 12 view .LVU189
- 899 0060 0FCD     		ldmia	r5!, {r0, r1, r2, r3}
- 900 0062 0FC4     		stmia	r4!, {r0, r1, r2, r3}
- 901              	.LVL75:
-  48:settings.cc   ****       
- 902              		.loc 3 48 12 view .LVU190
- 903 0064 0FCD     		ldmia	r5!, {r0, r1, r2, r3}
- 904 0066 0FC4     		stmia	r4!, {r0, r1, r2, r3}
- 905              	.LVL76:
-  48:settings.cc   ****       
- 906              		.loc 3 48 12 view .LVU191
- 907 0068 95E80F00 		ldm	r5, {r0, r1, r2, r3}
- 908 006c 84E80F00 		stm	r4, {r0, r1, r2, r3}
- 909              	.LVL77:
-  48:settings.cc   ****       
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccu61fNa.s 			page 25
-
-
- 910              		.loc 3 48 12 view .LVU192
- 911              	.LBE140:
- 912              	.LBE139:
+ 857              		.loc 3 48 12 view .LVU167
+ 858              	.LBE163:
+ 859              	.LBE162:
   96:settings.cc   ****     
   97:settings.cc   **** }
- 913              		.loc 3 97 1 view .LVU193
- 914 0070 44B0     		add	sp, sp, #272
- 915              		.cfi_def_cfa_offset 16
- 916              		@ sp needed
- 917 0072 70BD     		pop	{r4, r5, r6, pc}
- 918              		.loc 3 97 1 view .LVU194
- 919              		.cfi_endproc
- 920              	.LFE2601:
- 922              		.text
- 923              	.Letext0:
- 924              		.file 4 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\inc
- 925              		.file 5 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\inc
- 926              		.file 6 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\inc
- 927              		.file 7 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\lib\\gcc\\arm-none
- 928              		.file 8 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\inc
- 929              		.file 9 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\inc
- 930              		.file 10 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
- 931              		.file 11 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
- 932              		.file 12 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
- 933              		.file 13 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
- 934              		.file 14 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
- 935              		.file 15 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
- 936              		.file 16 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
- 937              		.file 17 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
- 938              		.file 18 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
- 939              		.file 19 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
- 940              		.file 20 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
- 941              		.file 21 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
- 942              		.file 22 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
- 943              		.file 23 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
- 944              		.file 24 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
- 945              		.file 25 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
- 946              		.file 26 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
- 947              		.file 27 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
- 948              		.file 28 "../../stmlib/stmlib.h"
- 949              		.file 29 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
- 950              		.file 30 "../../libDaisy/src/daisy_core.h"
- 951              		.file 31 "../../libDaisy/src/per/tim.h"
- 952              		.file 32 "../../libDaisy/src/sys/system.h"
- 953              		.file 33 "../../libDaisy/src/per/qspi.h"
- 954              		.file 34 "../../libDaisy/src/per/dac.h"
- 955              		.file 35 "../../libDaisy/src/per/gpio.h"
- 956              		.file 36 "../../libDaisy/src/per/i2c.h"
- 957              		.file 37 "../../libDaisy/src/per/sai.h"
- 958              		.file 38 "../../libDaisy/src/hid/audio.h"
- 959              		.file 39 "../../libDaisy/src/per/adc.h"
- 960              		.file 40 "../../libDaisy/src/hid/usb.h"
- 961              		.file 41 "../../libDaisy/src/hid/ctrl.h"
- 962              		.file 42 "../../libDaisy/src/hid/gatein.h"
- 963              		.file 43 "../../libDaisy/src/util/wav_format.h"
- 964              		.file 44 "../../libDaisy/src/hid/led.h"
- 965              		.file 45 "../../libDaisy/src/dev/max11300.h"
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccu61fNa.s 			page 26
+ 860              		.loc 3 97 1 view .LVU168
+ 861 0048 4CB0     		add	sp, sp, #304
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccSEKgRP.s 			page 24
 
 
- 966              		.file 46 "../../libDaisy/src/util/VoctCalibration.h"
- 967              		.file 47 "../../libDaisy/src/daisy_seed.h"
- 968              		.file 48 "../../libDaisy/src/dev/leddriver.h"
- 969              		.file 49 "../../libDaisy/src/dev/sr_4021.h"
- 970              		.file 50 "../../libDaisy/src/dev/sdram.h"
- 971              		.file 51 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\lib\\gcc\\arm-non
- 972              		.file 52 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
- 973              		.file 53 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
- 974              		.file 54 "../../daisy_white.h"
- 975              		.file 55 "../../libDaisy/src/dev/sr_595.h"
- 976              		.file 56 "<built-in>"
- 977              		.file 57 "../../libDaisy/src/sys/dma.h"
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccu61fNa.s 			page 27
+ 862              		.cfi_def_cfa_offset 8
+ 863              		@ sp needed
+ 864 004a 10BD     		pop	{r4, pc}
+ 865              		.loc 3 97 1 view .LVU169
+ 866              		.cfi_endproc
+ 867              	.LFE2601:
+ 869              		.text
+ 870              	.Letext0:
+ 871              		.file 4 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\inc
+ 872              		.file 5 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\inc
+ 873              		.file 6 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\inc
+ 874              		.file 7 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\lib\\gcc\\arm-none
+ 875              		.file 8 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\inc
+ 876              		.file 9 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\inc
+ 877              		.file 10 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
+ 878              		.file 11 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
+ 879              		.file 12 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
+ 880              		.file 13 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
+ 881              		.file 14 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
+ 882              		.file 15 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
+ 883              		.file 16 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
+ 884              		.file 17 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
+ 885              		.file 18 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
+ 886              		.file 19 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
+ 887              		.file 20 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
+ 888              		.file 21 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
+ 889              		.file 22 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
+ 890              		.file 23 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
+ 891              		.file 24 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
+ 892              		.file 25 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
+ 893              		.file 26 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
+ 894              		.file 27 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
+ 895              		.file 28 "../../stmlib/stmlib.h"
+ 896              		.file 29 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
+ 897              		.file 30 "../../libDaisy/src/daisy_core.h"
+ 898              		.file 31 "../../libDaisy/src/per/tim.h"
+ 899              		.file 32 "../../libDaisy/src/sys/system.h"
+ 900              		.file 33 "../../libDaisy/src/per/qspi.h"
+ 901              		.file 34 "../../libDaisy/src/per/dac.h"
+ 902              		.file 35 "../../libDaisy/src/per/gpio.h"
+ 903              		.file 36 "../../libDaisy/src/per/i2c.h"
+ 904              		.file 37 "../../libDaisy/src/per/sai.h"
+ 905              		.file 38 "../../libDaisy/src/hid/audio.h"
+ 906              		.file 39 "../../libDaisy/src/per/adc.h"
+ 907              		.file 40 "../../libDaisy/src/hid/usb.h"
+ 908              		.file 41 "../../libDaisy/src/hid/ctrl.h"
+ 909              		.file 42 "../../libDaisy/src/hid/gatein.h"
+ 910              		.file 43 "../../libDaisy/src/util/wav_format.h"
+ 911              		.file 44 "../../libDaisy/src/hid/led.h"
+ 912              		.file 45 "../../libDaisy/src/dev/max11300.h"
+ 913              		.file 46 "../../libDaisy/src/util/VoctCalibration.h"
+ 914              		.file 47 "../../libDaisy/src/daisy_seed.h"
+ 915              		.file 48 "../../libDaisy/src/dev/leddriver.h"
+ 916              		.file 49 "../../libDaisy/src/dev/sr_4021.h"
+ 917              		.file 50 "../../libDaisy/src/dev/sdram.h"
+ 918              		.file 51 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\lib\\gcc\\arm-non
+ 919              		.file 52 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccSEKgRP.s 			page 25
+
+
+ 920              		.file 53 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
+ 921              		.file 54 "../../daisy_white.h"
+ 922              		.file 55 "../../libDaisy/src/dev/sr_595.h"
+ 923              		.file 56 "<built-in>"
+ 924              		.file 57 "../../libDaisy/src/sys/dma.h"
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccSEKgRP.s 			page 26
 
 
 DEFINED SYMBOLS
                             *ABS*:00000000 settings.cc
-C:\Users\tomoff\AppData\Local\Temp\ccu61fNa.s:17     .text._ZN6plaits5StateC2Ev:00000000 $t
-C:\Users\tomoff\AppData\Local\Temp\ccu61fNa.s:25     .text._ZN6plaits5StateC2Ev:00000000 _ZN6plaits5StateC2Ev
-C:\Users\tomoff\AppData\Local\Temp\ccu61fNa.s:25     .text._ZN6plaits5StateC2Ev:00000000 _ZN6plaits5StateC1Ev
-C:\Users\tomoff\AppData\Local\Temp\ccu61fNa.s:79     .text._ZN5daisy17PersistentStorageIN6plaits5StateEEC2ERNS_10QSPIHandleE:00000000 $t
-C:\Users\tomoff\AppData\Local\Temp\ccu61fNa.s:86     .text._ZN5daisy17PersistentStorageIN6plaits5StateEEC2ERNS_10QSPIHandleE:00000000 _ZN5daisy17PersistentStorageIN6plaits5StateEEC2ERNS_10QSPIHandleE
-C:\Users\tomoff\AppData\Local\Temp\ccu61fNa.s:86     .text._ZN5daisy17PersistentStorageIN6plaits5StateEEC2ERNS_10QSPIHandleE:00000000 _ZN5daisy17PersistentStorageIN6plaits5StateEEC1ERNS_10QSPIHandleE
-C:\Users\tomoff\AppData\Local\Temp\ccu61fNa.s:136    .text._ZN5daisy17PersistentStorageIN6plaits5StateEE22StoreSettingsIfChangedEv:00000000 $t
-C:\Users\tomoff\AppData\Local\Temp\ccu61fNa.s:143    .text._ZN5daisy17PersistentStorageIN6plaits5StateEE22StoreSettingsIfChangedEv:00000000 _ZN5daisy17PersistentStorageIN6plaits5StateEE22StoreSettingsIfChangedEv
-C:\Users\tomoff\AppData\Local\Temp\ccu61fNa.s:430    .text._ZN5daisy17PersistentStorageIN6plaits5StateEE4InitERKS2_m:00000000 $t
-C:\Users\tomoff\AppData\Local\Temp\ccu61fNa.s:437    .text._ZN5daisy17PersistentStorageIN6plaits5StateEE4InitERKS2_m:00000000 _ZN5daisy17PersistentStorageIN6plaits5StateEE4InitERKS2_m
-C:\Users\tomoff\AppData\Local\Temp\ccu61fNa.s:549    .text._ZN6plaits8Settings9LoadStateEv:00000000 $t
-C:\Users\tomoff\AppData\Local\Temp\ccu61fNa.s:556    .text._ZN6plaits8Settings9LoadStateEv:00000000 _ZN6plaits8Settings9LoadStateEv
-C:\Users\tomoff\AppData\Local\Temp\ccu61fNa.s:650    .text._ZN6plaits8Settings4InitEPN5white10DaisyWhiteE:00000000 $t
-C:\Users\tomoff\AppData\Local\Temp\ccu61fNa.s:657    .text._ZN6plaits8Settings4InitEPN5white10DaisyWhiteE:00000000 _ZN6plaits8Settings4InitEPN5white10DaisyWhiteE
-C:\Users\tomoff\AppData\Local\Temp\ccu61fNa.s:677    .text._ZN6plaits8Settings9SaveStateEv:00000000 $t
-C:\Users\tomoff\AppData\Local\Temp\ccu61fNa.s:684    .text._ZN6plaits8Settings9SaveStateEv:00000000 _ZN6plaits8Settings9SaveStateEv
-C:\Users\tomoff\AppData\Local\Temp\ccu61fNa.s:788    .text._ZN6plaits8Settings12RestoreStateEv:00000000 $t
-C:\Users\tomoff\AppData\Local\Temp\ccu61fNa.s:795    .text._ZN6plaits8Settings12RestoreStateEv:00000000 _ZN6plaits8Settings12RestoreStateEv
+C:\Users\tomoff\AppData\Local\Temp\ccSEKgRP.s:17     .text._ZN6plaits5StateC2Ev:00000000 $t
+C:\Users\tomoff\AppData\Local\Temp\ccSEKgRP.s:25     .text._ZN6plaits5StateC2Ev:00000000 _ZN6plaits5StateC2Ev
+C:\Users\tomoff\AppData\Local\Temp\ccSEKgRP.s:25     .text._ZN6plaits5StateC2Ev:00000000 _ZN6plaits5StateC1Ev
+C:\Users\tomoff\AppData\Local\Temp\ccSEKgRP.s:82     .text._ZN5daisy17PersistentStorageIN6plaits5StateEEC2ERNS_10QSPIHandleE:00000000 $t
+C:\Users\tomoff\AppData\Local\Temp\ccSEKgRP.s:89     .text._ZN5daisy17PersistentStorageIN6plaits5StateEEC2ERNS_10QSPIHandleE:00000000 _ZN5daisy17PersistentStorageIN6plaits5StateEEC2ERNS_10QSPIHandleE
+C:\Users\tomoff\AppData\Local\Temp\ccSEKgRP.s:89     .text._ZN5daisy17PersistentStorageIN6plaits5StateEEC2ERNS_10QSPIHandleE:00000000 _ZN5daisy17PersistentStorageIN6plaits5StateEEC1ERNS_10QSPIHandleE
+C:\Users\tomoff\AppData\Local\Temp\ccSEKgRP.s:139    .text._ZN5daisy17PersistentStorageIN6plaits5StateEE22StoreSettingsIfChangedEv:00000000 $t
+C:\Users\tomoff\AppData\Local\Temp\ccSEKgRP.s:146    .text._ZN5daisy17PersistentStorageIN6plaits5StateEE22StoreSettingsIfChangedEv:00000000 _ZN5daisy17PersistentStorageIN6plaits5StateEE22StoreSettingsIfChangedEv
+C:\Users\tomoff\AppData\Local\Temp\ccSEKgRP.s:479    .text._ZN5daisy17PersistentStorageIN6plaits5StateEE4InitERKS2_m:00000000 $t
+C:\Users\tomoff\AppData\Local\Temp\ccSEKgRP.s:486    .text._ZN5daisy17PersistentStorageIN6plaits5StateEE4InitERKS2_m:00000000 _ZN5daisy17PersistentStorageIN6plaits5StateEE4InitERKS2_m
+C:\Users\tomoff\AppData\Local\Temp\ccSEKgRP.s:572    .text._ZN6plaits8Settings9LoadStateEv:00000000 $t
+C:\Users\tomoff\AppData\Local\Temp\ccSEKgRP.s:579    .text._ZN6plaits8Settings9LoadStateEv:00000000 _ZN6plaits8Settings9LoadStateEv
+C:\Users\tomoff\AppData\Local\Temp\ccSEKgRP.s:651    .text._ZN6plaits8Settings4InitEPN5white10DaisyWhiteE:00000000 $t
+C:\Users\tomoff\AppData\Local\Temp\ccSEKgRP.s:658    .text._ZN6plaits8Settings4InitEPN5white10DaisyWhiteE:00000000 _ZN6plaits8Settings4InitEPN5white10DaisyWhiteE
+C:\Users\tomoff\AppData\Local\Temp\ccSEKgRP.s:678    .text._ZN6plaits8Settings9SaveStateEv:00000000 $t
+C:\Users\tomoff\AppData\Local\Temp\ccSEKgRP.s:685    .text._ZN6plaits8Settings9SaveStateEv:00000000 _ZN6plaits8Settings9SaveStateEv
+C:\Users\tomoff\AppData\Local\Temp\ccSEKgRP.s:768    .text._ZN6plaits8Settings12RestoreStateEv:00000000 $t
+C:\Users\tomoff\AppData\Local\Temp\ccSEKgRP.s:775    .text._ZN6plaits8Settings12RestoreStateEv:00000000 _ZN6plaits8Settings12RestoreStateEv
                            .group:00000000 _ZN6plaits5StateC5Ev
                            .group:00000000 _ZN5daisy17PersistentStorageIN6plaits5StateEEC5ERNS_10QSPIHandleE
 
 UNDEFINED SYMBOLS
 memset
+memcpy
 _ZN5daisy10QSPIHandle7GetDataEm
 _ZN5daisy6System22GetProgramMemoryRegionEv
 dsy_dma_invalidate_cache_for_buffer
