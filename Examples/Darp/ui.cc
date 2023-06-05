@@ -1194,6 +1194,8 @@ void Ui::PotsInit(int engineL, int engineR){
         &patchL_->morph, NULL ,1.0f, 0.0f);
   pots_[DaisyWhite::KNOB_5].Init(
       &patchL_->timbre, NULL, 1.0f, 0.0f);
+  pots_[DaisyWhite::KNOB_9].Init(
+      &levelL, &panL, 1.0f, 0.0f);
 
   patchL_->engine = engineL;
   patchL_->lpg_colour = static_cast<float>(0.5f) / 256.0f;
@@ -1208,6 +1210,8 @@ void Ui::PotsInit(int engineL, int engineR){
         &patchR_->morph, NULL ,1.0f, 0.0f);
   pots_[DaisyWhite::KNOB_6].Init(
       &patchR_->timbre, NULL, 1.0f, 0.0f);
+  pots_[DaisyWhite::KNOB_10].Init(
+      &levelR, &panR, 1.0f, 0.0f);
 
   patchR_->engine = engineR;
   patchR_->lpg_colour = static_cast<float>(0.5f) / 256.0f;

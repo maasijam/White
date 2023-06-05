@@ -123,10 +123,10 @@ void AudioCallback(AudioHandle::InputBuffer in, AudioHandle::OutputBuffer out, s
   
 
 	for (size_t i = 0; i < size; i++) {
-    arpLout = !muteL ? outputPlaitsL[i].out / 32768.f : 0.f;
-		arpLaux = !muteL ? outputPlaitsL[i].aux / 32768.f : 0.f;
-    arpRout = !muteR ? outputPlaitsR[i].out / 32768.f : 0.f;
-		arpRaux = !muteR ? outputPlaitsR[i].aux / 32768.f : 0.f;
+    arpLout = !muteL ? (outputPlaitsL[i].out / 32768.f) * ui.levelL : 0.f;
+		arpLaux = !muteL ? (outputPlaitsL[i].aux / 32768.f) * ui.levelL : 0.f;
+    arpRout = !muteR ? (outputPlaitsR[i].out / 32768.f) * ui.levelR : 0.f;
+		arpRaux = !muteR ? (outputPlaitsR[i].aux / 32768.f) * ui.levelR : 0.f;
 
     switch (outputSwState)
     {

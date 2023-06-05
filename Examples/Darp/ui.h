@@ -107,6 +107,8 @@ class Ui {
   float lfovalue;
   float plaits_cv_scale[CV_CTRL_LAST] = {0,60.0,1,1.6,1.6,1.03};
 
+  float levelL,levelR;
+  float panL,panR;
   
  private:
   void UpdateLEDs();
