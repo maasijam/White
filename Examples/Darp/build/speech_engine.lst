@@ -1,4 +1,4 @@
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cconGA1h.s 			page 1
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccwVZZRu.s 			page 1
 
 
    1              		.cpu cortex-m7
@@ -58,7 +58,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cconGA1h.s 			page 1
   28:dsp/engine/speech_engine.cc **** 
   29:dsp/engine/speech_engine.cc **** #include "speech_engine.h"
   30:dsp/engine/speech_engine.cc **** 
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cconGA1h.s 			page 2
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccwVZZRu.s 			page 2
 
 
   31:dsp/engine/speech_engine.cc **** #include "../speech/lpc_speech_synth_words.h"
@@ -118,7 +118,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cconGA1h.s 			page 1
   60:dsp/engine/speech_engine.cc ****     const EngineParameters& parameters,
   61:dsp/engine/speech_engine.cc ****     float* out,
   62:dsp/engine/speech_engine.cc ****     float* aux,
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cconGA1h.s 			page 3
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccwVZZRu.s 			page 3
 
 
   63:dsp/engine/speech_engine.cc ****     size_t size,
@@ -178,7 +178,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cconGA1h.s 			page 1
   67              		.loc 2 40 13 is_stmt 0 view .LVU9
   68 0000 B2EE027A 		vmov.f32	s14, #9.0e+0
   69 0004 D1ED017A 		vldr.32	s15, [r1, #4]
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cconGA1h.s 			page 4
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccwVZZRu.s 			page 4
 
 
   70              	.LBE19:
@@ -238,7 +238,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cconGA1h.s 			page 1
  118              	.LVL5:
  119              	.LBB39:
  120              	.LBB31:
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cconGA1h.s 			page 5
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccwVZZRu.s 			page 5
 
 
  121              		.loc 2 41 3 view .LVU19
@@ -298,7 +298,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cconGA1h.s 			page 1
   40:../../stmlib/dsp/units.h **** inline float SemitonesToRatio(float semitones) {
  135              		.loc 3 40 14 view .LVU23
  136              	.LBB21:
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cconGA1h.s 			page 6
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccwVZZRu.s 			page 6
 
 
   41:../../stmlib/dsp/units.h ****   float pitch = semitones + 128.0f;
@@ -358,7 +358,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cconGA1h.s 			page 1
  170 0058 D6ED031A 		vldr.32	s3, [r6, #12]
  171              	.LBE41:
  172              	.LBE70:
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cconGA1h.s 			page 7
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccwVZZRu.s 			page 7
 
 
  173              	.LBB71:
@@ -418,7 +418,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cconGA1h.s 			page 1
  218              	.LBE24:
  219              	.LBE27:
  220              		.loc 2 42 57 view .LVU46
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cconGA1h.s 			page 8
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccwVZZRu.s 			page 8
 
 
  221 008e DFED6F7A 		vldr.32	s15, .L28+20
@@ -478,7 +478,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cconGA1h.s 			page 1
   80:dsp/engine/speech_engine.cc ****           temp_buffer_[0],
   81:dsp/engine/speech_engine.cc ****           aux,
   82:dsp/engine/speech_engine.cc ****           out,
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cconGA1h.s 			page 9
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccwVZZRu.s 			page 9
 
 
   83:dsp/engine/speech_engine.cc ****           size);
@@ -538,7 +538,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cconGA1h.s 			page 1
  288              		.loc 1 110 28 view .LVU65
  289 010e B0EE677A 		vmov.f32	s14, s15
  290 0112 A8EE687A 		vfms.f32	s14, s16, s17
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cconGA1h.s 			page 10
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccwVZZRu.s 			page 10
 
 
  110:dsp/engine/speech_engine.cc ****     blend *= blend * (3.0f - 2.0f * blend);
@@ -598,7 +598,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cconGA1h.s 			page 1
  337 0162 E2EC017A 		vstmia.32	r2!, {s15}
  112:dsp/engine/speech_engine.cc ****     for (size_t i = 0; i < size; ++i) {
  338              		.loc 1 112 5 is_stmt 1 discriminator 2 view .LVU87
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cconGA1h.s 			page 11
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccwVZZRu.s 			page 11
 
 
  339 0166 E0E7     		b	.L11
@@ -658,7 +658,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cconGA1h.s 			page 1
  383              	.LBB46:
  115:dsp/engine/speech_engine.cc ****     }
  116:dsp/engine/speech_engine.cc ****   } else {
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cconGA1h.s 			page 12
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccwVZZRu.s 			page 12
 
 
  117:dsp/engine/speech_engine.cc ****     // Change phonemes/words for LPC.
@@ -718,7 +718,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cconGA1h.s 			page 1
  390              	.LBE46:
  391              	.LBE76:
   47:../../stmlib/dsp/hysteresis_quantizer.h ****     return Process(value, num_steps, 0.25f);
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cconGA1h.s 			page 13
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccwVZZRu.s 			page 13
 
 
  392              		.loc 4 47 5 view .LVU100
@@ -778,7 +778,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cconGA1h.s 			page 1
  433              	.LBE51:
  434              	.LBE54:
  435              	.LBE58:
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cconGA1h.s 			page 14
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccwVZZRu.s 			page 14
 
 
  436              	.LBE63:
@@ -838,7 +838,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cconGA1h.s 			page 1
   62:../../stmlib/dsp/hysteresis_quantizer.h ****     quantized_value_ = q;
  478              		.loc 4 62 5 view .LVU123
  479              	.LBE52:
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cconGA1h.s 			page 15
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccwVZZRu.s 			page 15
 
 
  480              	.LBE55:
@@ -898,7 +898,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cconGA1h.s 			page 1
  524              	.L15:
  525              		.loc 1 127 40 discriminator 4 view .LVU137
  526 021a 0097     		str	r7, [sp]
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cconGA1h.s 			page 16
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccwVZZRu.s 			page 16
 
 
  527              	.LVL38:
@@ -958,7 +958,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cconGA1h.s 			page 1
  565 0244 00000000 		.word	_ZN6stmlib19lut_pitch_ratio_lowE
  566 0248 00000000 		.word	_ZN6stmlib20lut_pitch_ratio_highE
  567 024c 51969639 		.word	966170193
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cconGA1h.s 			page 17
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccwVZZRu.s 			page 17
 
 
  568 0250 00000000 		.word	0
@@ -1018,7 +1018,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cconGA1h.s 			page 1
  614              		.loc 1 41 3 is_stmt 1 view .LVU152
   41:dsp/engine/speech_engine.cc ****       word_banks_,
  615              		.loc 1 41 35 is_stmt 0 view .LVU153
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cconGA1h.s 			page 18
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccwVZZRu.s 			page 18
 
 
  616 0018 2B46     		mov	r3, r5
@@ -1078,7 +1078,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cconGA1h.s 			page 1
   26:../../stmlib/utils/buffer_allocator.h **** //
   27:../../stmlib/utils/buffer_allocator.h **** // Stream buffer for serialization.
   28:../../stmlib/utils/buffer_allocator.h **** 
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cconGA1h.s 			page 19
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccwVZZRu.s 			page 19
 
 
   29:../../stmlib/utils/buffer_allocator.h **** #ifndef STMLIB_UTILS_BUFFER_ALLOCATOR_H_
@@ -1138,7 +1138,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cconGA1h.s 			page 1
  661              		.loc 4 43 22 view .LVU162
  662 0034 2361     		str	r3, [r4, #16]
  663              	.LVL48:
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cconGA1h.s 			page 20
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccwVZZRu.s 			page 20
 
 
   43:../../stmlib/dsp/hysteresis_quantizer.h ****   }
@@ -1198,7 +1198,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cconGA1h.s 			page 1
   59:../../stmlib/utils/buffer_allocator.h ****       T* start = static_cast<T*>(static_cast<void*>(next_));
  705              		.loc 5 59 5 view .LVU177
  706 004a 5F2B     		cmp	r3, #95
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cconGA1h.s 			page 21
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccwVZZRu.s 			page 21
 
 
  707              	.LBB109:
@@ -1258,7 +1258,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cconGA1h.s 			page 1
  748              		.loc 1 52 3 view .LVU189
   52:dsp/engine/speech_engine.cc **** }
  749              		.loc 1 52 10 is_stmt 0 view .LVU190
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cconGA1h.s 			page 22
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccwVZZRu.s 			page 22
 
 
  750 0070 C4F80C32 		str	r3, [r4, #524]	@ float
@@ -1312,21 +1312,21 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cconGA1h.s 			page 1
  799              		.file 30 "dsp/engine/../speech/lpc_speech_synth_words.h"
  800              		.file 31 "dsp/engine/speech_engine.h"
  801              		.file 32 "<built-in>"
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cconGA1h.s 			page 23
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccwVZZRu.s 			page 23
 
 
 DEFINED SYMBOLS
                             *ABS*:00000000 speech_engine.cc
-C:\Users\tomoff\AppData\Local\Temp\cconGA1h.s:17     .text._ZN6plaits12SpeechEngine5ResetEv:00000000 $t
-C:\Users\tomoff\AppData\Local\Temp\cconGA1h.s:25     .text._ZN6plaits12SpeechEngine5ResetEv:00000000 _ZN6plaits12SpeechEngine5ResetEv
-C:\Users\tomoff\AppData\Local\Temp\cconGA1h.s:46     .text._ZN6plaits12SpeechEngine6RenderERKNS_16EngineParametersEPfS4_jPb:00000000 $t
-C:\Users\tomoff\AppData\Local\Temp\cconGA1h.s:53     .text._ZN6plaits12SpeechEngine6RenderERKNS_16EngineParametersEPfS4_jPb:00000000 _ZN6plaits12SpeechEngine6RenderERKNS_16EngineParametersEPfS4_jPb
-C:\Users\tomoff\AppData\Local\Temp\cconGA1h.s:562    .text._ZN6plaits12SpeechEngine6RenderERKNS_16EngineParametersEPfS4_jPb:00000238 $d
-C:\Users\tomoff\AppData\Local\Temp\cconGA1h.s:576    .text._ZN6plaits12SpeechEngine4InitEPN6stmlib15BufferAllocatorE:00000000 $t
-C:\Users\tomoff\AppData\Local\Temp\cconGA1h.s:583    .text._ZN6plaits12SpeechEngine4InitEPN6stmlib15BufferAllocatorE:00000000 _ZN6plaits12SpeechEngine4InitEPN6stmlib15BufferAllocatorE
-C:\Users\tomoff\AppData\Local\Temp\cconGA1h.s:758    .text._ZN6plaits12SpeechEngine4InitEPN6stmlib15BufferAllocatorE:00000078 $d
-C:\Users\tomoff\AppData\Local\Temp\cconGA1h.s:767    .rodata._ZTVN6plaits12SpeechEngineE:00000000 _ZTVN6plaits12SpeechEngineE
-C:\Users\tomoff\AppData\Local\Temp\cconGA1h.s:764    .rodata._ZTVN6plaits12SpeechEngineE:00000000 $d
+C:\Users\tomoff\AppData\Local\Temp\ccwVZZRu.s:17     .text._ZN6plaits12SpeechEngine5ResetEv:00000000 $t
+C:\Users\tomoff\AppData\Local\Temp\ccwVZZRu.s:25     .text._ZN6plaits12SpeechEngine5ResetEv:00000000 _ZN6plaits12SpeechEngine5ResetEv
+C:\Users\tomoff\AppData\Local\Temp\ccwVZZRu.s:46     .text._ZN6plaits12SpeechEngine6RenderERKNS_16EngineParametersEPfS4_jPb:00000000 $t
+C:\Users\tomoff\AppData\Local\Temp\ccwVZZRu.s:53     .text._ZN6plaits12SpeechEngine6RenderERKNS_16EngineParametersEPfS4_jPb:00000000 _ZN6plaits12SpeechEngine6RenderERKNS_16EngineParametersEPfS4_jPb
+C:\Users\tomoff\AppData\Local\Temp\ccwVZZRu.s:562    .text._ZN6plaits12SpeechEngine6RenderERKNS_16EngineParametersEPfS4_jPb:00000238 $d
+C:\Users\tomoff\AppData\Local\Temp\ccwVZZRu.s:576    .text._ZN6plaits12SpeechEngine4InitEPN6stmlib15BufferAllocatorE:00000000 $t
+C:\Users\tomoff\AppData\Local\Temp\ccwVZZRu.s:583    .text._ZN6plaits12SpeechEngine4InitEPN6stmlib15BufferAllocatorE:00000000 _ZN6plaits12SpeechEngine4InitEPN6stmlib15BufferAllocatorE
+C:\Users\tomoff\AppData\Local\Temp\ccwVZZRu.s:758    .text._ZN6plaits12SpeechEngine4InitEPN6stmlib15BufferAllocatorE:00000078 $d
+C:\Users\tomoff\AppData\Local\Temp\ccwVZZRu.s:767    .rodata._ZTVN6plaits12SpeechEngineE:00000000 _ZTVN6plaits12SpeechEngineE
+C:\Users\tomoff\AppData\Local\Temp\ccwVZZRu.s:764    .rodata._ZTVN6plaits12SpeechEngineE:00000000 $d
 
 UNDEFINED SYMBOLS
 _ZN6plaits22LPCSpeechSynthWordBank5ResetEv

@@ -264,6 +264,14 @@ void Ui::UpdateLEDsLeft() {
         
       }
       break;
+
+      case UI_MODE_HIDDEN:
+      {
+        if(!lock_mode_[0]) {
+          SetPanLeds(panL);
+        }
+      }
+      break;
       
     case UI_MODE_CALIBRATION_C1:
       if (pwm_counter < triangle) {
@@ -409,6 +417,14 @@ void Ui::UpdateLEDsRight() {
         
       }
       break;
+
+      case UI_MODE_HIDDEN:
+      {
+        if(!lock_mode_[1]) {
+          SetPanLeds(panR);
+        }
+      }
+      break;
       
     case UI_MODE_CALIBRATION_C1:
       /*if (pwm_counter < triangle) {
@@ -475,11 +491,12 @@ void Ui::ReadSwitchesLeft() {
           }
          
         if (hw_->SwitchRisingEdge(hw_->S1)) {
-          pots_[DaisyWhite::KNOB_9].Lock(false);          
+          pots_[DaisyWhite::KNOB_9].Lock();          
         }
         
-        if (pots_[DaisyWhite::KNOB_9].editing_hidden_parameter1()) {
-          mode_[0] = UI_MODE_SLOT_CHORD; 
+        if (pots_[DaisyWhite::KNOB_9].editing_hidden_parameter()) {
+          lock_mode_[1] = true;
+          mode_[0] = UI_MODE_HIDDEN; 
         }
         if(!lock_mode_[0]) {
           if (hw_->SwitchRisingEdge(hw_->S4)) {
@@ -662,6 +679,16 @@ void Ui::ReadSwitchesLeft() {
         }
       
       break;
+
+     case UI_MODE_HIDDEN:
+          if (hw_->SwitchFallingEdge(hw_->S1)) {
+          pots_[DaisyWhite::KNOB_9].Unlock();
+          press_time_[0] = 0;
+          readyToSaveState = true;
+          lock_mode_[1] = false;
+          mode_[0] = UI_MODE_NORMAL;
+        }
+     break;
     
     case UI_MODE_CALIBRATION_C1:
      
@@ -727,13 +754,14 @@ void Ui::ReadSwitchesRight() {
           }
          
         if (hw_->SwitchRisingEdge(hw_->S8)) {
-          pots_[DaisyWhite::KNOB_10].Lock(false);
+          pots_[DaisyWhite::KNOB_10].Lock();
           //pots_[DaisyWhite::KNOB_10].Lock(false);
           
         }
         
-        if (pots_[DaisyWhite::KNOB_10].editing_hidden_parameter1()) {
-          mode_[1] = UI_MODE_SLOT_CHORD; 
+        if (pots_[DaisyWhite::KNOB_10].editing_hidden_parameter()) {
+          lock_mode_[0] = true;
+          mode_[1] = UI_MODE_HIDDEN; 
         }
         if(!lock_mode_[1]) {
           if (hw_->SwitchRisingEdge(hw_->S5)) {
@@ -903,6 +931,16 @@ void Ui::ReadSwitchesRight() {
         }
       
       break;
+
+      case UI_MODE_HIDDEN:
+          if (hw_->SwitchFallingEdge(hw_->S8)) {
+          pots_[DaisyWhite::KNOB_10].Unlock();
+          press_time_[7] = 0;
+          readyToSaveState = true;
+          lock_mode_[0] = false;
+          mode_[1] = UI_MODE_NORMAL;
+        }
+     break;
     
     case UI_MODE_CALIBRATION_C1:
      
@@ -1180,6 +1218,36 @@ void Ui::SetEngineColor(int idx, DaisyWhite::LeddriverLeds rgb_idx)
       hw_->SetRGBColor(rgb_idx,DaisyWhite::WHITE);
       break;
     
+    default:
+      break;
+    }
+}
+
+void Ui::SetPanLeds(float pan)
+{
+    int idx;
+    idx = static_cast<int>(pan * 5);
+    
+    switch (idx)
+    {
+    case 0:
+      hw_->SetRGBColor(hw_->RGB_LED_1,DaisyWhite::YELLOW);
+      break;
+    case 1:
+      hw_->SetRGBColor(hw_->RGB_LED_1,DaisyWhite::YELLOW);
+      hw_->SetRGBColor(hw_->RGB_LED_2,DaisyWhite::YELLOW);
+      break;
+    case 2:
+      hw_->SetRGBColor(hw_->RGB_LED_2,DaisyWhite::YELLOW);
+      hw_->SetRGBColor(hw_->RGB_LED_3,DaisyWhite::YELLOW);
+      break;
+    case 3:
+      hw_->SetRGBColor(hw_->RGB_LED_3,DaisyWhite::YELLOW);
+      hw_->SetRGBColor(hw_->RGB_LED_4,DaisyWhite::YELLOW);
+      break;
+    case 4:
+      hw_->SetRGBColor(hw_->RGB_LED_4,DaisyWhite::YELLOW);
+      break;    
     default:
       break;
     }

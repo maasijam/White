@@ -1,4 +1,4 @@
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cce63Gaf.s 			page 1
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cciuA5nb.s 			page 1
 
 
    1              		.cpu cortex-m7
@@ -58,7 +58,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cce63Gaf.s 			page 1
   28:dsp/engine/fm_engine.cc **** 
   29:dsp/engine/fm_engine.cc **** #include "fm_engine.h"
   30:dsp/engine/fm_engine.cc **** 
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cce63Gaf.s 			page 2
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cciuA5nb.s 			page 2
 
 
   31:dsp/engine/fm_engine.cc **** #include "stmlib/dsp/parameter_interpolator.h"
@@ -118,7 +118,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cce63Gaf.s 			page 1
   64 0018 5196963A 		.word	982947409
   65              		.cfi_endproc
   66              	.LFE607:
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cce63Gaf.s 			page 3
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cciuA5nb.s 			page 3
 
 
   68              		.section	.text._ZN6plaits8FMEngine5ResetEv,"ax",%progbits
@@ -178,7 +178,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cce63Gaf.s 			page 1
   21:dsp/engine/engine.h **** // THE SOFTWARE.
   22:dsp/engine/engine.h **** // 
   23:dsp/engine/engine.h **** // See http://creativecommons.org/licenses/MIT/ for more information.
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cce63Gaf.s 			page 4
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cciuA5nb.s 			page 4
 
 
   24:dsp/engine/engine.h **** //
@@ -238,7 +238,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cce63Gaf.s 			page 1
    9:../../stmlib/dsp/units.h **** // copies of the Software, and to permit persons to whom the Software is
   10:../../stmlib/dsp/units.h **** // furnished to do so, subject to the following conditions:
   11:../../stmlib/dsp/units.h **** // 
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cce63Gaf.s 			page 5
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cciuA5nb.s 			page 5
 
 
   12:../../stmlib/dsp/units.h **** // The above copyright notice and this permission notice shall be included in
@@ -298,7 +298,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cce63Gaf.s 			page 1
  143              		.loc 3 42 3 is_stmt 0 discriminator 6 view .LVU34
  144 0034 B8EEE77A 		vcvt.f32.s32	s14, s15
   44:../../stmlib/dsp/units.h ****       lut_pitch_ratio_low[static_cast<int32_t>(pitch_fractional * 256.0f)];
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cce63Gaf.s 			page 6
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cciuA5nb.s 			page 6
 
 
  145              		.loc 3 44 45 discriminator 6 view .LVU35
@@ -358,7 +358,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cce63Gaf.s 			page 1
  196              	.LFB609:
   54:dsp/engine/fm_engine.cc **** 
   55:dsp/engine/fm_engine.cc **** inline float FMEngine::SinePM(uint32_t phase, float fm) const {
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cce63Gaf.s 			page 7
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cciuA5nb.s 			page 7
 
 
  197              		.loc 1 55 63 is_stmt 1 view -0
@@ -418,7 +418,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cce63Gaf.s 			page 1
   58:dsp/engine/fm_engine.cc ****   float a = lut_sine[integral];
  237              		.loc 1 58 47 is_stmt 0 view .LVU62
  238 002e 07EE903A 		vmov	s15, r3	@ int
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cce63Gaf.s 			page 8
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cciuA5nb.s 			page 8
 
 
  239              		.loc 1 61 17 view .LVU63
@@ -478,7 +478,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cce63Gaf.s 			page 1
  273              		.loc 1 81 15 is_stmt 1 view -0
  274              		.cfi_startproc
  275              		@ args = 0, pretend = 0, frame = 0
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cce63Gaf.s 			page 9
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cciuA5nb.s 			page 9
 
 
  276              		@ frame_needed = 0, uses_anonymous_args = 0
@@ -538,7 +538,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cce63Gaf.s 			page 1
  325              	.LVL20:
  326              	.LFB618:
   85:dsp/engine/fm_engine.cc ****   
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cce63Gaf.s 			page 10
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cciuA5nb.s 			page 10
 
 
   86:dsp/engine/fm_engine.cc ****   inline float Read() {
@@ -598,7 +598,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cce63Gaf.s 			page 1
   22:../../stmlib/dsp/dsp.h **** // 
   23:../../stmlib/dsp/dsp.h **** // See http://creativecommons.org/licenses/MIT/ for more information.
   24:../../stmlib/dsp/dsp.h **** //
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cce63Gaf.s 			page 11
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cciuA5nb.s 			page 11
 
 
   25:../../stmlib/dsp/dsp.h **** // -----------------------------------------------------------------------------
@@ -658,7 +658,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cce63Gaf.s 			page 1
  370              		.cfi_offset 95, -40
  371              		.loc 1 108 15 view .LVU89
  372 0010 91ED019A 		vldr.32	s18, [r1, #4]
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cce63Gaf.s 			page 12
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cciuA5nb.s 			page 12
 
 
  105:dsp/engine/fm_engine.cc ****   
@@ -718,7 +718,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cce63Gaf.s 			page 1
   45:../../stmlib/dsp/dsp.h ****   float a = table[index_integral];
  415              		.loc 4 45 3 view .LVU102
  416 0032 BDEEE77A 		vcvt.s32.f32	s14, s15
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cce63Gaf.s 			page 13
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cciuA5nb.s 			page 13
 
 
  417 0036 17EE102A 		vmov	r2, s14	@ int
@@ -778,7 +778,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cce63Gaf.s 			page 1
  459 0076 F1EE10FA 		vmrs	APSR_nzcv, FPSCR
  460 007a 37FE808A 		vselgt.f32	s16, s15, s0
  461              	.L19:
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cce63Gaf.s 			page 14
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cciuA5nb.s 			page 14
 
 
  462              	.LVL31:
@@ -838,7 +838,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cce63Gaf.s 			page 1
    5:../../stmlib/dsp/parameter_interpolator.h **** // Permission is hereby granted, free of charge, to any person obtaining a copy
    6:../../stmlib/dsp/parameter_interpolator.h **** // of this software and associated documentation files (the "Software"), to deal
    7:../../stmlib/dsp/parameter_interpolator.h **** // in the Software without restriction, including without limitation the rights
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cce63Gaf.s 			page 15
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cciuA5nb.s 			page 15
 
 
    8:../../stmlib/dsp/parameter_interpolator.h **** // to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
@@ -898,7 +898,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cce63Gaf.s 			page 1
   54:../../stmlib/dsp/parameter_interpolator.h ****     state_ = state;
  510              		.loc 5 54 5 discriminator 6 view .LVU138
   55:../../stmlib/dsp/parameter_interpolator.h ****     value_ = *state;
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cce63Gaf.s 			page 16
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cciuA5nb.s 			page 16
 
 
  511              		.loc 5 55 5 discriminator 6 view .LVU139
@@ -958,7 +958,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cce63Gaf.s 			page 1
  553              	.LBE131:
  554              	.LBE161:
  555              	.LBB162:
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cce63Gaf.s 			page 17
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cciuA5nb.s 			page 17
 
 
  556              	.LBB163:
@@ -1018,7 +1018,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cce63Gaf.s 			page 1
  606              	.LBE168:
  607              	.LBE175:
  608              	.LBB176:
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cce63Gaf.s 			page 18
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cciuA5nb.s 			page 18
 
 
  609              	.LBB158:
@@ -1078,7 +1078,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cce63Gaf.s 			page 1
  659              	.LBE189:
  660              	.LBB190:
  661              	.LBB169:
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cce63Gaf.s 			page 19
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cciuA5nb.s 			page 19
 
 
  662              	.LBB166:
@@ -1138,7 +1138,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cce63Gaf.s 			page 1
   39:../../stmlib/dsp/parameter_interpolator.h ****     Init(state, new_value, size);
  711              		.loc 5 39 3 discriminator 6 view .LVU174
  712              	.LBE199:
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cce63Gaf.s 			page 20
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cciuA5nb.s 			page 20
 
 
   40:../../stmlib/dsp/parameter_interpolator.h ****   }
@@ -1198,7 +1198,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cce63Gaf.s 			page 1
  754              	.LBB195:
  755              	.LBI192:
   53:../../stmlib/dsp/parameter_interpolator.h ****     state_ = state;
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cce63Gaf.s 			page 21
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cciuA5nb.s 			page 21
 
 
  756              		.loc 5 53 15 discriminator 6 view .LVU193
@@ -1258,7 +1258,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cce63Gaf.s 			page 1
  795              	.LBE183:
  796              	.LBE186:
  797              	.LBE206:
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cce63Gaf.s 			page 22
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cciuA5nb.s 			page 22
 
 
  137:dsp/engine/fm_engine.cc ****   
@@ -1318,7 +1318,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cce63Gaf.s 			page 1
  838              		.loc 5 60 12 view .LVU223
  839              	.LBE224:
  840              	.LBE223:
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cce63Gaf.s 			page 23
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cciuA5nb.s 			page 23
 
 
  141:dsp/engine/fm_engine.cc ****     const uint32_t carrier_increment = static_cast<uint32_t>(
@@ -1378,7 +1378,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cce63Gaf.s 			page 1
  149:dsp/engine/fm_engine.cc ****       carrier_phase_ += carrier_increment;
  150:dsp/engine/fm_engine.cc ****       sub_phase_ += carrier_increment >> 1;
  882              		.loc 1 150 39 view .LVU240
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cce63Gaf.s 			page 24
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cciuA5nb.s 			page 24
 
 
  883 0168 1CEE903A 		vmov	r3, s25	@ int
@@ -1438,7 +1438,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cce63Gaf.s 			page 1
  925              		.loc 1 148 41 is_stmt 0 view .LVU257
  926 017c F0EE4C7A 		vmov.f32	s15, s24
  148:dsp/engine/fm_engine.cc ****       carrier_phase_ += carrier_increment;
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cce63Gaf.s 			page 25
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cciuA5nb.s 			page 25
 
 
  927              		.loc 1 148 43 view .LVU258
@@ -1498,7 +1498,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cce63Gaf.s 			page 1
  965              		.loc 1 147 24 view .LVU275
  966 01c6 6161     		str	r1, [r4, #20]
  149:dsp/engine/fm_engine.cc ****       sub_phase_ += carrier_increment >> 1;
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cce63Gaf.s 			page 26
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cciuA5nb.s 			page 26
 
 
  967              		.loc 1 149 7 is_stmt 1 view .LVU276
@@ -1558,7 +1558,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cce63Gaf.s 			page 1
  1010 0206 B0EE6B0A 		vmov.f32	s0, s23
  1011              	.LVL58:
  156:dsp/engine/fm_engine.cc ****       ONE_POLE(previous_sample_, carrier, 0.05f);
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cce63Gaf.s 			page 27
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cciuA5nb.s 			page 27
 
 
  1012              		.loc 1 156 7 view .LVU294
@@ -1618,7 +1618,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cce63Gaf.s 			page 1
  1053              		.loc 1 88 5 is_stmt 1 view .LVU311
  1054 022c 013E     		subs	r6, r6, #1
  1055              	.LVL64:
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cce63Gaf.s 			page 28
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cciuA5nb.s 			page 28
 
 
   88:dsp/engine/fm_engine.cc ****     tail_ = 0.0f;
@@ -1678,7 +1678,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cce63Gaf.s 			page 1
   89:dsp/engine/fm_engine.cc ****     return value;
  1097              		.loc 1 89 5 is_stmt 1 view .LVU326
   89:dsp/engine/fm_engine.cc ****     return value;
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cce63Gaf.s 			page 29
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cciuA5nb.s 			page 29
 
 
  1098              		.loc 1 89 11 is_stmt 0 view .LVU327
@@ -1738,7 +1738,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cce63Gaf.s 			page 1
  1141              		.loc 1 78 3 is_stmt 1 view .LVU340
  1142              	.LBB247:
   79:dsp/engine/fm_engine.cc ****   }
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cce63Gaf.s 			page 30
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cciuA5nb.s 			page 30
 
 
  1143              		.loc 1 79 5 view .LVU341
@@ -1798,7 +1798,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cce63Gaf.s 			page 1
  1183              	.LBE253:
  1184              	.LBE252:
  1185              	.LBB254:
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cce63Gaf.s 			page 31
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cciuA5nb.s 			page 31
 
 
  1186              	.LBI254:
@@ -1858,7 +1858,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cce63Gaf.s 			page 1
  1234              	.LFE618:
  1236              		.global	_ZTVN6plaits8FMEngineE
  1237              		.section	.rodata._ZN6plaitsL15fir_coefficientE,"a"
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cce63Gaf.s 			page 32
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cciuA5nb.s 			page 32
 
 
  1238              		.align	2
@@ -1892,32 +1892,32 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cce63Gaf.s 			page 1
  1270              		.file 17 "dsp/engine/../../resources.h"
  1271              		.file 18 "dsp/engine/fm_engine.h"
  1272              		.file 19 "<built-in>"
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cce63Gaf.s 			page 33
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cciuA5nb.s 			page 33
 
 
 DEFINED SYMBOLS
                             *ABS*:00000000 fm_engine.cc
-C:\Users\tomoff\AppData\Local\Temp\cce63Gaf.s:17     .text._ZN6plaits8FMEngine4InitEPN6stmlib15BufferAllocatorE:00000000 $t
-C:\Users\tomoff\AppData\Local\Temp\cce63Gaf.s:25     .text._ZN6plaits8FMEngine4InitEPN6stmlib15BufferAllocatorE:00000000 _ZN6plaits8FMEngine4InitEPN6stmlib15BufferAllocatorE
-C:\Users\tomoff\AppData\Local\Temp\cce63Gaf.s:64     .text._ZN6plaits8FMEngine4InitEPN6stmlib15BufferAllocatorE:00000018 $d
-C:\Users\tomoff\AppData\Local\Temp\cce63Gaf.s:69     .text._ZN6plaits8FMEngine5ResetEv:00000000 $t
-C:\Users\tomoff\AppData\Local\Temp\cce63Gaf.s:76     .text._ZN6plaits8FMEngine5ResetEv:00000000 _ZN6plaits8FMEngine5ResetEv
-C:\Users\tomoff\AppData\Local\Temp\cce63Gaf.s:90     .text._ZN6plaits15NoteToFrequencyEf:00000000 $t
-C:\Users\tomoff\AppData\Local\Temp\cce63Gaf.s:97     .text._ZN6plaits15NoteToFrequencyEf:00000000 _ZN6plaits15NoteToFrequencyEf
-C:\Users\tomoff\AppData\Local\Temp\cce63Gaf.s:177    .text._ZN6plaits15NoteToFrequencyEf:00000070 $d
-C:\Users\tomoff\AppData\Local\Temp\cce63Gaf.s:187    .text._ZNK6plaits8FMEngine6SinePMEmf:00000000 $t
-C:\Users\tomoff\AppData\Local\Temp\cce63Gaf.s:194    .text._ZNK6plaits8FMEngine6SinePMEmf:00000000 _ZNK6plaits8FMEngine6SinePMEmf
-C:\Users\tomoff\AppData\Local\Temp\cce63Gaf.s:256    .text._ZNK6plaits8FMEngine6SinePMEmf:00000048 $d
-C:\Users\tomoff\AppData\Local\Temp\cce63Gaf.s:263    .text._ZN6plaits11Downsampler10AccumulateEif:00000000 $t
-C:\Users\tomoff\AppData\Local\Temp\cce63Gaf.s:270    .text._ZN6plaits11Downsampler10AccumulateEif:00000000 _ZN6plaits11Downsampler10AccumulateEif
-C:\Users\tomoff\AppData\Local\Temp\cce63Gaf.s:312    .text._ZN6plaits11Downsampler10AccumulateEif:00000038 $d
-C:\Users\tomoff\AppData\Local\Temp\cce63Gaf.s:317    .text._ZN6plaits8FMEngine6RenderERKNS_16EngineParametersEPfS4_jPb:00000000 $t
-C:\Users\tomoff\AppData\Local\Temp\cce63Gaf.s:324    .text._ZN6plaits8FMEngine6RenderERKNS_16EngineParametersEPfS4_jPb:00000000 _ZN6plaits8FMEngine6RenderERKNS_16EngineParametersEPfS4_jPb
-C:\Users\tomoff\AppData\Local\Temp\cce63Gaf.s:1226   .text._ZN6plaits8FMEngine6RenderERKNS_16EngineParametersEPfS4_jPb:0000027c $d
-C:\Users\tomoff\AppData\Local\Temp\cce63Gaf.s:1251   .rodata._ZTVN6plaits8FMEngineE:00000000 _ZTVN6plaits8FMEngineE
-C:\Users\tomoff\AppData\Local\Temp\cce63Gaf.s:1238   .rodata._ZN6plaitsL15fir_coefficientE:00000000 $d
-C:\Users\tomoff\AppData\Local\Temp\cce63Gaf.s:1242   .rodata._ZN6plaitsL15fir_coefficientE:00000000 _ZN6plaitsL15fir_coefficientE
-C:\Users\tomoff\AppData\Local\Temp\cce63Gaf.s:1248   .rodata._ZTVN6plaits8FMEngineE:00000000 $d
+C:\Users\tomoff\AppData\Local\Temp\cciuA5nb.s:17     .text._ZN6plaits8FMEngine4InitEPN6stmlib15BufferAllocatorE:00000000 $t
+C:\Users\tomoff\AppData\Local\Temp\cciuA5nb.s:25     .text._ZN6plaits8FMEngine4InitEPN6stmlib15BufferAllocatorE:00000000 _ZN6plaits8FMEngine4InitEPN6stmlib15BufferAllocatorE
+C:\Users\tomoff\AppData\Local\Temp\cciuA5nb.s:64     .text._ZN6plaits8FMEngine4InitEPN6stmlib15BufferAllocatorE:00000018 $d
+C:\Users\tomoff\AppData\Local\Temp\cciuA5nb.s:69     .text._ZN6plaits8FMEngine5ResetEv:00000000 $t
+C:\Users\tomoff\AppData\Local\Temp\cciuA5nb.s:76     .text._ZN6plaits8FMEngine5ResetEv:00000000 _ZN6plaits8FMEngine5ResetEv
+C:\Users\tomoff\AppData\Local\Temp\cciuA5nb.s:90     .text._ZN6plaits15NoteToFrequencyEf:00000000 $t
+C:\Users\tomoff\AppData\Local\Temp\cciuA5nb.s:97     .text._ZN6plaits15NoteToFrequencyEf:00000000 _ZN6plaits15NoteToFrequencyEf
+C:\Users\tomoff\AppData\Local\Temp\cciuA5nb.s:177    .text._ZN6plaits15NoteToFrequencyEf:00000070 $d
+C:\Users\tomoff\AppData\Local\Temp\cciuA5nb.s:187    .text._ZNK6plaits8FMEngine6SinePMEmf:00000000 $t
+C:\Users\tomoff\AppData\Local\Temp\cciuA5nb.s:194    .text._ZNK6plaits8FMEngine6SinePMEmf:00000000 _ZNK6plaits8FMEngine6SinePMEmf
+C:\Users\tomoff\AppData\Local\Temp\cciuA5nb.s:256    .text._ZNK6plaits8FMEngine6SinePMEmf:00000048 $d
+C:\Users\tomoff\AppData\Local\Temp\cciuA5nb.s:263    .text._ZN6plaits11Downsampler10AccumulateEif:00000000 $t
+C:\Users\tomoff\AppData\Local\Temp\cciuA5nb.s:270    .text._ZN6plaits11Downsampler10AccumulateEif:00000000 _ZN6plaits11Downsampler10AccumulateEif
+C:\Users\tomoff\AppData\Local\Temp\cciuA5nb.s:312    .text._ZN6plaits11Downsampler10AccumulateEif:00000038 $d
+C:\Users\tomoff\AppData\Local\Temp\cciuA5nb.s:317    .text._ZN6plaits8FMEngine6RenderERKNS_16EngineParametersEPfS4_jPb:00000000 $t
+C:\Users\tomoff\AppData\Local\Temp\cciuA5nb.s:324    .text._ZN6plaits8FMEngine6RenderERKNS_16EngineParametersEPfS4_jPb:00000000 _ZN6plaits8FMEngine6RenderERKNS_16EngineParametersEPfS4_jPb
+C:\Users\tomoff\AppData\Local\Temp\cciuA5nb.s:1226   .text._ZN6plaits8FMEngine6RenderERKNS_16EngineParametersEPfS4_jPb:0000027c $d
+C:\Users\tomoff\AppData\Local\Temp\cciuA5nb.s:1251   .rodata._ZTVN6plaits8FMEngineE:00000000 _ZTVN6plaits8FMEngineE
+C:\Users\tomoff\AppData\Local\Temp\cciuA5nb.s:1238   .rodata._ZN6plaitsL15fir_coefficientE:00000000 $d
+C:\Users\tomoff\AppData\Local\Temp\cciuA5nb.s:1242   .rodata._ZN6plaitsL15fir_coefficientE:00000000 _ZN6plaitsL15fir_coefficientE
+C:\Users\tomoff\AppData\Local\Temp\cciuA5nb.s:1248   .rodata._ZTVN6plaits8FMEngineE:00000000 $d
 
 UNDEFINED SYMBOLS
 _ZN6stmlib19lut_pitch_ratio_lowE

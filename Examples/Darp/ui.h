@@ -54,6 +54,7 @@ enum UiMode {
   UI_MODE_NORMAL,
   UI_MODE_SLOT_CHORD,
   UI_MODE_CONFIG,
+  UI_MODE_HIDDEN,
   UI_MODE_CALIBRATION_C1,
   UI_MODE_CALIBRATION_C3,
   UI_MODE_ERROR,
@@ -137,6 +138,7 @@ class Ui {
   void SetChordColor(int idx, DaisyWhite::LeddriverLeds rgb_idx);
   void SetConfigColor(int idx, DaisyWhite::LeddriverLeds rgb_idx);
   void SetEngineColor(int idx, DaisyWhite::LeddriverLeds rgb_idx);
+  void SetPanLeds(float pan);
 
   void PotsInit(int engineL, int engineR);
   //bool PotsCalCheck();

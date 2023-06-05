@@ -1,4 +1,4 @@
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccVNselz.s 			page 1
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccqk8VZI.s 			page 1
 
 
    1              		.cpu cortex-m7
@@ -58,7 +58,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccVNselz.s 			page 1
   28:dsp/engine/grain_engine.cc **** 
   29:dsp/engine/grain_engine.cc **** #include <algorithm>
   30:dsp/engine/grain_engine.cc **** 
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccVNselz.s 			page 2
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccqk8VZI.s 			page 2
 
 
   31:dsp/engine/grain_engine.cc **** #include "grain_engine.h"
@@ -118,7 +118,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccVNselz.s 			page 1
    6:dsp/engine/../oscillator/grainlet_oscillator.h **** // of this software and associated documentation files (the "Software"), to deal
    7:dsp/engine/../oscillator/grainlet_oscillator.h **** // in the Software without restriction, including without limitation the rights
    8:dsp/engine/../oscillator/grainlet_oscillator.h **** // to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccVNselz.s 			page 3
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccqk8VZI.s 			page 3
 
 
    9:dsp/engine/../oscillator/grainlet_oscillator.h **** // copies of the Software, and to permit persons to whom the Software is
@@ -178,7 +178,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccVNselz.s 			page 1
    4:../../stmlib/dsp/filter.h **** //
    5:../../stmlib/dsp/filter.h **** // Permission is hereby granted, free of charge, to any person obtaining a copy
    6:../../stmlib/dsp/filter.h **** // of this software and associated documentation files (the "Software"), to deal
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccVNselz.s 			page 4
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccqk8VZI.s 			page 4
 
 
    7:../../stmlib/dsp/filter.h **** // in the Software without restriction, including without limitation the rights
@@ -238,7 +238,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccVNselz.s 			page 1
   61:../../stmlib/dsp/filter.h **** 
   62:../../stmlib/dsp/filter.h **** class DCBlocker {
   63:../../stmlib/dsp/filter.h ****  public:
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccVNselz.s 			page 5
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccqk8VZI.s 			page 5
 
 
   64:../../stmlib/dsp/filter.h ****   DCBlocker() { }
@@ -298,7 +298,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccVNselz.s 			page 1
  118:../../stmlib/dsp/filter.h ****       // the coefficients used here are optimized to minimize error for the
  119:../../stmlib/dsp/filter.h ****       // 16Hz to 16kHz range, with a sample rate of 48kHz.
  120:../../stmlib/dsp/filter.h ****       const float a = 3.260e-01f * M_PI_POW_3;
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccVNselz.s 			page 6
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccqk8VZI.s 			page 6
 
 
  121:../../stmlib/dsp/filter.h ****       const float b = 1.823e-01f * M_PI_POW_5;
@@ -358,7 +358,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccVNselz.s 			page 1
   55:dsp/engine/../oscillator/grainlet_oscillator.h ****     carrier_bleed_ = 0.0f;
   97              		.loc 2 55 5 is_stmt 1 view .LVU20
   98              		.loc 2 55 20 is_stmt 0 view .LVU21
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccVNselz.s 			page 7
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccqk8VZI.s 			page 7
 
 
   99 0012 8362     		str	r3, [r0, #40]	@ float
@@ -418,7 +418,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccVNselz.s 			page 1
    1:dsp/engine/../oscillator/z_oscillator.h **** // Copyright 2016 Emilie Gillet.
    2:dsp/engine/../oscillator/z_oscillator.h **** //
    3:dsp/engine/../oscillator/z_oscillator.h **** // Author: Emilie Gillet (emilie.o.gillet@gmail.com)
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccVNselz.s 			page 8
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccqk8VZI.s 			page 8
 
 
    4:dsp/engine/../oscillator/z_oscillator.h **** //
@@ -478,7 +478,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccVNselz.s 			page 1
   50:dsp/engine/../oscillator/z_oscillator.h ****     formant_phase_ = 0.0f;
  146              		.loc 4 50 5 is_stmt 1 view .LVU46
  147              		.loc 4 50 20 is_stmt 0 view .LVU47
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccVNselz.s 			page 9
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccqk8VZI.s 			page 9
 
 
  148 0026 0365     		str	r3, [r0, #80]	@ float
@@ -538,7 +538,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccVNselz.s 			page 1
  190              	.LBB136:
  191              	.LBI136:
  102:../../stmlib/dsp/filter.h ****     state_ = 0.0f;
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccVNselz.s 			page 10
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccqk8VZI.s 			page 10
 
 
  192              		.loc 3 102 8 view .LVU67
@@ -598,7 +598,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccVNselz.s 			page 1
  233              	.LBE150:
  234              	.LBE149:
  235              	.LBE152:
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccVNselz.s 			page 11
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccqk8VZI.s 			page 11
 
 
   45:dsp/engine/grain_engine.cc **** 
@@ -658,7 +658,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccVNselz.s 			page 1
   34:../../stmlib/dsp/dsp.h **** #include <cmath>
   35:../../stmlib/dsp/dsp.h **** #include <math.h>
   36:../../stmlib/dsp/dsp.h **** 
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccVNselz.s 			page 12
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccqk8VZI.s 			page 12
 
 
   37:../../stmlib/dsp/dsp.h **** namespace stmlib {
@@ -718,7 +718,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccVNselz.s 			page 1
  277              	.LVL13:
  278              		.loc 5 71 3 view .LVU92
   72:../../stmlib/dsp/dsp.h ****   float a = table[index_integral];
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccVNselz.s 			page 13
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccqk8VZI.s 			page 13
 
 
  279              		.loc 5 72 3 view .LVU93
@@ -778,7 +778,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccVNselz.s 			page 1
   69:dsp/engine/../oscillator/grainlet_oscillator.h ****       formant_frequency = kMaxFrequency;
   70:dsp/engine/../oscillator/grainlet_oscillator.h ****     }
   71:dsp/engine/../oscillator/grainlet_oscillator.h ****     
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccVNselz.s 			page 14
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccqk8VZI.s 			page 14
 
 
   72:dsp/engine/../oscillator/grainlet_oscillator.h ****     stmlib::ParameterInterpolator carrier_frequency_modulation(
@@ -838,7 +838,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccVNselz.s 			page 1
  126:dsp/engine/../oscillator/grainlet_oscillator.h ****           formant_phase_ -= 1.0f;
  127:dsp/engine/../oscillator/grainlet_oscillator.h ****         }
  128:dsp/engine/../oscillator/grainlet_oscillator.h ****       }
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccVNselz.s 			page 15
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccqk8VZI.s 			page 15
 
 
  129:dsp/engine/../oscillator/grainlet_oscillator.h ****       
@@ -898,7 +898,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccVNselz.s 			page 1
  321              		.loc 2 178 5 view .LVU105
  322              	.LBB162:
  323              	.LBI162:
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccVNselz.s 			page 16
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccqk8VZI.s 			page 16
 
 
  146:dsp/engine/../oscillator/grainlet_oscillator.h ****     shape *= 3.0f;
@@ -958,7 +958,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccVNselz.s 			page 1
  365              		.loc 2 149 11 view .LVU118
  366 001e F7EE008A 		vmov.f32	s17, #1.0e+0
  367              	.LBE173:
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccVNselz.s 			page 17
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccqk8VZI.s 			page 17
 
 
  368              	.LBE180:
@@ -1018,7 +1018,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccVNselz.s 			page 1
  408 0054 F1EE10FA 		vmrs	APSR_nzcv, FPSCR
  409 0058 68FEA77A 		vselge.f32	s15, s17, s15
  410              	.LVL27:
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccVNselz.s 			page 18
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccqk8VZI.s 			page 18
 
 
  156:dsp/engine/../oscillator/grainlet_oscillator.h ****     } else if (shape_integral == 1) {
@@ -1078,7 +1078,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccVNselz.s 			page 1
  451              		.loc 2 143 5 view .LVU146
  143:dsp/engine/../oscillator/grainlet_oscillator.h ****   }
  452              		.loc 2 143 35 is_stmt 0 view .LVU147
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccVNselz.s 			page 19
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccqk8VZI.s 			page 19
 
 
  453 0072 DFED270A 		vldr.32	s1, .L20
@@ -1138,7 +1138,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccVNselz.s 			page 1
  499              		.cfi_restore 81
  500              		.cfi_def_cfa_offset 8
  501              	.LVL36:
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccVNselz.s 			page 20
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccqk8VZI.s 			page 20
 
 
  502              		.loc 2 181 3 view .LVU159
@@ -1198,7 +1198,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccVNselz.s 			page 1
  162:dsp/engine/../oscillator/grainlet_oscillator.h ****       }
  543              		.loc 2 162 52 view .LVU173
  544 00d4 56BF     		itet	pl
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccVNselz.s 			page 21
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccqk8VZI.s 			page 21
 
 
  545 00d6 C0EE267A 		vdivpl.f32	s15, s0, s13
@@ -1258,7 +1258,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccVNselz.s 			page 1
  584              	.L21:
  585 010e 00BF     		.align	2
  586              	.L20:
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccVNselz.s 			page 22
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccqk8VZI.s 			page 22
 
 
  587 0110 00008044 		.word	1149239296
@@ -1318,7 +1318,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccVNselz.s 			page 1
   92:dsp/engine/../oscillator/z_oscillator.h ****     while (size--) {
   93:dsp/engine/../oscillator/z_oscillator.h ****       bool reset = false;
   94:dsp/engine/../oscillator/z_oscillator.h ****       float reset_time = 0.0f;
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccVNselz.s 			page 23
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccqk8VZI.s 			page 23
 
 
   95:dsp/engine/../oscillator/z_oscillator.h **** 
@@ -1378,7 +1378,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccVNselz.s 			page 1
  149:dsp/engine/../oscillator/z_oscillator.h ****           carrier_shape_modulation.Next(),
  150:dsp/engine/../oscillator/z_oscillator.h ****           mode_modulation.Next());
  151:dsp/engine/../oscillator/z_oscillator.h ****       *out++ = this_sample;
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccVNselz.s 			page 24
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccqk8VZI.s 			page 24
 
 
  152:dsp/engine/../oscillator/z_oscillator.h ****     }
@@ -1438,7 +1438,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccVNselz.s 			page 1
  646              	.LBE206:
  647              		.loc 4 163 42 view .LVU196
  648 0014 B6EE00BA 		vmov.f32	s22, #5.0e-1
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccVNselz.s 			page 25
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccqk8VZI.s 			page 25
 
 
  162:dsp/engine/../oscillator/z_oscillator.h ****     float ramp_down = 0.5f * (1.0f + Sine(0.5f * d + 0.25f));
@@ -1498,7 +1498,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccVNselz.s 			page 1
  688 003c B4EEE79A 		vcmpe.f32	s18, s15
  163:dsp/engine/../oscillator/z_oscillator.h ****     
  689              		.loc 4 163 36 view .LVU211
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccVNselz.s 			page 26
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccqk8VZI.s 			page 26
 
 
  690 0040 30EE080A 		vadd.f32	s0, s0, s16
@@ -1558,7 +1558,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccVNselz.s 			page 1
  725              	.LVL58:
  159:dsp/engine/../oscillator/z_oscillator.h ****   }
  726              		.loc 4 159 35 view .LVU226
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccVNselz.s 			page 27
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccqk8VZI.s 			page 27
 
 
  727              	.LBE211:
@@ -1618,7 +1618,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccVNselz.s 			page 1
  769 0090 A8BF     		it	ge
  770 0092 69EEA89A 		vmulge.f32	s19, s19, s17
  771              	.LVL62:
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccVNselz.s 			page 28
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccqk8VZI.s 			page 28
 
 
  184:dsp/engine/../oscillator/z_oscillator.h ****       }
@@ -1678,7 +1678,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccVNselz.s 			page 1
  815              	.LVL68:
  816              	.L37:
  817              		.cfi_restore_state
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccVNselz.s 			page 29
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccqk8VZI.s 			page 29
 
 
  170:dsp/engine/../oscillator/z_oscillator.h ****       phase_shift = 0.7495f - (mode - 0.33f) * 0.75f;
@@ -1738,7 +1738,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccVNselz.s 			page 1
  857              		.loc 4 175 14 view .LVU268
  858 00ea 9FED0D9A 		vldr.32	s18, .L40+24
  859              	.LVL73:
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccVNselz.s 			page 30
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccqk8VZI.s 			page 30
 
 
  175:dsp/engine/../oscillator/z_oscillator.h ****     }
@@ -1798,7 +1798,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccVNselz.s 			page 1
  906              		.thumb_func
  907              		.fpu fpv5-d16
  909              	_ZN6stmlib16SemitonesToRatioEf:
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccVNselz.s 			page 31
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccqk8VZI.s 			page 31
 
 
  910              	.LVL79:
@@ -1858,7 +1858,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccVNselz.s 			page 1
   44:../../stmlib/dsp/units.h ****   return lut_pitch_ratio_high[pitch_integral] * \
   45:../../stmlib/dsp/units.h ****       lut_pitch_ratio_low[static_cast<int32_t>(pitch_fractional * 256.0f)];
  921              		.loc 6 45 74 view .LVU281
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccVNselz.s 			page 32
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccqk8VZI.s 			page 32
 
 
  922 0004 0E4A     		ldr	r2, .L43+4
@@ -1918,7 +1918,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccVNselz.s 			page 1
  968              		.thumb_func
  969              		.fpu fpv5-d16
  971              	_ZN6plaits15NoteToFrequencyEf:
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccVNselz.s 			page 33
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccqk8VZI.s 			page 33
 
 
  972              	.LVL85:
@@ -1978,7 +1978,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccVNselz.s 			page 1
  985              		.cfi_offset 3, -8
  986              		.cfi_offset 14, -4
  987              		.loc 7 40 13 view .LVU298
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccVNselz.s 			page 34
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccqk8VZI.s 			page 34
 
 
  988 0006 30EE670A 		vsub.f32	s0, s0, s15
@@ -2038,7 +2038,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccVNselz.s 			page 1
  1038              		.loc 2 58 8 is_stmt 1 view -0
  1039              		.cfi_startproc
  1040              		@ args = 0, pretend = 0, frame = 0
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccVNselz.s 			page 35
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccqk8VZI.s 			page 35
 
 
  1041              		@ frame_needed = 0, uses_anonymous_args = 0
@@ -2098,7 +2098,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccVNselz.s 			page 1
    3:../../stmlib/dsp/parameter_interpolator.h **** // Author: Emilie Gillet (emilie.o.gillet@gmail.com)
    4:../../stmlib/dsp/parameter_interpolator.h **** //
    5:../../stmlib/dsp/parameter_interpolator.h **** // Permission is hereby granted, free of charge, to any person obtaining a copy
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccVNselz.s 			page 36
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccqk8VZI.s 			page 36
 
 
    6:../../stmlib/dsp/parameter_interpolator.h **** // of this software and associated documentation files (the "Software"), to deal
@@ -2158,7 +2158,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccVNselz.s 			page 1
  1089              	.LBE275:
  1090              	.LBB284:
  1091              	.LBB285:
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccVNselz.s 			page 37
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccqk8VZI.s 			page 37
 
 
  1092              	.LBB286:
@@ -2218,7 +2218,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccVNselz.s 			page 1
  1142 0044 71EECD1A 		vsub.f32	s3, s3, s26
  1143              	.LVL96:
  1144              		.loc 8 56 29 view .LVU325
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccVNselz.s 			page 38
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccqk8VZI.s 			page 38
 
 
  1145              	.LBE301:
@@ -2278,7 +2278,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccVNselz.s 			page 1
   76:dsp/engine/../oscillator/grainlet_oscillator.h ****         &formant_frequency_,
  1192              		.loc 2 76 5 is_stmt 1 view .LVU340
  1193              	.LBB312:
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccVNselz.s 			page 39
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccqk8VZI.s 			page 39
 
 
  1194              	.LBI284:
@@ -2338,7 +2338,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccVNselz.s 			page 1
  1236              	.LBI298:
   39:../../stmlib/dsp/parameter_interpolator.h ****     Init(state, new_value, size);
  1237              		.loc 8 39 3 view .LVU359
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccVNselz.s 			page 40
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccqk8VZI.s 			page 40
 
 
  1238              	.LBE316:
@@ -2398,7 +2398,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccVNselz.s 			page 1
  1275              	.LBE320:
  1276              	.LBE319:
  101:dsp/engine/../oscillator/grainlet_oscillator.h ****       reset = carrier_phase_ >= 1.0f;
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccVNselz.s 			page 41
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccqk8VZI.s 			page 41
 
 
  1277              		.loc 2 101 22 is_stmt 0 view .LVU378
@@ -2458,7 +2458,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccVNselz.s 			page 1
  1321 0090 F4EEC07A 		vcmpe.f32	s15, s0
  1322              	.LBE346:
  101:dsp/engine/../oscillator/grainlet_oscillator.h ****       reset = carrier_phase_ >= 1.0f;
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccVNselz.s 			page 42
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccqk8VZI.s 			page 42
 
 
  1323              		.loc 2 101 22 view .LVU393
@@ -2518,7 +2518,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccVNselz.s 			page 1
  1362              		.loc 8 65 5 is_stmt 0 view .LVU409
  1363              	.LBE331:
  1364              	.LBE330:
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccVNselz.s 			page 43
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccqk8VZI.s 			page 43
 
 
  107:dsp/engine/../oscillator/grainlet_oscillator.h ****             1.0f,
@@ -2578,7 +2578,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccVNselz.s 			page 1
    6:../../stmlib/dsp/polyblep.h **** // of this software and associated documentation files (the "Software"), to deal
    7:../../stmlib/dsp/polyblep.h **** // in the Software without restriction, including without limitation the rights
    8:../../stmlib/dsp/polyblep.h **** // to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccVNselz.s 			page 44
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccqk8VZI.s 			page 44
 
 
    9:../../stmlib/dsp/polyblep.h **** // copies of the Software, and to permit persons to whom the Software is
@@ -2638,7 +2638,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccVNselz.s 			page 1
  1425 00ee 6DEEA8DA 		vmul.f32	s27, s27, s17
  1426              	.LVL116:
  120:dsp/engine/../oscillator/grainlet_oscillator.h ****         next_sample += discontinuity * stmlib::NextBlepSample(reset_time);
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccVNselz.s 			page 45
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccqk8VZI.s 			page 45
 
 
  1427              		.loc 2 120 21 view .LVU431
@@ -2698,7 +2698,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccVNselz.s 			page 1
  1467              		.loc 2 130 30 is_stmt 0 view .LVU446
  1468 010a D4ED010A 		vldr.32	s1, [r4, #4]
  1469 010e F0EE4A1A 		vmov.f32	s3, s20
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccVNselz.s 			page 46
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccqk8VZI.s 			page 46
 
 
  1470 0112 94ED000A 		vldr.32	s0, [r4]
@@ -2758,7 +2758,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccVNselz.s 			page 1
  1511              	.L66:
  1512              	.LBB357:
  1513              	.LBB356:
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccVNselz.s 			page 47
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccqk8VZI.s 			page 47
 
 
  124:dsp/engine/../oscillator/grainlet_oscillator.h ****         if (formant_phase_ >= 1.0f) {
@@ -2818,7 +2818,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccVNselz.s 			page 1
  1553              	.LVL128:
   50:../../stmlib/dsp/parameter_interpolator.h ****   }
  1554              		.loc 8 50 13 view .LVU475
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccVNselz.s 			page 48
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccqk8VZI.s 			page 48
 
 
  1555              	.LBE361:
@@ -2878,7 +2878,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccVNselz.s 			page 1
  1599              	.LVL132:
  1600              	.L69:
  139:dsp/engine/../oscillator/grainlet_oscillator.h **** 
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccVNselz.s 			page 49
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccqk8VZI.s 			page 49
 
 
  1601              		.loc 2 139 3 view .LVU486
@@ -2938,7 +2938,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccVNselz.s 			page 1
  1650              		.cfi_offset 87, -52
  1651              		.cfi_offset 88, -48
  1652              		.cfi_offset 89, -44
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccVNselz.s 			page 50
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccqk8VZI.s 			page 50
 
 
  1653              		.cfi_offset 90, -40
@@ -2998,7 +2998,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccVNselz.s 			page 1
  1700              	.LBB447:
  1701              	.LBB423:
  1702              	.LBB420:
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccVNselz.s 			page 51
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccqk8VZI.s 			page 51
 
 
   56:../../stmlib/dsp/parameter_interpolator.h ****   }
@@ -3058,7 +3058,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccVNselz.s 			page 1
   53:../../stmlib/dsp/parameter_interpolator.h ****     state_ = state;
  1746              		.loc 8 53 15 view .LVU512
  1747              	.LBB421:
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccVNselz.s 			page 52
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccqk8VZI.s 			page 52
 
 
   54:../../stmlib/dsp/parameter_interpolator.h ****     value_ = *state;
@@ -3118,7 +3118,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccVNselz.s 			page 1
   54:../../stmlib/dsp/parameter_interpolator.h ****     value_ = *state;
  1789              		.loc 8 54 5 view .LVU526
   55:../../stmlib/dsp/parameter_interpolator.h ****     increment_ = (new_value - *state) / static_cast<float>(size);
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccVNselz.s 			page 53
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccqk8VZI.s 			page 53
 
 
  1790              		.loc 8 55 5 view .LVU527
@@ -3178,7 +3178,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccVNselz.s 			page 1
   53:../../stmlib/dsp/parameter_interpolator.h ****     state_ = state;
  1829              		.loc 8 53 15 view .LVU543
  1830              	.LBB444:
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccVNselz.s 			page 54
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccqk8VZI.s 			page 54
 
 
   54:../../stmlib/dsp/parameter_interpolator.h ****     value_ = *state;
@@ -3238,7 +3238,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccVNselz.s 			page 1
  1867              		.loc 8 60 12 view .LVU561
  1868 0074 3EEE2BEA 		vadd.f32	s28, s28, s23
  1869              	.LVL147:
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccVNselz.s 			page 55
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccqk8VZI.s 			page 55
 
 
   61:../../stmlib/dsp/parameter_interpolator.h ****   }
@@ -3298,7 +3298,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccVNselz.s 			page 1
  1909 0098 37EE888A 		vadd.f32	s16, s15, s16
  1910 009c 3DEE09BA 		vadd.f32	s22, s26, s18
  103:dsp/engine/../oscillator/z_oscillator.h ****       reset = discontinuity_phase_ >= 1.0f;
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccVNselz.s 			page 56
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccqk8VZI.s 			page 56
 
 
  1911              		.loc 4 103 22 view .LVU577
@@ -3358,7 +3358,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccVNselz.s 			page 1
  1948              		.loc 4 112 25 view .LVU594
  1949 00d2 F0EE491A 		vmov.f32	s3, s18
  1950 00d6 B0EE692A 		vmov.f32	s4, s19
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccVNselz.s 			page 57
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccqk8VZI.s 			page 57
 
 
  111:dsp/engine/../oscillator/z_oscillator.h ****         float before = Z(
@@ -3418,7 +3418,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccVNselz.s 			page 1
  1994              		.loc 4 119 9 is_stmt 1 view .LVU609
  1995              	.LBB474:
  1996              	.LBI474:
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccVNselz.s 			page 58
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccqk8VZI.s 			page 58
 
 
   64:../../stmlib/dsp/parameter_interpolator.h ****     return value_ + increment_ * t;
@@ -3478,7 +3478,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccVNselz.s 			page 1
  2039              		.loc 4 131 9 view .LVU625
  2040 0130 9DED017A 		vldr.32	s14, [sp, #4]	@ int
  2041              	.LBB484:
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccVNselz.s 			page 59
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccqk8VZI.s 			page 59
 
 
  2042              	.LBB481:
@@ -3538,7 +3538,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccVNselz.s 			page 1
  2085 015c E7EE808A 		vfma.f32	s17, s15, s0
  2086              	.LVL161:
  129:dsp/engine/../oscillator/z_oscillator.h ****         
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccVNselz.s 			page 60
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccqk8VZI.s 			page 60
 
 
  2087              		.loc 4 129 9 is_stmt 1 view .LVU641
@@ -3598,7 +3598,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccVNselz.s 			page 1
  2127              		.loc 4 142 9 is_stmt 1 view .LVU655
  142:dsp/engine/../oscillator/z_oscillator.h ****       }
  2128              		.loc 4 142 24 is_stmt 0 view .LVU656
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccVNselz.s 			page 61
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccqk8VZI.s 			page 61
 
 
  2129 018e A4BF     		itt	ge
@@ -3658,7 +3658,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccVNselz.s 			page 1
  2168              	.L91:
  2169              	.LBB503:
  2170              	.LBB502:
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccVNselz.s 			page 62
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccqk8VZI.s 			page 62
 
 
  135:dsp/engine/../oscillator/z_oscillator.h ****         if (formant_phase_ >= 1.0f) {
@@ -3718,7 +3718,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccVNselz.s 			page 1
  2210              	.LVL173:
   50:../../stmlib/dsp/parameter_interpolator.h ****   }
  2211              		.loc 8 50 13 view .LVU687
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccVNselz.s 			page 63
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccqk8VZI.s 			page 63
 
 
  2212              	.LBE507:
@@ -3778,7 +3778,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccVNselz.s 			page 1
  2257              		.cfi_def_cfa_offset 16
  2258              	.LVL176:
  155:dsp/engine/../oscillator/z_oscillator.h **** 
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccVNselz.s 			page 64
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccqk8VZI.s 			page 64
 
 
  2259              		.loc 4 155 3 view .LVU697
@@ -3838,7 +3838,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccVNselz.s 			page 1
  2305              		.loc 1 57 15 view .LVU702
  2306 0008 91ED019A 		vldr.32	s18, [r1, #4]
  2307              	.LVL179:
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccVNselz.s 			page 65
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccqk8VZI.s 			page 65
 
 
   58:dsp/engine/grain_engine.cc ****   const float f0 = NoteToFrequency(root);
@@ -3898,7 +3898,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccVNselz.s 			page 1
  2351 004e DFED5E7A 		vldr.32	s15, .L109+4
  2352 0052 AAEEA70A 		vfma.f32	s0, s21, s15
  2353 0056 FFF7FEFF 		bl	_ZN6stmlib16SemitonesToRatioEf
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccVNselz.s 			page 66
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccqk8VZI.s 			page 66
 
 
  2354              	.LVL186:
@@ -3958,7 +3958,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccVNselz.s 			page 1
  2391              	.LVL190:
   66:dsp/engine/grain_engine.cc ****       max(1.0f - f0 * 24.0f, 0.0f);
  2392              		.loc 1 66 3 is_stmt 1 view .LVU734
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccVNselz.s 			page 67
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccqk8VZI.s 			page 67
 
 
   67:dsp/engine/grain_engine.cc ****       max(1.0f - f0 * 24.0f, 0.0f);
@@ -4018,7 +4018,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccVNselz.s 			page 1
   42:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****  * Permission to use, copy, modify, distribute and sell this software
   43:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****  * and its documentation for any purpose is hereby granted without fee,
   44:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****  * provided that the above copyright notice appear in all copies and
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccVNselz.s 			page 68
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccqk8VZI.s 			page 68
 
 
   45:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****  * that both that copyright notice and this permission notice appear
@@ -4078,7 +4078,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccVNselz.s 			page 1
   99:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** 	    if (*__first1 != *__first2)
  100:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** 	      return *__first1 < *__first2 ? -1 : 1;
  101:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** 	  return 0;
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccVNselz.s 			page 69
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccqk8VZI.s 			page 69
 
 
  102:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** 	}
@@ -4138,7 +4138,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccVNselz.s 			page 1
  156:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** 				  _ForwardIterator1>)
  157:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****       __glibcxx_function_requires(_Mutable_ForwardIteratorConcept<
  158:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** 				  _ForwardIterator2>)
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccVNselz.s 			page 70
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccqk8VZI.s 			page 70
 
 
  159:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** 
@@ -4198,7 +4198,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccVNselz.s 			page 1
  213:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****       return __first2;
  214:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****     }
  215:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** 
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccVNselz.s 			page 71
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccqk8VZI.s 			page 71
 
 
  216:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****   /**
@@ -4258,7 +4258,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccVNselz.s 			page 1
  2413              	.LVL194:
  2414              		.loc 10 260 9 view .LVU741
  2415              	.LBE532:
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccVNselz.s 			page 72
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccqk8VZI.s 			page 72
 
 
  2416              	.LBE531:
@@ -4318,7 +4318,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccVNselz.s 			page 1
  2461              	.LVL200:
  115:../../stmlib/dsp/filter.h ****     } else if (approximation == FREQUENCY_FAST) {
  2462              		.loc 3 115 30 view .LVU756
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccVNselz.s 			page 73
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccqk8VZI.s 			page 73
 
 
  2463 00fe 02EB8801 		add	r1, r2, r8, lsl #2
@@ -4378,7 +4378,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccVNselz.s 			page 1
  2505              	.LBB541:
  2506              	.LBI538:
  145:../../stmlib/dsp/filter.h ****     float lp;
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccVNselz.s 			page 74
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccqk8VZI.s 			page 74
 
 
  2507              		.loc 3 145 16 is_stmt 1 discriminator 2 view .LVU771
@@ -4438,7 +4438,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccVNselz.s 			page 1
  2553 016e B0EE680A 		vmov.f32	s0, s17
  2554              	.LVL211:
  2555              		.loc 1 77 23 view .LVU789
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccVNselz.s 			page 75
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccqk8VZI.s 			page 75
 
 
  2556 0172 D7ED041A 		vldr.32	s3, [r7, #16]
@@ -4498,7 +4498,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccVNselz.s 			page 1
  2584              	.LBI546:
  145:../../stmlib/dsp/filter.h ****     float lp;
  2585              		.loc 3 145 16 is_stmt 1 view .LVU797
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccVNselz.s 			page 76
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccqk8VZI.s 			page 76
 
 
  2586              	.LBB547:
@@ -4558,7 +4558,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccVNselz.s 			page 1
  2627              		.cfi_restore 82
  2628              		.cfi_restore 83
  2629              		.cfi_restore 80
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccVNselz.s 			page 77
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccqk8VZI.s 			page 77
 
 
  2630              		.cfi_restore 81
@@ -4615,41 +4615,41 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccVNselz.s 			page 1
  2684              		.file 31 "dsp/engine/../oscillator/../../resources.h"
  2685              		.file 32 "dsp/engine/grain_engine.h"
  2686              		.file 33 "<built-in>"
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccVNselz.s 			page 78
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccqk8VZI.s 			page 78
 
 
 DEFINED SYMBOLS
                             *ABS*:00000000 grain_engine.cc
-C:\Users\tomoff\AppData\Local\Temp\ccVNselz.s:17     .text._ZN6plaits11GrainEngine5ResetEv:00000000 $t
-C:\Users\tomoff\AppData\Local\Temp\ccVNselz.s:25     .text._ZN6plaits11GrainEngine5ResetEv:00000000 _ZN6plaits11GrainEngine5ResetEv
-C:\Users\tomoff\AppData\Local\Temp\ccVNselz.s:40     .text._ZN6plaits11GrainEngine4InitEPN6stmlib15BufferAllocatorE:00000000 $t
-C:\Users\tomoff\AppData\Local\Temp\ccVNselz.s:47     .text._ZN6plaits11GrainEngine4InitEPN6stmlib15BufferAllocatorE:00000000 _ZN6plaits11GrainEngine4InitEPN6stmlib15BufferAllocatorE
-C:\Users\tomoff\AppData\Local\Temp\ccVNselz.s:241    .text._ZN6plaits11GrainEngine4InitEPN6stmlib15BufferAllocatorE:00000040 $d
-C:\Users\tomoff\AppData\Local\Temp\ccVNselz.s:247    .text._ZN6stmlib15InterpolateWrapEPKfff:00000000 $t
-C:\Users\tomoff\AppData\Local\Temp\ccVNselz.s:254    .text._ZN6stmlib15InterpolateWrapEPKfff:00000000 _ZN6stmlib15InterpolateWrapEPKfff
-C:\Users\tomoff\AppData\Local\Temp\ccVNselz.s:308    .text._ZN6plaits18GrainletOscillator8GrainletEffff.isra.0:00000000 $t
-C:\Users\tomoff\AppData\Local\Temp\ccVNselz.s:314    .text._ZN6plaits18GrainletOscillator8GrainletEffff.isra.0:00000000 _ZN6plaits18GrainletOscillator8GrainletEffff.isra.0
-C:\Users\tomoff\AppData\Local\Temp\ccVNselz.s:587    .text._ZN6plaits18GrainletOscillator8GrainletEffff.isra.0:00000110 $d
-C:\Users\tomoff\AppData\Local\Temp\ccVNselz.s:599    .text._ZN6plaits11ZOscillator1ZEfffff.isra.0:00000000 $t
-C:\Users\tomoff\AppData\Local\Temp\ccVNselz.s:605    .text._ZN6plaits11ZOscillator1ZEfffff.isra.0:00000000 _ZN6plaits11ZOscillator1ZEfffff.isra.0
-C:\Users\tomoff\AppData\Local\Temp\ccVNselz.s:889    .text._ZN6plaits11ZOscillator1ZEfffff.isra.0:00000108 $d
-C:\Users\tomoff\AppData\Local\Temp\ccVNselz.s:902    .text._ZN6stmlib16SemitonesToRatioEf:00000000 $t
-C:\Users\tomoff\AppData\Local\Temp\ccVNselz.s:909    .text._ZN6stmlib16SemitonesToRatioEf:00000000 _ZN6stmlib16SemitonesToRatioEf
-C:\Users\tomoff\AppData\Local\Temp\ccVNselz.s:957    .text._ZN6stmlib16SemitonesToRatioEf:0000003c $d
-C:\Users\tomoff\AppData\Local\Temp\ccVNselz.s:964    .text._ZN6plaits15NoteToFrequencyEf:00000000 $t
-C:\Users\tomoff\AppData\Local\Temp\ccVNselz.s:971    .text._ZN6plaits15NoteToFrequencyEf:00000000 _ZN6plaits15NoteToFrequencyEf
-C:\Users\tomoff\AppData\Local\Temp\ccVNselz.s:1021   .text._ZN6plaits15NoteToFrequencyEf:0000003c $d
-C:\Users\tomoff\AppData\Local\Temp\ccVNselz.s:1028   .text._ZN6plaits18GrainletOscillator6RenderEffffPfj:00000000 $t
-C:\Users\tomoff\AppData\Local\Temp\ccVNselz.s:1035   .text._ZN6plaits18GrainletOscillator6RenderEffffPfj:00000000 _ZN6plaits18GrainletOscillator6RenderEffffPfj
-C:\Users\tomoff\AppData\Local\Temp\ccVNselz.s:1604   .text._ZN6plaits18GrainletOscillator6RenderEffffPfj:00000164 $d
-C:\Users\tomoff\AppData\Local\Temp\ccVNselz.s:1609   .text._ZN6plaits11ZOscillator6RenderEffffPfj:00000000 $t
-C:\Users\tomoff\AppData\Local\Temp\ccVNselz.s:1616   .text._ZN6plaits11ZOscillator6RenderEffffPfj:00000000 _ZN6plaits11ZOscillator6RenderEffffPfj
-C:\Users\tomoff\AppData\Local\Temp\ccVNselz.s:2266   .text._ZN6plaits11ZOscillator6RenderEffffPfj:000001e0 $d
-C:\Users\tomoff\AppData\Local\Temp\ccVNselz.s:2271   .text._ZN6plaits11GrainEngine6RenderERKNS_16EngineParametersEPfS4_jPb:00000000 $t
-C:\Users\tomoff\AppData\Local\Temp\ccVNselz.s:2278   .text._ZN6plaits11GrainEngine6RenderERKNS_16EngineParametersEPfS4_jPb:00000000 _ZN6plaits11GrainEngine6RenderERKNS_16EngineParametersEPfS4_jPb
-C:\Users\tomoff\AppData\Local\Temp\ccVNselz.s:2640   .text._ZN6plaits11GrainEngine6RenderERKNS_16EngineParametersEPfS4_jPb:000001c4 $d
-C:\Users\tomoff\AppData\Local\Temp\ccVNselz.s:2656   .rodata._ZTVN6plaits11GrainEngineE:00000000 _ZTVN6plaits11GrainEngineE
-C:\Users\tomoff\AppData\Local\Temp\ccVNselz.s:2653   .rodata._ZTVN6plaits11GrainEngineE:00000000 $d
+C:\Users\tomoff\AppData\Local\Temp\ccqk8VZI.s:17     .text._ZN6plaits11GrainEngine5ResetEv:00000000 $t
+C:\Users\tomoff\AppData\Local\Temp\ccqk8VZI.s:25     .text._ZN6plaits11GrainEngine5ResetEv:00000000 _ZN6plaits11GrainEngine5ResetEv
+C:\Users\tomoff\AppData\Local\Temp\ccqk8VZI.s:40     .text._ZN6plaits11GrainEngine4InitEPN6stmlib15BufferAllocatorE:00000000 $t
+C:\Users\tomoff\AppData\Local\Temp\ccqk8VZI.s:47     .text._ZN6plaits11GrainEngine4InitEPN6stmlib15BufferAllocatorE:00000000 _ZN6plaits11GrainEngine4InitEPN6stmlib15BufferAllocatorE
+C:\Users\tomoff\AppData\Local\Temp\ccqk8VZI.s:241    .text._ZN6plaits11GrainEngine4InitEPN6stmlib15BufferAllocatorE:00000040 $d
+C:\Users\tomoff\AppData\Local\Temp\ccqk8VZI.s:247    .text._ZN6stmlib15InterpolateWrapEPKfff:00000000 $t
+C:\Users\tomoff\AppData\Local\Temp\ccqk8VZI.s:254    .text._ZN6stmlib15InterpolateWrapEPKfff:00000000 _ZN6stmlib15InterpolateWrapEPKfff
+C:\Users\tomoff\AppData\Local\Temp\ccqk8VZI.s:308    .text._ZN6plaits18GrainletOscillator8GrainletEffff.isra.0:00000000 $t
+C:\Users\tomoff\AppData\Local\Temp\ccqk8VZI.s:314    .text._ZN6plaits18GrainletOscillator8GrainletEffff.isra.0:00000000 _ZN6plaits18GrainletOscillator8GrainletEffff.isra.0
+C:\Users\tomoff\AppData\Local\Temp\ccqk8VZI.s:587    .text._ZN6plaits18GrainletOscillator8GrainletEffff.isra.0:00000110 $d
+C:\Users\tomoff\AppData\Local\Temp\ccqk8VZI.s:599    .text._ZN6plaits11ZOscillator1ZEfffff.isra.0:00000000 $t
+C:\Users\tomoff\AppData\Local\Temp\ccqk8VZI.s:605    .text._ZN6plaits11ZOscillator1ZEfffff.isra.0:00000000 _ZN6plaits11ZOscillator1ZEfffff.isra.0
+C:\Users\tomoff\AppData\Local\Temp\ccqk8VZI.s:889    .text._ZN6plaits11ZOscillator1ZEfffff.isra.0:00000108 $d
+C:\Users\tomoff\AppData\Local\Temp\ccqk8VZI.s:902    .text._ZN6stmlib16SemitonesToRatioEf:00000000 $t
+C:\Users\tomoff\AppData\Local\Temp\ccqk8VZI.s:909    .text._ZN6stmlib16SemitonesToRatioEf:00000000 _ZN6stmlib16SemitonesToRatioEf
+C:\Users\tomoff\AppData\Local\Temp\ccqk8VZI.s:957    .text._ZN6stmlib16SemitonesToRatioEf:0000003c $d
+C:\Users\tomoff\AppData\Local\Temp\ccqk8VZI.s:964    .text._ZN6plaits15NoteToFrequencyEf:00000000 $t
+C:\Users\tomoff\AppData\Local\Temp\ccqk8VZI.s:971    .text._ZN6plaits15NoteToFrequencyEf:00000000 _ZN6plaits15NoteToFrequencyEf
+C:\Users\tomoff\AppData\Local\Temp\ccqk8VZI.s:1021   .text._ZN6plaits15NoteToFrequencyEf:0000003c $d
+C:\Users\tomoff\AppData\Local\Temp\ccqk8VZI.s:1028   .text._ZN6plaits18GrainletOscillator6RenderEffffPfj:00000000 $t
+C:\Users\tomoff\AppData\Local\Temp\ccqk8VZI.s:1035   .text._ZN6plaits18GrainletOscillator6RenderEffffPfj:00000000 _ZN6plaits18GrainletOscillator6RenderEffffPfj
+C:\Users\tomoff\AppData\Local\Temp\ccqk8VZI.s:1604   .text._ZN6plaits18GrainletOscillator6RenderEffffPfj:00000164 $d
+C:\Users\tomoff\AppData\Local\Temp\ccqk8VZI.s:1609   .text._ZN6plaits11ZOscillator6RenderEffffPfj:00000000 $t
+C:\Users\tomoff\AppData\Local\Temp\ccqk8VZI.s:1616   .text._ZN6plaits11ZOscillator6RenderEffffPfj:00000000 _ZN6plaits11ZOscillator6RenderEffffPfj
+C:\Users\tomoff\AppData\Local\Temp\ccqk8VZI.s:2266   .text._ZN6plaits11ZOscillator6RenderEffffPfj:000001e0 $d
+C:\Users\tomoff\AppData\Local\Temp\ccqk8VZI.s:2271   .text._ZN6plaits11GrainEngine6RenderERKNS_16EngineParametersEPfS4_jPb:00000000 $t
+C:\Users\tomoff\AppData\Local\Temp\ccqk8VZI.s:2278   .text._ZN6plaits11GrainEngine6RenderERKNS_16EngineParametersEPfS4_jPb:00000000 _ZN6plaits11GrainEngine6RenderERKNS_16EngineParametersEPfS4_jPb
+C:\Users\tomoff\AppData\Local\Temp\ccqk8VZI.s:2640   .text._ZN6plaits11GrainEngine6RenderERKNS_16EngineParametersEPfS4_jPb:000001c4 $d
+C:\Users\tomoff\AppData\Local\Temp\ccqk8VZI.s:2656   .rodata._ZTVN6plaits11GrainEngineE:00000000 _ZTVN6plaits11GrainEngineE
+C:\Users\tomoff\AppData\Local\Temp\ccqk8VZI.s:2653   .rodata._ZTVN6plaits11GrainEngineE:00000000 $d
 
 UNDEFINED SYMBOLS
 _ZN6plaits8lut_sineE

@@ -63,6 +63,18 @@ bool monoL,monoR;
 
 int outputSwState;
 
+enum swStates {
+  MONO_MONO = 4,
+  STEREO_STEREO = 0,
+  MONO_STEREO = 1,
+  STEREO_MONO = 3,
+  MONO_OFF = 7,
+  OFF_MONO = 5,
+  STEREO_OFF = 6,
+  OFF_STEREO = 2,
+  OFF_OFF = 8
+};
+
 
 #define BLOCK_SIZE 16
 plaits::Voice::Frame outputPlaitsL[BLOCK_SIZE];
@@ -70,12 +82,15 @@ plaits::Voice::Frame outputPlaitsR[BLOCK_SIZE];
 
 void AudioCallback(AudioHandle::InputBuffer in, AudioHandle::OutputBuffer out, size_t size) {
 
-  float arpLout, arpLaux;
-  float arpRout, arpRaux;
+  float arpLout, arpLaux, arpLmono;
+  float arpRout, arpRaux, arpRmono;
   float outL, outR;
+  float levelNull = 0.f;
 
   hw.ProcessAnalogControls();
   ui.Poll();
+
+  panL.SetPos(ui.panL);
 
   
   modulationsL.level = 1;
@@ -129,21 +144,27 @@ void AudioCallback(AudioHandle::InputBuffer in, AudioHandle::OutputBuffer out, s
     arpRout = !muteR ? (outputPlaitsR[i].out / 32768.f) * ui.levelR : 0.f;
 		arpRaux = !muteR ? (outputPlaitsR[i].aux / 32768.f) * ui.levelR : 0.f;
 
+    arpLmono = arpLout + arpLaux;
+    arpRmono = arpRout + arpRaux;
+
     switch (outputSwState)
     {
-    case 1:
+    case MONO_STEREO:
+    case MONO_OFF:
       // Mono left, stereo right
-      outL = arpLout + arpLaux + arpRout;
-      outR = arpLout + arpLaux + arpRaux;
+      outL = panL.Process(arpLmono,levelNull) + arpRout;
+      outR = panL.Process(levelNull,arpLmono) + arpRaux;
       break;
-    case 2:
-      // Mono right, stereo left
-    outL = arpLout + arpRout + arpRaux;
-    outR = arpLaux + arpRout + arpRaux;
+    case STEREO_MONO:
+    case OFF_MONO:
+      // stereo left, mono right
+    outL = arpLout + panR.Process(arpRmono,levelNull);
+    outR = arpLaux + panR.Process(levelNull,arpRmono);
       break;
-    case 3:
+    case MONO_MONO:
       // Both mono
-    outL = outR = arpLout + arpLaux + arpRout + arpRaux;
+    outL = panL.Process(arpLmono,levelNull) + panR.Process(arpRmono,levelNull);
+    outR = panL.Process(levelNull,arpLmono) + panR.Process(levelNull,arpRmono);
       break;
     
     default:
@@ -216,7 +237,7 @@ int main(void) {
         monoL = !hw.SwitchState(hw.S0A) ? true : false;
         monoR = !hw.SwitchState(hw.S1A) ? true : false;
 
-        outputSwState = (!hw.SwitchState(hw.S0A) ? 1 : 0) + (!hw.SwitchState(hw.S1A) ? 2 : 0) ;
+        outputSwState = (!hw.SwitchState(hw.S0A) ? 1 : 0) + (!hw.SwitchState(hw.S1A) ? 2 : 0) + (!hw.SwitchState(hw.S0B) ? 3 : 0) + (!hw.SwitchState(hw.S1B) ? 6 : 0) ;
     
         if (System::GetNow() - last_save_time > 100 && ui.readyToSaveState)
         {
