@@ -59,7 +59,7 @@ char shared_bufferL[16384] = {};
 char shared_bufferR[16384] = {};
 
 bool muteL,muteR;
-bool monoL,monoR;
+
 
 int outputSwState;
 
@@ -91,6 +91,7 @@ void AudioCallback(AudioHandle::InputBuffer in, AudioHandle::OutputBuffer out, s
   ui.Poll();
 
   panL.SetPos(ui.panL);
+  panR.SetPos(ui.panR);
 
   
   modulationsL.level = 1;
@@ -193,7 +194,7 @@ void Init() {
   hw.UpdateLeds();
 
   muteL = muteR = false;
-  monoL = monoR = false;
+
 
   panL.Init();
   panR.Init();
@@ -230,14 +231,11 @@ int main(void) {
   uint32_t last_save_time = System::GetNow(); 
 
   while (1) {
-
+        
         muteL = !hw.SwitchState(hw.S0B) ? true : false;
         muteR = !hw.SwitchState(hw.S1B) ? true : false;
 
-        monoL = !hw.SwitchState(hw.S0A) ? true : false;
-        monoR = !hw.SwitchState(hw.S1A) ? true : false;
-
-        outputSwState = (!hw.SwitchState(hw.S0A) ? 1 : 0) + (!hw.SwitchState(hw.S1A) ? 2 : 0) + (!hw.SwitchState(hw.S0B) ? 3 : 0) + (!hw.SwitchState(hw.S1B) ? 6 : 0) ;
+        outputSwState = (!hw.SwitchState(hw.S0A) ? 1 : 0) + (!hw.SwitchState(hw.S1A) ? 2 : 0) + (!hw.SwitchState(hw.S0B) ? 3 : 0) + (!hw.SwitchState(hw.S1B) ? 6 : 0);
     
         if (System::GetNow() - last_save_time > 100 && ui.readyToSaveState)
         {
