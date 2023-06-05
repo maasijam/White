@@ -99,46 +99,25 @@ build/voice.o: dsp/voice.cc \
  dsp/engine/engine.h dsp/engine/../dsp.h ../../stmlib/dsp/units.h \
  dsp/engine/../oscillator/harmonic_oscillator.h \
  ../../stmlib/dsp/parameter_interpolator.h \
- dsp/engine/../oscillator/../../resources.h dsp/engine/bass_drum_engine.h \
- dsp/engine/../drums/analog_bass_drum.h dsp/engine/../drums/../dsp.h \
- dsp/engine/../drums/../oscillator/sine_oscillator.h \
- ../../stmlib/dsp/rsqrt.h \
- dsp/engine/../drums/../oscillator/../../resources.h \
- dsp/engine/../drums/synthetic_bass_drum.h ../../stmlib/utils/random.h \
- dsp/engine/../drums/../../resources.h dsp/engine/../fx/overdrive.h \
- dsp/engine/../fx/sample_rate_reducer.h ../../stmlib/dsp/polyblep.h \
- dsp/engine/chord_engine.h ../../stmlib/dsp/hysteresis_quantizer.h \
- dsp/engine/../oscillator/string_synth_oscillator.h \
- dsp/engine/../oscillator/wavetable_oscillator.h \
- dsp/engine/../oscillator/oscillator.h dsp/engine/engine.h \
- dsp/engine/fm_engine.h dsp/engine/grain_engine.h \
- dsp/engine/../oscillator/grainlet_oscillator.h \
- dsp/engine/../oscillator/vosim_oscillator.h \
- dsp/engine/../oscillator/z_oscillator.h dsp/engine/hi_hat_engine.h \
- dsp/engine/../drums/hi_hat.h \
- dsp/engine/../drums/../oscillator/oscillator.h dsp/engine/modal_engine.h \
+ dsp/engine/../oscillator/../../resources.h dsp/engine/engine.h \
+ dsp/engine/fm_engine.h dsp/engine/modal_engine.h \
  dsp/engine/../physical_modelling/modal_voice.h \
- dsp/engine/../physical_modelling/resonator.h dsp/engine/noise_engine.h \
- dsp/engine/../noise/clocked_noise.h dsp/engine/particle_engine.h \
- dsp/engine/../fx/diffuser.h dsp/engine/../fx/fx_engine.h \
- ../../stmlib/dsp/cosine_oscillator.h dsp/engine/../noise/particle.h \
- dsp/engine/snare_drum_engine.h dsp/engine/../drums/analog_snare_drum.h \
- dsp/engine/../drums/synthetic_snare_drum.h dsp/engine/speech_engine.h \
- dsp/engine/../speech/lpc_speech_synth_controller.h \
- dsp/engine/../speech/lpc_speech_synth.h dsp/engine/../speech/../dsp.h \
- dsp/engine/../speech/naive_speech_synth.h \
- dsp/engine/../speech/../oscillator/oscillator.h \
- dsp/engine/../speech/sam_speech_synth.h dsp/engine/string_engine.h \
+ dsp/engine/../physical_modelling/resonator.h dsp/engine/string_engine.h \
  dsp/engine/../physical_modelling/string_voice.h \
  dsp/engine/../physical_modelling/string.h \
- dsp/engine/../physical_modelling/delay_line.h dsp/engine/swarm_engine.h \
- dsp/engine/../oscillator/oscillator.h \
- dsp/engine/../oscillator/sine_oscillator.h dsp/engine/../../resources.h \
+ dsp/engine/../physical_modelling/delay_line.h \
  dsp/engine/virtual_analog_engine.h \
  dsp/engine/../oscillator/variable_saw_oscillator.h \
+ ../../stmlib/dsp/polyblep.h dsp/engine/../oscillator/oscillator.h \
  dsp/engine/../oscillator/variable_shape_oscillator.h \
- dsp/engine/waveshaping_engine.h dsp/engine/wavetable_engine.h \
- dsp/envelope.h dsp/fx/low_pass_gate.h ../../DaisySP/Source/daisysp.h \
+ dsp/engine/waveshaping_engine.h dsp/engine/../oscillator/oscillator.h \
+ dsp/engine/wavetable_engine.h ../../stmlib/dsp/hysteresis_quantizer.h \
+ dsp/engine/../oscillator/wavetable_oscillator.h \
+ dsp/engine2/virtual_analog_vcf_engine.h dsp/engine2/../engine/engine.h \
+ dsp/engine2/../oscillator/variable_saw_oscillator.h \
+ dsp/engine2/../oscillator/variable_shape_oscillator.h \
+ dsp/engine2/phase_distortion_engine.h dsp/envelope.h \
+ dsp/fx/low_pass_gate.h ../../DaisySP/Source/daisysp.h \
  ../../DaisySP/Source/Control/adenv.h ../../DaisySP/Source/Control/adsr.h \
  ../../DaisySP/Source/Control/line.h \
  ../../DaisySP/Source/Control/phasor.h \
@@ -310,65 +289,30 @@ dsp/engine/../dsp.h:
 dsp/engine/../oscillator/harmonic_oscillator.h:
 ../../stmlib/dsp/parameter_interpolator.h:
 dsp/engine/../oscillator/../../resources.h:
-dsp/engine/bass_drum_engine.h:
-dsp/engine/../drums/analog_bass_drum.h:
-dsp/engine/../drums/../dsp.h:
-dsp/engine/../drums/../oscillator/sine_oscillator.h:
-../../stmlib/dsp/rsqrt.h:
-dsp/engine/../drums/../oscillator/../../resources.h:
-dsp/engine/../drums/synthetic_bass_drum.h:
-../../stmlib/utils/random.h:
-dsp/engine/../drums/../../resources.h:
-dsp/engine/../fx/overdrive.h:
-dsp/engine/../fx/sample_rate_reducer.h:
-../../stmlib/dsp/polyblep.h:
-dsp/engine/chord_engine.h:
-../../stmlib/dsp/hysteresis_quantizer.h:
-dsp/engine/../oscillator/string_synth_oscillator.h:
-dsp/engine/../oscillator/wavetable_oscillator.h:
-dsp/engine/../oscillator/oscillator.h:
 dsp/engine/engine.h:
 dsp/engine/fm_engine.h:
-dsp/engine/grain_engine.h:
-dsp/engine/../oscillator/grainlet_oscillator.h:
-dsp/engine/../oscillator/vosim_oscillator.h:
-dsp/engine/../oscillator/z_oscillator.h:
-dsp/engine/hi_hat_engine.h:
-dsp/engine/../drums/hi_hat.h:
-dsp/engine/../drums/../oscillator/oscillator.h:
 dsp/engine/modal_engine.h:
 dsp/engine/../physical_modelling/modal_voice.h:
 dsp/engine/../physical_modelling/resonator.h:
-dsp/engine/noise_engine.h:
-dsp/engine/../noise/clocked_noise.h:
-dsp/engine/particle_engine.h:
-dsp/engine/../fx/diffuser.h:
-dsp/engine/../fx/fx_engine.h:
-../../stmlib/dsp/cosine_oscillator.h:
-dsp/engine/../noise/particle.h:
-dsp/engine/snare_drum_engine.h:
-dsp/engine/../drums/analog_snare_drum.h:
-dsp/engine/../drums/synthetic_snare_drum.h:
-dsp/engine/speech_engine.h:
-dsp/engine/../speech/lpc_speech_synth_controller.h:
-dsp/engine/../speech/lpc_speech_synth.h:
-dsp/engine/../speech/../dsp.h:
-dsp/engine/../speech/naive_speech_synth.h:
-dsp/engine/../speech/../oscillator/oscillator.h:
-dsp/engine/../speech/sam_speech_synth.h:
 dsp/engine/string_engine.h:
 dsp/engine/../physical_modelling/string_voice.h:
 dsp/engine/../physical_modelling/string.h:
 dsp/engine/../physical_modelling/delay_line.h:
-dsp/engine/swarm_engine.h:
-dsp/engine/../oscillator/oscillator.h:
-dsp/engine/../oscillator/sine_oscillator.h:
-dsp/engine/../../resources.h:
 dsp/engine/virtual_analog_engine.h:
 dsp/engine/../oscillator/variable_saw_oscillator.h:
+../../stmlib/dsp/polyblep.h:
+dsp/engine/../oscillator/oscillator.h:
 dsp/engine/../oscillator/variable_shape_oscillator.h:
 dsp/engine/waveshaping_engine.h:
+dsp/engine/../oscillator/oscillator.h:
 dsp/engine/wavetable_engine.h:
+../../stmlib/dsp/hysteresis_quantizer.h:
+dsp/engine/../oscillator/wavetable_oscillator.h:
+dsp/engine2/virtual_analog_vcf_engine.h:
+dsp/engine2/../engine/engine.h:
+dsp/engine2/../oscillator/variable_saw_oscillator.h:
+dsp/engine2/../oscillator/variable_shape_oscillator.h:
+dsp/engine2/phase_distortion_engine.h:
 dsp/envelope.h:
 dsp/fx/low_pass_gate.h:
 ../../DaisySP/Source/daisysp.h:

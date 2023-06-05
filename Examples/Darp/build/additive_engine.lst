@@ -1,4 +1,4 @@
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cckMBYTb.s 			page 1
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc3sWUri.s 			page 1
 
 
    1              		.cpu cortex-m7
@@ -58,7 +58,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cckMBYTb.s 			page 1
   28:dsp/engine/additive_engine.cc **** 
   29:dsp/engine/additive_engine.cc **** #include "additive_engine.h"
   30:dsp/engine/additive_engine.cc **** 
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cckMBYTb.s 			page 2
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc3sWUri.s 			page 2
 
 
   31:dsp/engine/additive_engine.cc **** #include <algorithm>
@@ -118,7 +118,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cckMBYTb.s 			page 1
    2:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** 
    3:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** // Copyright (C) 2001-2020 Free Software Foundation, Inc.
    4:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** //
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cckMBYTb.s 			page 3
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc3sWUri.s 			page 3
 
 
    5:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** // This file is part of the GNU ISO C++ Library.  This library is free
@@ -178,7 +178,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cckMBYTb.s 			page 1
   59:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** #include <bits/c++config.h>
   60:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** #include <bits/functexcept.h>
   61:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** #include <bits/cpp_type_traits.h>
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cckMBYTb.s 			page 4
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc3sWUri.s 			page 4
 
 
   62:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** #include <ext/type_traits.h>
@@ -238,7 +238,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cckMBYTb.s 			page 1
  116:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** 	static void
  117:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** 	iter_swap(_ForwardIterator1 __a, _ForwardIterator2 __b)
  118:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** 	{
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cckMBYTb.s 			page 5
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc3sWUri.s 			page 5
 
 
  119:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** 	  typedef typename iterator_traits<_ForwardIterator1>::value_type
@@ -298,7 +298,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cckMBYTb.s 			page 1
  173:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****       typedef typename iterator_traits<_ForwardIterator2>::reference
  174:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** 	_ReferenceType2;
  175:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****       std::__iter_swap<__are_same<_ValueType1, _ValueType2>::__value
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cckMBYTb.s 			page 6
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc3sWUri.s 			page 6
 
 
  176:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** 	&& __are_same<_ValueType1&, _ReferenceType1>::__value
@@ -358,7 +358,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cckMBYTb.s 			page 1
  230:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****     min(const _Tp& __a, const _Tp& __b)
  231:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****     {
  232:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****       // concept requirements
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cckMBYTb.s 			page 7
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc3sWUri.s 			page 7
 
 
  233:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****       __glibcxx_function_requires(_LessThanComparableConcept<_Tp>)
@@ -418,7 +418,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cckMBYTb.s 			page 1
  287:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****    *  @brief This does what you think it does.
  288:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****    *  @ingroup sorting_algorithms
  289:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****    *  @param  __a  A thing of arbitrary type.
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cckMBYTb.s 			page 8
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc3sWUri.s 			page 8
 
 
  290:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****    *  @param  __b  Another thing of arbitrary type.
@@ -478,7 +478,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cckMBYTb.s 			page 1
  344:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** 	static _OI
  345:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** 	__copy_m(_II __first, _II __last, _OI __result)
  346:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** 	{
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cckMBYTb.s 			page 9
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc3sWUri.s 			page 9
 
 
  347:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** 	  for (; __first != __last; ++__result, (void)++__first)
@@ -538,7 +538,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cckMBYTb.s 			page 1
  401:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** 	      ++__first;
  402:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** 	      ++__result;
  403:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** 	    }
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cckMBYTb.s 			page 10
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc3sWUri.s 			page 10
 
 
  404:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** 	  return __result;
@@ -598,7 +598,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cckMBYTb.s 			page 1
  458:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** 		   istreambuf_iterator<_CharT, char_traits<_CharT> >, _CharT*);
  459:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** 
  460:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****   template<bool _IsMove, typename _II, typename _OI>
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cckMBYTb.s 			page 11
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc3sWUri.s 			page 11
 
 
  461:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****     _GLIBCXX20_CONSTEXPR
@@ -658,7 +658,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cckMBYTb.s 			page 1
  515:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** 					     std::__niter_base(__last),
  516:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** 					     std::__niter_base(__result)));
  517:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****     }
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cckMBYTb.s 			page 12
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc3sWUri.s 			page 12
 
 
  518:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** 
@@ -718,7 +718,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cckMBYTb.s 			page 1
  572:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** #if __cplusplus >= 201103L
  573:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****   /**
  574:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****    *  @brief Moves the range [first,last) into result.
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cckMBYTb.s 			page 13
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc3sWUri.s 			page 13
 
 
  575:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****    *  @ingroup mutating_algorithms
@@ -778,7 +778,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cckMBYTb.s 			page 1
  629:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** 	_GLIBCXX20_CONSTEXPR
  630:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** 	static _BI2
  631:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** 	__copy_move_b(_BI1 __first, _BI1 __last, _BI2 __result)
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cckMBYTb.s 			page 14
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc3sWUri.s 			page 14
 
 
  632:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** 	{
@@ -838,7 +838,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cckMBYTb.s 			page 1
  686:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** 	  // trivial types can have deleted assignment
  687:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** 	  static_assert( __assignable::type::value, "type is not assignable" );
  688:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** #endif
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cckMBYTb.s 			page 15
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc3sWUri.s 			page 15
 
 
  689:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** 	  const ptrdiff_t _Num = __last - __first;
@@ -898,7 +898,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cckMBYTb.s 			page 1
  743:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****     _GLIBCXX20_CONSTEXPR
  744:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****     inline _OI
  745:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****     __copy_move_backward_a(_II __first, _II __last, _OI __result)
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cckMBYTb.s 			page 16
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc3sWUri.s 			page 16
 
 
  746:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****     {
@@ -958,7 +958,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cckMBYTb.s 			page 1
  800:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****       __glibcxx_function_requires(_BidirectionalIteratorConcept<_BI1>)
  801:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****       __glibcxx_function_requires(_Mutable_BidirectionalIteratorConcept<_BI2>)
  802:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****       __glibcxx_function_requires(_ConvertibleConcept<
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cckMBYTb.s 			page 17
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc3sWUri.s 			page 17
 
 
  803:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** 	    typename iterator_traits<_BI1>::value_type,
@@ -1018,7 +1018,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cckMBYTb.s 			page 1
  857:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****     __fill_a1(_ForwardIterator __first, _ForwardIterator __last,
  858:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** 	      const _Tp& __value)
  859:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****     {
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cckMBYTb.s 			page 18
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc3sWUri.s 			page 18
 
 
  860:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****       for (; __first != __last; ++__first)
@@ -1078,7 +1078,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cckMBYTb.s 			page 1
  914:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****     { std::__fill_a1(__first, __last, __value); }
  915:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** 
  916:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****   template<typename _Ite, typename _Seq, typename _Cat, typename _Tp>
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cckMBYTb.s 			page 19
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc3sWUri.s 			page 19
 
 
  917:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****     void
@@ -1138,7 +1138,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cckMBYTb.s 			page 1
   84              		.loc 2 873 11 view .LVU11
   85 0008 B830     		adds	r0, r0, #184
   86              	.LVL3:
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cckMBYTb.s 			page 20
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc3sWUri.s 			page 20
 
 
  873:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****     }
@@ -1198,7 +1198,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cckMBYTb.s 			page 1
   33:dsp/engine/../oscillator/harmonic_oscillator.h **** 
   34:dsp/engine/../oscillator/harmonic_oscillator.h **** #include "stmlib/dsp/dsp.h"
   35:dsp/engine/../oscillator/harmonic_oscillator.h **** #include "stmlib/dsp/parameter_interpolator.h"
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cckMBYTb.s 			page 21
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc3sWUri.s 			page 21
 
 
   36:dsp/engine/../oscillator/harmonic_oscillator.h **** 
@@ -1258,7 +1258,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cckMBYTb.s 			page 1
  137              		.loc 1 50 1 is_stmt 0 view .LVU26
  138 0030 10BD     		pop	{r4, pc}
   50:dsp/engine/additive_engine.cc **** 
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cckMBYTb.s 			page 22
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc3sWUri.s 			page 22
 
 
  139              		.loc 1 50 1 view .LVU27
@@ -1318,7 +1318,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cckMBYTb.s 			page 1
   41:../../stmlib/dsp/dsp.h ****   float x ## _fractional = x - static_cast<float>(x ## _integral);
   42:../../stmlib/dsp/dsp.h **** 
   43:../../stmlib/dsp/dsp.h **** inline float Interpolate(const float* table, float index, float size) {
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cckMBYTb.s 			page 23
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc3sWUri.s 			page 23
 
 
  155              		.loc 4 43 71 is_stmt 1 view -0
@@ -1378,7 +1378,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cckMBYTb.s 			page 1
  202              		.fpu fpv5-d16
  204              	_ZN6stmlib15InterpolateWrapEPKfff:
  205              	.LVL17:
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cckMBYTb.s 			page 24
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc3sWUri.s 			page 24
 
 
  206              	.LFB547:
@@ -1438,7 +1438,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cckMBYTb.s 			page 1
  236              	.LVL22:
   71:../../stmlib/dsp/dsp.h ****   MAKE_INTEGRAL_FRACTIONAL(index)
  237              		.loc 4 71 3 view .LVU57
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cckMBYTb.s 			page 25
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc3sWUri.s 			page 25
 
 
  238 0020 70EEE70A 		vsub.f32	s1, s1, s15
@@ -1498,7 +1498,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cckMBYTb.s 			page 1
  280              		.cfi_offset 7, -8
  281              		.cfi_offset 14, -4
  282 0002 2DED088B 		vpush.64	{d8, d9, d10, d11}
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cckMBYTb.s 			page 26
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc3sWUri.s 			page 26
 
 
  283              		.cfi_def_cfa_offset 56
@@ -1558,7 +1558,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cckMBYTb.s 			page 1
  322 0036 07EE903A 		vmov	s15, r3	@ int
  323 003a F8EE677A 		vcvt.f32.u32	s15, s15
   63:dsp/engine/additive_engine.cc ****   const float margin = (1.0f / slope - 1.0f) / (1.0f + bumps);
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cckMBYTb.s 			page 27
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc3sWUri.s 			page 27
 
 
  324              		.loc 1 63 15 view .LVU81
@@ -1618,7 +1618,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cckMBYTb.s 			page 1
  361              	.LVL32:
   72:dsp/engine/additive_engine.cc ****     gain *= gain;
  362              		.loc 1 72 5 is_stmt 1 discriminator 2 view .LVU97
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cckMBYTb.s 			page 28
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc3sWUri.s 			page 28
 
 
   72:dsp/engine/additive_engine.cc ****     gain *= gain;
@@ -1678,7 +1678,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cckMBYTb.s 			page 1
  393              		.loc 1 92 5 discriminator 2 view .LVU111
  394 0092 06EB8202 		add	r2, r6, r2, lsl #2
   78:dsp/engine/additive_engine.cc ****     gain *= gain;
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cckMBYTb.s 			page 29
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc3sWUri.s 			page 29
 
 
  395              		.loc 1 78 10 discriminator 2 view .LVU112
@@ -1738,7 +1738,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cckMBYTb.s 			page 1
  434 00be 04EB8505 		add	r5, r4, r5, lsl #2
  435              	.LVL45:
  436              	.L11:
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cckMBYTb.s 			page 30
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc3sWUri.s 			page 30
 
 
  437              	.LBB76:
@@ -1798,7 +1798,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cckMBYTb.s 			page 1
  488              	.LVL48:
  489              	.LFB1473:
   52:dsp/engine/../oscillator/harmonic_oscillator.h ****     }
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cckMBYTb.s 			page 31
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc3sWUri.s 			page 31
 
 
   53:dsp/engine/../oscillator/harmonic_oscillator.h ****   }
@@ -1858,7 +1858,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cckMBYTb.s 			page 1
   22:../../stmlib/dsp/parameter_interpolator.h **** // 
   23:../../stmlib/dsp/parameter_interpolator.h **** // See http://creativecommons.org/licenses/MIT/ for more information.
   24:../../stmlib/dsp/parameter_interpolator.h **** //
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cckMBYTb.s 			page 32
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc3sWUri.s 			page 32
 
 
   25:../../stmlib/dsp/parameter_interpolator.h **** // -----------------------------------------------------------------------------
@@ -1918,7 +1918,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cckMBYTb.s 			page 1
  533 0018 0446     		mov	r4, r0
   62:dsp/engine/../oscillator/harmonic_oscillator.h ****       frequency = 0.5f;
  534              		.loc 3 62 17 view .LVU148
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cckMBYTb.s 			page 33
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc3sWUri.s 			page 33
 
 
  535 001a B4EE680A 		vcmp.f32	s0, s17
@@ -1978,7 +1978,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cckMBYTb.s 			page 1
  575              		.loc 5 55 5 view .LVU161
  576              		.loc 5 56 5 view .LVU162
  577              		.loc 5 56 29 is_stmt 0 view .LVU163
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cckMBYTb.s 			page 34
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc3sWUri.s 			page 34
 
 
  578 0034 70EE487A 		vsub.f32	s15, s0, s16
@@ -2038,7 +2038,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cckMBYTb.s 			page 1
  621              	.LVL56:
  622              		.loc 3 73 56 view .LVU177
  623 006a F0EE496A 		vmov.f32	s13, s18
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cckMBYTb.s 			page 35
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc3sWUri.s 			page 35
 
 
  624              	.LBE117:
@@ -2098,7 +2098,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cckMBYTb.s 			page 1
  667              	.LBB122:
  668              	.LBB123:
  669              	.LBI123:
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cckMBYTb.s 			page 36
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc3sWUri.s 			page 36
 
 
   57:../../stmlib/dsp/parameter_interpolator.h ****   }
@@ -2158,7 +2158,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cckMBYTb.s 			page 1
  707              	.LBB126:
   86:dsp/engine/../oscillator/harmonic_oscillator.h ****       } else {
   87:dsp/engine/../oscillator/harmonic_oscillator.h ****         const float k = first_harmonic_index;
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cckMBYTb.s 			page 37
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc3sWUri.s 			page 37
 
 
   88:dsp/engine/../oscillator/harmonic_oscillator.h ****         previous = stmlib::InterpolateWrap(
@@ -2218,7 +2218,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cckMBYTb.s 			page 1
  748              	.LBB134:
  749              	.LBB131:
   60:../../stmlib/dsp/parameter_interpolator.h ****     return value_;
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cckMBYTb.s 			page 38
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc3sWUri.s 			page 38
 
 
  750              		.loc 5 60 12 discriminator 2 view .LVU219
@@ -2278,7 +2278,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cckMBYTb.s 			page 1
  792              	.LBI140:
   49:../../stmlib/dsp/parameter_interpolator.h ****     *state_ = value_;
  793              		.loc 5 49 3 is_stmt 1 view .LVU233
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cckMBYTb.s 			page 39
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc3sWUri.s 			page 39
 
 
  794              	.LBB141:
@@ -2338,7 +2338,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cckMBYTb.s 			page 1
  104:dsp/engine/../oscillator/harmonic_oscillator.h ****       }
  105:dsp/engine/../oscillator/harmonic_oscillator.h ****     }
  106:dsp/engine/../oscillator/harmonic_oscillator.h ****   }
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cckMBYTb.s 			page 40
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc3sWUri.s 			page 40
 
 
  834              		.loc 3 106 3 view .LVU246
@@ -2398,7 +2398,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cckMBYTb.s 			page 1
  886              		.cfi_offset 4, -20
  887              		.cfi_offset 5, -16
  888              		.cfi_offset 6, -12
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cckMBYTb.s 			page 41
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc3sWUri.s 			page 41
 
 
  889              		.cfi_offset 7, -8
@@ -2458,7 +2458,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cckMBYTb.s 			page 1
  934              	.LBE176:
  935              	.LBE182:
  936              	.LBE188:
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cckMBYTb.s 			page 42
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc3sWUri.s 			page 42
 
 
   62:dsp/engine/../oscillator/harmonic_oscillator.h ****     }
@@ -2518,7 +2518,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cckMBYTb.s 			page 1
  978              	.LBB179:
   56:../../stmlib/dsp/parameter_interpolator.h ****   }
  979              		.loc 5 56 39 is_stmt 0 view .LVU275
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cckMBYTb.s 			page 43
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc3sWUri.s 			page 43
 
 
  980 003a 2B46     		mov	r3, r5
@@ -2578,7 +2578,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cckMBYTb.s 			page 1
  1022              	.LVL90:
   73:dsp/engine/../oscillator/harmonic_oscillator.h ****     }
  1023              		.loc 3 73 56 view .LVU288
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cckMBYTb.s 			page 44
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc3sWUri.s 			page 44
 
 
  1024 006a B0EE696A 		vmov.f32	s12, s19
@@ -2638,7 +2638,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cckMBYTb.s 			page 1
   76:dsp/engine/../oscillator/harmonic_oscillator.h ****       phase_ += fm.Next();
  1063              		.loc 3 76 5 is_stmt 1 view .LVU304
  1064 008a 013E     		subs	r6, r6, #1
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cckMBYTb.s 			page 45
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc3sWUri.s 			page 45
 
 
  1065              	.LVL96:
@@ -2698,7 +2698,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cckMBYTb.s 			page 1
  1107              	.LVL100:
  1108              	.LBB206:
   88:dsp/engine/../oscillator/harmonic_oscillator.h ****             lut_sine, phase_ * (k - 1.0f) + 0.25f, 1024.0f);
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cckMBYTb.s 			page 46
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc3sWUri.s 			page 46
 
 
  1109              		.loc 3 88 43 view .LVU319
@@ -2758,7 +2758,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cckMBYTb.s 			page 1
  1153              	.LBE210:
  1154              	.LBE209:
  1155              	.LBE208:
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cckMBYTb.s 			page 47
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc3sWUri.s 			page 47
 
 
   94:dsp/engine/../oscillator/harmonic_oscillator.h ****         sum += am[i].Next() * current;
@@ -2818,7 +2818,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cckMBYTb.s 			page 1
  1200              		.loc 3 94 25 discriminator 2 view .LVU342
  1201 0120 E9D1     		bne	.L44
  1202              	.LVL111:
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cckMBYTb.s 			page 48
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc3sWUri.s 			page 48
 
 
   94:dsp/engine/../oscillator/harmonic_oscillator.h ****         sum += am[i].Next() * current;
@@ -2878,7 +2878,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cckMBYTb.s 			page 1
  1244              	.LBE226:
  1245              	.LBE228:
   65:dsp/engine/../oscillator/harmonic_oscillator.h ****     stmlib::ParameterInterpolator fm(&frequency_, frequency, size);
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cckMBYTb.s 			page 49
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc3sWUri.s 			page 49
 
 
  1246              		.loc 3 65 35 discriminator 6 view .LVU356
@@ -2938,7 +2938,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cckMBYTb.s 			page 1
  105:dsp/engine/additive_engine.cc ****   float bump = 1.0f - d * slope;
  106:dsp/engine/additive_engine.cc ****   return bump + fabsf(bump);
  107:dsp/engine/additive_engine.cc **** }
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cckMBYTb.s 			page 50
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc3sWUri.s 			page 50
 
 
  108:dsp/engine/additive_engine.cc **** 
@@ -2998,7 +2998,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cckMBYTb.s 			page 1
   30:dsp/engine/engine.h **** #define PLAITS_DSP_ENGINE_ENGINE_H_
   31:dsp/engine/engine.h **** 
   32:dsp/engine/engine.h **** #include "../dsp.h"
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cckMBYTb.s 			page 51
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc3sWUri.s 			page 51
 
 
   33:dsp/engine/engine.h **** 
@@ -3058,7 +3058,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cckMBYTb.s 			page 1
  1346              		.loc 6 41 3 view .LVU374
  1347 0020 F1EE10FA 		vmrs	APSR_nzcv, FPSCR
  1348              	.LBE258:
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cckMBYTb.s 			page 52
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc3sWUri.s 			page 52
 
 
  1349              	.LBE272:
@@ -3118,7 +3118,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cckMBYTb.s 			page 1
   30:../../stmlib/dsp/units.h **** #define STMLIB_DSP_UNITS_H_
   31:../../stmlib/dsp/units.h **** 
   32:../../stmlib/dsp/units.h **** #include "stmlib/stmlib.h"
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cckMBYTb.s 			page 53
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc3sWUri.s 			page 53
 
 
   33:../../stmlib/dsp/units.h **** #include "stmlib/dsp/dsp.h"
@@ -3178,7 +3178,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cckMBYTb.s 			page 1
  1402              	.LBB261:
  1403              	.LBB248:
  1404              	.LBB239:
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cckMBYTb.s 			page 54
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc3sWUri.s 			page 54
 
 
   42:../../stmlib/dsp/units.h **** 
@@ -3238,7 +3238,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cckMBYTb.s 			page 1
  1447              	.LBB278:
  1448              	.LBB264:
  1449              	.LBB251:
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cckMBYTb.s 			page 55
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc3sWUri.s 			page 55
 
 
  1450              	.LBB242:
@@ -3298,7 +3298,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cckMBYTb.s 			page 1
  1501              		.loc 1 131 19 view .LVU412
  1502 0098 1823     		movs	r3, #24
  1503              	.LBB282:
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cckMBYTb.s 			page 56
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc3sWUri.s 			page 56
 
 
  1504              	.LBB268:
@@ -3358,7 +3358,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cckMBYTb.s 			page 1
  1547 00d0 FFF7FEFF 		bl	_ZN6plaits14AdditiveEngine16UpdateAmplitudesEfffPfPKij
  1548              	.LVL131:
  132:dsp/engine/additive_engine.cc ****       centroid,
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cckMBYTb.s 			page 57
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc3sWUri.s 			page 57
 
 
  133:dsp/engine/additive_engine.cc ****       slope,
@@ -3418,7 +3418,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cckMBYTb.s 			page 1
  1586 0124 FFF7FEFF 		bl	_ZN6plaits18HarmonicOscillatorILi12EE6RenderILi1EEEvfPKfPfj
  1587              	.LVL135:
  150:dsp/engine/additive_engine.cc **** }
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cckMBYTb.s 			page 58
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc3sWUri.s 			page 58
 
 
  1588              		.loc 1 150 1 view .LVU439
@@ -3478,7 +3478,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cckMBYTb.s 			page 1
  1643 001c 0B000000 		.word	11
  1644              		.section	.rodata._ZN6plaitsL17integer_harmonicsE,"a"
  1645              		.align	2
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cckMBYTb.s 			page 59
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc3sWUri.s 			page 59
 
 
  1646              		.set	.LANCHOR0,. + 0
@@ -3538,41 +3538,41 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cckMBYTb.s 			page 1
  1704              		.file 26 "dsp/engine/../dsp.h"
  1705              		.file 27 "dsp/engine/../oscillator/../../resources.h"
  1706              		.file 28 "dsp/engine/additive_engine.h"
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cckMBYTb.s 			page 60
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc3sWUri.s 			page 60
 
 
  1707              		.file 29 "<built-in>"
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cckMBYTb.s 			page 61
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc3sWUri.s 			page 61
 
 
 DEFINED SYMBOLS
                             *ABS*:00000000 additive_engine.cc
-C:\Users\tomoff\AppData\Local\Temp\cckMBYTb.s:17     .text._ZN6plaits14AdditiveEngine5ResetEv:00000000 $t
-C:\Users\tomoff\AppData\Local\Temp\cckMBYTb.s:25     .text._ZN6plaits14AdditiveEngine5ResetEv:00000000 _ZN6plaits14AdditiveEngine5ResetEv
-C:\Users\tomoff\AppData\Local\Temp\cckMBYTb.s:40     .text._ZN6plaits14AdditiveEngine4InitEPN6stmlib15BufferAllocatorE:00000000 $t
-C:\Users\tomoff\AppData\Local\Temp\cckMBYTb.s:47     .text._ZN6plaits14AdditiveEngine4InitEPN6stmlib15BufferAllocatorE:00000000 _ZN6plaits14AdditiveEngine4InitEPN6stmlib15BufferAllocatorE
-C:\Users\tomoff\AppData\Local\Temp\cckMBYTb.s:144    .text._ZN6stmlib11InterpolateEPKfff:00000000 $t
-C:\Users\tomoff\AppData\Local\Temp\cckMBYTb.s:151    .text._ZN6stmlib11InterpolateEPKfff:00000000 _ZN6stmlib11InterpolateEPKfff
-C:\Users\tomoff\AppData\Local\Temp\cckMBYTb.s:197    .text._ZN6stmlib15InterpolateWrapEPKfff:00000000 $t
-C:\Users\tomoff\AppData\Local\Temp\cckMBYTb.s:204    .text._ZN6stmlib15InterpolateWrapEPKfff:00000000 _ZN6stmlib15InterpolateWrapEPKfff
-C:\Users\tomoff\AppData\Local\Temp\cckMBYTb.s:257    .text._ZN6plaits14AdditiveEngine16UpdateAmplitudesEfffPfPKij:00000000 $t
-C:\Users\tomoff\AppData\Local\Temp\cckMBYTb.s:264    .text._ZN6plaits14AdditiveEngine16UpdateAmplitudesEfffPfPKij:00000000 _ZN6plaits14AdditiveEngine16UpdateAmplitudesEfffPfPKij
-C:\Users\tomoff\AppData\Local\Temp\cckMBYTb.s:473    .text._ZN6plaits14AdditiveEngine16UpdateAmplitudesEfffPfPKij:000000e4 $d
-C:\Users\tomoff\AppData\Local\Temp\cckMBYTb.s:480    .text._ZN6plaits18HarmonicOscillatorILi12EE6RenderILi1EEEvfPKfPfj:00000000 $t
-C:\Users\tomoff\AppData\Local\Temp\cckMBYTb.s:487    .text._ZN6plaits18HarmonicOscillatorILi12EE6RenderILi1EEEvfPKfPfj:00000000 _ZN6plaits18HarmonicOscillatorILi12EE6RenderILi1EEEvfPKfPfj
-C:\Users\tomoff\AppData\Local\Temp\cckMBYTb.s:852    .text._ZN6plaits18HarmonicOscillatorILi12EE6RenderILi1EEEvfPKfPfj:00000120 $d
-C:\Users\tomoff\AppData\Local\Temp\cckMBYTb.s:859    .text._ZN6plaits18HarmonicOscillatorILi12EE6RenderILi13EEEvfPKfPfj:00000000 $t
-C:\Users\tomoff\AppData\Local\Temp\cckMBYTb.s:866    .text._ZN6plaits18HarmonicOscillatorILi12EE6RenderILi13EEEvfPKfPfj:00000000 _ZN6plaits18HarmonicOscillatorILi12EE6RenderILi13EEEvfPKfPfj
-C:\Users\tomoff\AppData\Local\Temp\cckMBYTb.s:1279   .text._ZN6plaits18HarmonicOscillatorILi12EE6RenderILi13EEEvfPKfPfj:00000150 $d
-C:\Users\tomoff\AppData\Local\Temp\cckMBYTb.s:1286   .text._ZN6plaits14AdditiveEngine6RenderERKNS_16EngineParametersEPfS4_jPb:00000000 $t
-C:\Users\tomoff\AppData\Local\Temp\cckMBYTb.s:1293   .text._ZN6plaits14AdditiveEngine6RenderERKNS_16EngineParametersEPfS4_jPb:00000000 _ZN6plaits14AdditiveEngine6RenderERKNS_16EngineParametersEPfS4_jPb
-C:\Users\tomoff\AppData\Local\Temp\cckMBYTb.s:1613   .text._ZN6plaits14AdditiveEngine6RenderERKNS_16EngineParametersEPfS4_jPb:00000138 $d
-C:\Users\tomoff\AppData\Local\Temp\cckMBYTb.s:1678   .rodata._ZTVN6plaits14AdditiveEngineE:00000000 _ZTVN6plaits14AdditiveEngineE
-C:\Users\tomoff\AppData\Local\Temp\cckMBYTb.s:1631   .rodata._ZN6plaitsL15organ_harmonicsE:00000000 $d
-C:\Users\tomoff\AppData\Local\Temp\cckMBYTb.s:1635   .rodata._ZN6plaitsL15organ_harmonicsE:00000000 _ZN6plaitsL15organ_harmonicsE
-C:\Users\tomoff\AppData\Local\Temp\cckMBYTb.s:1645   .rodata._ZN6plaitsL17integer_harmonicsE:00000000 $d
-C:\Users\tomoff\AppData\Local\Temp\cckMBYTb.s:1649   .rodata._ZN6plaitsL17integer_harmonicsE:00000000 _ZN6plaitsL17integer_harmonicsE
-C:\Users\tomoff\AppData\Local\Temp\cckMBYTb.s:1675   .rodata._ZTVN6plaits14AdditiveEngineE:00000000 $d
+C:\Users\tomoff\AppData\Local\Temp\cc3sWUri.s:17     .text._ZN6plaits14AdditiveEngine5ResetEv:00000000 $t
+C:\Users\tomoff\AppData\Local\Temp\cc3sWUri.s:25     .text._ZN6plaits14AdditiveEngine5ResetEv:00000000 _ZN6plaits14AdditiveEngine5ResetEv
+C:\Users\tomoff\AppData\Local\Temp\cc3sWUri.s:40     .text._ZN6plaits14AdditiveEngine4InitEPN6stmlib15BufferAllocatorE:00000000 $t
+C:\Users\tomoff\AppData\Local\Temp\cc3sWUri.s:47     .text._ZN6plaits14AdditiveEngine4InitEPN6stmlib15BufferAllocatorE:00000000 _ZN6plaits14AdditiveEngine4InitEPN6stmlib15BufferAllocatorE
+C:\Users\tomoff\AppData\Local\Temp\cc3sWUri.s:144    .text._ZN6stmlib11InterpolateEPKfff:00000000 $t
+C:\Users\tomoff\AppData\Local\Temp\cc3sWUri.s:151    .text._ZN6stmlib11InterpolateEPKfff:00000000 _ZN6stmlib11InterpolateEPKfff
+C:\Users\tomoff\AppData\Local\Temp\cc3sWUri.s:197    .text._ZN6stmlib15InterpolateWrapEPKfff:00000000 $t
+C:\Users\tomoff\AppData\Local\Temp\cc3sWUri.s:204    .text._ZN6stmlib15InterpolateWrapEPKfff:00000000 _ZN6stmlib15InterpolateWrapEPKfff
+C:\Users\tomoff\AppData\Local\Temp\cc3sWUri.s:257    .text._ZN6plaits14AdditiveEngine16UpdateAmplitudesEfffPfPKij:00000000 $t
+C:\Users\tomoff\AppData\Local\Temp\cc3sWUri.s:264    .text._ZN6plaits14AdditiveEngine16UpdateAmplitudesEfffPfPKij:00000000 _ZN6plaits14AdditiveEngine16UpdateAmplitudesEfffPfPKij
+C:\Users\tomoff\AppData\Local\Temp\cc3sWUri.s:473    .text._ZN6plaits14AdditiveEngine16UpdateAmplitudesEfffPfPKij:000000e4 $d
+C:\Users\tomoff\AppData\Local\Temp\cc3sWUri.s:480    .text._ZN6plaits18HarmonicOscillatorILi12EE6RenderILi1EEEvfPKfPfj:00000000 $t
+C:\Users\tomoff\AppData\Local\Temp\cc3sWUri.s:487    .text._ZN6plaits18HarmonicOscillatorILi12EE6RenderILi1EEEvfPKfPfj:00000000 _ZN6plaits18HarmonicOscillatorILi12EE6RenderILi1EEEvfPKfPfj
+C:\Users\tomoff\AppData\Local\Temp\cc3sWUri.s:852    .text._ZN6plaits18HarmonicOscillatorILi12EE6RenderILi1EEEvfPKfPfj:00000120 $d
+C:\Users\tomoff\AppData\Local\Temp\cc3sWUri.s:859    .text._ZN6plaits18HarmonicOscillatorILi12EE6RenderILi13EEEvfPKfPfj:00000000 $t
+C:\Users\tomoff\AppData\Local\Temp\cc3sWUri.s:866    .text._ZN6plaits18HarmonicOscillatorILi12EE6RenderILi13EEEvfPKfPfj:00000000 _ZN6plaits18HarmonicOscillatorILi12EE6RenderILi13EEEvfPKfPfj
+C:\Users\tomoff\AppData\Local\Temp\cc3sWUri.s:1279   .text._ZN6plaits18HarmonicOscillatorILi12EE6RenderILi13EEEvfPKfPfj:00000150 $d
+C:\Users\tomoff\AppData\Local\Temp\cc3sWUri.s:1286   .text._ZN6plaits14AdditiveEngine6RenderERKNS_16EngineParametersEPfS4_jPb:00000000 $t
+C:\Users\tomoff\AppData\Local\Temp\cc3sWUri.s:1293   .text._ZN6plaits14AdditiveEngine6RenderERKNS_16EngineParametersEPfS4_jPb:00000000 _ZN6plaits14AdditiveEngine6RenderERKNS_16EngineParametersEPfS4_jPb
+C:\Users\tomoff\AppData\Local\Temp\cc3sWUri.s:1613   .text._ZN6plaits14AdditiveEngine6RenderERKNS_16EngineParametersEPfS4_jPb:00000138 $d
+C:\Users\tomoff\AppData\Local\Temp\cc3sWUri.s:1678   .rodata._ZTVN6plaits14AdditiveEngineE:00000000 _ZTVN6plaits14AdditiveEngineE
+C:\Users\tomoff\AppData\Local\Temp\cc3sWUri.s:1631   .rodata._ZN6plaitsL15organ_harmonicsE:00000000 $d
+C:\Users\tomoff\AppData\Local\Temp\cc3sWUri.s:1635   .rodata._ZN6plaitsL15organ_harmonicsE:00000000 _ZN6plaitsL15organ_harmonicsE
+C:\Users\tomoff\AppData\Local\Temp\cc3sWUri.s:1645   .rodata._ZN6plaitsL17integer_harmonicsE:00000000 $d
+C:\Users\tomoff\AppData\Local\Temp\cc3sWUri.s:1649   .rodata._ZN6plaitsL17integer_harmonicsE:00000000 _ZN6plaitsL17integer_harmonicsE
+C:\Users\tomoff\AppData\Local\Temp\cc3sWUri.s:1675   .rodata._ZTVN6plaits14AdditiveEngineE:00000000 $d
 
 UNDEFINED SYMBOLS
 memset

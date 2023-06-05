@@ -39,23 +39,42 @@ using namespace std;
 using namespace stmlib;
 using namespace white;
 
-static const int32_t kLongPressTime = 2000;
+static const int32_t kLongPressTime = 1500;
 static const int32_t kLongCalPressTime = 10000;
 
 //#define ENABLE_LFO_MODE
 
-void Ui::Init(Patch* patch, Modulations* modulations, Voice* voice, Arp* arp, Settings* settings, DaisyWhite* hw) {
+void Ui::Init(Patch* patchL,
+              Patch* patchR, 
+              Modulations* modulationsL,
+              Modulations* modulationsR, 
+              Voice* voiceL,
+              Voice* voiceR, 
+              Arp* arpL,
+              Arp* arpR, 
+              Settings* settings, 
+              DaisyWhite* hw) {
   hw_ = hw;
-  patch_ = patch;
-  modulations_ = modulations;
+  patchL_ = patchL;
+  modulationsL_ = modulationsL;
+  voiceL_ = voiceL;
+  arpL_ = arpL;
+
+  patchR_ = patchR;
+  modulationsR_ = modulationsR;
+  voiceR_ = voiceR;
+  arpR_ = arpR;
+
   settings_ = settings;
-  voice_ = voice;
-  arp_ = arp;
 
   ui_task_ = 0;
   
-  mode_ = UI_MODE_NORMAL;
-  engineCounter_ = 0;
+  mode_[0] = UI_MODE_NORMAL;
+  mode_[1] = UI_MODE_NORMAL;
+  lock_mode_[0] = false;
+  lock_mode_[1] = false;
+  engineCounter_[0] = 0;
+  engineCounter_[1] = 0;
      
   cv_ctrl_ = VOCT;
   
@@ -64,34 +83,48 @@ void Ui::Init(Patch* patch, Modulations* modulations, Voice* voice, Arp* arp, Se
 
   
   // Engines 0,2,8,9
-  PotsInit(engineCounter_);  
+  PotsInit(engineCounter_[0],engineCounter_[1]);  
   
   
-  pwm_counter_ = 0;
+  pwm_counter_[0] = 0;
+  pwm_counter_[1] = 0;
   //press_time_ =  0;
   fill(&press_time_[0], &press_time_[kNumSWs], 0);
   //ignore_release_ = false;
   fill(&ignore_release_[0], &ignore_release_[kNumSWs], false);
   
-  active_engine_ = 0;
-  cv_c1_ = 0.0f;
-  pitch_lp_ = 0.0f;
-  pitch_lp_calibration_ = 0.0f;
+  active_engine_[0] = 0;
+  active_engine_[1] = 0;
+  cv_c1_[0] = 0.0f;
+  pitch_lp_[0] = 0.0f;
+  pitch_lp_calibration_[0] = 0.0f;
+  cv_c1_[1] = 0.0f;
+  pitch_lp_[1] = 0.0f;
+  pitch_lp_calibration_[1] = 0.0f;
   cblind_ = 0;
-  octave_ = 1.0f;
+  octaveL_ = 1.0f;
+  octaveR_ = 1.0f;
 
   
 }
 
 void Ui::LoadState() {
   const State& state = settings_->state();
-  arp_->arpsettings.scaleIdx = state.scale;
-  arp_->arpsettings.chordRepeats = state.repeats;
-  arp_->arpsettings.chordDirection = state.direction;
+  arpL_->arpsettings.scaleIdx = state.scaleL;
+  arpL_->arpsettings.chordRepeats = state.repeatsL;
+  arpL_->arpsettings.chordDirection = state.directionL;
+  engineCounter_[0] = state.engineL;
+
+  arpR_->arpsettings.scaleIdx = state.scaleR;
+  arpR_->arpsettings.chordRepeats = state.repeatsR;
+  arpR_->arpsettings.chordDirection = state.directionR;
+  engineCounter_[1] = state.engineR;
+
 
   for(int i = 0; i < arpSlots; i++)
   {
-    arp_->arpsettings.slotChordIdx[i] = state.slotChord[i];
+    arpL_->arpsettings.slotChordIdx[i] = state.slotChordL[i];
+    arpR_->arpsettings.slotChordIdx[i] = state.slotChordR[i];
   }
          
 }
@@ -99,119 +132,132 @@ void Ui::LoadState() {
 
 void Ui::SaveState() {
   State* state = settings_->mutable_state();
-  state->scale = arp_->arpsettings.scaleIdx;
-  state->direction = arp_->arpsettings.chordDirection;
-  state->repeats = arp_->arpsettings.chordRepeats;
+  state->scaleL = arpL_->arpsettings.scaleIdx;
+  state->directionL = arpL_->arpsettings.chordDirection;
+  state->repeatsL = arpL_->arpsettings.chordRepeats;
+  state->engineL = engineCounter_[0];
+
+  state->scaleR = arpR_->arpsettings.scaleIdx;
+  state->directionR = arpR_->arpsettings.chordDirection;
+  state->repeatsR = arpR_->arpsettings.chordRepeats;
+  state->engineR = engineCounter_[1];
+
   for(int i = 0; i < arpSlots; i++)
   {
-    state->slotChord[i] = arp_->arpsettings.slotChordIdx[i];
+    state->slotChordL[i] = arpL_->arpsettings.slotChordIdx[i];
+    state->slotChordR[i] = arpR_->arpsettings.slotChordIdx[i];
   }
   
   settings_->SaveState();
 }
 
-void Ui::UpdateLEDs() {
-  hw_->ClearLeds();
-  ++pwm_counter_;
+void Ui::UpdateLEDsLeft() {
+  //hw_->ClearLeds();
+  ++pwm_counter_[0];
   
-  int pwm_counter = pwm_counter_ & 15;
-  int triangle = (pwm_counter_ >> 4) & 31;
+  int pwm_counter = pwm_counter_[0] & 15;
+  int triangle = (pwm_counter_[0] >> 4) & 31;
   triangle = triangle < 16 ? triangle : 31 - triangle;
 
-  switch (mode_) {
+  switch (mode_[0]) {
     case UI_MODE_NORMAL:
       {
+        if(!lock_mode_[0]) {
+          switch (arpL_->arpsettings.chord_slot_idx)
+          {
+          case 0:
+              hw_->SetGreenLeds(hw_->GREEN_LED_3,1.f);
+              break;
+            case 1:
+              hw_->SetGreenLeds(hw_->GREEN_LED_4,1.f);
+              break;
+            case 2:
+              hw_->SetGreenDirectLeds(hw_->GREEN_D_LED_1,1.f);
+              break;
+            case 3:
+              hw_->SetGreenDirectLeds(hw_->GREEN_D_LED_2,1.f);
+              break;
+            
+            default:
+              
+              break;
+          }
 
-      switch (arp_->arpsettings.chord_slot_idx)
-      {
-      case 0:
-          //SetChordColor(static_cast<int>(arp_->arpsettings.slotChordIdx[0] * numChords),DaisyWhite::RGB_LED_1);
-          hw_->SetGreenLeds(hw_->GREEN_LED_3,1.f);
-          break;
-        case 1:
-          hw_->SetGreenLeds(hw_->GREEN_LED_4,1.f);
-          break;
-        case 2:
-          hw_->SetGreenDirectLeds(hw_->GREEN_D_LED_1,1.f);
-          break;
-        case 3:
-          hw_->SetGreenDirectLeds(hw_->GREEN_D_LED_2,1.f);
-          break;
-        
-        default:
-          
-          break;
-      }
-
-      SetChordColor(arp_->arpsettings.slotChordIdx[arp_->arpsettings.chord_slot_idx],DaisyWhite::RGB_LED_1);
-       
+          SetChordColor(arpL_->arpsettings.slotChordIdx[arpL_->arpsettings.chord_slot_idx],DaisyWhite::RGB_LED_1);
+          SetEngineColor(engineCounter_[0],DaisyWhite::RGB_LED_2); 
+          hw_->SetGreenLeds(hw_->GREEN_LED_1,hw_->GateIn1() ? 1.f : 0);
+        }
 
       }
       break;
     
-    case UI_MODE_SLOT_CHORD_LEFT:
+    case UI_MODE_SLOT_CHORD:
       {
-          int chord1 = arp_->arpsettings.slotChordIdx[0];
-          SetChordColor(chord1,DaisyWhite::RGB_LED_1);
-          int chord2 = arp_->arpsettings.slotChordIdx[1];
-          SetChordColor(chord2,DaisyWhite::RGB_LED_2);
-          int chord3 = arp_->arpsettings.slotChordIdx[2];
-          SetChordColor(chord3,DaisyWhite::RGB_LED_3);
-          int chord4 = arp_->arpsettings.slotChordIdx[3];
-          SetChordColor(chord4,DaisyWhite::RGB_LED_4);
+          if(!lock_mode_[0]) {
+          
+            int chord1 = arpL_->arpsettings.slotChordIdx[0];
+            SetChordColor(chord1,DaisyWhite::RGB_LED_1);
+            int chord2 = arpL_->arpsettings.slotChordIdx[1];
+            SetChordColor(chord2,DaisyWhite::RGB_LED_2);
+            int chord3 = arpL_->arpsettings.slotChordIdx[2];
+            SetChordColor(chord3,DaisyWhite::RGB_LED_3);
+            int chord4 = arpL_->arpsettings.slotChordIdx[3];
+            SetChordColor(chord4,DaisyWhite::RGB_LED_4);
 
-          switch (mode_slotchord_count_[0])
-          {
-          case 0:
-              hw_->SetGreenLeds(hw_->GREEN_LED_3,1.f);
-              break;
-            case 1:
-              hw_->SetGreenLeds(hw_->GREEN_LED_4,1.f);
-              break;
-            case 2:
-              hw_->SetGreenDirectLeds(hw_->GREEN_D_LED_1,1.f);
-              break;
-            case 3:
-              hw_->SetGreenDirectLeds(hw_->GREEN_D_LED_2,1.f);
-              break;
-            
-            default:
+            switch (mode_slotchord_count_[0])
+            {
+            case 0:
+                hw_->SetGreenLeds(hw_->GREEN_LED_3,1.f);
+                break;
+              case 1:
+                hw_->SetGreenLeds(hw_->GREEN_LED_4,1.f);
+                break;
+              case 2:
+                hw_->SetGreenDirectLeds(hw_->GREEN_D_LED_1,1.f);
+                break;
+              case 3:
+                hw_->SetGreenDirectLeds(hw_->GREEN_D_LED_2,1.f);
+                break;
               
-              break;
+              default:
+                
+                break;
+            }
           }
           
         
       }
       break;
 
-      case UI_MODE_CONFIG_LEFT:
+      case UI_MODE_CONFIG:
       {
+        if(!lock_mode_[0]) {
         
-        SetConfigColor(arp_->arpsettings.scaleIdx, DaisyWhite::RGB_LED_1);
-        SetConfigColor(arp_->arpsettings.chordDirection, DaisyWhite::RGB_LED_2);
-        SetConfigColor(arp_->arpsettings.chordRepeats, DaisyWhite::RGB_LED_3);
+          SetConfigColor(arpL_->arpsettings.scaleIdx, DaisyWhite::RGB_LED_1);
+          SetConfigColor(arpL_->arpsettings.chordDirection, DaisyWhite::RGB_LED_2);
+          SetConfigColor(arpL_->arpsettings.chordRepeats, DaisyWhite::RGB_LED_3);
 
-        switch (mode_slotchord_count_[0])
-          {
-          case 0:
-              hw_->SetGreenLeds(hw_->GREEN_LED_3,1.f);
-              break;
-            case 1:
-              hw_->SetGreenLeds(hw_->GREEN_LED_4,1.f);
-              break;
-            case 2:
-              hw_->SetGreenDirectLeds(hw_->GREEN_D_LED_1,1.f);
-              break;
-            case 3:
-              hw_->SetGreenDirectLeds(hw_->GREEN_D_LED_2,1.f);
-              break;
-            
-            default:
+          switch (mode_slotchord_count_[0])
+            {
+            case 0:
+                hw_->SetGreenLeds(hw_->GREEN_LED_3,1.f);
+                break;
+              case 1:
+                hw_->SetGreenLeds(hw_->GREEN_LED_4,1.f);
+                break;
+              case 2:
+                hw_->SetGreenDirectLeds(hw_->GREEN_D_LED_1,1.f);
+                break;
+              case 3:
+                hw_->SetGreenDirectLeds(hw_->GREEN_D_LED_2,1.f);
+                break;
               
-              break;
-          }
+              default:
+                
+                break;
+            }
         
-      
+        }
         
       }
       break;
@@ -243,67 +289,226 @@ void Ui::UpdateLEDs() {
       }
       break;
   }
+  //hw_->UpdateLeds();
+}
+
+void Ui::UpdateLEDsRight() {
+  //hw_->ClearLeds();
+  ++pwm_counter_[1];
+  
+  int pwm_counter = pwm_counter_[1] & 15;
+  int triangle = (pwm_counter_[1] >> 4) & 31;
+  triangle = triangle < 16 ? triangle : 31 - triangle;
+
+  switch (mode_[1]) {
+    case UI_MODE_NORMAL:
+      {
+        if(!lock_mode_[1]) {
+          switch (arpR_->arpsettings.chord_slot_idx)
+          {
+          case 0:
+              hw_->SetGreenDirectLeds(hw_->GREEN_D_LED_3,1.f);
+              break;
+            case 1:
+              hw_->SetGreenDirectLeds(hw_->GREEN_D_LED_4,1.f);
+              break;
+            case 2:
+              hw_->SetGreenDirectLeds(hw_->GREEN_D_LED_5,1.f);
+              break;
+            case 3:
+              hw_->SetGreenDirectLeds(hw_->GREEN_D_LED_6,1.f);
+              break;
+            
+            default:
+              
+              break;
+          }
+
+          SetChordColor(arpR_->arpsettings.slotChordIdx[arpR_->arpsettings.chord_slot_idx],DaisyWhite::RGB_LED_4);
+          SetEngineColor(engineCounter_[1],DaisyWhite::RGB_LED_3); 
+          hw_->SetGreenLeds(hw_->GREEN_LED_2,hw_->GateIn2() ? 1.f : 0); 
+        }
+      }
+      break;
+    
+    case UI_MODE_SLOT_CHORD:
+      {
+          if(!lock_mode_[1]) {
+          
+            int chord1 = arpR_->arpsettings.slotChordIdx[0];
+            SetChordColor(chord1,DaisyWhite::RGB_LED_1);
+            int chord2 = arpR_->arpsettings.slotChordIdx[1];
+            SetChordColor(chord2,DaisyWhite::RGB_LED_2);
+            int chord3 = arpR_->arpsettings.slotChordIdx[2];
+            SetChordColor(chord3,DaisyWhite::RGB_LED_3);
+            int chord4 = arpR_->arpsettings.slotChordIdx[3];
+            SetChordColor(chord4,DaisyWhite::RGB_LED_4);
+
+            switch (mode_slotchord_count_[1])
+            {
+            case 0:
+                //SetChordColor(static_cast<int>(arp_->arpsettings.slotChordIdx[0] * numChords),DaisyWhite::RGB_LED_1);
+                hw_->SetGreenDirectLeds(hw_->GREEN_D_LED_3,1.f);
+                break;
+              case 1:
+                hw_->SetGreenDirectLeds(hw_->GREEN_D_LED_4,1.f);
+                break;
+              case 2:
+                hw_->SetGreenDirectLeds(hw_->GREEN_D_LED_5,1.f);
+                break;
+              case 3:
+                hw_->SetGreenDirectLeds(hw_->GREEN_D_LED_6,1.f);
+                break;
+              
+              default:
+                
+                break;
+            }
+
+          }
+          
+        
+      }
+      break;
+
+      case UI_MODE_CONFIG:
+      {
+        
+        
+        if(!lock_mode_[1]) {
+
+          SetConfigColor(arpR_->arpsettings.scaleIdx, DaisyWhite::RGB_LED_1);
+          SetConfigColor(arpR_->arpsettings.chordDirection, DaisyWhite::RGB_LED_2);
+          SetConfigColor(arpR_->arpsettings.chordRepeats, DaisyWhite::RGB_LED_3);
+
+          switch (mode_slotchord_count_[1])
+            {
+            case 0:
+            //SetChordColor(static_cast<int>(arp_->arpsettings.slotChordIdx[0] * numChords),DaisyWhite::RGB_LED_1);
+            hw_->SetGreenDirectLeds(hw_->GREEN_D_LED_3,1.f);
+            break;
+          case 1:
+            hw_->SetGreenDirectLeds(hw_->GREEN_D_LED_4,1.f);
+            break;
+          case 2:
+            hw_->SetGreenDirectLeds(hw_->GREEN_D_LED_5,1.f);
+            break;
+          case 3:
+            hw_->SetGreenDirectLeds(hw_->GREEN_D_LED_6,1.f);
+            break;
+              
+              default:
+                
+                break;
+            }
+        
+        }
+        
+      }
+      break;
+      
+    case UI_MODE_CALIBRATION_C1:
+      /*if (pwm_counter < triangle) {
+        hw_->SetRGBColor(DaisyWhite::RGB_LED_1,DaisyWhite::ORANGE);
+        hw_->SetRGBColor(DaisyWhite::RGB_LED_2,DaisyWhite::ORANGE);
+        hw_->SetRGBColor(DaisyWhite::RGB_LED_3,DaisyWhite::ORANGE);
+        hw_->SetRGBColor(DaisyWhite::RGB_LED_4,DaisyWhite::ORANGE);
+      }*/
+      break;
+
+    case UI_MODE_CALIBRATION_C3:
+      /*if (pwm_counter < triangle) {
+        hw_->SetRGBColor(DaisyWhite::RGB_LED_1,DaisyWhite::TURQ);
+        hw_->SetRGBColor(DaisyWhite::RGB_LED_2,DaisyWhite::TURQ);
+        hw_->SetRGBColor(DaisyWhite::RGB_LED_3,DaisyWhite::TURQ);
+        hw_->SetRGBColor(DaisyWhite::RGB_LED_4,DaisyWhite::TURQ);
+      }*/
+      break;
+
+    
+    case UI_MODE_ERROR:
+      if (pwm_counter < triangle) {
+        for (int i = 0; i < kNumLEDs; ++i) {
+          hw_->SetRGBColor(static_cast<DaisyWhite::LeddriverLeds>(i),DaisyWhite::RED);
+        }
+      }
+      break;
+  }
+  //hw_->UpdateLeds();
+}
+
+void Ui::UpdateLEDs() {
+  hw_->ClearLeds();
+  UpdateLEDsLeft();
+  UpdateLEDsRight();
   hw_->UpdateLeds();
 }
 
-void Ui::ReadSwitches() {
+void Ui::ReadSwitchesLeft() {
 
-  hw_->ProcessDigitalControls();
   int sw_pins[kNumSWs] = {hw_->S1,hw_->S2,hw_->S3,hw_->S4,hw_->S5,hw_->S6,hw_->S7,hw_->S8};
 
-  switch (mode_) {
+  switch (mode_[0]) {
     case UI_MODE_NORMAL:
       {
-         for (int i = 0; i < kNumSWs; ++i) { 
-          if (hw_->SwitchRisingEdge(sw_pins[i])) {
-            press_time_[i] = 0;
-            ignore_release_[i] = false;
+         
+          if (hw_->SwitchRisingEdge(hw_->S2)) {
+            press_time_[1] = 0;
+            ignore_release_[1] = false;
           }
-          if (!hw_->SwitchState(sw_pins[i])) {
-            ++press_time_[i];
+          if (!hw_->SwitchState(hw_->S2)) {
+            ++press_time_[1];
           } else {
-            press_time_[i] = 0;
+            press_time_[1] = 0;
           }
-         }
+          if (hw_->SwitchRisingEdge(hw_->S3)) {
+            press_time_[2] = 0;
+            ignore_release_[2] = false;
+          }
+          if (!hw_->SwitchState(hw_->S3)) {
+            ++press_time_[2];
+          } else {
+            press_time_[2] = 0;
+          }
+         
         if (hw_->SwitchRisingEdge(hw_->S1)) {
-          pots_[DaisyWhite::KNOB_9].Lock(false);
-          //pots_[DaisyWhite::KNOB_10].Lock(false);
-          
+          pots_[DaisyWhite::KNOB_9].Lock(false);          
         }
         
         if (pots_[DaisyWhite::KNOB_9].editing_hidden_parameter1()) {
-          mode_ = UI_MODE_SLOT_CHORD_LEFT; 
+          mode_[0] = UI_MODE_SLOT_CHORD; 
         }
-
-       /* if(hw_->s1.DoubleClick()) {
-          pots_[DaisyHank::KNOB_3].Unlock2();
-          pots_[DaisyHank::KNOB_4].Unlock2();
-          pots_[DaisyHank::KNOB_2].Unlock2();
-          pots_[DaisyHank::KNOB_1].Unlock2();
-          pots_[DaisyHank::KNOB_1].Lock(true);
-          pots_[DaisyHank::KNOB_2].Lock(true);
-          pots_[DaisyHank::KNOB_3].Lock(true);
-          pots_[DaisyHank::KNOB_4].Lock(true);
-          mode_ = UI_MODE_CONFIG;
-        }*/
-
-        
+        if(!lock_mode_[0]) {
+          if (hw_->SwitchRisingEdge(hw_->S4)) {
                 
-        /*if (hw_->SwitchFallingEdge(hw_->S1) && !ignore_release_) {
-          RealignPots();
-          readyToSaveState = true;
-        }*/
+                if(engineCounter_[0] > kNumEngines -1 ) 
+                { 
+                    engineCounter_[0] = 0;
+                } else {
+                    engineCounter_[0] = (engineCounter_[0] + 1) % kNumEngines; 
+                }  
+                patchL_->engine = engineCounter_[0];  
+                readyToSaveState = true;    
+            }
+        }
+        
 
-        if (press_time_[1] >= kLongPressTime) {
+        if (press_time_[1] >= kLongPressTime && !press_time_[2]) {
           press_time_[1] = 0;
           ignore_release_[1] = true;
-          mode_ = UI_MODE_SLOT_CHORD_LEFT;
+          lock_mode_[1] = true;
+          mode_[0] = UI_MODE_SLOT_CHORD;
         }
 
-        if (press_time_[2] >= kLongPressTime) {
+        if (press_time_[2] >= kLongPressTime && !press_time_[1]) {
           press_time_[2] = 0;
           ignore_release_[2] = true;
-          mode_ = UI_MODE_CONFIG_LEFT;
+          lock_mode_[1] = true;
+          mode_[0] = UI_MODE_CONFIG;
+        }
+
+        if (press_time_[1] >= kLongPressTime && press_time_[2] >= kLongPressTime) {
+            readyToRestore = true;
         }
 
 
@@ -312,15 +517,11 @@ void Ui::ReadSwitches() {
           RealignPots();
           StartCalibration();
         }
-
-        /*if ((hw_->s1.TimeHeldMs() >= kLongCalPressTime) && !PotsCalCheck()) {
-          mode_ = UI_MODE_ENGINE;
-        }*/
         
       }
       break;
       
-    case UI_MODE_SLOT_CHORD_LEFT:
+    case UI_MODE_SLOT_CHORD:
         if (hw_->SwitchRisingEdge(hw_->S2)) {
             press_time_[1] = 0;
             ignore_release_[1] = false;
@@ -338,34 +539,32 @@ void Ui::ReadSwitches() {
           press_time_[1] = 0;
           readyToSaveState = true;
           mode_slotchord_count_[0] = 0;
-          mode_ = UI_MODE_NORMAL;
+          lock_mode_[1] = false;
+          mode_[0] = UI_MODE_NORMAL;
         }
         if (hw_->SwitchRisingEdge(hw_->S4)) {
-          if(arp_->arpsettings.slotChordIdx[mode_slotchord_count_[0]] > LAST_CHORD -1 ) 
+          if(arpL_->arpsettings.slotChordIdx[mode_slotchord_count_[0]] > LAST_CHORD -1 ) 
           { 
-              arp_->arpsettings.slotChordIdx[mode_slotchord_count_[0]] = 0;
+              arpL_->arpsettings.slotChordIdx[mode_slotchord_count_[0]] = 0;
           } else {
-              arp_->arpsettings.slotChordIdx[mode_slotchord_count_[0]] = (arp_->arpsettings.slotChordIdx[mode_slotchord_count_[0]] + 1) % numChords; 
+              arpL_->arpsettings.slotChordIdx[mode_slotchord_count_[0]] = (arpL_->arpsettings.slotChordIdx[mode_slotchord_count_[0]] + 1) % numChords; 
           }
         }
         if (hw_->SwitchRisingEdge(hw_->S5)) {
-          if(arp_->arpsettings.slotChordIdx[mode_slotchord_count_[0]] == 0) 
+          if(arpL_->arpsettings.slotChordIdx[mode_slotchord_count_[0]] == 0) 
           {
-              arp_->arpsettings.slotChordIdx[mode_slotchord_count_[0]] = LAST_CHORD -1;
+              arpL_->arpsettings.slotChordIdx[mode_slotchord_count_[0]] = LAST_CHORD -1;
           } else {
-            arp_->arpsettings.slotChordIdx[mode_slotchord_count_[0]] = (arp_->arpsettings.slotChordIdx[mode_slotchord_count_[0]] - 1) % numChords;
+            arpL_->arpsettings.slotChordIdx[mode_slotchord_count_[0]] = (arpL_->arpsettings.slotChordIdx[mode_slotchord_count_[0]] - 1) % numChords;
           }
             
         }
       
       break;
 
-    case UI_MODE_SLOT_CHORD_RIGHT:
-        
-      
-      break;
+    
 
-    case UI_MODE_CONFIG_LEFT:
+    case UI_MODE_CONFIG:
         
         if (hw_->SwitchRisingEdge(hw_->S3)) {
             press_time_[2] = 0;
@@ -384,33 +583,34 @@ void Ui::ReadSwitches() {
           press_time_[2] = 0;
           readyToSaveState = true;
           mode_slotchord_count_[0] = 0;
-          mode_ = UI_MODE_NORMAL;
+          lock_mode_[1] = false;
+          mode_[0] = UI_MODE_NORMAL;
         }
         if (hw_->SwitchRisingEdge(hw_->S4)) {
           switch (mode_slotchord_count_[0])
           {
           case 0:
-            if(arp_->arpsettings.scaleIdx > LAST_SCALE-1 ) 
+            if(arpL_->arpsettings.scaleIdx > LAST_SCALE-1 ) 
             { 
-                arp_->arpsettings.scaleIdx = 0;
+                arpL_->arpsettings.scaleIdx = 0;
             } else {
-                arp_->arpsettings.scaleIdx = (arp_->arpsettings.scaleIdx + 1) % LAST_SCALE; 
+                arpL_->arpsettings.scaleIdx = (arpL_->arpsettings.scaleIdx + 1) % LAST_SCALE; 
             }
             break;
           case 1:
-            if(arp_->arpsettings.chordDirection > LAST_DIR-1 ) 
+            if(arpL_->arpsettings.chordDirection > LAST_DIR-1 ) 
             { 
-                arp_->arpsettings.chordDirection = 0;
+                arpL_->arpsettings.chordDirection = 0;
             } else {
-                arp_->arpsettings.chordDirection = (arp_->arpsettings.chordDirection + 1) % LAST_DIR; 
+                arpL_->arpsettings.chordDirection = (arpL_->arpsettings.chordDirection + 1) % LAST_DIR; 
             }
             break;
           case 2:
-            if(arp_->arpsettings.chordRepeats > maxRepeats-1 ) 
+            if(arpL_->arpsettings.chordRepeats > maxRepeats-1 ) 
             { 
-                arp_->arpsettings.chordRepeats = 0;
+                arpL_->arpsettings.chordRepeats = 0;
             } else {
-                arp_->arpsettings.chordRepeats = (arp_->arpsettings.chordRepeats + 1) % maxRepeats; 
+                arpL_->arpsettings.chordRepeats = (arpL_->arpsettings.chordRepeats + 1) % maxRepeats; 
             }
             break;
           case 3:
@@ -425,27 +625,27 @@ void Ui::ReadSwitches() {
           switch (mode_slotchord_count_[0])
           {
           case 0:
-            if(arp_->arpsettings.scaleIdx == 0) 
+            if(arpL_->arpsettings.scaleIdx == 0) 
             { 
-                arp_->arpsettings.scaleIdx = LAST_SCALE-1;
+                arpL_->arpsettings.scaleIdx = LAST_SCALE-1;
             } else {
-                arp_->arpsettings.scaleIdx = (arp_->arpsettings.scaleIdx - 1) % LAST_SCALE; 
+                arpL_->arpsettings.scaleIdx = (arpL_->arpsettings.scaleIdx - 1) % LAST_SCALE; 
             }
             break;
           case 1:
-            if(arp_->arpsettings.chordDirection == 0) 
+            if(arpL_->arpsettings.chordDirection == 0) 
             { 
-                arp_->arpsettings.chordDirection = LAST_DIR-1;
+                arpL_->arpsettings.chordDirection = LAST_DIR-1;
             } else {
-                arp_->arpsettings.chordDirection = (arp_->arpsettings.chordDirection - 1) % LAST_DIR; 
+                arpL_->arpsettings.chordDirection = (arpL_->arpsettings.chordDirection - 1) % LAST_DIR; 
             }
             break;
           case 2:
-            if(arp_->arpsettings.chordRepeats == 0) 
+            if(arpL_->arpsettings.chordRepeats == 0) 
             { 
-                arp_->arpsettings.chordRepeats =  maxRepeats-1;
+                arpL_->arpsettings.chordRepeats =  maxRepeats-1;
             } else {
-                arp_->arpsettings.chordRepeats = (arp_->arpsettings.chordRepeats - 1) % maxRepeats; 
+                arpL_->arpsettings.chordRepeats = (arpL_->arpsettings.chordRepeats - 1) % maxRepeats; 
             }
             break;
           case 3:
@@ -488,11 +688,259 @@ void Ui::ReadSwitches() {
         if (hw_->SwitchRisingEdge(sw_pins[i])) {
           press_time_[i] = 0;
           ignore_release_[i] = true;
-          mode_ = UI_MODE_NORMAL;
+          mode_[0] = UI_MODE_NORMAL;
         }
       }
       break;
   }
+};
+
+void Ui::ReadSwitchesRight() {
+
+  //hw_->ProcessDigitalControls();
+  int sw_pins[kNumSWs] = {hw_->S1,hw_->S2,hw_->S3,hw_->S4,hw_->S5,hw_->S6,hw_->S7,hw_->S8};
+
+  switch (mode_[1]) {
+    case UI_MODE_NORMAL:
+      {
+         
+          if (hw_->SwitchRisingEdge(hw_->S6)) {
+            press_time_[5] = 0;
+            ignore_release_[5] = false;
+          }
+          if (!hw_->SwitchState(hw_->S6)) {
+            ++press_time_[5];
+          } else {
+            press_time_[5] = 0;
+          }
+          if (hw_->SwitchRisingEdge(hw_->S7)) {
+            press_time_[6] = 0;
+            ignore_release_[6] = false;
+          }
+          if (!hw_->SwitchState(hw_->S7)) {
+            ++press_time_[6];
+          } else {
+            press_time_[6] = 0;
+          }
+         
+        if (hw_->SwitchRisingEdge(hw_->S8)) {
+          pots_[DaisyWhite::KNOB_10].Lock(false);
+          //pots_[DaisyWhite::KNOB_10].Lock(false);
+          
+        }
+        
+        if (pots_[DaisyWhite::KNOB_10].editing_hidden_parameter1()) {
+          mode_[1] = UI_MODE_SLOT_CHORD; 
+        }
+        if(!lock_mode_[1]) {
+          if (hw_->SwitchRisingEdge(hw_->S5)) {
+              if(engineCounter_[1] > kNumEngines -1 ) 
+              { 
+                  engineCounter_[1] = 0;
+              } else {
+                  engineCounter_[1] = (engineCounter_[1] + 1) % kNumEngines; 
+              }   
+              patchR_->engine = engineCounter_[1];  
+              readyToSaveState = true;     
+          }
+        }
+
+        if (press_time_[5] >= kLongPressTime) {
+          press_time_[5] = 0;
+          ignore_release_[5] = true;
+          lock_mode_[0] = true;
+          mode_[1] = UI_MODE_SLOT_CHORD;
+        }
+
+        if (press_time_[6] >= kLongPressTime) {
+          press_time_[6] = 0;
+          ignore_release_[6] = true;
+          lock_mode_[0] = true;
+          mode_[1] = UI_MODE_CONFIG;
+        }
+        
+      }
+      break;
+      
+    case UI_MODE_SLOT_CHORD:
+        if (hw_->SwitchRisingEdge(hw_->S6)) {
+            press_time_[5] = 0;
+            ignore_release_[5] = false;
+          }
+        
+        if (hw_->SwitchFallingEdge(hw_->S6) && !ignore_release_[5]) {
+          mode_slotchord_count_[1] = (mode_slotchord_count_[1] + 1) % arpSlots;
+        }
+        if (!hw_->SwitchState(hw_->S6)) {
+            ++press_time_[5];
+          } else {
+            press_time_[5] = 0;
+          }
+        if (press_time_[5] >= kLongPressTime) {
+          press_time_[5] = 0;
+          readyToSaveState = true;
+          mode_slotchord_count_[1] = 0;
+          lock_mode_[0] = false;
+          mode_[1] = UI_MODE_NORMAL;
+        }
+        if (hw_->SwitchRisingEdge(hw_->S4)) {
+          if(arpR_->arpsettings.slotChordIdx[mode_slotchord_count_[1]] > LAST_CHORD -1 ) 
+          { 
+              arpR_->arpsettings.slotChordIdx[mode_slotchord_count_[1]] = 0;
+          } else {
+              arpR_->arpsettings.slotChordIdx[mode_slotchord_count_[1]] = (arpR_->arpsettings.slotChordIdx[mode_slotchord_count_[1]] + 1) % numChords; 
+          }
+        }
+        if (hw_->SwitchRisingEdge(hw_->S5)) {
+          if(arpR_->arpsettings.slotChordIdx[mode_slotchord_count_[1]] == 0) 
+          {
+              arpR_->arpsettings.slotChordIdx[mode_slotchord_count_[1]] = LAST_CHORD -1;
+          } else {
+            arpR_->arpsettings.slotChordIdx[mode_slotchord_count_[1]] = (arpR_->arpsettings.slotChordIdx[mode_slotchord_count_[1]] - 1) % numChords;
+          }
+            
+        }
+      
+      break;
+
+    
+
+    case UI_MODE_CONFIG:
+        
+        if (hw_->SwitchRisingEdge(hw_->S7)) {
+            press_time_[6] = 0;
+            ignore_release_[6] = false;
+          }
+        
+        if (hw_->SwitchFallingEdge(hw_->S7) && !ignore_release_[6]) {
+          mode_slotchord_count_[1] = (mode_slotchord_count_[1] + 1) % arpSlots;
+        }
+        if (!hw_->SwitchState(hw_->S7)) {
+            ++press_time_[6];
+          } else {
+            press_time_[6] = 0;
+          }
+        if (press_time_[6] >= kLongPressTime) {
+          press_time_[6] = 0;
+          readyToSaveState = true;
+          mode_slotchord_count_[1] = 0;
+          lock_mode_[0] = false;
+          mode_[1] = UI_MODE_NORMAL;
+        }
+        if (hw_->SwitchRisingEdge(hw_->S4)) {
+          switch (mode_slotchord_count_[1])
+          {
+          case 0:
+            if(arpR_->arpsettings.scaleIdx > LAST_SCALE-1 ) 
+            { 
+                arpR_->arpsettings.scaleIdx = 0;
+            } else {
+                arpR_->arpsettings.scaleIdx = (arpR_->arpsettings.scaleIdx + 1) % LAST_SCALE; 
+            }
+            break;
+          case 1:
+            if(arpR_->arpsettings.chordDirection > LAST_DIR-1 ) 
+            { 
+                arpR_->arpsettings.chordDirection = 0;
+            } else {
+                arpR_->arpsettings.chordDirection = (arpR_->arpsettings.chordDirection + 1) % LAST_DIR; 
+            }
+            break;
+          case 2:
+            if(arpR_->arpsettings.chordRepeats > maxRepeats-1 ) 
+            { 
+                arpR_->arpsettings.chordRepeats = 0;
+            } else {
+                arpR_->arpsettings.chordRepeats = (arpR_->arpsettings.chordRepeats + 1) % maxRepeats; 
+            }
+            break;
+          case 3:
+            /* code */
+            break;
+          
+          default:
+            break;
+          }
+        }
+        if (hw_->SwitchRisingEdge(hw_->S5)) {
+          switch (mode_slotchord_count_[1])
+          {
+          case 0:
+            if(arpR_->arpsettings.scaleIdx == 0) 
+            { 
+                arpR_->arpsettings.scaleIdx = LAST_SCALE-1;
+            } else {
+                arpR_->arpsettings.scaleIdx = (arpR_->arpsettings.scaleIdx - 1) % LAST_SCALE; 
+            }
+            break;
+          case 1:
+            if(arpR_->arpsettings.chordDirection == 0) 
+            { 
+                arpR_->arpsettings.chordDirection = LAST_DIR-1;
+            } else {
+                arpR_->arpsettings.chordDirection = (arpR_->arpsettings.chordDirection - 1) % LAST_DIR; 
+            }
+            break;
+          case 2:
+            if(arpR_->arpsettings.chordRepeats == 0) 
+            { 
+                arpR_->arpsettings.chordRepeats =  maxRepeats-1;
+            } else {
+                arpR_->arpsettings.chordRepeats = (arpR_->arpsettings.chordRepeats - 1) % maxRepeats; 
+            }
+            break;
+          case 3:
+            /* code */
+            break;
+          
+          default:
+            break;
+          }
+            
+        }
+      
+      break;
+    
+    case UI_MODE_CALIBRATION_C1:
+     
+        /*if (hw_->SwitchRisingEdge(hw_->S1)) {
+          press_time_ = 0;
+          ignore_release_ = true;
+          CalibrateC1();
+          break;
+        }*/
+      
+      break;
+      
+    case UI_MODE_CALIBRATION_C3:
+      
+        /*if (hw_->SwitchRisingEdge(hw_->S1)) {
+          press_time_ = 0;
+          ignore_release_ = true;
+          CalibrateC3();
+          break;
+        }*/
+      
+      break;
+
+     
+    case UI_MODE_ERROR:
+      for (int i = 0; i < kNumSWs; ++i) {
+        if (hw_->SwitchRisingEdge(sw_pins[i])) {
+          press_time_[i] = 0;
+          ignore_release_[i] = true;
+          mode_[0] = UI_MODE_NORMAL;
+        }
+      }
+      break;
+  }
+}
+
+void Ui::ReadSwitches() {
+
+  hw_->ProcessDigitalControls();
+  ReadSwitchesLeft();
+  ReadSwitchesRight();
 }
 
 void Ui::ProcessPotsHiddenParameters() {
@@ -512,16 +960,19 @@ void Ui::Poll() {
     pots_[i].ProcessControlRate(hw_->knob[i].Value());
   }
   
-  ONE_POLE(pitch_lp_, hw_->cv[DaisyWhite::CV_1].Value(), 0.7f);
-  ONE_POLE(pitch_lp_calibration_, hw_->cv[DaisyWhite::CV_1].Value(), 0.1f);
-  modulations_->note = pitch_lp_;
+  ONE_POLE(pitch_lp_[0], hw_->cv[DaisyWhite::CV_0].Value(), 0.7f);
+  ONE_POLE(pitch_lp_calibration_[0], hw_->cv[DaisyWhite::CV_0].Value(), 0.1f);
+  modulationsL_->note = pitch_lp_[0];
+
+  ONE_POLE(pitch_lp_[1], hw_->cv[DaisyWhite::CV_4].Value(), 0.7f);
+  ONE_POLE(pitch_lp_calibration_[0], hw_->cv[DaisyWhite::CV_4].Value(), 0.1f);
+  modulationsR_->note = pitch_lp_[1];
   
-  ui_task_ = (ui_task_ + 1) % 4;
+  ui_task_ = (ui_task_ + 1) % 3;
   switch (ui_task_) {
     case 0:
       UpdateLEDs();
       break;
-    
     case 1:
       ReadSwitches();
       break;
@@ -529,37 +980,41 @@ void Ui::Poll() {
     case 2:
       ProcessPotsHiddenParameters();
       break;
-      
-    case 3:
-      DetectNormalization();
-      break;
+    
   }
   
 
 #ifdef ENABLE_LFO_MODE
-  int octave = static_cast<int>(octave_ * 10.0f);
+  int octave = static_cast<int>(octaveL_ * 10.0f);
   if (octave == 0) {
-    patch_->note = -48.37f + transposition_ * 60.0f;
+    patch_->note = -48.37f + transpositionL_ * 60.0f;
   } else if (octave == 9) {
-    patch_->note = 60.0f + transposition_ * 48.0f;
+    patch_->note = 60.0f + transpositionL_ * 48.0f;
   } else {
-    const float fine = transposition_ * 7.0f;
+    const float fine = transpositionL_ * 7.0f;
     patch_->note = fine + static_cast<float>(octave) * 12.0f;
   }
 #else
-  int octave = static_cast<int>(octave_ * 9.0f);
-  if (octave < 8) {
-    const float fine = transposition_ * 7.0f;
-    patch_->note = fine + static_cast<float>(octave) * 12.0f + 12.0f;
+  int octaveL = static_cast<int>(octaveL_ * 9.0f);
+  if (octaveL < 8) {
+    const float fineL = transpositionL_ * 7.0f;
+    patchL_->note = fineL + static_cast<float>(octaveL) * 12.0f + 12.0f;
   } else {
-    patch_->note = 24.0f + transposition_ * 48.0f;
+    patchL_->note = 24.0f + transpositionL_ * 48.0f;
+  }
+  int octaveR = static_cast<int>(octaveR_ * 9.0f);
+  if (octaveR < 8) {
+    const float fineR = transpositionR_ * 7.0f;
+    patchR_->note = fineR + static_cast<float>(octaveR) * 12.0f + 12.0f;
+  } else {
+    patchR_->note = 24.0f + transpositionR_ * 48.0f;
   }
 #endif  // ENABLE_LFO_MODE
 }
 
 
 void Ui::StartCalibration() {
-  mode_ = UI_MODE_CALIBRATION_C1;
+  mode_[0] = UI_MODE_CALIBRATION_C1;
 }
 
 void Ui::CalibrateC1() {
@@ -574,16 +1029,16 @@ void Ui::CalibrateC1() {
   }
   auto &current_offset_data = co;
   hw_->SetCvOffsetData(current_offset_data);
-  hw_->CalibrateV1(pitch_lp_calibration_);
-  mode_ = UI_MODE_CALIBRATION_C3;
+  hw_->CalibrateV1(pitch_lp_calibration_[0]);
+  mode_[0] = UI_MODE_CALIBRATION_C3;
 }
 
 void Ui::CalibrateC3() {
-  hw_->CalibrateV3(pitch_lp_calibration_);
+  hw_->CalibrateV3(pitch_lp_calibration_[0]);
     if(hw_->ReadyToSaveCal()) {
-       mode_ = UI_MODE_NORMAL;
+       mode_[0] = UI_MODE_NORMAL;
     } else {
-      mode_ = UI_MODE_ERROR;
+      mode_[0] = UI_MODE_ERROR;
     }
 }
 
@@ -692,31 +1147,75 @@ void Ui::SetConfigColor(int idx, DaisyWhite::LeddriverLeds rgb_idx)
     }
 }
 
-void Ui::PotsInit(int engine){
+void Ui::SetEngineColor(int idx, DaisyWhite::LeddriverLeds rgb_idx)
+{
+    
+    switch (idx)
+    {
+    case 0:
+      hw_->SetRGBColor(rgb_idx,DaisyWhite::BLUE);
+      break;
+    case 1:
+      hw_->SetRGBColor(rgb_idx,DaisyWhite::RED);
+      break;
+    case 2:
+      hw_->SetRGBColor(rgb_idx,DaisyWhite::GREEN);
+      break;
+    case 3:
+      hw_->SetRGBColor(rgb_idx,DaisyWhite::YELLOW);
+      break;
+    case 4:
+      hw_->SetRGBColor(rgb_idx,DaisyWhite::PURPLE);
+      break;
+    case 5:
+      hw_->SetRGBColor(rgb_idx,DaisyWhite::CYAN);
+      break;
+    case 6:
+      hw_->SetRGBColor(rgb_idx,DaisyWhite::ORANGE);
+      break;
+    case 7:
+      hw_->SetRGBColor(rgb_idx,DaisyWhite::WHITE);
+      break;
+    
+    default:
+      break;
+    }
+}
+
+void Ui::PotsInit(int engineL, int engineR){
 
   pots_[DaisyWhite::KNOB_0].Init(
-      &transposition_, NULL, 1.0f, 0.0f);
+      &transpositionL_, NULL, 1.0f, 0.0f);
   pots_[DaisyWhite::KNOB_4].Init(
-      &patch_->harmonics, NULL,1.0f, 0.0f);
+      &patchL_->harmonics, NULL,1.0f, 0.0f);
   pots_[DaisyWhite::KNOB_1].Init(
-        &patch_->decay, NULL ,1.0f, 0.0f);
+        &patchL_->decay, NULL ,1.0f, 0.0f);
   pots_[DaisyWhite::KNOB_8].Init(
-        &patch_->morph, NULL ,1.0f, 0.0f);
+        &patchL_->morph, NULL ,1.0f, 0.0f);
   pots_[DaisyWhite::KNOB_5].Init(
-      &patch_->timbre, NULL, 1.0f, 0.0f);
+      &patchL_->timbre, NULL, 1.0f, 0.0f);
 
-  patch_->engine = engine;
-  patch_->lpg_colour = static_cast<float>(0.5f) / 256.0f;
+  patchL_->engine = engineL;
+  patchL_->lpg_colour = static_cast<float>(0.5f) / 256.0f;
+
+  pots_[DaisyWhite::KNOB_3].Init(
+      &transpositionR_, NULL, 1.0f, 0.0f);
+  pots_[DaisyWhite::KNOB_7].Init(
+      &patchR_->harmonics, NULL,1.0f, 0.0f);
+  pots_[DaisyWhite::KNOB_2].Init(
+        &patchR_->decay, NULL ,1.0f, 0.0f);
+  pots_[DaisyWhite::KNOB_11].Init(
+        &patchR_->morph, NULL ,1.0f, 0.0f);
+  pots_[DaisyWhite::KNOB_6].Init(
+      &patchR_->timbre, NULL, 1.0f, 0.0f);
+
+  patchR_->engine = engineR;
+  patchR_->lpg_colour = static_cast<float>(0.5f) / 256.0f;
   
   
 
 }
 
-bool Ui::PotsCalCheck(){
-    if(transposition_ < 0.01f && patch_->harmonics < 0.01f && patch_->timbre < 0.01f && (patch_->decay < 0.01 || patch_->morph < 0.01f)) {
-      return true;
-    } 
-    return false;
-}
+
 
 }  // namespace plaits

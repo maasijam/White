@@ -36,22 +36,25 @@
 #include "stmlib/utils/buffer_allocator.h"
 
 #include "engine/additive_engine.h"
-#include "engine/bass_drum_engine.h"
-#include "engine/chord_engine.h"
+//#include "engine/bass_drum_engine.h"
+//#include "engine/chord_engine.h"
 #include "engine/engine.h"
 #include "engine/fm_engine.h"
-#include "engine/grain_engine.h"
-#include "engine/hi_hat_engine.h"
+//#include "engine/grain_engine.h"
+//#include "engine/hi_hat_engine.h"
 #include "engine/modal_engine.h"
-#include "engine/noise_engine.h"
-#include "engine/particle_engine.h"
-#include "engine/snare_drum_engine.h"
-#include "engine/speech_engine.h"
+//#include "engine/noise_engine.h"
+//#include "engine/particle_engine.h"
+//#include "engine/snare_drum_engine.h"
+//#include "engine/speech_engine.h"
 #include "engine/string_engine.h"
-#include "engine/swarm_engine.h"
+//#include "engine/swarm_engine.h"
 #include "engine/virtual_analog_engine.h"
 #include "engine/waveshaping_engine.h"
 #include "engine/wavetable_engine.h"
+
+#include "engine2/virtual_analog_vcf_engine.h"
+#include "engine2/phase_distortion_engine.h"
 
 #include "envelope.h"
 
@@ -59,7 +62,7 @@
 
 namespace plaits {
 
-const int kMaxEngines = 13;
+const int kMaxEngines = 8;
 const int kMaxTriggerDelay = 8;
 const int kTriggerDelay = 5;
 
@@ -197,20 +200,22 @@ class Voice {
   //BassDrumEngine bass_drum_engine_;
   //ChordEngine chord_engine_;
   FMEngine fm_engine_;
-  GrainEngine grain_engine_;
+  //GrainEngine grain_engine_;
   //HiHatEngine hi_hat_engine_;
   ModalEngine modal_engine_;
   //NoiseEngine noise_engine_;
-  ParticleEngine particle_engine_;
+  //ParticleEngine particle_engine_;
   //SnareDrumEngine snare_drum_engine_;
   //SpeechEngine speech_engine_;
-  StringEngine string_engine_;
+  //StringEngine string_engine_;
   //SwarmEngine swarm_engine_;
   VirtualAnalogEngine virtual_analog_engine_;
   WaveshapingEngine waveshaping_engine_;
   //WavetableEngine wavetable_engine_;
+  VirtualAnalogVCFEngine virtual_analog_vcf_engine_;
+  PhaseDistortionEngine phase_distortion_engine_;
 
-  stmlib::HysteresisQuantizer engine_quantizer_;
+  stmlib::HysteresisQuantizer2 engine_quantizer_;
   
   int previous_engine_index_;
   float engine_cv_;

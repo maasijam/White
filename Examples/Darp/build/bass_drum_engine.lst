@@ -1,4 +1,4 @@
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccfVifBL.s 			page 1
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccmAIfnt.s 			page 1
 
 
    1              		.cpu cortex-m7
@@ -26,7 +26,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccfVifBL.s 			page 1
   23              		.fpu fpv5-d16
   25              	_ZN6plaits14BassDrumEngine5ResetEv:
   26              	.LVL0:
-  27              	.LFB1615:
+  27              	.LFB1620:
   28              		.file 1 "dsp/engine/bass_drum_engine.cc"
    1:dsp/engine/bass_drum_engine.cc **** // Copyright 2016 Emilie Gillet.
    2:dsp/engine/bass_drum_engine.cc **** //
@@ -58,7 +58,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccfVifBL.s 			page 1
   28:dsp/engine/bass_drum_engine.cc **** 
   29:dsp/engine/bass_drum_engine.cc **** #include "bass_drum_engine.h"
   30:dsp/engine/bass_drum_engine.cc **** 
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccfVifBL.s 			page 2
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccmAIfnt.s 			page 2
 
 
   31:dsp/engine/bass_drum_engine.cc **** #include <algorithm>
@@ -85,7 +85,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccfVifBL.s 			page 1
   34              		.loc 1 46 1 is_stmt 0 view .LVU1
   35 0000 7047     		bx	lr
   36              		.cfi_endproc
-  37              	.LFE1615:
+  37              	.LFE1620:
   39              		.section	.text._ZN6plaits17SyntheticBassDrum13DistortedSineEfff.isra.0,"axG",%progbits,_ZN6plaits1
   40              		.align	1
   41              		.syntax unified
@@ -94,7 +94,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccfVifBL.s 			page 1
   44              		.fpu fpv5-d16
   46              	_ZN6plaits17SyntheticBassDrum13DistortedSineEfff.isra.0:
   47              	.LVL1:
-  48              	.LFB1634:
+  48              	.LFB1640:
   49              		.file 2 "dsp/engine/../drums/synthetic_bass_drum.h"
    1:dsp/engine/../drums/synthetic_bass_drum.h **** // Copyright 2016 Emilie Gillet.
    2:dsp/engine/../drums/synthetic_bass_drum.h **** //
@@ -118,7 +118,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccfVifBL.s 			page 1
   20:dsp/engine/../drums/synthetic_bass_drum.h **** // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
   21:dsp/engine/../drums/synthetic_bass_drum.h **** // THE SOFTWARE.
   22:dsp/engine/../drums/synthetic_bass_drum.h **** // 
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccfVifBL.s 			page 3
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccmAIfnt.s 			page 3
 
 
   23:dsp/engine/../drums/synthetic_bass_drum.h **** // See http://creativecommons.org/licenses/MIT/ for more information.
@@ -178,7 +178,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccfVifBL.s 			page 1
   77:dsp/engine/../drums/synthetic_bass_drum.h ****   
   78:dsp/engine/../drums/synthetic_bass_drum.h ****   float Render() {
   79:dsp/engine/../drums/synthetic_bass_drum.h ****     float sample = stmlib::Random::GetFloat();
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccfVifBL.s 			page 4
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccmAIfnt.s 			page 4
 
 
   80:dsp/engine/../drums/synthetic_bass_drum.h ****     ONE_POLE(lp_, sample, 0.05f);
@@ -238,7 +238,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccfVifBL.s 			page 1
    4:../../stmlib/dsp/dsp.h **** //
    5:../../stmlib/dsp/dsp.h **** // Permission is hereby granted, free of charge, to any person obtaining a copy
    6:../../stmlib/dsp/dsp.h **** // of this software and associated documentation files (the "Software"), to deal
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccfVifBL.s 			page 5
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccmAIfnt.s 			page 5
 
 
    7:../../stmlib/dsp/dsp.h **** // in the Software without restriction, including without limitation the rights
@@ -298,7 +298,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccfVifBL.s 			page 1
   61:../../stmlib/dsp/dsp.h ****   const float w = c + v;
   62:../../stmlib/dsp/dsp.h ****   const float a = w + v + (x2 - x0) * 0.5f;
   63:../../stmlib/dsp/dsp.h ****   const float b_neg = w + a;
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccfVifBL.s 			page 6
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccmAIfnt.s 			page 6
 
 
   64:../../stmlib/dsp/dsp.h ****   const float f = index_fractional;
@@ -358,7 +358,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccfVifBL.s 			page 1
  122:dsp/engine/../drums/synthetic_bass_drum.h ****     return sine + (1.0f - dirtiness) * (clean_sine - sine);
  101              		.loc 2 122 25 view .LVU22
  102 0044 76EEC16A 		vsub.f32	s13, s13, s2
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccfVifBL.s 			page 7
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccmAIfnt.s 			page 7
 
 
  119:dsp/engine/../drums/synthetic_bass_drum.h ****     float sine = 2.0f * triangle / (1.0f + fabsf(triangle));
@@ -418,7 +418,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccfVifBL.s 			page 1
   73:../../stmlib/dsp/dsp.h ****   float b = table[index_integral + 1];
  143              		.loc 3 73 3 is_stmt 1 view .LVU40
   74:../../stmlib/dsp/dsp.h ****   return a + (b - a) * index_fractional;
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccfVifBL.s 			page 8
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccmAIfnt.s 			page 8
 
 
  144              		.loc 3 74 3 view .LVU41
@@ -451,7 +451,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccfVifBL.s 			page 1
  169 009c 00000000 		.word	_ZN6plaits8lut_sineE
  170 00a0 00008044 		.word	1149239296
  171              		.cfi_endproc
- 172              	.LFE1634:
+ 172              	.LFE1640:
  174              		.section	.text._ZN6stmlib11InterpolateEPKfff,"axG",%progbits,_ZN6stmlib11InterpolateEPKfff,comdat
  175              		.align	1
  176              		.weak	_ZN6stmlib11InterpolateEPKfff
@@ -478,7 +478,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccfVifBL.s 			page 1
  194              		.loc 3 45 3 is_stmt 1 view .LVU53
  195 0004 FDEEE07A 		vcvt.s32.f32	s15, s1
  196              	.LVL18:
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccfVifBL.s 			page 9
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccmAIfnt.s 			page 9
 
 
   45:../../stmlib/dsp/dsp.h ****   float a = table[index_integral];
@@ -538,7 +538,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccfVifBL.s 			page 1
   79:../../stmlib/dsp/dsp.h **** }
   80:../../stmlib/dsp/dsp.h **** 
   81:../../stmlib/dsp/dsp.h **** #define ONE_POLE(out, in, coefficient) out += (coefficient) * ((in) - out);
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccfVifBL.s 			page 10
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccmAIfnt.s 			page 10
 
 
   82:../../stmlib/dsp/dsp.h **** #define SLOPE(out, in, positive, negative) { \
@@ -598,7 +598,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccfVifBL.s 			page 1
  260              	.LBI96:
  101:../../stmlib/dsp/dsp.h ****   return x * (27.0f + x * x) / (27.0f + 9.0f * x * x);
  261              		.loc 3 101 14 view .LVU71
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccfVifBL.s 			page 11
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccmAIfnt.s 			page 11
 
 
  262              	.LBB97:
@@ -658,7 +658,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccfVifBL.s 			page 1
  109:../../stmlib/dsp/dsp.h ****   } else {
  303              		.loc 3 109 12 view .LVU87
  304              	.LBE98:
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccfVifBL.s 			page 12
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccmAIfnt.s 			page 12
 
 
  305              	.LBE99:
@@ -718,7 +718,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccfVifBL.s 			page 1
   37:../../stmlib/dsp/filter.h **** 
   38:../../stmlib/dsp/filter.h **** namespace stmlib {
   39:../../stmlib/dsp/filter.h **** 
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccfVifBL.s 			page 13
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccmAIfnt.s 			page 13
 
 
   40:../../stmlib/dsp/filter.h **** enum FilterMode {
@@ -778,7 +778,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccfVifBL.s 			page 1
   94:../../stmlib/dsp/filter.h ****   OnePole() { }
   95:../../stmlib/dsp/filter.h ****   ~OnePole() { }
   96:../../stmlib/dsp/filter.h ****   
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccfVifBL.s 			page 14
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccmAIfnt.s 			page 14
 
 
   97:../../stmlib/dsp/filter.h ****   void Init() {
@@ -838,7 +838,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccfVifBL.s 			page 1
  151:../../stmlib/dsp/filter.h ****       return lp;
  152:../../stmlib/dsp/filter.h ****     } else if (mode == FILTER_MODE_HIGH_PASS) {
  153:../../stmlib/dsp/filter.h ****       return in - lp;
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccfVifBL.s 			page 15
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccmAIfnt.s 			page 15
 
 
  154:../../stmlib/dsp/filter.h ****     } else {
@@ -898,7 +898,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccfVifBL.s 			page 1
  200:../../stmlib/dsp/filter.h ****     g_ = g;
  201:../../stmlib/dsp/filter.h ****     r_ = r;
  202:../../stmlib/dsp/filter.h ****     h_ = h;
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccfVifBL.s 			page 16
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccmAIfnt.s 			page 16
 
 
  203:../../stmlib/dsp/filter.h ****   }
@@ -958,7 +958,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccfVifBL.s 			page 1
  356 0010 C360     		str	r3, [r0, #12]	@ float
  357              	.LVL34:
  188:../../stmlib/dsp/filter.h ****   }
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccfVifBL.s 			page 17
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccmAIfnt.s 			page 17
 
 
  358              		.loc 4 188 14 view .LVU101
@@ -984,7 +984,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccfVifBL.s 			page 1
  378              		.fpu fpv5-d16
  380              	_ZN6plaits14BassDrumEngine4InitEPN6stmlib15BufferAllocatorE:
  381              	.LVL35:
- 382              	.LFB1614:
+ 382              	.LFB1619:
   38:dsp/engine/bass_drum_engine.cc ****   analog_bass_drum_.Init();
  383              		.loc 1 38 55 is_stmt 1 view -0
  384              		.cfi_startproc
@@ -1018,7 +1018,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccfVifBL.s 			page 1
   21:dsp/engine/../drums/analog_bass_drum.h **** // THE SOFTWARE.
   22:dsp/engine/../drums/analog_bass_drum.h **** // 
   23:dsp/engine/../drums/analog_bass_drum.h **** // See http://creativecommons.org/licenses/MIT/ for more information.
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccfVifBL.s 			page 18
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccmAIfnt.s 			page 18
 
 
   24:dsp/engine/../drums/analog_bass_drum.h **** //
@@ -1078,7 +1078,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccfVifBL.s 			page 1
  413              	.LBB138:
  414              	.LBB135:
  415              		.loc 5 52 12 view .LVU111
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccfVifBL.s 			page 19
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccmAIfnt.s 			page 19
 
 
  416 0008 8561     		str	r5, [r0, #24]	@ float
@@ -1138,7 +1138,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccfVifBL.s 			page 1
    1:dsp/engine/../drums/../oscillator/sine_oscillator.h **** // Copyright 2016 Emilie Gillet.
    2:dsp/engine/../drums/../oscillator/sine_oscillator.h **** //
    3:dsp/engine/../drums/../oscillator/sine_oscillator.h **** // Author: Emilie Gillet (emilie.o.gillet@gmail.com)
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccfVifBL.s 			page 20
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccmAIfnt.s 			page 20
 
 
    4:dsp/engine/../drums/../oscillator/sine_oscillator.h **** //
@@ -1180,16 +1180,54 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccfVifBL.s 			page 1
   40:dsp/engine/../drums/../oscillator/sine_oscillator.h **** 
   41:dsp/engine/../drums/../oscillator/sine_oscillator.h **** namespace plaits {
   42:dsp/engine/../drums/../oscillator/sine_oscillator.h **** 
-  43:dsp/engine/../drums/../oscillator/sine_oscillator.h **** class SineOscillator {
-  44:dsp/engine/../drums/../oscillator/sine_oscillator.h ****  public:
-  45:dsp/engine/../drums/../oscillator/sine_oscillator.h ****   SineOscillator() { }
-  46:dsp/engine/../drums/../oscillator/sine_oscillator.h ****   ~SineOscillator() { }
-  47:dsp/engine/../drums/../oscillator/sine_oscillator.h **** 
-  48:dsp/engine/../drums/../oscillator/sine_oscillator.h ****   void Init() {
- 452              		.loc 6 48 8 view .LVU132
+  43:dsp/engine/../drums/../oscillator/sine_oscillator.h ****   const float kSineLUTSize = 512.0f;
+  44:dsp/engine/../drums/../oscillator/sine_oscillator.h **** const size_t kSineLUTQuadrature = 128;
+  45:dsp/engine/../drums/../oscillator/sine_oscillator.h **** const size_t kSineLUTBits = 9;
+  46:dsp/engine/../drums/../oscillator/sine_oscillator.h **** 
+  47:dsp/engine/../drums/../oscillator/sine_oscillator.h **** // Safe for phase >= 0.0f, will wrap.
+  48:dsp/engine/../drums/../oscillator/sine_oscillator.h **** inline float Sine(float phase) {
+  49:dsp/engine/../drums/../oscillator/sine_oscillator.h ****   return stmlib::InterpolateWrap(lut_sine, phase, kSineLUTSize);
+  50:dsp/engine/../drums/../oscillator/sine_oscillator.h **** }
+  51:dsp/engine/../drums/../oscillator/sine_oscillator.h **** 
+  52:dsp/engine/../drums/../oscillator/sine_oscillator.h **** // Potentially unsafe, if phase >= 1.25.
+  53:dsp/engine/../drums/../oscillator/sine_oscillator.h **** inline float SineNoWrap(float phase) {
+  54:dsp/engine/../drums/../oscillator/sine_oscillator.h ****   return stmlib::Interpolate(lut_sine, phase, kSineLUTSize);
+  55:dsp/engine/../drums/../oscillator/sine_oscillator.h **** }
+  56:dsp/engine/../drums/../oscillator/sine_oscillator.h **** 
+  57:dsp/engine/../drums/../oscillator/sine_oscillator.h **** // With positive of negative phase modulation up to an index of 32.
+  58:dsp/engine/../drums/../oscillator/sine_oscillator.h **** inline float SinePM(uint32_t phase, float pm) {
+  59:dsp/engine/../drums/../oscillator/sine_oscillator.h ****   const float max_uint32 = 4294967296.0f;
+  60:dsp/engine/../drums/../oscillator/sine_oscillator.h ****   const int max_index = 32;
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccmAIfnt.s 			page 21
+
+
+  61:dsp/engine/../drums/../oscillator/sine_oscillator.h ****   const float offset = float(max_index);
+  62:dsp/engine/../drums/../oscillator/sine_oscillator.h ****   const float scale = max_uint32 / float(max_index * 2);
+  63:dsp/engine/../drums/../oscillator/sine_oscillator.h **** 
+  64:dsp/engine/../drums/../oscillator/sine_oscillator.h ****   phase += static_cast<uint32_t>((pm + offset) * scale) * max_index * 2;
+  65:dsp/engine/../drums/../oscillator/sine_oscillator.h ****   
+  66:dsp/engine/../drums/../oscillator/sine_oscillator.h ****   uint32_t integral = phase >> (32 - kSineLUTBits);
+  67:dsp/engine/../drums/../oscillator/sine_oscillator.h ****   float fractional = static_cast<float>(phase << kSineLUTBits) / float(max_uint32);
+  68:dsp/engine/../drums/../oscillator/sine_oscillator.h ****   float a = lut_sine[integral];
+  69:dsp/engine/../drums/../oscillator/sine_oscillator.h ****   float b = lut_sine[integral + 1];
+  70:dsp/engine/../drums/../oscillator/sine_oscillator.h ****   return a + (b - a) * fractional;
+  71:dsp/engine/../drums/../oscillator/sine_oscillator.h **** }
+  72:dsp/engine/../drums/../oscillator/sine_oscillator.h **** 
+  73:dsp/engine/../drums/../oscillator/sine_oscillator.h **** // Direct lookup without interpolation.
+  74:dsp/engine/../drums/../oscillator/sine_oscillator.h **** inline float SineRaw(uint32_t phase) {
+  75:dsp/engine/../drums/../oscillator/sine_oscillator.h ****   return lut_sine[phase >> (32 - kSineLUTBits)];
+  76:dsp/engine/../drums/../oscillator/sine_oscillator.h **** }
+  77:dsp/engine/../drums/../oscillator/sine_oscillator.h **** 
+  78:dsp/engine/../drums/../oscillator/sine_oscillator.h **** class SineOscillator {
+  79:dsp/engine/../drums/../oscillator/sine_oscillator.h ****  public:
+  80:dsp/engine/../drums/../oscillator/sine_oscillator.h ****   SineOscillator() { }
+  81:dsp/engine/../drums/../oscillator/sine_oscillator.h ****   ~SineOscillator() { }
+  82:dsp/engine/../drums/../oscillator/sine_oscillator.h **** 
+  83:dsp/engine/../drums/../oscillator/sine_oscillator.h ****   void Init() {
+ 452              		.loc 6 83 8 view .LVU132
  453              	.LBB131:
-  49:dsp/engine/../drums/../oscillator/sine_oscillator.h ****     phase_ = 0.0f;
- 454              		.loc 6 49 5 view .LVU133
+  84:dsp/engine/../drums/../oscillator/sine_oscillator.h ****     phase_ = 0.0f;
+ 454              		.loc 6 84 5 view .LVU133
  455              	.LBE131:
  456              	.LBE130:
  457              	.LBE135:
@@ -1198,9 +1236,6 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccfVifBL.s 			page 1
  460              	.LBB140:
  461              	.LBB141:
  462              	.LBB142:
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccfVifBL.s 			page 21
-
-
   50:dsp/engine/../drums/synthetic_bass_drum.h ****     filter_.set_f_q<stmlib::FREQUENCY_FAST>(5000.0f / kSampleRate, 2.0f);
  463              		.loc 2 50 17 is_stmt 0 view .LVU134
  464 0022 04F18C00 		add	r0, r4, #140
@@ -1212,18 +1247,21 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccfVifBL.s 			page 1
  470              	.LBB136:
  471              	.LBB133:
  472              	.LBB132:
- 473              		.loc 6 49 12 view .LVU135
+ 473              		.loc 6 84 12 view .LVU135
  474 0026 E564     		str	r5, [r4, #76]	@ float
-  50:dsp/engine/../drums/../oscillator/sine_oscillator.h ****     frequency_ = 0.0f;
- 475              		.loc 6 50 5 is_stmt 1 view .LVU136
- 476              		.loc 6 50 16 is_stmt 0 view .LVU137
+  85:dsp/engine/../drums/../oscillator/sine_oscillator.h ****     frequency_ = 0.0f;
+ 475              		.loc 6 85 5 is_stmt 1 view .LVU136
+ 476              		.loc 6 85 16 is_stmt 0 view .LVU137
  477 0028 2565     		str	r5, [r4, #80]	@ float
-  51:dsp/engine/../drums/../oscillator/sine_oscillator.h ****     amplitude_ = 0.0f;
- 478              		.loc 6 51 5 is_stmt 1 view .LVU138
- 479              		.loc 6 51 16 is_stmt 0 view .LVU139
+  86:dsp/engine/../drums/../oscillator/sine_oscillator.h ****     amplitude_ = 0.0f;
+ 478              		.loc 6 86 5 is_stmt 1 view .LVU138
+ 479              		.loc 6 86 16 is_stmt 0 view .LVU139
  480 002a 6565     		str	r5, [r4, #84]	@ float
  481              	.LVL38:
- 482              		.loc 6 51 16 view .LVU140
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccmAIfnt.s 			page 22
+
+
+ 482              		.loc 6 86 16 view .LVU140
  483              	.LBE132:
  484              	.LBE133:
  485              	.LBE136:
@@ -1258,9 +1296,6 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccfVifBL.s 			page 1
  102:dsp/engine/../drums/synthetic_bass_drum.h ****     body_env_lp_ = 0.0f;
  504              		.loc 2 102 5 is_stmt 1 view .LVU151
  102:dsp/engine/../drums/synthetic_bass_drum.h ****     body_env_lp_ = 0.0f;
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccfVifBL.s 			page 22
-
-
  505              		.loc 2 102 12 is_stmt 0 view .LVU152
  506 0034 A566     		str	r5, [r4, #104]	@ float
  103:dsp/engine/../drums/synthetic_bass_drum.h ****     body_env_ = 0.0f;
@@ -1283,6 +1318,9 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccfVifBL.s 			page 1
  517 003e E567     		str	r5, [r4, #124]	@ float
  518              	.LBB156:
  519              	.LBB151:
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccmAIfnt.s 			page 23
+
+
   48:dsp/engine/../drums/synthetic_bass_drum.h ****     hp_ = 0.0f;
  520              		.loc 2 48 9 view .LVU160
  521 0040 C4F88450 		str	r5, [r4, #132]	@ float
@@ -1318,9 +1356,6 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccfVifBL.s 			page 1
  541              	.LVL40:
   51:dsp/engine/../drums/synthetic_bass_drum.h ****   }
  542              		.loc 2 51 5 is_stmt 1 view .LVU171
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccfVifBL.s 			page 23
-
-
  543              	.LBB143:
  544              	.LBI143:
  223:../../stmlib/dsp/filter.h ****     g_ = OnePole::tan<approximation>(f);
@@ -1343,6 +1378,9 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccfVifBL.s 			page 1
  559              	.LBB162:
  560              	.LBB153:
  561              	.LBB148:
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccmAIfnt.s 			page 24
+
+
  562              	.LBB145:
  224:../../stmlib/dsp/filter.h ****     r_ = 1.0f / resonance;
  563              		.loc 4 224 8 view .LVU175
@@ -1378,9 +1416,6 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccfVifBL.s 			page 1
  590              	.LBE170:
  591              	.LBB171:
  592              	.LBB172:
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccfVifBL.s 			page 24
-
-
  593              		.file 7 "dsp/engine/../fx/overdrive.h"
    1:dsp/engine/../fx/overdrive.h **** // Copyright 2014 Emilie Gillet.
    2:dsp/engine/../fx/overdrive.h **** //
@@ -1403,6 +1438,9 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccfVifBL.s 			page 1
   19:dsp/engine/../fx/overdrive.h **** // LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
   20:dsp/engine/../fx/overdrive.h **** // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
   21:dsp/engine/../fx/overdrive.h **** // THE SOFTWARE.
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccmAIfnt.s 			page 25
+
+
   22:dsp/engine/../fx/overdrive.h **** // 
   23:dsp/engine/../fx/overdrive.h **** // See http://creativecommons.org/licenses/MIT/ for more information.
   24:dsp/engine/../fx/overdrive.h **** //
@@ -1438,9 +1476,6 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccfVifBL.s 			page 1
  602              	.LBB150:
  603              	.LBB147:
  604              		.loc 4 226 8 view .LVU181
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccfVifBL.s 			page 25
-
-
  605 006c C4F89430 		str	r3, [r4, #148]	@ float
  606              	.LVL41:
  607              		.loc 4 226 8 view .LVU182
@@ -1463,6 +1498,9 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccfVifBL.s 			page 1
  619              		.loc 2 75 5 is_stmt 0 view .LVU187
  620              	.LBE161:
  621              	.LBE166:
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccmAIfnt.s 			page 26
+
+
  622              	.LBE168:
  623              	.LBE174:
   41:dsp/engine/bass_drum_engine.cc **** }
@@ -1493,14 +1531,11 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccfVifBL.s 			page 1
  644 0078 61C0AD3E 		.word	1051574369
  645 007c 013F473F 		.word	1061633793
  646              		.cfi_endproc
- 647              	.LFE1614:
+ 647              	.LFE1619:
  649              		.section	.text._ZN6stmlib16SemitonesToRatioEf,"axG",%progbits,_ZN6stmlib16SemitonesToRatioEf,comda
  650              		.align	1
  651              		.weak	_ZN6stmlib16SemitonesToRatioEf
  652              		.syntax unified
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccfVifBL.s 			page 26
-
-
  653              		.thumb
  654              		.thumb_func
  655              		.fpu fpv5-d16
@@ -1523,6 +1558,9 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccfVifBL.s 			page 1
   13:../../stmlib/dsp/units.h **** // all copies or substantial portions of the Software.
   14:../../stmlib/dsp/units.h **** // 
   15:../../stmlib/dsp/units.h **** // THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccmAIfnt.s 			page 27
+
+
   16:../../stmlib/dsp/units.h **** // IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
   17:../../stmlib/dsp/units.h **** // FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
   18:../../stmlib/dsp/units.h **** // AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
@@ -1558,9 +1596,6 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccfVifBL.s 			page 1
  667              		.loc 8 41 9 is_stmt 0 view .LVU198
  668 0000 DFED0E7A 		vldr.32	s15, .L19
   42:../../stmlib/dsp/units.h ****   MAKE_INTEGRAL_FRACTIONAL(pitch)
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccfVifBL.s 			page 27
-
-
   43:../../stmlib/dsp/units.h **** 
   44:../../stmlib/dsp/units.h ****   return lut_pitch_ratio_high[pitch_integral] * \
   45:../../stmlib/dsp/units.h ****       lut_pitch_ratio_low[static_cast<int32_t>(pitch_fractional * 256.0f)];
@@ -1583,6 +1618,9 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccfVifBL.s 			page 1
  680 000e B8EEE77A 		vcvt.f32.s32	s14, s15
   44:../../stmlib/dsp/units.h ****       lut_pitch_ratio_low[static_cast<int32_t>(pitch_fractional * 256.0f)];
  681              		.loc 8 44 45 view .LVU205
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccmAIfnt.s 			page 28
+
+
  682 0012 17EE901A 		vmov	r1, s15	@ int
   42:../../stmlib/dsp/units.h ****   MAKE_INTEGRAL_FRACTIONAL(pitch)
  683              		.loc 8 42 3 view .LVU206
@@ -1618,15 +1656,12 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccfVifBL.s 			page 1
  712              		.align	1
  713              		.weak	_ZN6plaits14AnalogBassDrum6RenderEbbffffffPfj
  714              		.syntax unified
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccfVifBL.s 			page 28
-
-
  715              		.thumb
  716              		.thumb_func
  717              		.fpu fpv5-d16
  719              	_ZN6plaits14AnalogBassDrum6RenderEbbffffffPfj:
  720              	.LVL50:
- 721              	.LFB1527:
+ 721              	.LFB1532:
   63:dsp/engine/../drums/analog_bass_drum.h ****   }
   64:dsp/engine/../drums/analog_bass_drum.h ****   
   65:dsp/engine/../drums/analog_bass_drum.h ****   inline float Diode(float x) {
@@ -1643,6 +1678,9 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccfVifBL.s 			page 1
  723              		.cfi_startproc
  724              		@ args = 4, pretend = 0, frame = 0
  725              		@ frame_needed = 0, uses_anonymous_args = 0
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccmAIfnt.s 			page 29
+
+
   75:dsp/engine/../drums/analog_bass_drum.h ****       bool sustain,
   76:dsp/engine/../drums/analog_bass_drum.h ****       bool trigger,
   77:dsp/engine/../drums/analog_bass_drum.h ****       float accent,
@@ -1678,9 +1716,6 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccfVifBL.s 			page 1
  740              		.cfi_offset 14, -4
  741 0004 2DED0E8B 		vpush.64	{d8, d9, d10, d11, d12, d13, d14}
  742              		.cfi_def_cfa_offset 80
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccfVifBL.s 			page 29
-
-
  743              		.cfi_offset 80, -80
  744              		.cfi_offset 81, -76
  745              		.cfi_offset 82, -72
@@ -1703,6 +1738,9 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccfVifBL.s 			page 1
  760 000c 9FEDBF0A 		vldr.32	s0, .L58
  761              	.LVL51:
   91:dsp/engine/../drums/analog_bass_drum.h ****     const float q = 1500.0f * stmlib::SemitonesToRatio(decay * 80.0f);
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccmAIfnt.s 			page 30
+
+
  762              		.loc 5 91 17 view .LVU222
  763 0010 DFEDBF7A 		vldr.32	s15, .L58+4
   74:dsp/engine/../drums/analog_bass_drum.h ****       bool sustain,
@@ -1738,9 +1776,6 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccfVifBL.s 			page 1
  785 003a B0EE629A 		vmov.f32	s18, s5
   92:dsp/engine/../drums/analog_bass_drum.h ****     const float tone_f = std::min(
  786              		.loc 5 92 55 view .LVU231
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccfVifBL.s 			page 30
-
-
  787 003e FFF7FEFF 		bl	_ZN6stmlib16SemitonesToRatioEf
  788              	.LVL53:
   92:dsp/engine/../drums/analog_bass_drum.h ****     const float tone_f = std::min(
@@ -1763,6 +1798,9 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccfVifBL.s 			page 1
   12:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** // but WITHOUT ANY WARRANTY; without even the implied warranty of
   13:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** // MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
   14:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** // GNU General Public License for more details.
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccmAIfnt.s 			page 31
+
+
   15:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** 
   16:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** // Under Section 7 of GPL version 3, you are granted additional
   17:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** // permissions described in the GCC Runtime Library Exception, version
@@ -1798,9 +1836,6 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccfVifBL.s 			page 1
   47:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****  * representations about the suitability of this software for any
   48:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****  * purpose.  It is provided "as is" without express or implied warranty.
   49:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****  */
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccfVifBL.s 			page 31
-
-
   50:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** 
   51:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** /** @file bits/stl_algobase.h
   52:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****  *  This is an internal header file, included by other library headers.
@@ -1823,6 +1858,9 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccfVifBL.s 			page 1
   69:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** #include <debug/debug.h>
   70:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** #include <bits/move.h> // For std::swap
   71:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** #include <bits/predefined_ops.h>
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccmAIfnt.s 			page 32
+
+
   72:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** #if __cplusplus >= 201103L
   73:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** # include <type_traits>
   74:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** #endif
@@ -1858,9 +1896,6 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccfVifBL.s 			page 1
  104:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** #endif
  105:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** 	return __builtin_memcmp(__first1, __first2, sizeof(_Tp) * __num);
  106:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****     }
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccfVifBL.s 			page 32
-
-
  107:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** 
  108:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** #if __cplusplus < 201103L
  109:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****   // See http://gcc.gnu.org/ml/libstdc++/2004-08/msg00167.html: in a
@@ -1883,6 +1918,9 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccfVifBL.s 			page 1
  126:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** 
  127:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****   template<>
  128:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****     struct __iter_swap<true>
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccmAIfnt.s 			page 33
+
+
  129:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****     {
  130:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****       template<typename _ForwardIterator1, typename _ForwardIterator2>
  131:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** 	static void
@@ -1918,9 +1956,6 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccfVifBL.s 			page 1
  161:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****       typedef typename iterator_traits<_ForwardIterator1>::value_type
  162:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** 	_ValueType1;
  163:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****       typedef typename iterator_traits<_ForwardIterator2>::value_type
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccfVifBL.s 			page 33
-
-
  164:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** 	_ValueType2;
  165:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** 
  166:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****       __glibcxx_function_requires(_ConvertibleConcept<_ValueType1,
@@ -1943,6 +1978,9 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccfVifBL.s 			page 1
  183:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** #endif
  184:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****     }
  185:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** 
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccmAIfnt.s 			page 34
+
+
  186:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****   /**
  187:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****    *  @brief Swap the elements of two sequences.
  188:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****    *  @ingroup mutating_algorithms
@@ -1978,9 +2016,6 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccfVifBL.s 			page 1
  218:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****    *  @ingroup sorting_algorithms
  219:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****    *  @param  __a  A thing of arbitrary type.
  220:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****    *  @param  __b  Another thing of arbitrary type.
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccfVifBL.s 			page 34
-
-
  221:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****    *  @return   The lesser of the parameters.
  222:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****    *
  223:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****    *  This is the simple classic generic implementation.  It will work on
@@ -2003,6 +2038,9 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccfVifBL.s 			page 1
   92:dsp/engine/../drums/analog_bass_drum.h ****     const float tone_f = std::min(
  798              		.loc 5 92 69 view .LVU234
  799 004a 20EE278A 		vmul.f32	s16, s0, s15
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccmAIfnt.s 			page 35
+
+
  800              	.LVL54:
   93:dsp/engine/../drums/analog_bass_drum.h ****         4.0f * f0 * stmlib::SemitonesToRatio(tone * 108.0f),
  801              		.loc 5 93 5 is_stmt 1 view .LVU235
@@ -2038,9 +2076,6 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccfVifBL.s 			page 1
  826              	.LBB207:
  236:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** 	return __b;
  827              		.loc 9 236 9 view .LVU244
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccfVifBL.s 			page 35
-
-
  828 0072 F4EE4BBA 		vcmp.f32	s23, s22
  829 0076 F1EE10FA 		vmrs	APSR_nzcv, FPSCR
  830 007a 7BFE2BBA 		vselgt.f32	s23, s22, s23
@@ -2063,6 +2098,9 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccfVifBL.s 			page 1
  841 0084 B1EE0C7A 		vmov.f32	s14, #7.0e+0
  101:dsp/engine/../drums/analog_bass_drum.h ****       fm_pulse_remaining_samples_ = kFMPulseDuration;
  842              		.loc 5 101 35 view .LVU250
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccmAIfnt.s 			page 36
+
+
  843 0088 4FF49073 		mov	r3, #288
  844              		.loc 5 102 28 view .LVU251
  845 008c F0EE087A 		vmov.f32	s15, #3.0e+0
@@ -2098,9 +2136,6 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccfVifBL.s 			page 1
    6:../../stmlib/dsp/parameter_interpolator.h **** // of this software and associated documentation files (the "Software"), to deal
    7:../../stmlib/dsp/parameter_interpolator.h **** // in the Software without restriction, including without limitation the rights
    8:../../stmlib/dsp/parameter_interpolator.h **** // to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccfVifBL.s 			page 36
-
-
    9:../../stmlib/dsp/parameter_interpolator.h **** // copies of the Software, and to permit persons to whom the Software is
   10:../../stmlib/dsp/parameter_interpolator.h **** // furnished to do so, subject to the following conditions:
   11:../../stmlib/dsp/parameter_interpolator.h **** // 
@@ -2123,6 +2158,9 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccfVifBL.s 			page 1
   28:../../stmlib/dsp/parameter_interpolator.h **** 
   29:../../stmlib/dsp/parameter_interpolator.h **** #ifndef STMLIB_DSP_PARAMETER_INTERPOLATOR_H_
   30:../../stmlib/dsp/parameter_interpolator.h **** #define STMLIB_DSP_PARAMETER_INTERPOLATOR_H_
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccmAIfnt.s 			page 37
+
+
   31:../../stmlib/dsp/parameter_interpolator.h **** 
   32:../../stmlib/dsp/parameter_interpolator.h **** #include "stmlib/stmlib.h"
   33:../../stmlib/dsp/parameter_interpolator.h **** 
@@ -2158,9 +2196,6 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccfVifBL.s 			page 1
  872              		.loc 10 54 5 view .LVU262
   55:../../stmlib/dsp/parameter_interpolator.h ****     value_ = *state;
  873              		.loc 10 55 5 view .LVU263
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccfVifBL.s 			page 37
-
-
  874              		.loc 10 55 14 is_stmt 0 view .LVU264
  875 00a2 94ED09DA 		vldr.32	s26, [r4, #36]
  876              	.LVL60:
@@ -2183,6 +2218,9 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccfVifBL.s 			page 1
  892              	.LBE211:
  893              	.LBE213:
  107:dsp/engine/../drums/analog_bass_drum.h ****         &sustain_gain_,
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccmAIfnt.s 			page 38
+
+
  108:dsp/engine/../drums/analog_bass_drum.h ****         accent * decay,
  109:dsp/engine/../drums/analog_bass_drum.h ****         size);
  110:dsp/engine/../drums/analog_bass_drum.h ****     
@@ -2218,9 +2256,6 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccfVifBL.s 			page 1
  916              		.loc 5 116 42 is_stmt 0 view .LVU283
  917 00d0 0AB9     		cbnz	r2, .L56
  918              		.loc 5 116 42 discriminator 2 view .LVU284
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccfVifBL.s 			page 38
-
-
  919 00d2 77EECB7A 		vsub.f32	s15, s15, s22
  920              	.LVL64:
  117:dsp/engine/../drums/analog_bass_drum.h ****         pulse_ = pulse;
@@ -2243,6 +2278,9 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccfVifBL.s 			page 1
  926 00da 002D     		cmp	r5, #0
  927 00dc 9FED907A 		vldr.32	s14, .L58+20
  119:dsp/engine/../drums/analog_bass_drum.h ****         pulse = pulse_;
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccmAIfnt.s 			page 39
+
+
  928              		.loc 5 119 16 view .LVU288
  929 00e0 C4ED027A 		vstr.32	s15, [r4, #8]
  120:dsp/engine/../drums/analog_bass_drum.h ****       }
@@ -2278,9 +2316,6 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccfVifBL.s 			page 1
   65:dsp/engine/../drums/analog_bass_drum.h ****     if (x >= 0.0f) {
  954              		.loc 5 65 16 is_stmt 1 view .LVU299
  955              	.LBB216:
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccfVifBL.s 			page 39
-
-
   66:dsp/engine/../drums/analog_bass_drum.h ****       return x;
  956              		.loc 5 66 5 view .LVU300
  957 0108 F5EEC0AA 		vcmpe.f32	s21, #0
@@ -2303,6 +2338,9 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccfVifBL.s 			page 1
   70:dsp/engine/../drums/analog_bass_drum.h ****     }
  970              		.loc 5 70 19 is_stmt 0 view .LVU305
  971 0116 6AEE866A 		vmul.f32	s13, s21, s12
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccmAIfnt.s 			page 40
+
+
  972              	.LVL70:
   70:dsp/engine/../drums/analog_bass_drum.h ****     }
  973              		.loc 5 70 38 view .LVU306
@@ -2338,9 +2376,6 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccfVifBL.s 			page 1
  995              		.loc 5 133 9 is_stmt 1 view .LVU314
  996 012e 013A     		subs	r2, r2, #1
  134:dsp/engine/../drums/analog_bass_drum.h ****         fm_pulse = 1.0f;
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccfVifBL.s 			page 40
-
-
  135:dsp/engine/../drums/analog_bass_drum.h ****         // C39 / C52
  136:dsp/engine/../drums/analog_bass_drum.h ****         retrig_pulse_ = fm_pulse_remaining_samples_ ? 0.0f : -0.8f;
  997              		.loc 5 136 53 is_stmt 0 view .LVU315
@@ -2363,6 +2398,9 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccfVifBL.s 			page 1
  1011 0144 C4ED067A 		vstr.32	s15, [r4, #24]
  1012              	.LVL75:
  1013              	.L32:
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccmAIfnt.s 			page 41
+
+
  137:dsp/engine/../drums/analog_bass_drum.h ****       } else {
  138:dsp/engine/../drums/analog_bass_drum.h ****         // C39 / R161
  139:dsp/engine/../drums/analog_bass_drum.h ****         retrig_pulse_ *= 1.0f - 1.0f / kRetrigPulseDuration;
@@ -2398,9 +2436,6 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccfVifBL.s 			page 1
  1032 016a A5EEA67A 		vfma.f32	s14, s11, s13
  144:dsp/engine/../drums/analog_bass_drum.h **** 
  1033              		.loc 5 144 7 view .LVU329
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccfVifBL.s 			page 41
-
-
  1034 016e C4ED057A 		vstr.32	s15, [r4, #20]
  144:dsp/engine/../drums/analog_bass_drum.h **** 
  1035              		.loc 5 144 64 is_stmt 1 view .LVU330
@@ -2423,6 +2458,9 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccfVifBL.s 			page 1
  1049              	.LBI221:
   65:dsp/engine/../drums/analog_bass_drum.h ****     if (x >= 0.0f) {
  1050              		.loc 5 65 16 is_stmt 1 view .LVU335
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccmAIfnt.s 			page 42
+
+
  1051              	.LBB222:
   69:dsp/engine/../drums/analog_bass_drum.h ****       return 0.7f * x / (1.0f + fabsf(x));
  1052              		.loc 5 69 7 view .LVU336
@@ -2458,9 +2496,6 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccfVifBL.s 			page 1
  148:dsp/engine/../drums/analog_bass_drum.h **** 
  149:dsp/engine/../drums/analog_bass_drum.h ****       // Q43 / R165
  150:dsp/engine/../drums/analog_bass_drum.h ****       float attack_fm = fm_pulse_lp_ * 1.7f * attack_fm_amount;
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccfVifBL.s 			page 42
-
-
  1075              		.loc 5 150 7 is_stmt 1 view .LVU344
  151:dsp/engine/../drums/analog_bass_drum.h ****       float self_fm = punch * 0.08f * self_fm_amount;
  1076              		.loc 5 151 7 view .LVU345
@@ -2483,6 +2518,9 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccfVifBL.s 			page 1
  1089              		.loc 5 151 29 view .LVU351
  1090 01a4 27EE2D7A 		vmul.f32	s14, s14, s27
  1091              		.loc 5 152 40 view .LVU352
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccmAIfnt.s 			page 43
+
+
  1092 01a8 E7EE097A 		vfma.f32	s15, s14, s18
  1093              		.loc 5 152 13 view .LVU353
  1094 01ac 67EE8C7A 		vmul.f32	s15, s15, s24
@@ -2518,43 +2556,43 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccfVifBL.s 			page 1
  1116              		.loc 10 59 16 view .LVU360
  1117              	.LBB224:
   60:../../stmlib/dsp/parameter_interpolator.h ****     value_ += increment_;
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccfVifBL.s 			page 43
-
-
  1118              		.loc 10 60 5 view .LVU361
  1119              	.LBE224:
  1120              	.LBE223:
  1121              	.LBB226:
  1122              	.LBB227:
-  52:dsp/engine/../drums/../oscillator/sine_oscillator.h ****   }
-  53:dsp/engine/../drums/../oscillator/sine_oscillator.h ****   
-  54:dsp/engine/../drums/../oscillator/sine_oscillator.h ****   inline float Next(float frequency) {
-  55:dsp/engine/../drums/../oscillator/sine_oscillator.h ****     if (frequency >= 0.5f) {
-  56:dsp/engine/../drums/../oscillator/sine_oscillator.h ****       frequency = 0.5f;
-  57:dsp/engine/../drums/../oscillator/sine_oscillator.h ****     }
-  58:dsp/engine/../drums/../oscillator/sine_oscillator.h ****     
-  59:dsp/engine/../drums/../oscillator/sine_oscillator.h ****     phase_ += frequency;
-  60:dsp/engine/../drums/../oscillator/sine_oscillator.h ****     if (phase_ >= 1.0f) {
-  61:dsp/engine/../drums/../oscillator/sine_oscillator.h ****       phase_ -= 1.0f;
-  62:dsp/engine/../drums/../oscillator/sine_oscillator.h ****     }
-  63:dsp/engine/../drums/../oscillator/sine_oscillator.h ****     
-  64:dsp/engine/../drums/../oscillator/sine_oscillator.h ****     return stmlib::Interpolate(lut_sine, phase_, 1024.0f);
-  65:dsp/engine/../drums/../oscillator/sine_oscillator.h ****   }
-  66:dsp/engine/../drums/../oscillator/sine_oscillator.h ****   
-  67:dsp/engine/../drums/../oscillator/sine_oscillator.h ****   inline void Next(float frequency, float amplitude, float* sin, float* cos) {
-  68:dsp/engine/../drums/../oscillator/sine_oscillator.h ****     if (frequency >= 0.5f) {
- 1123              		.loc 6 68 5 is_stmt 0 view .LVU362
+  87:dsp/engine/../drums/../oscillator/sine_oscillator.h ****   }
+  88:dsp/engine/../drums/../oscillator/sine_oscillator.h ****   
+  89:dsp/engine/../drums/../oscillator/sine_oscillator.h ****   inline float Next(float frequency) {
+  90:dsp/engine/../drums/../oscillator/sine_oscillator.h ****     if (frequency >= 0.5f) {
+  91:dsp/engine/../drums/../oscillator/sine_oscillator.h ****       frequency = 0.5f;
+  92:dsp/engine/../drums/../oscillator/sine_oscillator.h ****     }
+  93:dsp/engine/../drums/../oscillator/sine_oscillator.h ****     
+  94:dsp/engine/../drums/../oscillator/sine_oscillator.h ****     phase_ += frequency;
+  95:dsp/engine/../drums/../oscillator/sine_oscillator.h ****     if (phase_ >= 1.0f) {
+  96:dsp/engine/../drums/../oscillator/sine_oscillator.h ****       phase_ -= 1.0f;
+  97:dsp/engine/../drums/../oscillator/sine_oscillator.h ****     }
+  98:dsp/engine/../drums/../oscillator/sine_oscillator.h ****     
+  99:dsp/engine/../drums/../oscillator/sine_oscillator.h ****     return stmlib::Interpolate(lut_sine, phase_, 1024.0f);
+ 100:dsp/engine/../drums/../oscillator/sine_oscillator.h ****   }
+ 101:dsp/engine/../drums/../oscillator/sine_oscillator.h ****   
+ 102:dsp/engine/../drums/../oscillator/sine_oscillator.h ****   inline void Next(float frequency, float amplitude, float* sin, float* cos) {
+ 103:dsp/engine/../drums/../oscillator/sine_oscillator.h ****     if (frequency >= 0.5f) {
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccmAIfnt.s 			page 44
+
+
+ 1123              		.loc 6 103 5 is_stmt 0 view .LVU362
  1124 01ce B6EE007A 		vmov.f32	s14, #5.0e-1
-  69:dsp/engine/../drums/../oscillator/sine_oscillator.h ****       frequency = 0.5f;
-  70:dsp/engine/../drums/../oscillator/sine_oscillator.h ****     }
-  71:dsp/engine/../drums/../oscillator/sine_oscillator.h ****     
-  72:dsp/engine/../drums/../oscillator/sine_oscillator.h ****     phase_ += frequency;
-  73:dsp/engine/../drums/../oscillator/sine_oscillator.h ****     if (phase_ >= 1.0f) {
-  74:dsp/engine/../drums/../oscillator/sine_oscillator.h ****       phase_ -= 1.0f;
-  75:dsp/engine/../drums/../oscillator/sine_oscillator.h ****     }
-  76:dsp/engine/../drums/../oscillator/sine_oscillator.h ****     
-  77:dsp/engine/../drums/../oscillator/sine_oscillator.h ****     *sin = amplitude * stmlib::Interpolate(lut_sine, phase_, 1024.0f);
- 1125              		.loc 6 77 43 view .LVU363
+ 104:dsp/engine/../drums/../oscillator/sine_oscillator.h ****       frequency = 0.5f;
+ 105:dsp/engine/../drums/../oscillator/sine_oscillator.h ****     }
+ 106:dsp/engine/../drums/../oscillator/sine_oscillator.h ****     
+ 107:dsp/engine/../drums/../oscillator/sine_oscillator.h ****     phase_ += frequency;
+ 108:dsp/engine/../drums/../oscillator/sine_oscillator.h ****     if (phase_ >= 1.0f) {
+ 109:dsp/engine/../drums/../oscillator/sine_oscillator.h ****       phase_ -= 1.0f;
+ 110:dsp/engine/../drums/../oscillator/sine_oscillator.h ****     }
+ 111:dsp/engine/../drums/../oscillator/sine_oscillator.h ****     
+ 112:dsp/engine/../drums/../oscillator/sine_oscillator.h ****     *sin = amplitude * stmlib::Interpolate(lut_sine, phase_, 1024.0f);
+ 1125              		.loc 6 112 43 view .LVU363
  1126 01d2 DFED5A0A 		vldr.32	s1, .L58+48
  1127              	.LBE227:
  1128              	.LBE226:
@@ -2570,66 +2608,66 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccfVifBL.s 			page 1
  1137              	.LBE229:
  1138              	.LBB230:
  1139              	.LBI226:
-  67:dsp/engine/../drums/../oscillator/sine_oscillator.h ****     if (frequency >= 0.5f) {
- 1140              		.loc 6 67 15 is_stmt 1 view .LVU367
+ 102:dsp/engine/../drums/../oscillator/sine_oscillator.h ****     if (frequency >= 0.5f) {
+ 1140              		.loc 6 102 15 is_stmt 1 view .LVU367
  1141              	.LBB228:
-  68:dsp/engine/../drums/../oscillator/sine_oscillator.h ****       frequency = 0.5f;
- 1142              		.loc 6 68 5 view .LVU368
- 1143              		.loc 6 77 43 is_stmt 0 view .LVU369
+ 103:dsp/engine/../drums/../oscillator/sine_oscillator.h ****       frequency = 0.5f;
+ 1142              		.loc 6 103 5 view .LVU368
+ 1143              		.loc 6 112 43 is_stmt 0 view .LVU369
  1144 01da 5948     		ldr	r0, .L58+52
-  69:dsp/engine/../drums/../oscillator/sine_oscillator.h ****     }
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccfVifBL.s 			page 44
-
-
- 1145              		.loc 6 69 17 view .LVU370
+ 104:dsp/engine/../drums/../oscillator/sine_oscillator.h ****     }
+ 1145              		.loc 6 104 17 view .LVU370
  1146 01dc F4EE477A 		vcmp.f32	s15, s14
  1147 01e0 F1EE10FA 		vmrs	APSR_nzcv, FPSCR
  1148 01e4 67FE277A 		vselge.f32	s15, s14, s15
  1149              	.LVL91:
-  72:dsp/engine/../drums/../oscillator/sine_oscillator.h ****     if (phase_ >= 1.0f) {
- 1150              		.loc 6 72 5 is_stmt 1 view .LVU371
-  72:dsp/engine/../drums/../oscillator/sine_oscillator.h ****     if (phase_ >= 1.0f) {
- 1151              		.loc 6 72 12 is_stmt 0 view .LVU372
+ 107:dsp/engine/../drums/../oscillator/sine_oscillator.h ****     if (phase_ >= 1.0f) {
+ 1150              		.loc 6 107 5 is_stmt 1 view .LVU371
+ 107:dsp/engine/../drums/../oscillator/sine_oscillator.h ****     if (phase_ >= 1.0f) {
+ 1151              		.loc 6 107 12 is_stmt 0 view .LVU372
  1152 01e8 94ED0F7A 		vldr.32	s14, [r4, #60]
  1153 01ec 77EE877A 		vadd.f32	s15, s15, s14
  1154              	.LVL92:
-  73:dsp/engine/../drums/../oscillator/sine_oscillator.h ****       phase_ -= 1.0f;
- 1155              		.loc 6 73 5 is_stmt 1 view .LVU373
+ 108:dsp/engine/../drums/../oscillator/sine_oscillator.h ****       phase_ -= 1.0f;
+ 1155              		.loc 6 108 5 is_stmt 1 view .LVU373
  1156 01f0 F4EECB7A 		vcmpe.f32	s15, s22
  1157 01f4 F1EE10FA 		vmrs	APSR_nzcv, FPSCR
-  74:dsp/engine/../drums/../oscillator/sine_oscillator.h ****     }
- 1158              		.loc 6 74 7 view .LVU374
-  74:dsp/engine/../drums/../oscillator/sine_oscillator.h ****     }
- 1159              		.loc 6 74 14 is_stmt 0 view .LVU375
+ 109:dsp/engine/../drums/../oscillator/sine_oscillator.h ****     }
+ 1158              		.loc 6 109 7 view .LVU374
+ 109:dsp/engine/../drums/../oscillator/sine_oscillator.h ****     }
+ 1159              		.loc 6 109 14 is_stmt 0 view .LVU375
  1160 01f8 A8BF     		it	ge
  1161 01fa 77EECB7A 		vsubge.f32	s15, s15, s22
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccmAIfnt.s 			page 45
+
+
  1162 01fe C4ED0F7A 		vstr.32	s15, [r4, #60]
- 1163              		.loc 6 77 5 is_stmt 1 view .LVU376
- 1164              		.loc 6 77 43 is_stmt 0 view .LVU377
+ 1163              		.loc 6 112 5 is_stmt 1 view .LVU376
+ 1164              		.loc 6 112 43 is_stmt 0 view .LVU377
  1165 0202 D4ED0FEA 		vldr.32	s29, [r4, #60]
  1166 0206 B0EE6E0A 		vmov.f32	s0, s29
  1167 020a FFF7FEFF 		bl	_ZN6stmlib11InterpolateEPKfff
  1168              	.LVL93:
-  78:dsp/engine/../drums/../oscillator/sine_oscillator.h ****     *cos = amplitude * stmlib::Interpolate(lut_sine + 256, phase_, 1024.0f);
- 1169              		.loc 6 78 43 view .LVU378
+ 113:dsp/engine/../drums/../oscillator/sine_oscillator.h ****     *cos = amplitude * stmlib::Interpolate(lut_sine + 256, phase_, 1024.0f);
+ 1169              		.loc 6 113 43 view .LVU378
  1170 020e DFED4B0A 		vldr.32	s1, .L58+48
-  77:dsp/engine/../drums/../oscillator/sine_oscillator.h ****     *cos = amplitude * stmlib::Interpolate(lut_sine + 256, phase_, 1024.0f);
- 1171              		.loc 6 77 22 view .LVU379
+ 112:dsp/engine/../drums/../oscillator/sine_oscillator.h ****     *cos = amplitude * stmlib::Interpolate(lut_sine + 256, phase_, 1024.0f);
+ 1171              		.loc 6 112 22 view .LVU379
  1172 0212 2DEE00AA 		vmul.f32	s20, s26, s0
  1173              	.LVL94:
- 1174              		.loc 6 78 5 is_stmt 1 view .LVU380
- 1175              		.loc 6 78 43 is_stmt 0 view .LVU381
+ 1174              		.loc 6 113 5 is_stmt 1 view .LVU380
+ 1175              		.loc 6 113 43 is_stmt 0 view .LVU381
  1176 0216 4B48     		ldr	r0, .L58+56
  1177 0218 B0EE6E0A 		vmov.f32	s0, s29
  1178 021c FFF7FEFF 		bl	_ZN6stmlib11InterpolateEPKfff
  1179              	.LVL95:
- 1180              		.loc 6 78 22 view .LVU382
+ 1180              		.loc 6 113 22 view .LVU382
  1181 0220 2DEE000A 		vmul.f32	s0, s26, s0
- 1182              		.loc 6 78 10 view .LVU383
+ 1182              		.loc 6 113 10 view .LVU383
  1183 0224 84ED070A 		vstr.32	s0, [r4, #28]
  1184              	.LVL96:
  1185              	.L42:
- 1186              		.loc 6 78 10 view .LVU384
+ 1186              		.loc 6 113 10 view .LVU384
  1187              	.LBE228:
  1188              	.LBE230:
  158:dsp/engine/../drums/analog_bass_drum.h ****       } else {
@@ -2638,9 +2676,6 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccfVifBL.s 			page 1
  161:dsp/engine/../drums/analog_bass_drum.h ****                            stmlib::FILTER_MODE_LOW_PASS>(
  162:dsp/engine/../drums/analog_bass_drum.h ****             (pulse - retrig_pulse_ * 0.2f) * scale,
  163:dsp/engine/../drums/analog_bass_drum.h ****             &resonator_out,
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccfVifBL.s 			page 45
-
-
  164:dsp/engine/../drums/analog_bass_drum.h ****             &lp_out_);
  165:dsp/engine/../drums/analog_bass_drum.h ****       }
  166:dsp/engine/../drums/analog_bass_drum.h ****       
@@ -2663,6 +2698,9 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccfVifBL.s 			page 1
  1202              	.LVL99:
  1203              		.loc 5 169 14 view .LVU390
  1204              	.LBE214:
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccmAIfnt.s 			page 46
+
+
  111:dsp/engine/../drums/analog_bass_drum.h ****       // Q39 / Q40
  1205              		.loc 5 111 5 view .LVU391
  1206 0240 3BE7     		b	.L43
@@ -2698,9 +2736,6 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccfVifBL.s 			page 1
  153:dsp/engine/../drums/analog_bass_drum.h **** 
  1230              		.loc 5 153 7 view .LVU398
  1231 0266 DFED2E7A 		vldr.32	s15, .L58+20
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccfVifBL.s 			page 46
-
-
  1232              	.LVL103:
  153:dsp/engine/../drums/analog_bass_drum.h **** 
  1233              		.loc 5 153 7 view .LVU399
@@ -2723,6 +2758,9 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccfVifBL.s 			page 1
  159:dsp/engine/../drums/analog_bass_drum.h ****         resonator_.Process<stmlib::FILTER_MODE_BAND_PASS,
  1248              		.loc 5 159 52 view .LVU402
  1249 0270 B0EE4B6A 		vmov.f32	s12, s22
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccmAIfnt.s 			page 47
+
+
  1250              	.LBB247:
  1251              	.LBB242:
  1252              	.LBB238:
@@ -2758,9 +2796,6 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccfVifBL.s 			page 1
  1275              	.LBE239:
  1276              	.LBE243:
  1277              	.LBE248:
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccfVifBL.s 			page 47
-
-
  162:dsp/engine/../drums/analog_bass_drum.h ****             &resonator_out,
  1278              		.loc 5 162 20 view .LVU410
  1279 0284 DFED345A 		vldr.32	s11, .L58+76
@@ -2783,6 +2818,9 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccfVifBL.s 			page 1
  241:../../stmlib/dsp/filter.h ****       return bp;
  242:../../stmlib/dsp/filter.h ****     } else if (mode == FILTER_MODE_BAND_PASS_NORMALIZED) {
  243:../../stmlib/dsp/filter.h ****       return bp * r_;
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccmAIfnt.s 			page 48
+
+
  244:../../stmlib/dsp/filter.h ****     } else if (mode == FILTER_MODE_HIGH_PASS) {
  245:../../stmlib/dsp/filter.h ****       return hp;
  246:../../stmlib/dsp/filter.h ****     }
@@ -2818,9 +2856,6 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccfVifBL.s 			page 1
  1301              		.loc 4 115 37 view .LVU415
  1302              	.LBE237:
  1303              	.LBE241:
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccfVifBL.s 			page 48
-
-
  225:../../stmlib/dsp/filter.h ****     h_ = 1.0f / (1.0f + r_ * g_ + g_ * g_);
  1304              		.loc 4 225 15 view .LVU416
  1305 0298 8BEE067A 		vdiv.f32	s14, s22, s12
@@ -2843,6 +2878,9 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccfVifBL.s 			page 1
  1319              	.LBE255:
  1320              	.LBB256:
  1321              	.LBB245:
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccmAIfnt.s 			page 49
+
+
  226:../../stmlib/dsp/filter.h ****   }
  1322              		.loc 4 226 33 view .LVU421
  1323 02ac E7EEA76A 		vfma.f32	s13, s15, s15
@@ -2878,9 +2916,6 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccfVifBL.s 			page 1
  1348              	.LBE258:
  160:dsp/engine/../drums/analog_bass_drum.h ****                            stmlib::FILTER_MODE_LOW_PASS>(
  1349              		.loc 5 160 9 is_stmt 1 view .LVU429
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccfVifBL.s 			page 49
-
-
  1350              	.LBB259:
  1351              	.LBI249:
  250:../../stmlib/dsp/filter.h ****     float hp, bp, lp;
@@ -2903,6 +2938,9 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccfVifBL.s 			page 1
  1366 02dc A7EE276A 		vfma.f32	s12, s14, s15
  255:../../stmlib/dsp/filter.h ****     lp = g_ * bp + state_2_;
  1367              		.loc 4 255 8 view .LVU436
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccmAIfnt.s 			page 50
+
+
  1368 02e0 B0EE667A 		vmov.f32	s14, s13
  1369              	.LVL111:
  1370              		.loc 4 255 8 view .LVU437
@@ -2938,9 +2976,6 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccfVifBL.s 			page 1
  1383 02f8 C4ED0E6A 		vstr.32	s13, [r4, #56]
  1384              	.LVL114:
  270:../../stmlib/dsp/filter.h ****     } else if (mode_2 == FILTER_MODE_BAND_PASS) {
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccfVifBL.s 			page 50
-
-
  271:../../stmlib/dsp/filter.h ****       *out_2 = bp;
  272:../../stmlib/dsp/filter.h ****     } else if (mode_2 == FILTER_MODE_BAND_PASS_NORMALIZED) {
  273:../../stmlib/dsp/filter.h ****       *out_2 = bp * r_;
@@ -2963,6 +2998,9 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccfVifBL.s 			page 1
  1396              	.LBB262:
   50:../../stmlib/dsp/parameter_interpolator.h ****   }
  1397              		.loc 10 50 5 view .LVU446
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccmAIfnt.s 			page 51
+
+
   50:../../stmlib/dsp/parameter_interpolator.h ****   }
  1398              		.loc 10 50 13 is_stmt 0 view .LVU447
  1399 02fe 84ED09DA 		vstr.32	s26, [r4, #36]
@@ -2998,9 +3036,6 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccfVifBL.s 			page 1
  1426              		.loc 5 171 3 view .LVU451
  1427 030a 00BF     		.align	2
  1428              	.L58:
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccfVifBL.s 			page 51
-
-
  1429 030c 0000A042 		.word	1117782016
  1430 0310 6F12833A 		.word	981668463
  1431 0314 0AD7A33D 		.word	1034147594
@@ -3022,7 +3057,10 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccfVifBL.s 			page 1
  1447 0354 DB0F4940 		.word	1078530011
  1448 0358 CDCC4C3E 		.word	1045220557
  1449              		.cfi_endproc
- 1450              	.LFE1527:
+ 1450              	.LFE1532:
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccmAIfnt.s 			page 52
+
+
  1452              		.section	.text._ZN6stmlib6Random8GetFloatEv,"axG",%progbits,_ZN6stmlib6Random8GetFloatEv,comdat
  1453              		.align	1
  1454              		.weak	_ZN6stmlib6Random8GetFloatEv
@@ -3031,7 +3069,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccfVifBL.s 			page 1
  1457              		.thumb_func
  1458              		.fpu fpv5-d16
  1460              	_ZN6stmlib6Random8GetFloatEv:
- 1461              	.LFB1532:
+ 1461              	.LFB1537:
  1462              		.file 11 "../../stmlib/utils/random.h"
    1:../../stmlib/utils/random.h **** // Copyright 2012 Emilie Gillet.
    2:../../stmlib/utils/random.h **** //
@@ -3058,9 +3096,6 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccfVifBL.s 			page 1
   23:../../stmlib/utils/random.h **** // See http://creativecommons.org/licenses/MIT/ for more information.
   24:../../stmlib/utils/random.h **** //
   25:../../stmlib/utils/random.h **** // -----------------------------------------------------------------------------
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccfVifBL.s 			page 52
-
-
   26:../../stmlib/utils/random.h **** //
   27:../../stmlib/utils/random.h **** // Fast 16-bit pseudo random number generator.
   28:../../stmlib/utils/random.h **** 
@@ -3083,6 +3118,9 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccfVifBL.s 			page 1
   45:../../stmlib/utils/random.h ****     rng_state_ = rng_state_ * 1664525L + 1013904223L;
   46:../../stmlib/utils/random.h ****     return state();
   47:../../stmlib/utils/random.h ****   }
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccmAIfnt.s 			page 53
+
+
   48:../../stmlib/utils/random.h ****   
   49:../../stmlib/utils/random.h ****   static inline int16_t GetSample() {
   50:../../stmlib/utils/random.h ****     return static_cast<int16_t>(GetWord() >> 16);
@@ -3118,9 +3156,6 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccfVifBL.s 			page 1
  1482 0008 00FB0133 		mla	r3, r0, r1, r3
  1483              	.LBE266:
  1484              	.LBE265:
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccfVifBL.s 			page 53
-
-
  1485              		.loc 11 54 12 view .LVU460
  1486 000c 07EE903A 		vmov	s15, r3	@ int
  1487              	.LBB268:
@@ -3143,13 +3178,16 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccfVifBL.s 			page 1
  1500 001e 7047     		bx	lr
  1501              	.L62:
  1502              		.align	2
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccmAIfnt.s 			page 54
+
+
  1503              	.L61:
  1504 0020 00000000 		.word	_ZN6stmlib6Random10rng_state_E
  1505 0024 0D661900 		.word	1664525
  1506 0028 5FF36E3C 		.word	1013904223
  1507 002c 0000802F 		.word	796917760
  1508              		.cfi_endproc
- 1509              	.LFE1532:
+ 1509              	.LFE1537:
  1511              		.section	.text._ZN6plaits17SyntheticBassDrum6RenderEbbfffffffPfj,"axG",%progbits,_ZN6plaits17Synth
  1512              		.align	1
  1513              		.weak	_ZN6plaits17SyntheticBassDrum6RenderEbbfffffffPfj
@@ -3159,7 +3197,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccfVifBL.s 			page 1
  1517              		.fpu fpv5-d16
  1519              	_ZN6plaits17SyntheticBassDrum6RenderEbbfffffffPfj:
  1520              	.LVL119:
- 1521              	.LFB1558:
+ 1521              	.LFB1563:
  124:dsp/engine/../drums/synthetic_bass_drum.h ****   
  125:dsp/engine/../drums/synthetic_bass_drum.h ****   inline float TransistorVCA(float s, float gain) {
  126:dsp/engine/../drums/synthetic_bass_drum.h ****     s = (s - 0.6f) * gain;
@@ -3178,9 +3216,6 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccfVifBL.s 			page 1
  135:dsp/engine/../drums/synthetic_bass_drum.h ****       float tone,
  136:dsp/engine/../drums/synthetic_bass_drum.h ****       float decay,
  137:dsp/engine/../drums/synthetic_bass_drum.h ****       float dirtiness,
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccfVifBL.s 			page 54
-
-
  138:dsp/engine/../drums/synthetic_bass_drum.h ****       float fm_envelope_amount,
  139:dsp/engine/../drums/synthetic_bass_drum.h ****       float fm_envelope_decay,
  140:dsp/engine/../drums/synthetic_bass_drum.h ****       float* out,
@@ -3203,6 +3238,9 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccfVifBL.s 			page 1
  1539              		.cfi_offset 81, -84
  1540              		.cfi_offset 82, -80
  1541              		.cfi_offset 83, -76
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccmAIfnt.s 			page 55
+
+
  1542              		.cfi_offset 84, -72
  1543              		.cfi_offset 85, -68
  1544              		.cfi_offset 86, -64
@@ -3238,9 +3276,6 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccfVifBL.s 			page 1
  1567              		.loc 2 130 8 view .LVU471
  1568 0016 189D     		ldr	r5, [sp, #96]
  1569              		.loc 2 147 32 view .LVU472
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccfVifBL.s 			page 55
-
-
  1570 0018 B2EE007A 		vmov.f32	s14, #8.0e+0
  143:dsp/engine/../drums/synthetic_bass_drum.h ****     fm_envelope_decay *= fm_envelope_decay;
  1571              		.loc 2 143 23 view .LVU473
@@ -3263,6 +3298,9 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccfVifBL.s 			page 1
  150:dsp/engine/../drums/synthetic_bass_drum.h ****         1.0f / (0.008f * (1.0f + fm_envelope_decay * 4.0f) * kSampleRate);
  1584              		.loc 2 150 32 view .LVU476
  1585 0026 B1EE00DA 		vmov.f32	s26, #4.0e+0
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccmAIfnt.s 			page 56
+
+
  142:dsp/engine/../drums/synthetic_bass_drum.h ****     fm_envelope_decay *= fm_envelope_decay;
  1586              		.loc 2 142 11 view .LVU477
  1587 002a 21EEA1EA 		vmul.f32	s28, s3, s3
@@ -3298,9 +3336,6 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccfVifBL.s 			page 1
  1608 002e 0F46     		mov	r7, r1
  1609              	.LBB328:
  1610              	.LBB322:
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccfVifBL.s 			page 56
-
-
  1611              	.LBB317:
   56:../../stmlib/dsp/parameter_interpolator.h ****   }
  1612              		.loc 10 56 41 view .LVU487
@@ -3323,6 +3358,9 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccfVifBL.s 			page 1
  130:dsp/engine/../drums/synthetic_bass_drum.h ****       bool sustain,
  1627              		.loc 2 130 8 view .LVU490
  1628 003a 1E46     		mov	r6, r3
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccmAIfnt.s 			page 57
+
+
  1629 003c B0EE40CA 		vmov.f32	s24, s0
  151:dsp/engine/../drums/synthetic_bass_drum.h **** 
  152:dsp/engine/../drums/synthetic_bass_drum.h ****     const float body_env_decay = 1.0f - 1.0f / (0.02f * kSampleRate) * \
@@ -3358,9 +3396,6 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccfVifBL.s 			page 1
  1652              		.loc 2 147 32 view .LVU499
  1653 0058 E0EEC77A 		vfms.f32	s15, s1, s14
  1654              	.LVL124:
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccfVifBL.s 			page 57
-
-
  1655              	.LBB331:
  1656              	.LBI331:
  237:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****       return __a;
@@ -3383,6 +3418,9 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccfVifBL.s 			page 1
  254:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****     max(const _Tp& __a, const _Tp& __b)
  1657              		.loc 9 254 5 is_stmt 1 view .LVU500
  1658              	.LBE331:
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccmAIfnt.s 			page 58
+
+
  150:dsp/engine/../drums/synthetic_bass_drum.h **** 
  1659              		.loc 2 150 24 is_stmt 0 view .LVU501
  1660 005c 9FEDCB7A 		vldr.32	s14, .L91+8
@@ -3418,9 +3456,6 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccfVifBL.s 			page 1
  1679              	.LVL126:
  149:dsp/engine/../drums/synthetic_bass_drum.h ****         1.0f / (0.008f * (1.0f + fm_envelope_decay * 4.0f) * kSampleRate);
  1680              		.loc 2 149 5 is_stmt 1 view .LVU507
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccfVifBL.s 			page 58
-
-
  150:dsp/engine/../drums/synthetic_bass_drum.h **** 
  1681              		.loc 2 150 32 is_stmt 0 view .LVU508
  1682 007e F0EE6E7A 		vmov.f32	s15, s29
@@ -3443,6 +3478,9 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccfVifBL.s 			page 1
  1694              		.loc 2 153 48 view .LVU513
  1695 009a DFEDBE7A 		vldr.32	s15, .L91+16
  1696 009e E0EE67DA 		vfms.f32	s27, s0, s15
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccmAIfnt.s 			page 59
+
+
  1697              		.loc 2 156 45 view .LVU514
  1698 00a2 9FEDBD0A 		vldr.32	s0, .L91+20
  1699 00a6 29EE800A 		vmul.f32	s0, s19, s0
@@ -3478,9 +3516,6 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccfVifBL.s 			page 1
  1722 00be 3EFE888A 		vselgt.f32	s16, s29, s16
  1723              	.LVL130:
  236:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****       return __a;
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccfVifBL.s 			page 59
-
-
  1724              		.loc 9 236 9 view .LVU523
  1725              	.LBE336:
  1726              	.LBE337:
@@ -3503,6 +3538,9 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccfVifBL.s 			page 1
  1735 00cc 3022     		movs	r2, #48
  162:dsp/engine/../drums/synthetic_bass_drum.h ****       body_env_ = transient_env_ = 0.3f + 0.7f * accent;
  1736              		.loc 2 162 41 view .LVU529
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccmAIfnt.s 			page 60
+
+
  1737 00ce DFEDB47A 		vldr.32	s15, .L91+28
  1738              		.loc 2 164 23 view .LVU530
  1739 00d2 3E23     		movs	r3, #62
@@ -3538,9 +3576,6 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccfVifBL.s 			page 1
   40:../../stmlib/dsp/parameter_interpolator.h ****   }
  1759              		.loc 10 40 5 view .LVU540
  1760              	.LBB341:
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccfVifBL.s 			page 60
-
-
  1761              	.LBB339:
  1762              	.LBI339:
   53:../../stmlib/dsp/parameter_interpolator.h ****     state_ = state;
@@ -3563,6 +3598,9 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccfVifBL.s 			page 1
   56:../../stmlib/dsp/parameter_interpolator.h ****   }
  1774              		.loc 10 56 39 view .LVU547
  1775 00f4 87EEACEA 		vdiv.f32	s28, s15, s25
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccmAIfnt.s 			page 61
+
+
  1776              	.LVL133:
  1777              	.L80:
   56:../../stmlib/dsp/parameter_interpolator.h ****   }
@@ -3598,9 +3636,6 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccfVifBL.s 			page 1
  1801 012a C4ED020A 		vstr.32	s1, [r4, #8]
  1802              		.loc 2 173 72 view .LVU553
  174:dsp/engine/../drums/synthetic_bass_drum.h ****       
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccfVifBL.s 			page 61
-
-
  175:dsp/engine/../drums/synthetic_bass_drum.h ****       float mix = 0.0f;
  1803              		.loc 2 175 7 view .LVU554
  1804              	.LVL135:
@@ -3623,6 +3658,9 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccfVifBL.s 			page 1
   60:../../stmlib/dsp/parameter_interpolator.h ****     return value_;
  1816              		.loc 10 60 12 is_stmt 0 view .LVU559
  1817 0130 3FEE2BFA 		vadd.f32	s30, s30, s23
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccmAIfnt.s 			page 62
+
+
  1818              	.LVL137:
  1819              		.loc 10 61 5 is_stmt 1 view .LVU560
  1820              		.loc 10 61 5 is_stmt 0 view .LVU561
@@ -3658,9 +3696,6 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccfVifBL.s 			page 1
  180:dsp/engine/../drums/synthetic_bass_drum.h ****         }
  1841              		.loc 2 180 18 is_stmt 0 view .LVU569
  1842 014c A8BF     		it	ge
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccfVifBL.s 			page 62
-
-
  1843 014e 77EEEE7A 		vsubge.f32	s15, s15, s29
  1844 0152 C4ED017A 		vstr.32	s15, [r4, #4]
  1845              		.loc 2 182 9 is_stmt 1 view .LVU570
@@ -3683,6 +3718,9 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccfVifBL.s 			page 1
  1859              	.LBE350:
  1860              	.LBB351:
  1861              	.LBI351:
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccmAIfnt.s 			page 63
+
+
  125:dsp/engine/../drums/synthetic_bass_drum.h ****     s = (s - 0.6f) * gain;
  1862              		.loc 2 125 16 is_stmt 1 view .LVU577
  1863              	.LBB352:
@@ -3718,9 +3756,6 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccfVifBL.s 			page 1
  1883              		.loc 2 127 50 view .LVU587
  1884              	.LBE352:
  1885              	.LBE351:
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccfVifBL.s 			page 63
-
-
  1886              		.loc 2 183 13 view .LVU588
  1887 017a 7BEE677A 		vsub.f32	s15, s22, s15
  1888              	.LVL143:
@@ -3743,6 +3778,9 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccfVifBL.s 			page 1
  196:dsp/engine/../drums/synthetic_bass_drum.h ****       
  197:dsp/engine/../drums/synthetic_bass_drum.h ****         if (body_env_pulse_width_) {
  198:dsp/engine/../drums/synthetic_bass_drum.h ****           --body_env_pulse_width_;
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccmAIfnt.s 			page 64
+
+
  199:dsp/engine/../drums/synthetic_bass_drum.h ****         } else {
  200:dsp/engine/../drums/synthetic_bass_drum.h ****           body_env_ *= body_env_decay;
  201:dsp/engine/../drums/synthetic_bass_drum.h ****           transient_env_ *= transient_env_decay;
@@ -3778,9 +3816,6 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccfVifBL.s 			page 1
  1905              	.LVL146:
  1906              		.loc 2 218 14 is_stmt 0 view .LVU595
  1907 0190 A6EC017A 		vstmia.32	r6!, {s14}
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccfVifBL.s 			page 64
-
-
  1908              	.LVL147:
  1909              		.loc 2 218 14 view .LVU596
  1910              	.LBE342:
@@ -3803,6 +3838,9 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccfVifBL.s 			page 1
  1923              		.loc 2 190 57 view .LVU600
  1924 0198 94ED047A 		vldr.32	s14, [r4, #16]
  1925              	.LBE355:
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccmAIfnt.s 			page 65
+
+
  185:dsp/engine/../drums/synthetic_bass_drum.h ****           --fm_pulse_width_;
  1926              		.loc 2 185 9 view .LVU601
  1927 019c 002B     		cmp	r3, #0
@@ -3838,9 +3876,6 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccfVifBL.s 			page 1
  204:dsp/engine/../drums/synthetic_bass_drum.h ****         ONE_POLE(body_env_lp_, body_env_, envelope_lp_f);
  1949              		.loc 2 204 9 view .LVU610
  1950              	.LVL149:
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccfVifBL.s 			page 65
-
-
  205:dsp/engine/../drums/synthetic_bass_drum.h ****         ONE_POLE(transient_env_lp_, transient_env_, envelope_lp_f);
  1951              		.loc 2 205 9 view .LVU611
  1952 01b8 D4ED067A 		vldr.32	s15, [r4, #24]
@@ -3863,6 +3898,9 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccfVifBL.s 			page 1
  1964 01d4 D4ED076A 		vldr.32	s13, [r4, #28]
  205:dsp/engine/../drums/synthetic_bass_drum.h ****         ONE_POLE(transient_env_lp_, transient_env_, envelope_lp_f);
  1965              		.loc 2 205 9 view .LVU617
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccmAIfnt.s 			page 66
+
+
  1966 01d8 C4ED067A 		vstr.32	s15, [r4, #24]
  205:dsp/engine/../drums/synthetic_bass_drum.h ****         ONE_POLE(transient_env_lp_, transient_env_, envelope_lp_f);
  1967              		.loc 2 205 57 is_stmt 1 view .LVU618
@@ -3898,9 +3936,6 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccfVifBL.s 			page 1
  1988 0204 236D     		ldr	r3, [r4, #80]
  1989 0206 F7EE007A 		vmov.f32	s15, #1.0e+0
  1990 020a 9FED5E7A 		vldr.32	s14, .L91
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccfVifBL.s 			page 66
-
-
  1991 020e 002B     		cmp	r3, #0
  1992              	.LBB363:
  1993              	.LBB364:
@@ -3923,6 +3958,9 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccfVifBL.s 			page 1
  2006              	.LVL152:
  2007              	.LBB375:
  2008              	.LBI363:
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccmAIfnt.s 			page 67
+
+
   54:dsp/engine/../drums/synthetic_bass_drum.h ****     SLOPE(lp_, in, 0.5f, 0.1f);
  2009              		.loc 2 54 9 is_stmt 1 view .LVU632
  2010              	.LBB374:
@@ -3958,9 +3996,6 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccfVifBL.s 			page 1
  2033 023c 94ED0D5A 		vldr.32	s10, [r4, #52]
  2034              	.LBE368:
  2035              	.LBE367:
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccfVifBL.s 			page 67
-
-
   56:dsp/engine/../drums/synthetic_bass_drum.h ****     return filter_.Process<stmlib::FILTER_MODE_LOW_PASS>(lp_ - hp_);
  2036              		.loc 2 56 5 view .LVU640
  2037 0240 77EEC75A 		vsub.f32	s11, s15, s14
@@ -3983,6 +4018,9 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccfVifBL.s 			page 1
  2049              		.loc 4 232 21 is_stmt 0 view .LVU645
  2050 024c 94ED106A 		vldr.32	s12, [r4, #64]
  232:../../stmlib/dsp/filter.h ****     bp = g_ * hp + state_1_;
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccmAIfnt.s 			page 68
+
+
  2051              		.loc 4 232 14 view .LVU646
  2052 0250 D4ED0E5A 		vldr.32	s11, [r4, #56]
  2053              	.LBE369:
@@ -4018,9 +4056,6 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccfVifBL.s 			page 1
  232:../../stmlib/dsp/filter.h ****     bp = g_ * hp + state_1_;
  2074              		.loc 4 232 46 view .LVU656
  2075 026c 77EEC77A 		vsub.f32	s15, s15, s14
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccfVifBL.s 			page 68
-
-
  232:../../stmlib/dsp/filter.h ****     bp = g_ * hp + state_1_;
  2076              		.loc 4 232 8 view .LVU657
  2077 0270 67EEA57A 		vmul.f32	s15, s15, s11
@@ -4043,6 +4078,9 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccfVifBL.s 			page 1
  2090              	.LVL161:
  236:../../stmlib/dsp/filter.h ****     
  2091              		.loc 4 236 24 view .LVU662
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccmAIfnt.s 			page 69
+
+
  2092 0288 8DED007A 		vstr.32	s14, [sp]	@ int
  2093 028c E5EE067A 		vfma.f32	s15, s10, s12
  234:../../stmlib/dsp/filter.h ****     lp = g_ * bp + state_2_;
@@ -4078,9 +4116,6 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccfVifBL.s 			page 1
  2117              	.LVL165:
   80:dsp/engine/../drums/synthetic_bass_drum.h ****     ONE_POLE(hp_, lp_, 0.005f);
  2118              		.loc 2 80 5 is_stmt 0 view .LVU670
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccfVifBL.s 			page 69
-
-
  2119              	.LBE377:
  2120              	.LBE376:
  2121              	.LBB382:
@@ -4103,6 +4138,9 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccfVifBL.s 			page 1
  2135              		.loc 2 126 12 view .LVU673
  2136 02b0 36EECDDA 		vsub.f32	s26, s13, s26
  2137              	.LBE384:
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccmAIfnt.s 			page 70
+
+
  2138              	.LBE390:
  211:dsp/engine/../drums/synthetic_bass_drum.h ****       
  2139              		.loc 2 211 66 view .LVU674
@@ -4138,9 +4176,6 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccfVifBL.s 			page 1
  213:dsp/engine/../drums/synthetic_bass_drum.h ****         mix -= transient * transient_env_lp_ * transient_level;
  2162              		.loc 2 213 29 is_stmt 0 view .LVU682
  2163 02d0 94ED066A 		vldr.32	s12, [r4, #24]
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccfVifBL.s 			page 70
-
-
  2164              	.LBB393:
  2165              	.LBB385:
  126:dsp/engine/../drums/synthetic_bass_drum.h ****     return 3.0f * s / (2.0f + fabsf(s)) + gain * 0.3f;
@@ -4163,6 +4198,9 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccfVifBL.s 			page 1
  2178              		.loc 2 81 31 is_stmt 1 view .LVU687
   82:dsp/engine/../drums/synthetic_bass_drum.h ****   }
  2179              		.loc 2 82 5 view .LVU688
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccmAIfnt.s 			page 71
+
+
  2180              	.LVL166:
   82:dsp/engine/../drums/synthetic_bass_drum.h ****   }
  2181              		.loc 2 82 18 is_stmt 0 view .LVU689
@@ -4198,9 +4236,6 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccfVifBL.s 			page 1
  2204              	.LBE396:
  214:dsp/engine/../drums/synthetic_bass_drum.h ****       }
  2205              		.loc 2 214 13 view .LVU697
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccfVifBL.s 			page 71
-
-
  2206 02f4 26EEC77A 		vnmul.f32	s14, s13, s14
  2207              	.LVL168:
  2208              	.LBB397:
@@ -4223,6 +4258,9 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccfVifBL.s 			page 1
  2220              		.loc 2 214 13 is_stmt 0 view .LVU702
  2221 0300 E7EE297A 		vfma.f32	s15, s14, s19
  2222              	.LVL171:
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccmAIfnt.s 			page 72
+
+
  214:dsp/engine/../drums/synthetic_bass_drum.h ****       }
  2223              		.loc 2 214 13 view .LVU703
  2224 0304 3BE7     		b	.L71
@@ -4258,9 +4296,6 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccfVifBL.s 			page 1
  2246              		.loc 2 189 15 view .LVU711
  2247 031a C4ED037A 		vstr.32	s15, [r4, #12]
  190:dsp/engine/../drums/synthetic_bass_drum.h ****           phase_ += std::min(f0_mod.Next() * fm, 0.5f);
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccfVifBL.s 			page 72
-
-
  2248              		.loc 2 190 11 is_stmt 1 view .LVU712
  190:dsp/engine/../drums/synthetic_bass_drum.h ****           phase_ += std::min(f0_mod.Next() * fm, 0.5f);
  2249              		.loc 2 190 17 is_stmt 0 view .LVU713
@@ -4283,6 +4318,9 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccfVifBL.s 			page 1
  191:dsp/engine/../drums/synthetic_bass_drum.h ****           if (phase_ >= 1.0f) {
  2263              		.loc 2 191 44 view .LVU719
  2264 0326 67EE8F7A 		vmul.f32	s15, s15, s30
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccmAIfnt.s 			page 73
+
+
  2265              	.LVL175:
  2266              	.LBB360:
  2267              	.LBI360:
@@ -4318,9 +4356,6 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccfVifBL.s 			page 1
  2290              	.LVL177:
  2291              	.L76:
  193:dsp/engine/../drums/synthetic_bass_drum.h ****           }
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccfVifBL.s 			page 73
-
-
  2292              		.loc 2 193 20 view .LVU727
  2293              	.LBE362:
  2294              	.LBE398:
@@ -4343,6 +4378,9 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccfVifBL.s 			page 1
  2305 0362 DFED166A 		vldr.32	s13, .L91+56
  2306 0366 67EEA67A 		vmul.f32	s15, s15, s13
  2307 036a C4ED077A 		vstr.32	s15, [r4, #28]
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccmAIfnt.s 			page 74
+
+
  2308 036e 23E7     		b	.L77
  2309              	.LVL178:
  2310              	.L67:
@@ -4378,9 +4416,6 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccfVifBL.s 			page 1
  2332 0374 84ED00FA 		vstr.32	s30, [r4]
  2333              	.LVL180:
   50:../../stmlib/dsp/parameter_interpolator.h ****   }
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccfVifBL.s 			page 74
-
-
  2334              		.loc 10 50 13 view .LVU742
  2335              	.LBE404:
  2336              	.LBE403:
@@ -4403,6 +4438,9 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccfVifBL.s 			page 1
  2351              		.cfi_restore 87
  2352              		.cfi_restore 84
  2353              		.cfi_restore 85
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccmAIfnt.s 			page 75
+
+
  2354              		.cfi_restore 82
  2355              		.cfi_restore 83
  2356              		.cfi_restore 80
@@ -4432,20 +4470,17 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccfVifBL.s 			page 1
  2380 03b8 0AD7A33B 		.word	1000593162
  2381 03bc EFEE7E3F 		.word	1065283311
  2382              		.cfi_endproc
- 2383              	.LFE1558:
+ 2383              	.LFE1563:
  2385              		.section	.text._ZN6plaits9Overdrive7ProcessEfPfj,"axG",%progbits,_ZN6plaits9Overdrive7ProcessEfPfj
  2386              		.align	1
  2387              		.weak	_ZN6plaits9Overdrive7ProcessEfPfj
  2388              		.syntax unified
  2389              		.thumb
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccfVifBL.s 			page 75
-
-
  2390              		.thumb_func
  2391              		.fpu fpv5-d16
  2393              	_ZN6plaits9Overdrive7ProcessEfPfj:
  2394              	.LVL183:
- 2395              	.LFB1593:
+ 2395              	.LFB1598:
   47:dsp/engine/../fx/overdrive.h ****   }
   48:dsp/engine/../fx/overdrive.h ****   
   49:dsp/engine/../fx/overdrive.h ****   void Process(float drive, float* in_out, size_t size) {
@@ -4463,6 +4498,9 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccfVifBL.s 			page 1
   52:dsp/engine/../fx/overdrive.h ****     const float pre_gain_b = drive_2 * drive_2 * drive * 24.0f;
  2405              		.loc 7 52 5 view .LVU750
   53:dsp/engine/../fx/overdrive.h ****     const float pre_gain = pre_gain_a + (pre_gain_b - pre_gain_a) * drive_2;
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccmAIfnt.s 			page 76
+
+
  2406              		.loc 7 53 5 view .LVU751
   52:dsp/engine/../fx/overdrive.h ****     const float pre_gain_b = drive_2 * drive_2 * drive * 24.0f;
  2407              		.loc 7 52 17 is_stmt 0 view .LVU752
@@ -4498,9 +4536,6 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccfVifBL.s 			page 1
  2432              	.LVL185:
  2433              		.loc 7 53 53 view .LVU758
  2434 0020 B6EE007A 		vmov.f32	s14, #5.0e-1
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccfVifBL.s 			page 76
-
-
  2435 0024 A0EE478A 		vfms.f32	s16, s0, s14
  2436              	.LVL186:
  2437              		.loc 7 53 67 view .LVU759
@@ -4523,6 +4558,9 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccfVifBL.s 			page 1
  2449              		.loc 7 54 48 view .LVU765
  2450 0038 77EEC07A 		vsub.f32	s15, s15, s0
   54:dsp/engine/../fx/overdrive.h ****     const float drive_squashed = drive * (2.0f - drive);
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccmAIfnt.s 			page 77
+
+
  2451              		.loc 7 54 17 view .LVU766
  2452 003c 67EE807A 		vmul.f32	s15, s15, s0
  2453              	.LVL189:
@@ -4558,9 +4596,6 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccfVifBL.s 			page 1
   55:../../stmlib/dsp/parameter_interpolator.h ****     increment_ = (new_value - *state) / static_cast<float>(size);
  2475              		.loc 10 55 5 view .LVU775
  2476              	.LBE426:
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccfVifBL.s 			page 77
-
-
  2477              	.LBE425:
  2478              	.LBE431:
   56:dsp/engine/../fx/overdrive.h ****     
@@ -4583,6 +4618,9 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccfVifBL.s 			page 1
  2491 005c B8EE677A 		vcvt.f32.u32	s14, s15
  2492              	.LBE427:
  2493              	.LBE429:
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccmAIfnt.s 			page 78
+
+
  2494              	.LBE432:
   56:dsp/engine/../fx/overdrive.h ****     
  2495              		.loc 7 56 54 view .LVU781
@@ -4618,9 +4656,6 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccfVifBL.s 			page 1
   40:../../stmlib/dsp/parameter_interpolator.h ****   }
  2516              		.loc 10 40 5 view .LVU787
  2517              	.LBB437:
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccfVifBL.s 			page 78
-
-
  2518              	.LBB435:
  2519              	.LBI435:
   53:../../stmlib/dsp/parameter_interpolator.h ****     state_ = state;
@@ -4643,6 +4678,9 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccfVifBL.s 			page 1
   56:../../stmlib/dsp/parameter_interpolator.h ****   }
  2531              		.loc 10 56 39 view .LVU794
  2532 0074 87EE879A 		vdiv.f32	s18, s15, s14
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccmAIfnt.s 			page 79
+
+
  2533              	.LVL198:
  2534              	.L95:
   56:../../stmlib/dsp/parameter_interpolator.h ****   }
@@ -4678,9 +4716,6 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccfVifBL.s 			page 1
  2556 007c 96ED000A 		vldr.32	s0, [r6]
  2557              	.LBB442:
  2558              	.LBB441:
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccfVifBL.s 			page 79
-
-
   60:../../stmlib/dsp/parameter_interpolator.h ****     return value_;
  2559              		.loc 10 60 12 view .LVU803
  2560 0080 78EEA98A 		vadd.f32	s17, s17, s19
@@ -4703,6 +4738,9 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccfVifBL.s 			page 1
  2574              	.LBE443:
  2575              		.loc 7 70 35 view .LVU809
  2576 0088 28EE800A 		vmul.f32	s0, s17, s0
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccmAIfnt.s 			page 80
+
+
  2577              	.LVL203:
  2578              		.loc 7 70 35 view .LVU810
  2579 008c FFF7FEFF 		bl	_ZN6stmlib8SoftClipEf
@@ -4738,9 +4776,6 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccfVifBL.s 			page 1
   50:../../stmlib/dsp/parameter_interpolator.h ****   }
  2605              		.loc 10 50 5 view .LVU820
   50:../../stmlib/dsp/parameter_interpolator.h ****   }
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccfVifBL.s 			page 80
-
-
  2606              		.loc 10 50 13 is_stmt 0 view .LVU821
  2607 009a 84ED018A 		vstr.32	s16, [r4, #4]
  2608              	.LVL207:
@@ -4763,6 +4798,9 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccfVifBL.s 			page 1
  2620              		.loc 10 50 13 view .LVU826
  2621              	.LBE450:
  2622              	.LBE449:
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccmAIfnt.s 			page 81
+
+
   71:dsp/engine/../fx/overdrive.h ****     }
   72:dsp/engine/../fx/overdrive.h ****   }
  2623              		.loc 7 72 3 view .LVU827
@@ -4782,7 +4820,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccfVifBL.s 			page 1
  2637              	.L96:
  2638 00a8 C3F5A83E 		.word	1051260355
  2639              		.cfi_endproc
- 2640              	.LFE1593:
+ 2640              	.LFE1598:
  2642              		.section	.text._ZN6plaits14BassDrumEngine6RenderERKNS_16EngineParametersEPfS4_jPb,"ax",%progbits
  2643              		.align	1
  2644              		.global	_ZN6plaits14BassDrumEngine6RenderERKNS_16EngineParametersEPfS4_jPb
@@ -4792,15 +4830,12 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccfVifBL.s 			page 1
  2648              		.fpu fpv5-d16
  2650              	_ZN6plaits14BassDrumEngine6RenderERKNS_16EngineParametersEPfS4_jPb:
  2651              	.LVL211:
- 2652              	.LFB1616:
+ 2652              	.LFB1621:
   47:dsp/engine/bass_drum_engine.cc **** 
   48:dsp/engine/bass_drum_engine.cc **** void BassDrumEngine::Render(
   49:dsp/engine/bass_drum_engine.cc ****     const EngineParameters& parameters,
   50:dsp/engine/bass_drum_engine.cc ****     float* out,
   51:dsp/engine/bass_drum_engine.cc ****     float* aux,
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccfVifBL.s 			page 81
-
-
   52:dsp/engine/bass_drum_engine.cc ****     size_t size,
   53:dsp/engine/bass_drum_engine.cc ****     bool* already_enveloped) {
  2653              		.loc 1 53 30 is_stmt 1 view -0
@@ -4823,6 +4858,9 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccfVifBL.s 			page 1
    9:dsp/engine/engine.h **** // copies of the Software, and to permit persons to whom the Software is
   10:dsp/engine/engine.h **** // furnished to do so, subject to the following conditions:
   11:dsp/engine/engine.h **** // 
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccmAIfnt.s 			page 82
+
+
   12:dsp/engine/engine.h **** // The above copyright notice and this permission notice shall be included in
   13:dsp/engine/engine.h **** // all copies or substantial portions of the Software.
   14:dsp/engine/engine.h **** // 
@@ -4858,9 +4896,6 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccfVifBL.s 			page 1
  2664              		.loc 12 40 13 is_stmt 0 view .LVU834
  2665 0000 F2EE027A 		vmov.f32	s15, #9.0e+0
  2666 0004 91ED010A 		vldr.32	s0, [r1, #4]
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccfVifBL.s 			page 82
-
-
  2667              	.LBE468:
  2668              	.LBE467:
   53:dsp/engine/bass_drum_engine.cc ****   const float f0 = NoteToFrequency(parameters.note);
@@ -4883,6 +4918,9 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccfVifBL.s 			page 1
   41:dsp/engine/engine.h ****   CONSTRAIN(midi_note, -128.0f, 127.0f);
  2685              		.loc 12 41 3 is_stmt 1 view .LVU837
  2686 0010 DFED607A 		vldr.32	s15, .L123
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccmAIfnt.s 			page 83
+
+
  2687              	.LBE469:
  2688              	.LBE475:
   53:dsp/engine/bass_drum_engine.cc ****   const float f0 = NoteToFrequency(parameters.note);
@@ -4918,9 +4956,6 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccfVifBL.s 			page 1
  2715 002a DDF84880 		ldr	r8, [sp, #72]
  2716              	.LBB478:
  2717              	.LBB472:
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccfVifBL.s 			page 83
-
-
  2718              		.loc 12 41 3 view .LVU844
  2719 002e 00F1A480 		bmi	.L112
  2720              		.loc 12 41 3 is_stmt 1 view .LVU845
@@ -4943,6 +4978,9 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccfVifBL.s 			page 1
   55:dsp/engine/bass_drum_engine.cc ****   
   56:dsp/engine/bass_drum_engine.cc ****   const float attack_fm_amount = min(parameters.harmonics * 4.0f, 1.0f);
  2736              		.loc 1 56 49 view .LVU850
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccmAIfnt.s 			page 84
+
+
  2737 004a 94ED047A 		vldr.32	s14, [r4, #16]
  2738              	.LBB479:
  2739              	.LBB480:
@@ -4978,9 +5016,6 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccfVifBL.s 			page 1
  2759              		.loc 1 57 76 view .LVU858
  2760 0060 8DED068A 		vstr.32	s16, [sp, #24]
   58:dsp/engine/bass_drum_engine.cc ****   const float drive = max(parameters.harmonics * 2.0f - 1.0f, 0.0f) * \
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccfVifBL.s 			page 84
-
-
  2761              		.loc 1 58 55 view .LVU859
  2762 0064 F0EE006A 		vmov.f32	s13, #2.0e+0
   59:dsp/engine/bass_drum_engine.cc ****   
@@ -5003,6 +5038,9 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccfVifBL.s 			page 1
  2776 0076 3346     		mov	r3, r6
  2777 0078 94ED050A 		vldr.32	s0, [r4, #20]
  2778 007c 05F11000 		add	r0, r5, #16
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccmAIfnt.s 			page 85
+
+
  2779 0080 CDED030A 		vstr.32	s1, [sp, #12]	@ int
  2780              	.LBB484:
  2781              	.LBB481:
@@ -5038,9 +5076,6 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccfVifBL.s 			page 1
  2804 0098 CDED057A 		vstr.32	s15, [sp, #20]
  2805              	.LBB489:
  2806              	.LBB487:
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccfVifBL.s 			page 85
-
-
  235:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** 	return __b;
  2807              		.loc 9 235 7 view .LVU872
  2808 009c F1EE10FA 		vmrs	APSR_nzcv, FPSCR
@@ -5063,6 +5098,9 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccfVifBL.s 			page 1
  2821              	.LBB491:
  259:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** 	return __b;
  2822              		.loc 9 259 7 is_stmt 0 view .LVU877
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccmAIfnt.s 			page 86
+
+
  2823 00a6 D2ED007A 		vldr.32	s15, [r2]
  2824 00aa F5EEC07A 		vcmpe.f32	s15, #0
  2825              	.LBE491:
@@ -5098,9 +5136,6 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccfVifBL.s 			page 1
   57:dsp/engine/bass_drum_engine.cc ****   const float drive = max(parameters.harmonics * 2.0f - 1.0f, 0.0f) * \
  2850              		.loc 1 57 87 view .LVU885
  2851 00c6 D2ED002A 		vldr.32	s5, [r2]
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccfVifBL.s 			page 86
-
-
  2852              	.LVL220:
   58:dsp/engine/bass_drum_engine.cc ****       max(1.0f - 16.0f * f0, 0.0f);
  2853              		.loc 1 58 3 is_stmt 1 view .LVU886
@@ -5123,6 +5158,9 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccfVifBL.s 			page 1
  2867 00d0 CDF80080 		str	r8, [sp]
   61:dsp/engine/bass_drum_engine.cc ****   
  2868              		.loc 1 61 14 view .LVU891
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccmAIfnt.s 			page 87
+
+
  2869 00d4 C2F34009 		ubfx	r9, r2, #1, #1
  2870 00d8 02F0020A 		and	r10, r2, #2
  2871              		.loc 1 63 27 view .LVU892
@@ -5158,9 +5196,6 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccfVifBL.s 			page 1
  2898              		.loc 9 254 5 is_stmt 1 view .LVU898
  2899              	.LBB504:
  259:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** 	return __b;
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccfVifBL.s 			page 87
-
-
  2900              		.loc 9 259 7 is_stmt 0 view .LVU899
  2901 00f0 F1EE10FA 		vmrs	APSR_nzcv, FPSCR
  2902              		.loc 9 260 9 view .LVU900
@@ -5183,6 +5218,9 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccfVifBL.s 			page 1
   64:dsp/engine/bass_drum_engine.cc ****       sustain,
   65:dsp/engine/bass_drum_engine.cc ****       parameters.trigger & TRIGGER_RISING_EDGE,
   66:dsp/engine/bass_drum_engine.cc ****       parameters.accent,
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccmAIfnt.s 			page 88
+
+
   67:dsp/engine/bass_drum_engine.cc ****       f0,
   68:dsp/engine/bass_drum_engine.cc ****       parameters.timbre,
   69:dsp/engine/bass_drum_engine.cc ****       parameters.morph,
@@ -5218,9 +5256,6 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccfVifBL.s 			page 1
   80:dsp/engine/bass_drum_engine.cc ****       sustain,
  2932              		.loc 1 80 30 view .LVU911
  2933 0120 02F00102 		and	r2, r2, #1
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccfVifBL.s 			page 88
-
-
   84:dsp/engine/bass_drum_engine.cc ****       f0,
   85:dsp/engine/bass_drum_engine.cc ****       parameters.timbre,
  2934              		.loc 1 85 18 view .LVU912
@@ -5243,6 +5278,9 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccfVifBL.s 			page 1
   89:dsp/engine/bass_drum_engine.cc ****           : 0.4f - 0.25f * parameters.morph * parameters.morph,
   90:dsp/engine/bass_drum_engine.cc ****       min(parameters.harmonics * 2.0f, 1.0f),
  2946              		.loc 1 90 32 view .LVU916
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccmAIfnt.s 			page 89
+
+
  2947 013e 33EE033A 		vadd.f32	s6, s6, s6
  2948              	.LVL226:
  2949              	.LBB507:
@@ -5278,9 +5316,6 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccfVifBL.s 			page 1
  2973              	.LBE511:
   91:dsp/engine/bass_drum_engine.cc ****       max(parameters.harmonics * 2.0f - 1.0f, 0.0f),
  2974              		.loc 1 91 39 view .LVU923
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccfVifBL.s 			page 89
-
-
  2975 015a 33EE483A 		vsub.f32	s6, s6, s16
  2976              	.LVL228:
  2977              	.LBB512:
@@ -5303,6 +5338,9 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccfVifBL.s 			page 1
  2991              		.loc 1 80 30 view .LVU928
  2992 016c FFF7FEFF 		bl	_ZN6plaits17SyntheticBassDrum6RenderEbbfffffffPfj
  2993              	.LVL230:
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccmAIfnt.s 			page 90
+
+
   92:dsp/engine/bass_drum_engine.cc ****       aux,
   93:dsp/engine/bass_drum_engine.cc ****       size);
   94:dsp/engine/bass_drum_engine.cc **** }
@@ -5338,9 +5376,6 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccfVifBL.s 			page 1
  3019              		.loc 1 89 26 discriminator 2 view .LVU933
  3020 0180 F5EE007A 		vmov.f32	s15, #2.5e-1
   80:dsp/engine/bass_drum_engine.cc ****       sustain,
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccfVifBL.s 			page 90
-
-
  3021              		.loc 1 80 30 discriminator 2 view .LVU934
  3022 0184 9FED072A 		vldr.32	s4, .L123+16
   89:dsp/engine/bass_drum_engine.cc ****       min(parameters.harmonics * 2.0f, 1.0f),
@@ -5359,10 +5394,13 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccfVifBL.s 			page 1
  3034 01a0 00000000 		.word	0
  3035 01a4 CDCCCC3E 		.word	1053609165
  3036              		.cfi_endproc
- 3037              	.LFE1616:
+ 3037              	.LFE1621:
  3039              		.global	_ZTVN6plaits14BassDrumEngineE
  3040              		.section	.rodata._ZTVN6plaits14BassDrumEngineE,"a"
  3041              		.align	2
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccmAIfnt.s 			page 91
+
+
  3044              	_ZTVN6plaits14BassDrumEngineE:
  3045 0000 00000000 		.word	0
  3046 0004 00000000 		.word	0
@@ -5393,46 +5431,46 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccfVifBL.s 			page 1
  3071              		.file 32 "dsp/engine/../drums/../oscillator/../../resources.h"
  3072              		.file 33 "dsp/engine/bass_drum_engine.h"
  3073              		.file 34 "<built-in>"
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccfVifBL.s 			page 91
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccmAIfnt.s 			page 92
 
 
 DEFINED SYMBOLS
                             *ABS*:00000000 bass_drum_engine.cc
-C:\Users\tomoff\AppData\Local\Temp\ccfVifBL.s:17     .text._ZN6plaits14BassDrumEngine5ResetEv:00000000 $t
-C:\Users\tomoff\AppData\Local\Temp\ccfVifBL.s:25     .text._ZN6plaits14BassDrumEngine5ResetEv:00000000 _ZN6plaits14BassDrumEngine5ResetEv
-C:\Users\tomoff\AppData\Local\Temp\ccfVifBL.s:40     .text._ZN6plaits17SyntheticBassDrum13DistortedSineEfff.isra.0:00000000 $t
-C:\Users\tomoff\AppData\Local\Temp\ccfVifBL.s:46     .text._ZN6plaits17SyntheticBassDrum13DistortedSineEfff.isra.0:00000000 _ZN6plaits17SyntheticBassDrum13DistortedSineEfff.isra.0
-C:\Users\tomoff\AppData\Local\Temp\ccfVifBL.s:169    .text._ZN6plaits17SyntheticBassDrum13DistortedSineEfff.isra.0:0000009c $d
-C:\Users\tomoff\AppData\Local\Temp\ccfVifBL.s:175    .text._ZN6stmlib11InterpolateEPKfff:00000000 $t
-C:\Users\tomoff\AppData\Local\Temp\ccfVifBL.s:182    .text._ZN6stmlib11InterpolateEPKfff:00000000 _ZN6stmlib11InterpolateEPKfff
-C:\Users\tomoff\AppData\Local\Temp\ccfVifBL.s:227    .text._ZN6stmlib8SoftClipEf:00000000 $t
-C:\Users\tomoff\AppData\Local\Temp\ccfVifBL.s:234    .text._ZN6stmlib8SoftClipEf:00000000 _ZN6stmlib8SoftClipEf
-C:\Users\tomoff\AppData\Local\Temp\ccfVifBL.s:312    .text._ZN6stmlib3Svf4InitEv:00000000 $t
-C:\Users\tomoff\AppData\Local\Temp\ccfVifBL.s:319    .text._ZN6stmlib3Svf4InitEv:00000000 _ZN6stmlib3Svf4InitEv
-C:\Users\tomoff\AppData\Local\Temp\ccfVifBL.s:366    .text._ZN6stmlib3Svf4InitEv:00000014 $d
-C:\Users\tomoff\AppData\Local\Temp\ccfVifBL.s:373    .text._ZN6plaits14BassDrumEngine4InitEPN6stmlib15BufferAllocatorE:00000000 $t
-C:\Users\tomoff\AppData\Local\Temp\ccfVifBL.s:380    .text._ZN6plaits14BassDrumEngine4InitEPN6stmlib15BufferAllocatorE:00000000 _ZN6plaits14BassDrumEngine4InitEPN6stmlib15BufferAllocatorE
-C:\Users\tomoff\AppData\Local\Temp\ccfVifBL.s:644    .text._ZN6plaits14BassDrumEngine4InitEPN6stmlib15BufferAllocatorE:00000078 $d
-C:\Users\tomoff\AppData\Local\Temp\ccfVifBL.s:650    .text._ZN6stmlib16SemitonesToRatioEf:00000000 $t
-C:\Users\tomoff\AppData\Local\Temp\ccfVifBL.s:657    .text._ZN6stmlib16SemitonesToRatioEf:00000000 _ZN6stmlib16SemitonesToRatioEf
-C:\Users\tomoff\AppData\Local\Temp\ccfVifBL.s:705    .text._ZN6stmlib16SemitonesToRatioEf:0000003c $d
-C:\Users\tomoff\AppData\Local\Temp\ccfVifBL.s:712    .text._ZN6plaits14AnalogBassDrum6RenderEbbffffffPfj:00000000 $t
-C:\Users\tomoff\AppData\Local\Temp\ccfVifBL.s:719    .text._ZN6plaits14AnalogBassDrum6RenderEbbffffffPfj:00000000 _ZN6plaits14AnalogBassDrum6RenderEbbffffffPfj
-C:\Users\tomoff\AppData\Local\Temp\ccfVifBL.s:1429   .text._ZN6plaits14AnalogBassDrum6RenderEbbffffffPfj:0000030c $d
-C:\Users\tomoff\AppData\Local\Temp\ccfVifBL.s:1453   .text._ZN6stmlib6Random8GetFloatEv:00000000 $t
-C:\Users\tomoff\AppData\Local\Temp\ccfVifBL.s:1460   .text._ZN6stmlib6Random8GetFloatEv:00000000 _ZN6stmlib6Random8GetFloatEv
-C:\Users\tomoff\AppData\Local\Temp\ccfVifBL.s:1504   .text._ZN6stmlib6Random8GetFloatEv:00000020 $d
-C:\Users\tomoff\AppData\Local\Temp\ccfVifBL.s:1512   .text._ZN6plaits17SyntheticBassDrum6RenderEbbfffffffPfj:00000000 $t
-C:\Users\tomoff\AppData\Local\Temp\ccfVifBL.s:1519   .text._ZN6plaits17SyntheticBassDrum6RenderEbbfffffffPfj:00000000 _ZN6plaits17SyntheticBassDrum6RenderEbbfffffffPfj
-C:\Users\tomoff\AppData\Local\Temp\ccfVifBL.s:2367   .text._ZN6plaits17SyntheticBassDrum6RenderEbbfffffffPfj:00000384 $d
-C:\Users\tomoff\AppData\Local\Temp\ccfVifBL.s:2386   .text._ZN6plaits9Overdrive7ProcessEfPfj:00000000 $t
-C:\Users\tomoff\AppData\Local\Temp\ccfVifBL.s:2393   .text._ZN6plaits9Overdrive7ProcessEfPfj:00000000 _ZN6plaits9Overdrive7ProcessEfPfj
-C:\Users\tomoff\AppData\Local\Temp\ccfVifBL.s:2638   .text._ZN6plaits9Overdrive7ProcessEfPfj:000000a8 $d
-C:\Users\tomoff\AppData\Local\Temp\ccfVifBL.s:2643   .text._ZN6plaits14BassDrumEngine6RenderERKNS_16EngineParametersEPfS4_jPb:00000000 $t
-C:\Users\tomoff\AppData\Local\Temp\ccfVifBL.s:2650   .text._ZN6plaits14BassDrumEngine6RenderERKNS_16EngineParametersEPfS4_jPb:00000000 _ZN6plaits14BassDrumEngine6RenderERKNS_16EngineParametersEPfS4_jPb
-C:\Users\tomoff\AppData\Local\Temp\ccfVifBL.s:3031   .text._ZN6plaits14BassDrumEngine6RenderERKNS_16EngineParametersEPfS4_jPb:00000194 $d
-C:\Users\tomoff\AppData\Local\Temp\ccfVifBL.s:3044   .rodata._ZTVN6plaits14BassDrumEngineE:00000000 _ZTVN6plaits14BassDrumEngineE
-C:\Users\tomoff\AppData\Local\Temp\ccfVifBL.s:3041   .rodata._ZTVN6plaits14BassDrumEngineE:00000000 $d
+C:\Users\tomoff\AppData\Local\Temp\ccmAIfnt.s:17     .text._ZN6plaits14BassDrumEngine5ResetEv:00000000 $t
+C:\Users\tomoff\AppData\Local\Temp\ccmAIfnt.s:25     .text._ZN6plaits14BassDrumEngine5ResetEv:00000000 _ZN6plaits14BassDrumEngine5ResetEv
+C:\Users\tomoff\AppData\Local\Temp\ccmAIfnt.s:40     .text._ZN6plaits17SyntheticBassDrum13DistortedSineEfff.isra.0:00000000 $t
+C:\Users\tomoff\AppData\Local\Temp\ccmAIfnt.s:46     .text._ZN6plaits17SyntheticBassDrum13DistortedSineEfff.isra.0:00000000 _ZN6plaits17SyntheticBassDrum13DistortedSineEfff.isra.0
+C:\Users\tomoff\AppData\Local\Temp\ccmAIfnt.s:169    .text._ZN6plaits17SyntheticBassDrum13DistortedSineEfff.isra.0:0000009c $d
+C:\Users\tomoff\AppData\Local\Temp\ccmAIfnt.s:175    .text._ZN6stmlib11InterpolateEPKfff:00000000 $t
+C:\Users\tomoff\AppData\Local\Temp\ccmAIfnt.s:182    .text._ZN6stmlib11InterpolateEPKfff:00000000 _ZN6stmlib11InterpolateEPKfff
+C:\Users\tomoff\AppData\Local\Temp\ccmAIfnt.s:227    .text._ZN6stmlib8SoftClipEf:00000000 $t
+C:\Users\tomoff\AppData\Local\Temp\ccmAIfnt.s:234    .text._ZN6stmlib8SoftClipEf:00000000 _ZN6stmlib8SoftClipEf
+C:\Users\tomoff\AppData\Local\Temp\ccmAIfnt.s:312    .text._ZN6stmlib3Svf4InitEv:00000000 $t
+C:\Users\tomoff\AppData\Local\Temp\ccmAIfnt.s:319    .text._ZN6stmlib3Svf4InitEv:00000000 _ZN6stmlib3Svf4InitEv
+C:\Users\tomoff\AppData\Local\Temp\ccmAIfnt.s:366    .text._ZN6stmlib3Svf4InitEv:00000014 $d
+C:\Users\tomoff\AppData\Local\Temp\ccmAIfnt.s:373    .text._ZN6plaits14BassDrumEngine4InitEPN6stmlib15BufferAllocatorE:00000000 $t
+C:\Users\tomoff\AppData\Local\Temp\ccmAIfnt.s:380    .text._ZN6plaits14BassDrumEngine4InitEPN6stmlib15BufferAllocatorE:00000000 _ZN6plaits14BassDrumEngine4InitEPN6stmlib15BufferAllocatorE
+C:\Users\tomoff\AppData\Local\Temp\ccmAIfnt.s:644    .text._ZN6plaits14BassDrumEngine4InitEPN6stmlib15BufferAllocatorE:00000078 $d
+C:\Users\tomoff\AppData\Local\Temp\ccmAIfnt.s:650    .text._ZN6stmlib16SemitonesToRatioEf:00000000 $t
+C:\Users\tomoff\AppData\Local\Temp\ccmAIfnt.s:657    .text._ZN6stmlib16SemitonesToRatioEf:00000000 _ZN6stmlib16SemitonesToRatioEf
+C:\Users\tomoff\AppData\Local\Temp\ccmAIfnt.s:705    .text._ZN6stmlib16SemitonesToRatioEf:0000003c $d
+C:\Users\tomoff\AppData\Local\Temp\ccmAIfnt.s:712    .text._ZN6plaits14AnalogBassDrum6RenderEbbffffffPfj:00000000 $t
+C:\Users\tomoff\AppData\Local\Temp\ccmAIfnt.s:719    .text._ZN6plaits14AnalogBassDrum6RenderEbbffffffPfj:00000000 _ZN6plaits14AnalogBassDrum6RenderEbbffffffPfj
+C:\Users\tomoff\AppData\Local\Temp\ccmAIfnt.s:1429   .text._ZN6plaits14AnalogBassDrum6RenderEbbffffffPfj:0000030c $d
+C:\Users\tomoff\AppData\Local\Temp\ccmAIfnt.s:1453   .text._ZN6stmlib6Random8GetFloatEv:00000000 $t
+C:\Users\tomoff\AppData\Local\Temp\ccmAIfnt.s:1460   .text._ZN6stmlib6Random8GetFloatEv:00000000 _ZN6stmlib6Random8GetFloatEv
+C:\Users\tomoff\AppData\Local\Temp\ccmAIfnt.s:1504   .text._ZN6stmlib6Random8GetFloatEv:00000020 $d
+C:\Users\tomoff\AppData\Local\Temp\ccmAIfnt.s:1512   .text._ZN6plaits17SyntheticBassDrum6RenderEbbfffffffPfj:00000000 $t
+C:\Users\tomoff\AppData\Local\Temp\ccmAIfnt.s:1519   .text._ZN6plaits17SyntheticBassDrum6RenderEbbfffffffPfj:00000000 _ZN6plaits17SyntheticBassDrum6RenderEbbfffffffPfj
+C:\Users\tomoff\AppData\Local\Temp\ccmAIfnt.s:2367   .text._ZN6plaits17SyntheticBassDrum6RenderEbbfffffffPfj:00000384 $d
+C:\Users\tomoff\AppData\Local\Temp\ccmAIfnt.s:2386   .text._ZN6plaits9Overdrive7ProcessEfPfj:00000000 $t
+C:\Users\tomoff\AppData\Local\Temp\ccmAIfnt.s:2393   .text._ZN6plaits9Overdrive7ProcessEfPfj:00000000 _ZN6plaits9Overdrive7ProcessEfPfj
+C:\Users\tomoff\AppData\Local\Temp\ccmAIfnt.s:2638   .text._ZN6plaits9Overdrive7ProcessEfPfj:000000a8 $d
+C:\Users\tomoff\AppData\Local\Temp\ccmAIfnt.s:2643   .text._ZN6plaits14BassDrumEngine6RenderERKNS_16EngineParametersEPfS4_jPb:00000000 $t
+C:\Users\tomoff\AppData\Local\Temp\ccmAIfnt.s:2650   .text._ZN6plaits14BassDrumEngine6RenderERKNS_16EngineParametersEPfS4_jPb:00000000 _ZN6plaits14BassDrumEngine6RenderERKNS_16EngineParametersEPfS4_jPb
+C:\Users\tomoff\AppData\Local\Temp\ccmAIfnt.s:3031   .text._ZN6plaits14BassDrumEngine6RenderERKNS_16EngineParametersEPfS4_jPb:00000194 $d
+C:\Users\tomoff\AppData\Local\Temp\ccmAIfnt.s:3044   .rodata._ZTVN6plaits14BassDrumEngineE:00000000 _ZTVN6plaits14BassDrumEngineE
+C:\Users\tomoff\AppData\Local\Temp\ccmAIfnt.s:3041   .rodata._ZTVN6plaits14BassDrumEngineE:00000000 $d
 
 UNDEFINED SYMBOLS
 _ZN6plaits8lut_sineE

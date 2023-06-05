@@ -48,13 +48,12 @@ const int kNumNormalizedChannels = 3;
 const int kProbeSequenceDuration = 32;
 const int kNumLEDs = 4;
 const int kNumSWs = 8;
+const int kNumEngines = 7;
 
 enum UiMode {
   UI_MODE_NORMAL,
-  UI_MODE_SLOT_CHORD_LEFT,
-  UI_MODE_SLOT_CHORD_RIGHT,
-  UI_MODE_CONFIG_LEFT,
-  UI_MODE_CONFIG_RIGHT,
+  UI_MODE_SLOT_CHORD,
+  UI_MODE_CONFIG,
   UI_MODE_CALIBRATION_C1,
   UI_MODE_CALIBRATION_C3,
   UI_MODE_ERROR,
@@ -78,13 +77,22 @@ class Ui {
   Ui() { }
   ~Ui() { }
   
-  void Init(Patch* patch, Modulations* modulations, Voice* voice, Arp* arp, Settings* settings, DaisyWhite* hw);
+  void Init(Patch* patchL,
+            Patch* patchR, 
+            Modulations* modulationsL,
+            Modulations* modulationsR, 
+            Voice* voiceL,
+            Voice* voiceR, 
+            Arp* arpL,
+            Arp* arpR, 
+            Settings* settings, 
+            DaisyWhite* hw);
   
   void Poll();
   
   
   void SaveCalibrationData();
-  void SaveStateData();
+  //void SaveStateData();
   void SaveState();
 
   void StartCalibration();
@@ -102,7 +110,11 @@ class Ui {
   
  private:
   void UpdateLEDs();
+  void UpdateLEDsLeft();
+  void UpdateLEDsRight();
   void ReadSwitches();
+  void ReadSwitchesLeft();
+  void ReadSwitchesRight();
   void ProcessPotsHiddenParameters();
   void LoadState();
   
@@ -116,48 +128,56 @@ class Ui {
     pots_[DaisyWhite::KNOB_10].Realign();
   }
 
-  void LoadStateData();
+  //void LoadStateData();
 
-  void SetLedsState(int idx);
+  //void SetLedsState(int idx);
   void SetLedsOctRange(int idx);
   void SetChordColor(int idx, DaisyWhite::LeddriverLeds rgb_idx);
   void SetConfigColor(int idx, DaisyWhite::LeddriverLeds rgb_idx);
+  void SetEngineColor(int idx, DaisyWhite::LeddriverLeds rgb_idx);
 
-  void PotsInit(int engine);
-  bool PotsCalCheck();
+  void PotsInit(int engineL, int engineR);
+  //bool PotsCalCheck();
     
-  UiMode mode_;
-  float transposition_;
+  UiMode mode_[2];
+  bool lock_mode_[2];
+  float transpositionL_;
+  float transpositionR_;
   
   int ui_task_;
   float cv_ctrl_;
   uint8_t cblind_;
-  float octave_;
+  float octaveL_;
+  float octaveR_;
 
   DaisyWhite* hw_;
-  Patch* patch_;
-  Modulations* modulations_;
-  Voice* voice_;
+  Patch* patchL_;
+  Patch* patchR_;
+  Modulations* modulationsL_;
+  Modulations* modulationsR_;
+  Voice* voiceL_;
+  Voice* voiceR_;
   PotController pots_[DaisyWhite::KNOB_LAST];
-  float pitch_lp_;
-  float pitch_lp_calibration_;
+  float pitch_lp_[2];
+  float pitch_lp_calibration_[2];
   
   Settings* settings_;
-  Arp* arp_;
+  Arp* arpL_;
+  Arp* arpR_;
   
 
 
-  int pwm_counter_;
+  int pwm_counter_[2];
   int press_time_[kNumSWs];
   bool ignore_release_[kNumSWs];
 
   int mode_slotchord_count_[2] = {0,0};
   
-  int active_engine_;
-  int engineCounter_;
-  int enginesArr[4] = {0,2,8,9};
+  int active_engine_[2];
+  int engineCounter_[2];
+
   
-  float cv_c1_;  // For calibration
+  float cv_c1_[2];  // For calibration
   
 };
 

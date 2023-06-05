@@ -8,6 +8,7 @@ void Arp::Init() {
     arpsettings.arp_idx = 0;
     arpsettings.scaleIdx = 0;
     arpsettings.chordDirection = 0;
+    arpsettings.engine = 0;
     firstrun_ = true;
     curRepeats = 0;
     intRepeats_ = 0;

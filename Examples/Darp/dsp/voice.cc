@@ -40,13 +40,15 @@ void Voice::Init(BufferAllocator* allocator) {
   engines_.RegisterInstance(&virtual_analog_engine_, false, 0.8f, 0.8f);
   engines_.RegisterInstance(&waveshaping_engine_, false, 0.7f, 0.6f);
   engines_.RegisterInstance(&fm_engine_, false, 0.6f, 0.6f);
-  engines_.RegisterInstance(&grain_engine_, false, 0.7f, 0.6f);
+  //engines_.RegisterInstance(&grain_engine_, false, 0.7f, 0.6f);
   engines_.RegisterInstance(&additive_engine_, false, 0.8f, 0.8f);
   //engines_.RegisterInstance(&swarm_engine_, false, -3.0f, 1.0f);
   //engines_.RegisterInstance(&noise_engine_, false, -1.0f, -1.0f);
-  engines_.RegisterInstance(&particle_engine_, false, -2.0f, 1.0f);
-  engines_.RegisterInstance(&string_engine_, true, -1.0f, 0.8f);
+  //engines_.RegisterInstance(&particle_engine_, false, -2.0f, 1.0f);
+  //engines_.RegisterInstance(&string_engine_, true, -1.0f, 0.8f);
   engines_.RegisterInstance(&modal_engine_, true, -1.0f, 0.8f);
+  engines_.RegisterInstance(&virtual_analog_vcf_engine_, false, 1.0f, 1.0f);
+  engines_.RegisterInstance(&phase_distortion_engine_, false, 0.7f, 0.7f);
   //engines_.RegisterInstance(&bass_drum_engine_, true, 0.8f, 0.8f);
   //engines_.RegisterInstance(&snare_drum_engine_, true, 0.8f, 0.8f);
   //engines_.RegisterInstance(&hi_hat_engine_, true, 0.8f, 0.8f);
@@ -59,7 +61,7 @@ void Voice::Init(BufferAllocator* allocator) {
     engines_.get(i)->Init(allocator);
   }
   
-  engine_quantizer_.Init();
+  engine_quantizer_.Init(engines_.size(), 0.05f, true);
   previous_engine_index_ = -1;
   engine_cv_ = 0.0f;
   
@@ -109,9 +111,7 @@ void Voice::Render(
   // Engine selection.
   int engine_index = engine_quantizer_.Process(
       patch.engine,
-      engine_cv_,
-      engines_.size(),
-      0.25f);
+      engine_cv_);
   
   Engine* e = engines_.get(engine_index);
   

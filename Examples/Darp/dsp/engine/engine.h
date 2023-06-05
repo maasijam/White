@@ -46,7 +46,7 @@ enum TriggerState {
   TRIGGER_LOW = 0,
   TRIGGER_RISING_EDGE = 1,
   TRIGGER_UNPATCHED = 2,
-  TRIGGER_UNPATCHED_AUTOTRIGGED = 3,
+  TRIGGER_HIGH = 4,
 };
 
 struct EngineParameters {

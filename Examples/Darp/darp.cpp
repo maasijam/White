@@ -43,50 +43,117 @@ using namespace stmlib;
 
 const bool test_adc_noise = false;
 
-Modulations modulations;
-Patch patch;
+Modulations modulationsL;
+Modulations modulationsR;
+Patch patchL;
+Patch patchR;
 Settings settings;
 Ui ui;
-Voice voice;
-Arp arpeggiator;
+Voice voiceL;
+Voice voiceR;
+Arp arpeggiatorL;
+Arp arpeggiatorR;
 
-char shared_buffer[16384] = {};
+char shared_bufferL[16384] = {};
+char shared_bufferR[16384] = {};
+
+bool muteL,muteR;
+bool monoL,monoR;
+
+int outputSwState;
 
 
 #define BLOCK_SIZE 16
-plaits::Voice::Frame outputPlaits[BLOCK_SIZE];
+plaits::Voice::Frame outputPlaitsL[BLOCK_SIZE];
+plaits::Voice::Frame outputPlaitsR[BLOCK_SIZE];
 
 void AudioCallback(AudioHandle::InputBuffer in, AudioHandle::OutputBuffer out, size_t size) {
 
+  float arpLout, arpLaux;
+  float arpRout, arpRaux;
+  float outL, outR;
 
   hw.ProcessAnalogControls();
   ui.Poll();
 
   
-  modulations.level = 1;
+  modulationsL.level = 1;
+  modulationsR.level = 1;
 
-  patch.frequency_modulation_amount = 1.f;
-	patch.timbre_modulation_amount = 1.f;
-	patch.morph_modulation_amount = 1.f;
+  patchL.frequency_modulation_amount = 1.f;
+	patchL.timbre_modulation_amount = 1.f;
+	patchL.morph_modulation_amount = 1.f;
 
-  modulations.timbre_patched = true;
-  modulations.frequency_patched = true;
-  modulations.morph_patched = true;
-  modulations.trigger_patched = true;
-  modulations.level_patched = false;
+  patchR.frequency_modulation_amount = 1.f;
+	patchR.timbre_modulation_amount = 1.f;
+	patchR.morph_modulation_amount = 1.f;
+
+  modulationsL.timbre_patched = true;
+  modulationsL.frequency_patched = true;
+  modulationsL.morph_patched = true;
+  modulationsL.trigger_patched = true;
+  modulationsL.level_patched = false;
+
+  modulationsR.timbre_patched = true;
+  modulationsR.frequency_patched = true;
+  modulationsR.morph_patched = true;
+  modulationsR.trigger_patched = true;
+  modulationsR.level_patched = false;
 
   if(hw.gate_in[0].Trig())
     {
-        arpeggiator.Trig();
+        arpeggiatorL.Trig();
     }
-  modulations.note = arpeggiator.GetArpNote(modulations.note);
-  modulations.trigger = 5.f * (hw.gate_in[0].State() ? 1.f : 0.f);
+  if(hw.gate_in[1].Trig())
+    {
+        arpeggiatorR.Trig();
+    }
+  modulationsL.note = arpeggiatorL.GetArpNote(modulationsL.note);
+  modulationsL.trigger = 5.f * (hw.gate_in[0].State() ? 1.f : 0.f);
+  modulationsR.note = arpeggiatorR.GetArpNote(modulationsR.note);
+  modulationsR.trigger = 5.f * (hw.gate_in[1].State() ? 1.f : 0.f);
   
-  voice.Render(patch, modulations, outputPlaits, BLOCK_SIZE);
+  if(!muteL) {
+      voiceL.Render(patchL, modulationsL, outputPlaitsL, BLOCK_SIZE);
+  }
+  if(!muteR) {
+      voiceR.Render(patchR, modulationsR, outputPlaitsR, BLOCK_SIZE);
+  }
+
+  
 
 	for (size_t i = 0; i < size; i++) {
-		OUT_L[i] = outputPlaits[i].out / 32768.f;
-		OUT_R[i] = outputPlaits[i].aux / 32768.f;
+    arpLout = !muteL ? outputPlaitsL[i].out / 32768.f : 0.f;
+		arpLaux = !muteL ? outputPlaitsL[i].aux / 32768.f : 0.f;
+    arpRout = !muteR ? outputPlaitsR[i].out / 32768.f : 0.f;
+		arpRaux = !muteR ? outputPlaitsR[i].aux / 32768.f : 0.f;
+
+    switch (outputSwState)
+    {
+    case 1:
+      // Mono left, stereo right
+      outL = arpLout + arpLaux + arpRout;
+      outR = arpLout + arpLaux + arpRaux;
+      break;
+    case 2:
+      // Mono right, stereo left
+    outL = arpLout + arpRout + arpRaux;
+    outR = arpLaux + arpRout + arpRaux;
+      break;
+    case 3:
+      // Both mono
+    outL = outR = arpLout + arpLaux + arpRout + arpRaux;
+      break;
+    
+    default:
+    // Both stereo
+    outL = arpLout + arpRout;
+    outR = arpLaux + arpRaux;
+      break;
+    }
+    
+		OUT_L[i] = outL;
+		OUT_R[i] = outR;
 	}
 
 }
@@ -102,15 +169,30 @@ void Init() {
 
   hw.ClearLeds();
   hw.UpdateLeds();
+
+  muteL = muteR = false;
+  monoL = monoR = false;
   
   
-  stmlib::BufferAllocator allocator(shared_buffer, sizeof(shared_buffer));
-  voice.Init(&allocator);
+  stmlib::BufferAllocator allocatorL(shared_bufferL, sizeof(shared_bufferL));
+  voiceL.Init(&allocatorL);
+  stmlib::BufferAllocator allocatorR(shared_bufferR, sizeof(shared_bufferR));
+  voiceR.Init(&allocatorR);
 
   settings.Init(&hw);
-  arpeggiator.Init();
+  arpeggiatorL.Init();
+  arpeggiatorR.Init();
 
-  ui.Init(&patch, &modulations, &voice, &arpeggiator, &settings, &hw);
+  ui.Init(&patchL, 
+          &patchR, 
+          &modulationsL, 
+          &modulationsR, 
+          &voiceL, 
+          &voiceR, 
+          &arpeggiatorL, 
+          &arpeggiatorR, 
+          &settings, 
+          &hw);
 
   hw.StartAdc();
 	hw.StartAudio(AudioCallback);
@@ -123,10 +205,15 @@ int main(void) {
   uint32_t last_save_time = System::GetNow(); 
 
   while (1) {
+
+        muteL = !hw.SwitchState(hw.S0B) ? true : false;
+        muteR = !hw.SwitchState(hw.S1B) ? true : false;
+
+        monoL = !hw.SwitchState(hw.S0A) ? true : false;
+        monoR = !hw.SwitchState(hw.S1A) ? true : false;
+
+        outputSwState = (!hw.SwitchState(hw.S0A) ? 1 : 0) + (!hw.SwitchState(hw.S1A) ? 2 : 0) ;
     
-        //if (hw.ReadyToSaveCal()) {
-        //    ui.SaveCalibrationData();
-        //}
         if (System::GetNow() - last_save_time > 100 && ui.readyToSaveState)
         {
           ui.SaveState();

@@ -51,36 +51,65 @@ enum PlaitsPatched {
 struct State {
 
   State() : 
-  scale(0), 
-  slotChord{0,0,0,0}, 
-  repeats(0),
-  direction(0)  {}
+  scaleL(0),
+  scaleR(0), 
+  slotChordL{0,0,0,0}, 
+  slotChordR{0,0,0,0},
+  repeatsL(0),
+  repeatsR(0),
+  directionL(0),
+  directionR(0),
+  engineL(0),
+  engineR(0)  {}
 
   
-  int scale;
-  int slotChord[4];
-  int repeats;
-  int direction;
+  int scaleL;
+  int scaleR;
+  int slotChordL[4];
+  int slotChordR[4];
+  int repeatsL;
+  int repeatsR;
+  int directionL;
+  int directionR;
+  int engineL;
+  int engineR;
   
 
 
   /**@brief checks sameness */
     bool operator==(const State &rhs)
     {
-        if(scale != rhs.scale)
+        if(scaleL != rhs.scaleL)
         {
             return false;
-        } else if(repeats != rhs.repeats)
+        } else if(repeatsL != rhs.repeatsL)
         {
             return false;
-        } else if(direction != rhs.direction)
+        } else if(directionL != rhs.directionL)
         {
             return false;
-        } else
+        } else if(scaleR != rhs.scaleR)
+        {
+            return false;
+        } else if(repeatsR != rhs.repeatsR)
+        {
+            return false;
+        } else if(directionR != rhs.directionR)
+        {
+            return false;
+        } else if(engineL != rhs.engineL)
+        {
+            return false;
+        } else if(engineR != rhs.engineR)
+        {
+            return false;
+        }else
         {
             for(int i = 0; i < 4; i++)
             {
-                if(slotChord[i] != rhs.slotChord[i])
+                if(slotChordL[i] != rhs.slotChordL[i])
+                    return false;
+                if(slotChordR[i] != rhs.slotChordR[i])
                     return false;
             }
         }

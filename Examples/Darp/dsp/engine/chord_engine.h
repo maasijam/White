@@ -31,23 +31,15 @@
 
 #include "stmlib/dsp/hysteresis_quantizer.h"
 
+#include "../chords/chord_bank.h"
 #include "engine.h"
 #include "../oscillator/string_synth_oscillator.h"
 #include "../oscillator/wavetable_oscillator.h"
 
 namespace plaits {
 
-const int kChordNumNotes = 4;
-const int kChordNumVoices = 5;
+
 const int kChordNumHarmonics = 3;
-
-// #define JON_CHORDS
-
-#ifdef JON_CHORDS
-const int kChordNumChords = 17;
-#else
-const int kChordNumChords = 11;
-#endif  // JON_CHORDS
 
 class ChordEngine : public Engine {
  public:

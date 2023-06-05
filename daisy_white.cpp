@@ -115,15 +115,15 @@ void DaisyWhite::Init(bool boost)
         green_direct_leds[i].Init(seed.GetPin(direct_led_pins[i]),true);
     }
 
-    gate_out_1.mode = DSY_GPIO_MODE_OUTPUT_PP;
-    gate_out_1.pull = DSY_GPIO_NOPULL;
-    gate_out_1.pin  = seed.GetPin(PIN_GATE_OUT1);
-    dsy_gpio_init(&gate_out_1);
+    gate_out[0].mode = DSY_GPIO_MODE_OUTPUT_PP;
+    gate_out[0].pull = DSY_GPIO_NOPULL;
+    gate_out[0].pin  = seed.GetPin(PIN_GATE_OUT1);
+    dsy_gpio_init(&gate_out[0]);
 
-    gate_out_2.mode = DSY_GPIO_MODE_OUTPUT_PP;
-    gate_out_2.pull = DSY_GPIO_NOPULL;
-    gate_out_2.pin  = seed.GetPin(PIN_GATE_OUT2);
-    dsy_gpio_init(&gate_out_2);
+    gate_out[1].mode = DSY_GPIO_MODE_OUTPUT_PP;
+    gate_out[1].pull = DSY_GPIO_NOPULL;
+    gate_out[1].pin  = seed.GetPin(PIN_GATE_OUT2);
+    dsy_gpio_init(&gate_out[1]);
 
     LoadCalibrationData();
 

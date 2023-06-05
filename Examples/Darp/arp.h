@@ -47,6 +47,7 @@ struct ArpSettings {
     int chord_slot_idx;
     int arp_idx;
     bool slotChange;
+    int engine;
 };
 
 

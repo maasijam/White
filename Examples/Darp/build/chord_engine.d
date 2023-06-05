@@ -94,9 +94,9 @@ build/chord_engine.o: dsp/engine/chord_engine.cc \
  ../../libDaisy/Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_pcd_ex.h \
  ../../libDaisy/Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_hcd.h \
  dsp/engine/chord_engine.h ../../stmlib/dsp/hysteresis_quantizer.h \
- ../../stmlib/stmlib.h dsp/engine/engine.h dsp/engine/../dsp.h \
- ../../stmlib/dsp/units.h ../../stmlib/dsp/dsp.h \
- ../../stmlib/utils/buffer_allocator.h \
+ ../../stmlib/stmlib.h dsp/engine/../chords/chord_bank.h \
+ ../../stmlib/utils/buffer_allocator.h dsp/engine/engine.h \
+ dsp/engine/../dsp.h ../../stmlib/dsp/units.h ../../stmlib/dsp/dsp.h \
  dsp/engine/../oscillator/string_synth_oscillator.h \
  ../../stmlib/dsp/parameter_interpolator.h ../../stmlib/dsp/polyblep.h \
  dsp/engine/../oscillator/wavetable_oscillator.h \
@@ -198,11 +198,12 @@ build/chord_engine.o: dsp/engine/chord_engine.cc \
 dsp/engine/chord_engine.h:
 ../../stmlib/dsp/hysteresis_quantizer.h:
 ../../stmlib/stmlib.h:
+dsp/engine/../chords/chord_bank.h:
+../../stmlib/utils/buffer_allocator.h:
 dsp/engine/engine.h:
 dsp/engine/../dsp.h:
 ../../stmlib/dsp/units.h:
 ../../stmlib/dsp/dsp.h:
-../../stmlib/utils/buffer_allocator.h:
 dsp/engine/../oscillator/string_synth_oscillator.h:
 ../../stmlib/dsp/parameter_interpolator.h:
 ../../stmlib/dsp/polyblep.h:
