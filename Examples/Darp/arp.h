@@ -10,7 +10,6 @@ const int arpSlots = 4;
 const int maxRepeats = 8;
 
    
-// direction - to be implemented later
 enum arpdirection {
     UP,
     DOWN,
@@ -49,10 +48,6 @@ struct ArpSettings {
     bool slotChange;
     int engine;
 };
-
-
-
-
 
 
 class Arp {

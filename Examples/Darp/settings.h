@@ -130,6 +130,51 @@ struct State {
     bool operator!=(const State &rhs) { return !operator==(rhs); }
 };
 
+/** @brief Calibration data container for Margolis 
+*/
+struct CalibrationData
+{
+    CalibrationData() : warp_scale_L(60.f), warp_offset_L(0.f),warp_scale_R(60.f), warp_offset_R(0.f), cv_offset{0.f} {}
+    float warp_scale_L, warp_offset_L, warp_scale_R, warp_offset_R;
+    float cv_offset[DaisyWhite::CV_LAST];
+    
+    
+
+    /** @brief checks sameness */
+    bool operator==(const CalibrationData &rhs)
+    {
+        if(warp_scale_L != rhs.warp_scale_L)
+        {
+            return false;
+        }
+        else if(warp_offset_L != rhs.warp_offset_L)
+        {
+            return false;
+        }
+        else if(warp_scale_R != rhs.warp_scale_R)
+        {
+            return false;
+        }
+        else if(warp_offset_R != rhs.warp_offset_R)
+        {
+            return false;
+        }
+        else
+        {
+            for(int i = 0; i < DaisyWhite::CV_LAST; i++)
+            {
+                if(cv_offset[i] != rhs.cv_offset[i])
+                    return false;
+            }
+        }
+        
+        return true;
+    }
+
+    /** @brief Not equal operator */
+    bool operator!=(const CalibrationData &rhs) { return !operator==(rhs); }
+};
+
 class Settings {
  public:
   Settings() { }
@@ -140,12 +185,29 @@ class Settings {
   void SaveState();
   void LoadState();
   void RestoreState();
+  void LoadCalibrationData();
+  void SaveCalibrationData();
+  void RestoreCal();
+
+    bool cal_save_flag_;  
 
     /** @brief Sets the cv offset from an externally array of data */
   inline void SetStateData(State statedata);
 
   /** @brief Sets the cv offset from an externally array of data */
   inline void GetStateData(State &statedata);
+
+  /** @brief Sets the cv offset from an externally array of data */
+  inline void SetWarpCalData(CalibrationData caldata);
+
+  /** @brief Sets the cv offset from an externally array of data */
+  inline void GetWarpCalData(CalibrationData &caldata);
+
+  /** @brief Checks to see if calibration has been completed and needs to be saved */
+    inline bool ReadyToSaveCal() const { return cal_save_flag_; }
+
+    /** @brief signal the cal-save flag to clear once calibration data has been written to ext. flash memory */
+    inline void ClearSaveCalFlag() { cal_save_flag_ = false; }
 
 
   inline const State& state() const {
@@ -156,8 +218,17 @@ class Settings {
     return &state_;
   }
   
+  inline const CalibrationData& cal() const {
+    return cal_;
+  }
+
+  inline CalibrationData* mutable_cal() {
+    return &cal_;
+  }
+
  private:
   State state_;
+  CalibrationData cal_;
   DaisyWhite* hw_;
   
 

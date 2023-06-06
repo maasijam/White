@@ -58,10 +58,7 @@ CrossFade panL, panR;
 char shared_bufferL[16384] = {};
 char shared_bufferR[16384] = {};
 
-bool muteL,muteR;
 
-
-int outputSwState;
 
 enum swStates {
   MONO_MONO = 4,
@@ -130,46 +127,42 @@ void AudioCallback(AudioHandle::InputBuffer in, AudioHandle::OutputBuffer out, s
   modulationsR.note = arpeggiatorR.GetArpNote(modulationsR.note);
   modulationsR.trigger = 5.f * (hw.gate_in[1].State() ? 1.f : 0.f);
   
-  if(!muteL) {
+  if(!ui.muteL) {
       voiceL.Render(patchL, modulationsL, outputPlaitsL, BLOCK_SIZE);
   }
-  if(!muteR) {
+  if(!ui.muteR) {
       voiceR.Render(patchR, modulationsR, outputPlaitsR, BLOCK_SIZE);
   }
 
   
 
 	for (size_t i = 0; i < size; i++) {
-    arpLout = !muteL ? (outputPlaitsL[i].out / 32768.f) * ui.levelL : 0.f;
-		arpLaux = !muteL ? (outputPlaitsL[i].aux / 32768.f) * ui.levelL : 0.f;
-    arpRout = !muteR ? (outputPlaitsR[i].out / 32768.f) * ui.levelR : 0.f;
-		arpRaux = !muteR ? (outputPlaitsR[i].aux / 32768.f) * ui.levelR : 0.f;
+    arpLout = !ui.muteL ? (outputPlaitsL[i].out / 32768.f) * ui.levelL : 0.f;
+		arpLaux = !ui.muteL ? (outputPlaitsL[i].aux / 32768.f) * ui.levelL : 0.f;
+    arpRout = !ui.muteR ? (outputPlaitsR[i].out / 32768.f) * ui.levelR : 0.f;
+		arpRaux = !ui.muteR ? (outputPlaitsR[i].aux / 32768.f) * ui.levelR : 0.f;
 
     arpLmono = arpLout + arpLaux;
     arpRmono = arpRout + arpRaux;
 
-    switch (outputSwState)
+    switch (ui.outputSwState)
     {
     case MONO_STEREO:
     case MONO_OFF:
-      // Mono left, stereo right
       outL = panL.Process(arpLmono,levelNull) + arpRout;
       outR = panL.Process(levelNull,arpLmono) + arpRaux;
       break;
     case STEREO_MONO:
     case OFF_MONO:
-      // stereo left, mono right
     outL = arpLout + panR.Process(arpRmono,levelNull);
     outR = arpLaux + panR.Process(levelNull,arpRmono);
       break;
     case MONO_MONO:
-      // Both mono
     outL = panL.Process(arpLmono,levelNull) + panR.Process(arpRmono,levelNull);
     outR = panL.Process(levelNull,arpLmono) + panR.Process(levelNull,arpRmono);
       break;
     
     default:
-    // Both stereo
     outL = arpLout + arpRout;
     outR = arpLaux + arpRaux;
       break;
@@ -187,13 +180,13 @@ void Init() {
 
 
   hw.Init(false);
-	hw.SetAudioBlockSize(BLOCK_SIZE); // number of samples handled per callback
+	hw.SetAudioBlockSize(BLOCK_SIZE); 
 	hw.SetAudioSampleRate(SaiHandle::Config::SampleRate::SAI_48KHZ);
 
   hw.ClearLeds();
   hw.UpdateLeds();
 
-  muteL = muteR = false;
+  
 
 
   panL.Init();
@@ -232,10 +225,7 @@ int main(void) {
 
   while (1) {
         
-        muteL = !hw.SwitchState(hw.S0B) ? true : false;
-        muteR = !hw.SwitchState(hw.S1B) ? true : false;
-
-        outputSwState = (!hw.SwitchState(hw.S0A) ? 1 : 0) + (!hw.SwitchState(hw.S1A) ? 2 : 0) + (!hw.SwitchState(hw.S0B) ? 3 : 0) + (!hw.SwitchState(hw.S1B) ? 6 : 0);
+        
     
         if (System::GetNow() - last_save_time > 100 && ui.readyToSaveState)
         {
@@ -244,9 +234,12 @@ int main(void) {
           ui.readyToSaveState = false;
         }
         if (ui.readyToRestore) {
-            /** Collect the data from where ever in the application it is */
             settings.RestoreState();
+            settings.RestoreCal();
             ui.readyToRestore = false;
+        }
+        if (settings.ReadyToSaveCal()) {
+            ui.SaveCal();
         }
   }
   

@@ -39,7 +39,7 @@
 //#include "engine/bass_drum_engine.h"
 //#include "engine/chord_engine.h"
 #include "engine/engine.h"
-#include "engine/fm_engine.h"
+//#include "engine/fm_engine.h"
 //#include "engine/grain_engine.h"
 //#include "engine/hi_hat_engine.h"
 #include "engine/modal_engine.h"
@@ -199,7 +199,7 @@ class Voice {
   AdditiveEngine additive_engine_;
   //BassDrumEngine bass_drum_engine_;
   //ChordEngine chord_engine_;
-  FMEngine fm_engine_;
+  //FMEngine fm_engine_;
   //GrainEngine grain_engine_;
   //HiHatEngine hi_hat_engine_;
   ModalEngine modal_engine_;
