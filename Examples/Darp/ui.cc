@@ -208,7 +208,7 @@ void Ui::UpdateLEDsLeft() {
 
           SetChordColor(arpL_->arpsettings.slotChordIdx[arpL_->arpsettings.chord_slot_idx],DaisyWhite::RGB_LED_1);
           SetEngineColor(engineCounter_[0],DaisyWhite::RGB_LED_2); 
-          hw_->SetGreenLeds(hw_->GREEN_LED_1,hw_->GateIn1() ? 1.f : 0);
+          hw_->SetGreenLeds(hw_->GREEN_LED_1,hw_->GateIn1() ? 0 : 1.f);
         }
 
       }
@@ -379,7 +379,7 @@ void Ui::UpdateLEDsRight() {
 
           SetChordColor(arpR_->arpsettings.slotChordIdx[arpR_->arpsettings.chord_slot_idx],DaisyWhite::RGB_LED_4);
           SetEngineColor(engineCounter_[1],DaisyWhite::RGB_LED_3); 
-          hw_->SetGreenLeds(hw_->GREEN_LED_2,hw_->GateIn2() ? 1.f : 0); 
+          hw_->SetGreenLeds(hw_->GREEN_LED_2,hw_->GateIn2() ? 0 : 1.f); 
         }
       }
       break;
