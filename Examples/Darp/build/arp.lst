@@ -1,4 +1,4 @@
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc8v187e.s 			page 1
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccqLli2e.s 			page 1
 
 
    1              		.cpu cortex-m7
@@ -58,7 +58,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc8v187e.s 			page 1
    7:arp.cpp       ****     arpsettings.slotChange = false;
   42              		.loc 1 7 28 is_stmt 0 view .LVU6
   43 0006 80F82430 		strb	r3, [r0, #36]
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc8v187e.s 			page 2
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccqLli2e.s 			page 2
 
 
    8:arp.cpp       ****     arpsettings.scaleIdx = 0;
@@ -90,11 +90,12 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc8v187e.s 			page 1
   61 0016 C362     		str	r3, [r0, #44]
   14:arp.cpp       ****     intRepeats_ = 0;
   62              		.loc 1 14 5 is_stmt 1 view .LVU19
-  63              		.loc 1 14 17 is_stmt 0 view .LVU20
-  64 0018 0364     		str	r3, [r0, #64]
-  15:arp.cpp       **** }
-  65              		.loc 1 15 1 view .LVU21
-  66 001a 7047     		bx	lr
+  15:arp.cpp       ****     x2cnt_ = 0;
+  63              		.loc 1 15 12 is_stmt 0 view .LVU20
+  64 0018 C0E91033 		strd	r3, r3, [r0, #64]
+  16:arp.cpp       **** }
+  65              		.loc 1 16 1 view .LVU21
+  66 001c 7047     		bx	lr
   67              		.cfi_endproc
   68              	.LFE552:
   70              		.section	.text._ZN3arp3Arp10GetArpNoteEf,"ax",%progbits
@@ -107,178 +108,228 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc8v187e.s 			page 1
   78              	_ZN3arp3Arp10GetArpNoteEf:
   79              	.LVL1:
   80              	.LFB555:
-  16:arp.cpp       **** 
-  17:arp.cpp       **** void Arp::Trig() 
-  18:arp.cpp       **** {
-  19:arp.cpp       **** 
-  20:arp.cpp       ****     if(arpsettings.slotChange) {
-  21:arp.cpp       ****         arpsettings.chord_slot_idx = (arpsettings.chord_slot_idx + 1) % arpSlots;
-  22:arp.cpp       ****     }
-  23:arp.cpp       ****     curChordLength_ = scaleChords[arpsettings.scaleIdx][arpsettings.slotChordIdx[arpsettings.chord_
-  24:arp.cpp       ****     arpsettings.arp_idx = arpsettings.arp_idx % curChordLength_; // advance the kArpeggio, wrapping
-  25:arp.cpp       ****     int arpDirIdx = GetIdxByDirection(arpsettings.arp_idx);
-  26:arp.cpp       ****     curArpNote_ = scaleChords[arpsettings.scaleIdx][arpsettings.slotChordIdx[arpsettings.chord_slot
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc8v187e.s 			page 3
+  17:arp.cpp       **** 
+  18:arp.cpp       **** void Arp::Trig() 
+  19:arp.cpp       **** {
+  20:arp.cpp       **** 
+  21:arp.cpp       ****     if(arpsettings.slotChange) {
+  22:arp.cpp       ****         arpsettings.chord_slot_idx = (arpsettings.chord_slot_idx + 1) % arpSlots;
+  23:arp.cpp       ****     }
+  24:arp.cpp       ****     curChordLength_ = scaleChords[arpsettings.scaleIdx][arpsettings.slotChordIdx[arpsettings.chord_
+  25:arp.cpp       ****     arpsettings.arp_idx = arpsettings.arp_idx % curChordLength_; // advance the kArpeggio, wrapping
+  26:arp.cpp       ****     int arpDirIdx = GetIdxByDirection(arpsettings.arp_idx);
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccqLli2e.s 			page 3
 
 
-  27:arp.cpp       ****     
+  27:arp.cpp       ****     curArpNote_ = scaleChords[arpsettings.scaleIdx][arpsettings.slotChordIdx[arpsettings.chord_slot
   28:arp.cpp       ****     
-  29:arp.cpp       **** }
-  30:arp.cpp       **** 
-  31:arp.cpp       **** int Arp::GetIdxByDirection(int idx)
-  32:arp.cpp       **** {
-  33:arp.cpp       ****     arpsettings.slotChange = false;
-  34:arp.cpp       ****     intRepeats_ = arpsettings.chordRepeats;
-  35:arp.cpp       ****     if (curRepeats > intRepeats_)
-  36:arp.cpp       ****     {
-  37:arp.cpp       ****         curRepeats = 0;
-  38:arp.cpp       ****     }
-  39:arp.cpp       ****     
+  29:arp.cpp       ****     
+  30:arp.cpp       **** }
+  31:arp.cpp       **** 
+  32:arp.cpp       **** int Arp::GetIdxByDirection(int idx)
+  33:arp.cpp       **** {
+  34:arp.cpp       ****     arpsettings.slotChange = false;
+  35:arp.cpp       ****     intRepeats_ = arpsettings.chordRepeats;
+  36:arp.cpp       ****     if (curRepeats > intRepeats_)
+  37:arp.cpp       ****     {
+  38:arp.cpp       ****         curRepeats = 0;
+  39:arp.cpp       ****     }
   40:arp.cpp       ****     
-  41:arp.cpp       ****     switch (arpsettings.chordDirection) {
-  42:arp.cpp       ****     case DOWN:
-  43:arp.cpp       ****     {
-  44:arp.cpp       ****         if((curChordLength_-1) == idx) 
-  45:arp.cpp       ****         {
-  46:arp.cpp       ****             if(curRepeats == intRepeats_)
-  47:arp.cpp       ****             {
-  48:arp.cpp       ****                 arpsettings.slotChange = true;
-  49:arp.cpp       ****                 curRepeats = 0;
-  50:arp.cpp       ****             } else {
-  51:arp.cpp       ****                 curRepeats++;
-  52:arp.cpp       ****             }
-  53:arp.cpp       ****             arpsettings.arp_idx = 0;
-  54:arp.cpp       ****         } else {
-  55:arp.cpp       ****             arpsettings.arp_idx++;
-  56:arp.cpp       ****         }
-  57:arp.cpp       ****         return (curChordLength_-1)-idx;
-  58:arp.cpp       ****     }
-  59:arp.cpp       ****     case UP_DOWN_IN:
-  60:arp.cpp       ****     {
-  61:arp.cpp       ****         
-  62:arp.cpp       ****         if(firstrun_)
-  63:arp.cpp       ****         {
-  64:arp.cpp       ****             if((curChordLength_-1) == idx) {
-  65:arp.cpp       ****                 firstrun_ = false;
-  66:arp.cpp       ****                 arpsettings.arp_idx = 0;
-  67:arp.cpp       ****             } else {
-  68:arp.cpp       ****                 arpsettings.arp_idx++;
-  69:arp.cpp       ****             }
-  70:arp.cpp       ****             return idx;
-  71:arp.cpp       ****         } else {
-  72:arp.cpp       ****             if((curChordLength_-1) == idx) {
-  73:arp.cpp       ****                 firstrun_ = true;
-  74:arp.cpp       ****                 if(curRepeats == intRepeats_)
-  75:arp.cpp       ****                 {
-  76:arp.cpp       ****                     arpsettings.slotChange = true;
-  77:arp.cpp       ****                     curRepeats = 0;
-  78:arp.cpp       ****                 } else {
-  79:arp.cpp       ****                     curRepeats++;
-  80:arp.cpp       ****                 }
-  81:arp.cpp       ****                 arpsettings.arp_idx = 0;
-  82:arp.cpp       ****             } else {
-  83:arp.cpp       ****                 arpsettings.arp_idx++;
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc8v187e.s 			page 4
+  41:arp.cpp       ****     
+  42:arp.cpp       ****     switch (arpsettings.chordDirection) {
+  43:arp.cpp       ****     case DOWN:
+  44:arp.cpp       ****     {
+  45:arp.cpp       ****         if((curChordLength_-1) == idx) 
+  46:arp.cpp       ****         {
+  47:arp.cpp       ****             if(curRepeats == intRepeats_)
+  48:arp.cpp       ****             {
+  49:arp.cpp       ****                 arpsettings.slotChange = true;
+  50:arp.cpp       ****                 curRepeats = 0;
+  51:arp.cpp       ****             } else {
+  52:arp.cpp       ****                 curRepeats++;
+  53:arp.cpp       ****             }
+  54:arp.cpp       ****             arpsettings.arp_idx = 0;
+  55:arp.cpp       ****         } else {
+  56:arp.cpp       ****             arpsettings.arp_idx++;
+  57:arp.cpp       ****         }
+  58:arp.cpp       ****         return (curChordLength_-1)-idx;
+  59:arp.cpp       ****     }
+  60:arp.cpp       ****     case UP_DOWN_IN:
+  61:arp.cpp       ****     {
+  62:arp.cpp       ****         
+  63:arp.cpp       ****         if(firstrun_)
+  64:arp.cpp       ****         {
+  65:arp.cpp       ****             if((curChordLength_-1) == idx) {
+  66:arp.cpp       ****                 firstrun_ = false;
+  67:arp.cpp       ****                 arpsettings.arp_idx = 0;
+  68:arp.cpp       ****             } else {
+  69:arp.cpp       ****                 arpsettings.arp_idx++;
+  70:arp.cpp       ****             }
+  71:arp.cpp       ****             return idx;
+  72:arp.cpp       ****         } else {
+  73:arp.cpp       ****             if((curChordLength_-1) == idx) {
+  74:arp.cpp       ****                 firstrun_ = true;
+  75:arp.cpp       ****                 if(curRepeats == intRepeats_)
+  76:arp.cpp       ****                 {
+  77:arp.cpp       ****                     arpsettings.slotChange = true;
+  78:arp.cpp       ****                     curRepeats = 0;
+  79:arp.cpp       ****                 } else {
+  80:arp.cpp       ****                     curRepeats++;
+  81:arp.cpp       ****                 }
+  82:arp.cpp       ****                 arpsettings.arp_idx = 0;
+  83:arp.cpp       ****             } else {
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccqLli2e.s 			page 4
 
 
-  84:arp.cpp       ****             }
-  85:arp.cpp       ****             return (curChordLength_-1)-idx;
-  86:arp.cpp       ****         }
-  87:arp.cpp       ****         
-  88:arp.cpp       ****     }
-  89:arp.cpp       ****     case UP_DOWN_EX:
-  90:arp.cpp       ****     {
-  91:arp.cpp       ****        
-  92:arp.cpp       ****         if(firstrun_)
-  93:arp.cpp       ****         {
-  94:arp.cpp       ****             if((curChordLength_-1) == idx) {
-  95:arp.cpp       ****                 firstrun_ = false;
-  96:arp.cpp       ****                 arpsettings.arp_idx = 0;
-  97:arp.cpp       ****             } else {
-  98:arp.cpp       ****                 arpsettings.arp_idx++;
-  99:arp.cpp       ****             }
- 100:arp.cpp       ****             return idx;
- 101:arp.cpp       ****         } else {
- 102:arp.cpp       ****             if((curChordLength_-3) == idx) {
- 103:arp.cpp       ****                 firstrun_ = true;
- 104:arp.cpp       ****                 if(curRepeats == intRepeats_)
- 105:arp.cpp       ****                 {
- 106:arp.cpp       ****                     arpsettings.slotChange = true;
- 107:arp.cpp       ****                     curRepeats = 0;
- 108:arp.cpp       ****                 } else {
- 109:arp.cpp       ****                     curRepeats++;
- 110:arp.cpp       ****                 }
- 111:arp.cpp       ****                 arpsettings.arp_idx = 0;
- 112:arp.cpp       ****             } else {
- 113:arp.cpp       ****                 arpsettings.arp_idx++;
- 114:arp.cpp       ****             }
- 115:arp.cpp       ****             return (curChordLength_-2)-idx;
- 116:arp.cpp       ****         }
- 117:arp.cpp       ****     }
- 118:arp.cpp       ****     case RAND:
- 119:arp.cpp       ****     {
- 120:arp.cpp       ****         if((curChordLength_-1) == idx) 
- 121:arp.cpp       ****         {
- 122:arp.cpp       ****             if(curRepeats == intRepeats_)
- 123:arp.cpp       ****             {
- 124:arp.cpp       ****                 arpsettings.slotChange = true;
- 125:arp.cpp       ****                 curRepeats = 0;
- 126:arp.cpp       ****             } else {
- 127:arp.cpp       ****                 curRepeats++;
- 128:arp.cpp       ****             }
- 129:arp.cpp       ****             arpsettings.arp_idx = 0;
- 130:arp.cpp       ****         } else {
- 131:arp.cpp       ****             arpsettings.arp_idx++;
- 132:arp.cpp       ****         }
- 133:arp.cpp       ****         return irand(0,curChordLength_);
- 134:arp.cpp       ****     }
- 135:arp.cpp       ****     default:
- 136:arp.cpp       ****     {
- 137:arp.cpp       ****         if((curChordLength_-1) == idx) 
- 138:arp.cpp       ****         {
- 139:arp.cpp       ****             if(curRepeats == intRepeats_)
- 140:arp.cpp       ****             {
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc8v187e.s 			page 5
+  84:arp.cpp       ****                 arpsettings.arp_idx++;
+  85:arp.cpp       ****             }
+  86:arp.cpp       ****             return (curChordLength_-1)-idx;
+  87:arp.cpp       ****         }
+  88:arp.cpp       ****         
+  89:arp.cpp       ****     }
+  90:arp.cpp       ****     case UP_DOWN_EX:
+  91:arp.cpp       ****     {
+  92:arp.cpp       ****        
+  93:arp.cpp       ****         if(firstrun_)
+  94:arp.cpp       ****         {
+  95:arp.cpp       ****             if((curChordLength_-1) == idx) {
+  96:arp.cpp       ****                 firstrun_ = false;
+  97:arp.cpp       ****                 arpsettings.arp_idx = 0;
+  98:arp.cpp       ****             } else {
+  99:arp.cpp       ****                 arpsettings.arp_idx++;
+ 100:arp.cpp       ****             }
+ 101:arp.cpp       ****             return idx;
+ 102:arp.cpp       ****         } else {
+ 103:arp.cpp       ****             if((curChordLength_-3) == idx) {
+ 104:arp.cpp       ****                 firstrun_ = true;
+ 105:arp.cpp       ****                 if(curRepeats == intRepeats_)
+ 106:arp.cpp       ****                 {
+ 107:arp.cpp       ****                     arpsettings.slotChange = true;
+ 108:arp.cpp       ****                     curRepeats = 0;
+ 109:arp.cpp       ****                 } else {
+ 110:arp.cpp       ****                     curRepeats++;
+ 111:arp.cpp       ****                 }
+ 112:arp.cpp       ****                 arpsettings.arp_idx = 0;
+ 113:arp.cpp       ****             } else {
+ 114:arp.cpp       ****                 arpsettings.arp_idx++;
+ 115:arp.cpp       ****             }
+ 116:arp.cpp       ****             return (curChordLength_-2)-idx;
+ 117:arp.cpp       ****         }
+ 118:arp.cpp       ****     }
+ 119:arp.cpp       ****     case RAND:
+ 120:arp.cpp       ****     {
+ 121:arp.cpp       ****         if((curChordLength_-1) == idx) 
+ 122:arp.cpp       ****         {
+ 123:arp.cpp       ****             if(curRepeats == intRepeats_)
+ 124:arp.cpp       ****             {
+ 125:arp.cpp       ****                 arpsettings.slotChange = true;
+ 126:arp.cpp       ****                 curRepeats = 0;
+ 127:arp.cpp       ****             } else {
+ 128:arp.cpp       ****                 curRepeats++;
+ 129:arp.cpp       ****             }
+ 130:arp.cpp       ****             arpsettings.arp_idx = 0;
+ 131:arp.cpp       ****         } else {
+ 132:arp.cpp       ****             arpsettings.arp_idx++;
+ 133:arp.cpp       ****         }
+ 134:arp.cpp       ****         return irand(0,curChordLength_);
+ 135:arp.cpp       ****     }
+ 136:arp.cpp       ****     case DOWNX2:
+ 137:arp.cpp       ****     {
+ 138:arp.cpp       ****         if((curChordLength_-1) == idx && x2cnt_ == 1) 
+ 139:arp.cpp       ****         {
+ 140:arp.cpp       ****             if(curRepeats == intRepeats_)
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccqLli2e.s 			page 5
 
 
- 141:arp.cpp       ****                 arpsettings.slotChange = true;
- 142:arp.cpp       ****                 curRepeats = 0;
- 143:arp.cpp       ****             } else {
- 144:arp.cpp       ****                 curRepeats++;
- 145:arp.cpp       ****             }
- 146:arp.cpp       ****             arpsettings.arp_idx = 0;
- 147:arp.cpp       ****         } else {
- 148:arp.cpp       ****             arpsettings.arp_idx++;
- 149:arp.cpp       ****         }
- 150:arp.cpp       ****         return idx;
- 151:arp.cpp       ****     }
- 152:arp.cpp       ****       
- 153:arp.cpp       ****     } 
- 154:arp.cpp       ****     
- 155:arp.cpp       **** }
- 156:arp.cpp       **** 
- 157:arp.cpp       **** 
- 158:arp.cpp       **** // select scale, and pass midi note as nn 
- 159:arp.cpp       **** float Arp::GetArpNote(float nn){
-  81              		.loc 1 159 32 is_stmt 1 view -0
+ 141:arp.cpp       ****             {
+ 142:arp.cpp       ****                 arpsettings.slotChange = true;
+ 143:arp.cpp       ****                 curRepeats = 0;
+ 144:arp.cpp       ****             } else {
+ 145:arp.cpp       ****                 curRepeats++;
+ 146:arp.cpp       ****             }
+ 147:arp.cpp       ****             x2cnt_ = 0;
+ 148:arp.cpp       ****             arpsettings.arp_idx = 0;
+ 149:arp.cpp       ****         } else {
+ 150:arp.cpp       ****             if(x2cnt_ == 1) {
+ 151:arp.cpp       ****                 arpsettings.arp_idx++;
+ 152:arp.cpp       ****                 x2cnt_ = 0;
+ 153:arp.cpp       ****             } else {
+ 154:arp.cpp       ****                 x2cnt_ = 1;
+ 155:arp.cpp       ****             }
+ 156:arp.cpp       ****         }
+ 157:arp.cpp       ****         return (curChordLength_-1)-idx;
+ 158:arp.cpp       ****     }
+ 159:arp.cpp       ****     case UPX2:
+ 160:arp.cpp       ****     {
+ 161:arp.cpp       ****         if((curChordLength_-1) == idx && x2cnt_ == 1) 
+ 162:arp.cpp       ****         {
+ 163:arp.cpp       ****             if(curRepeats == intRepeats_)
+ 164:arp.cpp       ****             {
+ 165:arp.cpp       ****                 arpsettings.slotChange = true;
+ 166:arp.cpp       ****                 curRepeats = 0;
+ 167:arp.cpp       ****             } else {
+ 168:arp.cpp       ****                 curRepeats++;
+ 169:arp.cpp       ****             }
+ 170:arp.cpp       ****             x2cnt_ = 0;
+ 171:arp.cpp       ****             arpsettings.arp_idx = 0;
+ 172:arp.cpp       ****         } else {
+ 173:arp.cpp       ****             if(x2cnt_ == 1) {
+ 174:arp.cpp       ****                 arpsettings.arp_idx++;
+ 175:arp.cpp       ****                 x2cnt_ = 0;
+ 176:arp.cpp       ****             } else {
+ 177:arp.cpp       ****                 x2cnt_ = 1;
+ 178:arp.cpp       ****             }
+ 179:arp.cpp       ****             
+ 180:arp.cpp       ****         }
+ 181:arp.cpp       ****         return idx;
+ 182:arp.cpp       ****     }
+ 183:arp.cpp       ****     default:
+ 184:arp.cpp       ****     {
+ 185:arp.cpp       ****         if((curChordLength_-1) == idx) 
+ 186:arp.cpp       ****         {
+ 187:arp.cpp       ****             if(curRepeats == intRepeats_)
+ 188:arp.cpp       ****             {
+ 189:arp.cpp       ****                 arpsettings.slotChange = true;
+ 190:arp.cpp       ****                 curRepeats = 0;
+ 191:arp.cpp       ****             } else {
+ 192:arp.cpp       ****                 curRepeats++;
+ 193:arp.cpp       ****             }
+ 194:arp.cpp       ****             arpsettings.arp_idx = 0;
+ 195:arp.cpp       ****         } else {
+ 196:arp.cpp       ****             arpsettings.arp_idx++;
+ 197:arp.cpp       ****         }
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccqLli2e.s 			page 6
+
+
+ 198:arp.cpp       ****         return idx;
+ 199:arp.cpp       ****     }
+ 200:arp.cpp       ****       
+ 201:arp.cpp       ****     } 
+ 202:arp.cpp       ****     
+ 203:arp.cpp       **** }
+ 204:arp.cpp       **** 
+ 205:arp.cpp       **** 
+ 206:arp.cpp       **** // select scale, and pass midi note as nn 
+ 207:arp.cpp       **** float Arp::GetArpNote(float nn){
+  81              		.loc 1 207 32 is_stmt 1 view -0
   82              		.cfi_startproc
   83              		@ args = 0, pretend = 0, frame = 0
   84              		@ frame_needed = 0, uses_anonymous_args = 0
   85              		@ link register save eliminated.
- 160:arp.cpp       **** 	float freq;
-  86              		.loc 1 160 2 view .LVU23
- 161:arp.cpp       **** 	freq = nn + curArpNote_;	
-  87              		.loc 1 161 2 view .LVU24
- 162:arp.cpp       **** 	return freq;
-  88              		.loc 1 162 2 view .LVU25
- 161:arp.cpp       **** 	freq = nn + curArpNote_;	
-  89              		.loc 1 161 7 is_stmt 0 view .LVU26
+ 208:arp.cpp       **** 	float freq;
+  86              		.loc 1 208 2 view .LVU23
+ 209:arp.cpp       **** 	freq = nn + curArpNote_;	
+  87              		.loc 1 209 2 view .LVU24
+ 210:arp.cpp       **** 	return freq;
+  88              		.loc 1 210 2 view .LVU25
+ 209:arp.cpp       **** 	freq = nn + curArpNote_;	
+  89              		.loc 1 209 7 is_stmt 0 view .LVU26
   90 0000 D0ED0F7A 		vldr.32	s15, [r0, #60]
- 163:arp.cpp       **** }
-  91              		.loc 1 163 1 view .LVU27
+ 211:arp.cpp       **** }
+  91              		.loc 1 211 1 view .LVU27
   92 0004 30EE270A 		vadd.f32	s0, s0, s15
   93              	.LVL2:
-  94              		.loc 1 163 1 view .LVU28
+  94              		.loc 1 211 1 view .LVU28
   95 0008 7047     		bx	lr
   96              		.cfi_endproc
   97              	.LFE555:
@@ -292,44 +343,44 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc8v187e.s 			page 1
  107              	_ZN3arp3Arp5irandEii:
  108              	.LVL3:
  109              	.LFB556:
- 164:arp.cpp       **** 
- 165:arp.cpp       **** int Arp::irand(int min, int max) {
- 110              		.loc 1 165 34 is_stmt 1 view -0
+ 212:arp.cpp       **** 
+ 213:arp.cpp       **** int Arp::irand(int min, int max) {
+ 110              		.loc 1 213 34 is_stmt 1 view -0
  111              		.cfi_startproc
  112              		@ args = 0, pretend = 0, frame = 0
  113              		@ frame_needed = 0, uses_anonymous_args = 0
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc8v187e.s 			page 6
-
-
- 166:arp.cpp       ****     return rand()%(max-min + 1) + min;
- 114              		.loc 1 166 5 view .LVU30
- 165:arp.cpp       ****     return rand()%(max-min + 1) + min;
- 115              		.loc 1 165 34 is_stmt 0 view .LVU31
+ 214:arp.cpp       ****     return rand()%(max-min + 1) + min;
+ 114              		.loc 1 214 5 view .LVU30
+ 213:arp.cpp       ****     return rand()%(max-min + 1) + min;
+ 115              		.loc 1 213 34 is_stmt 0 view .LVU31
  116 0000 38B5     		push	{r3, r4, r5, lr}
  117              		.cfi_def_cfa_offset 16
  118              		.cfi_offset 3, -16
  119              		.cfi_offset 4, -12
  120              		.cfi_offset 5, -8
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccqLli2e.s 			page 7
+
+
  121              		.cfi_offset 14, -4
- 165:arp.cpp       ****     return rand()%(max-min + 1) + min;
- 122              		.loc 1 165 34 view .LVU32
+ 213:arp.cpp       ****     return rand()%(max-min + 1) + min;
+ 122              		.loc 1 213 34 view .LVU32
  123 0002 0D46     		mov	r5, r1
  124 0004 1446     		mov	r4, r2
- 125              		.loc 1 166 16 view .LVU33
+ 125              		.loc 1 214 16 view .LVU33
  126 0006 FFF7FEFF 		bl	rand
  127              	.LVL4:
- 128              		.loc 1 166 23 view .LVU34
+ 128              		.loc 1 214 23 view .LVU34
  129 000a 621B     		subs	r2, r4, r5
- 130              		.loc 1 166 28 view .LVU35
+ 130              		.loc 1 214 28 view .LVU35
  131 000c 0132     		adds	r2, r2, #1
- 132              		.loc 1 166 18 view .LVU36
+ 132              		.loc 1 214 18 view .LVU36
  133 000e 90FBF2F3 		sdiv	r3, r0, r2
  134 0012 03FB1200 		mls	r0, r3, r2, r0
- 167:arp.cpp       **** }
- 135              		.loc 1 167 1 view .LVU37
+ 215:arp.cpp       **** }
+ 135              		.loc 1 215 1 view .LVU37
  136 0016 2844     		add	r0, r0, r5
  137 0018 38BD     		pop	{r3, r4, r5, pc}
- 138              		.loc 1 167 1 view .LVU38
+ 138              		.loc 1 215 1 view .LVU38
  139              		.cfi_endproc
  140              	.LFE556:
  142              		.section	.text._ZN3arp3Arp17GetIdxByDirectionEi,"ax",%progbits
@@ -342,1450 +393,1635 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc8v187e.s 			page 1
  150              	_ZN3arp3Arp17GetIdxByDirectionEi:
  151              	.LVL5:
  152              	.LFB554:
-  32:arp.cpp       ****     arpsettings.slotChange = false;
- 153              		.loc 1 32 1 is_stmt 1 view -0
+  33:arp.cpp       ****     arpsettings.slotChange = false;
+ 153              		.loc 1 33 1 is_stmt 1 view -0
  154              		.cfi_startproc
  155              		@ args = 0, pretend = 0, frame = 0
  156              		@ frame_needed = 0, uses_anonymous_args = 0
  157              		@ link register save eliminated.
-  33:arp.cpp       ****     intRepeats_ = arpsettings.chordRepeats;
- 158              		.loc 1 33 5 view .LVU40
-  32:arp.cpp       ****     arpsettings.slotChange = false;
- 159              		.loc 1 32 1 is_stmt 0 view .LVU41
+  34:arp.cpp       ****     intRepeats_ = arpsettings.chordRepeats;
+ 158              		.loc 1 34 5 view .LVU40
+  33:arp.cpp       ****     arpsettings.slotChange = false;
+ 159              		.loc 1 33 1 is_stmt 0 view .LVU41
  160 0000 70B4     		push	{r4, r5, r6}
  161              		.cfi_def_cfa_offset 12
  162              		.cfi_offset 4, -12
  163              		.cfi_offset 5, -8
  164              		.cfi_offset 6, -4
-  34:arp.cpp       ****     if (curRepeats > intRepeats_)
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc8v187e.s 			page 7
-
-
- 165              		.loc 1 34 31 view .LVU42
+  35:arp.cpp       ****     if (curRepeats > intRepeats_)
+ 165              		.loc 1 35 31 view .LVU42
  166 0002 4369     		ldr	r3, [r0, #20]
-  33:arp.cpp       ****     intRepeats_ = arpsettings.chordRepeats;
- 167              		.loc 1 33 28 view .LVU43
+  34:arp.cpp       ****     intRepeats_ = arpsettings.chordRepeats;
+ 167              		.loc 1 34 28 view .LVU43
  168 0004 0022     		movs	r2, #0
-  35:arp.cpp       ****     {
- 169              		.loc 1 35 5 view .LVU44
+  36:arp.cpp       ****     {
+ 169              		.loc 1 36 5 view .LVU44
  170 0006 C46A     		ldr	r4, [r0, #44]
-  33:arp.cpp       ****     intRepeats_ = arpsettings.chordRepeats;
- 171              		.loc 1 33 28 view .LVU45
+  34:arp.cpp       ****     intRepeats_ = arpsettings.chordRepeats;
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccqLli2e.s 			page 8
+
+
+ 171              		.loc 1 34 28 view .LVU45
  172 0008 80F82420 		strb	r2, [r0, #36]
-  34:arp.cpp       ****     if (curRepeats > intRepeats_)
- 173              		.loc 1 34 5 is_stmt 1 view .LVU46
-  35:arp.cpp       ****     {
- 174              		.loc 1 35 5 is_stmt 0 view .LVU47
+  35:arp.cpp       ****     if (curRepeats > intRepeats_)
+ 173              		.loc 1 35 5 is_stmt 1 view .LVU46
+  36:arp.cpp       ****     {
+ 174              		.loc 1 36 5 is_stmt 0 view .LVU47
  175 000c A342     		cmp	r3, r4
  176 000e 8469     		ldr	r4, [r0, #24]
-  34:arp.cpp       ****     if (curRepeats > intRepeats_)
- 177              		.loc 1 34 17 view .LVU48
+  35:arp.cpp       ****     if (curRepeats > intRepeats_)
+ 177              		.loc 1 35 17 view .LVU48
  178 0010 0364     		str	r3, [r0, #64]
-  35:arp.cpp       ****     {
- 179              		.loc 1 35 5 is_stmt 1 view .LVU49
-  37:arp.cpp       ****     }
- 180              		.loc 1 37 9 view .LVU50
+  36:arp.cpp       ****     {
+ 179              		.loc 1 36 5 is_stmt 1 view .LVU49
+  38:arp.cpp       ****     }
+ 180              		.loc 1 38 9 view .LVU50
  181 0012 04F1FF34 		add	r4, r4, #-1
-  37:arp.cpp       ****     }
- 182              		.loc 1 37 20 is_stmt 0 view .LVU51
+  38:arp.cpp       ****     }
+ 182              		.loc 1 38 20 is_stmt 0 view .LVU51
  183 0016 B8BF     		it	lt
  184 0018 C262     		strlt	r2, [r0, #44]
-  41:arp.cpp       ****     case DOWN:
- 185              		.loc 1 41 5 is_stmt 1 view .LVU52
-  44:arp.cpp       ****         {
- 186              		.loc 1 44 13 is_stmt 0 view .LVU53
+  42:arp.cpp       ****     case DOWN:
+ 185              		.loc 1 42 5 is_stmt 1 view .LVU52
+  45:arp.cpp       ****         {
+ 186              		.loc 1 45 13 is_stmt 0 view .LVU53
  187 001a 826B     		ldr	r2, [r0, #56]
- 188 001c 032C     		cmp	r4, #3
- 189 001e 67D8     		bhi	.L6
- 190 0020 DFE804F0 		tbb	[pc, r4]
+ 188 001c 052C     		cmp	r4, #5
+ 189 001e 00F2A180 		bhi	.L6
+ 190 0022 DFE804F0 		tbb	[pc, r4]
  191              	.L8:
- 192 0024 02       		.byte	(.L11-.L8)/2
- 193 0025 13       		.byte	(.L10-.L8)/2
- 194 0026 33       		.byte	(.L9-.L8)/2
- 195 0027 4F       		.byte	(.L7-.L8)/2
- 196              		.p2align 1
- 197              	.L11:
-  42:arp.cpp       ****     {
- 198              		.loc 1 42 5 is_stmt 1 view .LVU54
-  43:arp.cpp       ****         if((curChordLength_-1) == idx) 
- 199              		.loc 1 43 5 view .LVU55
-  44:arp.cpp       ****         {
- 200              		.loc 1 44 9 view .LVU56
-  44:arp.cpp       ****         {
- 201              		.loc 1 44 28 is_stmt 0 view .LVU57
- 202 0028 013A     		subs	r2, r2, #1
-  44:arp.cpp       ****         {
- 203              		.loc 1 44 9 view .LVU58
- 204 002a 8A42     		cmp	r2, r1
- 205 002c 2AD1     		bne	.L19
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc8v187e.s 			page 8
+ 192 0026 03       		.byte	(.L13-.L8)/2
+ 193 0027 14       		.byte	(.L12-.L8)/2
+ 194 0028 34       		.byte	(.L11-.L8)/2
+ 195 0029 50       		.byte	(.L10-.L8)/2
+ 196 002a 83       		.byte	(.L9-.L8)/2
+ 197 002b 67       		.byte	(.L7-.L8)/2
+ 198              		.p2align 1
+ 199              	.L13:
+  43:arp.cpp       ****     {
+ 200              		.loc 1 43 5 is_stmt 1 view .LVU54
+  44:arp.cpp       ****         if((curChordLength_-1) == idx) 
+ 201              		.loc 1 44 5 view .LVU55
+  45:arp.cpp       ****         {
+ 202              		.loc 1 45 9 view .LVU56
+  45:arp.cpp       ****         {
+ 203              		.loc 1 45 28 is_stmt 0 view .LVU57
+ 204 002c 013A     		subs	r2, r2, #1
+  45:arp.cpp       ****         {
+ 205              		.loc 1 45 9 view .LVU58
+ 206 002e 8A42     		cmp	r2, r1
+ 207 0030 2AD1     		bne	.L21
+  47:arp.cpp       ****             {
+ 208              		.loc 1 47 13 is_stmt 1 view .LVU59
+  47:arp.cpp       ****             {
+ 209              		.loc 1 47 16 is_stmt 0 view .LVU60
+ 210 0032 C46A     		ldr	r4, [r0, #44]
+  47:arp.cpp       ****             {
+ 211              		.loc 1 47 13 view .LVU61
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccqLli2e.s 			page 9
 
 
-  46:arp.cpp       ****             {
- 206              		.loc 1 46 13 is_stmt 1 view .LVU59
-  46:arp.cpp       ****             {
- 207              		.loc 1 46 16 is_stmt 0 view .LVU60
- 208 002e C46A     		ldr	r4, [r0, #44]
-  46:arp.cpp       ****             {
- 209              		.loc 1 46 13 view .LVU61
- 210 0030 A342     		cmp	r3, r4
- 211 0032 24D1     		bne	.L20
-  48:arp.cpp       ****                 curRepeats = 0;
- 212              		.loc 1 48 17 is_stmt 1 view .LVU62
-  48:arp.cpp       ****                 curRepeats = 0;
- 213              		.loc 1 48 40 is_stmt 0 view .LVU63
- 214 0034 0123     		movs	r3, #1
- 215 0036 80F82430 		strb	r3, [r0, #36]
-  49:arp.cpp       ****             } else {
- 216              		.loc 1 49 17 is_stmt 1 view .LVU64
-  49:arp.cpp       ****             } else {
- 217              		.loc 1 49 28 is_stmt 0 view .LVU65
- 218 003a 0023     		movs	r3, #0
- 219 003c C362     		str	r3, [r0, #44]
- 220              	.L21:
-  81:arp.cpp       ****             } else {
- 221              		.loc 1 81 17 is_stmt 1 view .LVU66
-  81:arp.cpp       ****             } else {
- 222              		.loc 1 81 37 is_stmt 0 view .LVU67
- 223 003e 0023     		movs	r3, #0
- 224              	.L38:
-  83:arp.cpp       ****             }
- 225              		.loc 1 83 36 view .LVU68
- 226 0040 0362     		str	r3, [r0, #32]
-  85:arp.cpp       ****         }
- 227              		.loc 1 85 13 is_stmt 1 view .LVU69
- 228              	.L42:
- 115:arp.cpp       ****         }
- 229              		.loc 1 115 40 is_stmt 0 view .LVU70
- 230 0042 511A     		subs	r1, r2, r1
- 231              	.LVL6:
- 232              	.L16:
- 155:arp.cpp       **** 
- 233              		.loc 1 155 1 view .LVU71
- 234 0044 0846     		mov	r0, r1
- 235              	.LVL7:
- 155:arp.cpp       **** 
- 236              		.loc 1 155 1 view .LVU72
- 237 0046 70BC     		pop	{r4, r5, r6}
- 238              		.cfi_remember_state
- 239              		.cfi_restore 6
- 240              		.cfi_restore 5
- 241              		.cfi_restore 4
- 242              		.cfi_def_cfa_offset 0
- 243 0048 7047     		bx	lr
- 244              	.LVL8:
- 245              	.L10:
- 246              		.cfi_restore_state
-  59:arp.cpp       ****     {
- 247              		.loc 1 59 5 is_stmt 1 view .LVU73
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc8v187e.s 			page 9
+ 212 0034 A342     		cmp	r3, r4
+ 213 0036 24D1     		bne	.L22
+  49:arp.cpp       ****                 curRepeats = 0;
+ 214              		.loc 1 49 17 is_stmt 1 view .LVU62
+  49:arp.cpp       ****                 curRepeats = 0;
+ 215              		.loc 1 49 40 is_stmt 0 view .LVU63
+ 216 0038 0123     		movs	r3, #1
+ 217 003a 80F82430 		strb	r3, [r0, #36]
+  50:arp.cpp       ****             } else {
+ 218              		.loc 1 50 17 is_stmt 1 view .LVU64
+  50:arp.cpp       ****             } else {
+ 219              		.loc 1 50 28 is_stmt 0 view .LVU65
+ 220 003e 0023     		movs	r3, #0
+ 221 0040 C362     		str	r3, [r0, #44]
+ 222              	.L23:
+  82:arp.cpp       ****             } else {
+ 223              		.loc 1 82 17 is_stmt 1 view .LVU66
+  82:arp.cpp       ****             } else {
+ 224              		.loc 1 82 37 is_stmt 0 view .LVU67
+ 225 0042 0023     		movs	r3, #0
+ 226              	.L49:
+  84:arp.cpp       ****             }
+ 227              		.loc 1 84 36 view .LVU68
+ 228 0044 0362     		str	r3, [r0, #32]
+  86:arp.cpp       ****         }
+ 229              		.loc 1 86 13 is_stmt 1 view .LVU69
+ 230              	.L39:
+ 157:arp.cpp       ****     }
+ 231              		.loc 1 157 9 view .LVU70
+ 157:arp.cpp       ****     }
+ 232              		.loc 1 157 36 is_stmt 0 view .LVU71
+ 233 0046 511A     		subs	r1, r2, r1
+ 234              	.LVL6:
+ 235              	.L18:
+ 203:arp.cpp       **** 
+ 236              		.loc 1 203 1 view .LVU72
+ 237 0048 0846     		mov	r0, r1
+ 238              	.LVL7:
+ 203:arp.cpp       **** 
+ 239              		.loc 1 203 1 view .LVU73
+ 240 004a 70BC     		pop	{r4, r5, r6}
+ 241              		.cfi_remember_state
+ 242              		.cfi_restore 6
+ 243              		.cfi_restore 5
+ 244              		.cfi_restore 4
+ 245              		.cfi_def_cfa_offset 0
+ 246 004c 7047     		bx	lr
+ 247              	.LVL8:
+ 248              	.L12:
+ 249              		.cfi_restore_state
+  60:arp.cpp       ****     {
+ 250              		.loc 1 60 5 is_stmt 1 view .LVU74
+  61:arp.cpp       ****         
+ 251              		.loc 1 61 5 view .LVU75
+  63:arp.cpp       ****         {
+ 252              		.loc 1 63 9 view .LVU76
+ 253 004e 90F83050 		ldrb	r5, [r0, #48]	@ zero_extendqisi2
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccqLli2e.s 			page 10
 
 
-  60:arp.cpp       ****         
- 248              		.loc 1 60 5 view .LVU74
-  62:arp.cpp       ****         {
- 249              		.loc 1 62 9 view .LVU75
- 250 004a 90F83050 		ldrb	r5, [r0, #48]	@ zero_extendqisi2
-  44:arp.cpp       ****         {
- 251              		.loc 1 44 28 is_stmt 0 view .LVU76
- 252 004e 013A     		subs	r2, r2, #1
-  62:arp.cpp       ****         {
- 253              		.loc 1 62 9 view .LVU77
- 254 0050 4DB1     		cbz	r5, .L17
-  64:arp.cpp       ****                 firstrun_ = false;
- 255              		.loc 1 64 13 is_stmt 1 view .LVU78
- 256 0052 9142     		cmp	r1, r2
- 257              	.L37:
-  64:arp.cpp       ****                 firstrun_ = false;
- 258              		.loc 1 64 13 is_stmt 0 view .LVU79
- 259 0054 04D1     		bne	.L18
-  65:arp.cpp       ****                 arpsettings.arp_idx = 0;
- 260              		.loc 1 65 17 is_stmt 1 view .LVU80
-  65:arp.cpp       ****                 arpsettings.arp_idx = 0;
- 261              		.loc 1 65 27 is_stmt 0 view .LVU81
- 262 0056 0023     		movs	r3, #0
- 263 0058 80F83030 		strb	r3, [r0, #48]
-  66:arp.cpp       ****             } else {
- 264              		.loc 1 66 17 is_stmt 1 view .LVU82
- 265              	.L41:
- 146:arp.cpp       ****         } else {
- 266              		.loc 1 146 33 is_stmt 0 view .LVU83
- 267 005c 0362     		str	r3, [r0, #32]
- 268 005e F1E7     		b	.L16
- 269              	.L18:
-  68:arp.cpp       ****             }
- 270              		.loc 1 68 17 is_stmt 1 view .LVU84
-  68:arp.cpp       ****             }
- 271              		.loc 1 68 36 is_stmt 0 view .LVU85
- 272 0060 036A     		ldr	r3, [r0, #32]
- 273 0062 0133     		adds	r3, r3, #1
- 274 0064 FAE7     		b	.L41
- 275              	.L17:
-  72:arp.cpp       ****                 firstrun_ = true;
- 276              		.loc 1 72 13 is_stmt 1 view .LVU86
- 277 0066 9142     		cmp	r1, r2
- 278 0068 0CD1     		bne	.L19
-  73:arp.cpp       ****                 if(curRepeats == intRepeats_)
- 279              		.loc 1 73 17 view .LVU87
-  74:arp.cpp       ****                 {
- 280              		.loc 1 74 20 is_stmt 0 view .LVU88
- 281 006a C46A     		ldr	r4, [r0, #44]
-  73:arp.cpp       ****                 if(curRepeats == intRepeats_)
- 282              		.loc 1 73 27 view .LVU89
- 283 006c 0126     		movs	r6, #1
-  74:arp.cpp       ****                 {
- 284              		.loc 1 74 17 view .LVU90
- 285 006e A342     		cmp	r3, r4
-  73:arp.cpp       ****                 if(curRepeats == intRepeats_)
- 286              		.loc 1 73 27 view .LVU91
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc8v187e.s 			page 10
+  45:arp.cpp       ****         {
+ 254              		.loc 1 45 28 is_stmt 0 view .LVU77
+ 255 0052 013A     		subs	r2, r2, #1
+  63:arp.cpp       ****         {
+ 256              		.loc 1 63 9 view .LVU78
+ 257 0054 4DB1     		cbz	r5, .L19
+  65:arp.cpp       ****                 firstrun_ = false;
+ 258              		.loc 1 65 13 is_stmt 1 view .LVU79
+ 259 0056 9142     		cmp	r1, r2
+ 260              	.L48:
+  65:arp.cpp       ****                 firstrun_ = false;
+ 261              		.loc 1 65 13 is_stmt 0 view .LVU80
+ 262 0058 04D1     		bne	.L20
+  66:arp.cpp       ****                 arpsettings.arp_idx = 0;
+ 263              		.loc 1 66 17 is_stmt 1 view .LVU81
+  66:arp.cpp       ****                 arpsettings.arp_idx = 0;
+ 264              		.loc 1 66 27 is_stmt 0 view .LVU82
+ 265 005a 0023     		movs	r3, #0
+ 266 005c 80F83030 		strb	r3, [r0, #48]
+  67:arp.cpp       ****             } else {
+ 267              		.loc 1 67 17 is_stmt 1 view .LVU83
+ 268              	.L53:
+ 194:arp.cpp       ****         } else {
+ 269              		.loc 1 194 33 is_stmt 0 view .LVU84
+ 270 0060 0362     		str	r3, [r0, #32]
+ 271 0062 F1E7     		b	.L18
+ 272              	.L20:
+  69:arp.cpp       ****             }
+ 273              		.loc 1 69 17 is_stmt 1 view .LVU85
+  69:arp.cpp       ****             }
+ 274              		.loc 1 69 36 is_stmt 0 view .LVU86
+ 275 0064 036A     		ldr	r3, [r0, #32]
+ 276 0066 0133     		adds	r3, r3, #1
+ 277 0068 FAE7     		b	.L53
+ 278              	.L19:
+  73:arp.cpp       ****                 firstrun_ = true;
+ 279              		.loc 1 73 13 is_stmt 1 view .LVU87
+ 280 006a 9142     		cmp	r1, r2
+ 281 006c 0CD1     		bne	.L21
+  74:arp.cpp       ****                 if(curRepeats == intRepeats_)
+ 282              		.loc 1 74 17 view .LVU88
+  75:arp.cpp       ****                 {
+ 283              		.loc 1 75 20 is_stmt 0 view .LVU89
+ 284 006e C46A     		ldr	r4, [r0, #44]
+  74:arp.cpp       ****                 if(curRepeats == intRepeats_)
+ 285              		.loc 1 74 27 view .LVU90
+ 286 0070 0126     		movs	r6, #1
+  75:arp.cpp       ****                 {
+ 287              		.loc 1 75 17 view .LVU91
+ 288 0072 A342     		cmp	r3, r4
+  74:arp.cpp       ****                 if(curRepeats == intRepeats_)
+ 289              		.loc 1 74 27 view .LVU92
+ 290 0074 80F83060 		strb	r6, [r0, #48]
+  75:arp.cpp       ****                 {
+ 291              		.loc 1 75 17 is_stmt 1 view .LVU93
+ 292 0078 03D1     		bne	.L22
+  77:arp.cpp       ****                     curRepeats = 0;
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccqLli2e.s 			page 11
 
 
- 287 0070 80F83060 		strb	r6, [r0, #48]
-  74:arp.cpp       ****                 {
- 288              		.loc 1 74 17 is_stmt 1 view .LVU92
- 289 0074 03D1     		bne	.L20
-  76:arp.cpp       ****                     curRepeats = 0;
- 290              		.loc 1 76 21 view .LVU93
-  76:arp.cpp       ****                     curRepeats = 0;
- 291              		.loc 1 76 44 is_stmt 0 view .LVU94
- 292 0076 80F82460 		strb	r6, [r0, #36]
-  77:arp.cpp       ****                 } else {
- 293              		.loc 1 77 21 is_stmt 1 view .LVU95
-  77:arp.cpp       ****                 } else {
- 294              		.loc 1 77 32 is_stmt 0 view .LVU96
- 295 007a C562     		str	r5, [r0, #44]
- 296 007c DFE7     		b	.L21
- 297              	.L20:
-  79:arp.cpp       ****                 }
- 298              		.loc 1 79 21 is_stmt 1 view .LVU97
-  79:arp.cpp       ****                 }
- 299              		.loc 1 79 31 is_stmt 0 view .LVU98
- 300 007e 0134     		adds	r4, r4, #1
- 301 0080 C462     		str	r4, [r0, #44]
- 302 0082 DCE7     		b	.L21
- 303              	.L19:
-  83:arp.cpp       ****             }
- 304              		.loc 1 83 17 is_stmt 1 view .LVU99
-  83:arp.cpp       ****             }
- 305              		.loc 1 83 36 is_stmt 0 view .LVU100
- 306 0084 036A     		ldr	r3, [r0, #32]
- 307 0086 0133     		adds	r3, r3, #1
- 308 0088 DAE7     		b	.L38
- 309              	.L9:
-  89:arp.cpp       ****     {
- 310              		.loc 1 89 5 is_stmt 1 view .LVU101
-  90:arp.cpp       ****        
- 311              		.loc 1 90 5 view .LVU102
-  92:arp.cpp       ****         {
- 312              		.loc 1 92 9 view .LVU103
- 313 008a 90F83050 		ldrb	r5, [r0, #48]	@ zero_extendqisi2
- 314 008e 15B1     		cbz	r5, .L23
-  94:arp.cpp       ****                 firstrun_ = false;
- 315              		.loc 1 94 13 view .LVU104
-  94:arp.cpp       ****                 firstrun_ = false;
- 316              		.loc 1 94 32 is_stmt 0 view .LVU105
- 317 0090 013A     		subs	r2, r2, #1
-  94:arp.cpp       ****                 firstrun_ = false;
- 318              		.loc 1 94 13 view .LVU106
- 319 0092 8A42     		cmp	r2, r1
- 320 0094 DEE7     		b	.L37
- 321              	.L23:
- 102:arp.cpp       ****                 firstrun_ = true;
- 322              		.loc 1 102 13 is_stmt 1 view .LVU107
- 102:arp.cpp       ****                 firstrun_ = true;
- 323              		.loc 1 102 32 is_stmt 0 view .LVU108
- 324 0096 D41E     		subs	r4, r2, #3
- 102:arp.cpp       ****                 firstrun_ = true;
- 325              		.loc 1 102 13 view .LVU109
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc8v187e.s 			page 11
+ 293              		.loc 1 77 21 view .LVU94
+  77:arp.cpp       ****                     curRepeats = 0;
+ 294              		.loc 1 77 44 is_stmt 0 view .LVU95
+ 295 007a 80F82460 		strb	r6, [r0, #36]
+  78:arp.cpp       ****                 } else {
+ 296              		.loc 1 78 21 is_stmt 1 view .LVU96
+  78:arp.cpp       ****                 } else {
+ 297              		.loc 1 78 32 is_stmt 0 view .LVU97
+ 298 007e C562     		str	r5, [r0, #44]
+ 299 0080 DFE7     		b	.L23
+ 300              	.L22:
+  80:arp.cpp       ****                 }
+ 301              		.loc 1 80 21 is_stmt 1 view .LVU98
+  80:arp.cpp       ****                 }
+ 302              		.loc 1 80 31 is_stmt 0 view .LVU99
+ 303 0082 0134     		adds	r4, r4, #1
+ 304 0084 C462     		str	r4, [r0, #44]
+ 305 0086 DCE7     		b	.L23
+ 306              	.L21:
+  84:arp.cpp       ****             }
+ 307              		.loc 1 84 17 is_stmt 1 view .LVU100
+  84:arp.cpp       ****             }
+ 308              		.loc 1 84 36 is_stmt 0 view .LVU101
+ 309 0088 036A     		ldr	r3, [r0, #32]
+ 310 008a 0133     		adds	r3, r3, #1
+ 311 008c DAE7     		b	.L49
+ 312              	.L11:
+  90:arp.cpp       ****     {
+ 313              		.loc 1 90 5 is_stmt 1 view .LVU102
+  91:arp.cpp       ****        
+ 314              		.loc 1 91 5 view .LVU103
+  93:arp.cpp       ****         {
+ 315              		.loc 1 93 9 view .LVU104
+ 316 008e 90F83050 		ldrb	r5, [r0, #48]	@ zero_extendqisi2
+ 317 0092 15B1     		cbz	r5, .L25
+  95:arp.cpp       ****                 firstrun_ = false;
+ 318              		.loc 1 95 13 view .LVU105
+  95:arp.cpp       ****                 firstrun_ = false;
+ 319              		.loc 1 95 32 is_stmt 0 view .LVU106
+ 320 0094 013A     		subs	r2, r2, #1
+  95:arp.cpp       ****                 firstrun_ = false;
+ 321              		.loc 1 95 13 view .LVU107
+ 322 0096 8A42     		cmp	r2, r1
+ 323 0098 DEE7     		b	.L48
+ 324              	.L25:
+ 103:arp.cpp       ****                 firstrun_ = true;
+ 325              		.loc 1 103 13 is_stmt 1 view .LVU108
+ 103:arp.cpp       ****                 firstrun_ = true;
+ 326              		.loc 1 103 32 is_stmt 0 view .LVU109
+ 327 009a D41E     		subs	r4, r2, #3
+ 103:arp.cpp       ****                 firstrun_ = true;
+ 328              		.loc 1 103 13 view .LVU110
+ 329 009c 8C42     		cmp	r4, r1
+ 330 009e 0FD1     		bne	.L27
+ 104:arp.cpp       ****                 if(curRepeats == intRepeats_)
+ 331              		.loc 1 104 17 is_stmt 1 view .LVU111
+ 105:arp.cpp       ****                 {
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccqLli2e.s 			page 12
 
 
- 326 0098 8C42     		cmp	r4, r1
- 327 009a 0FD1     		bne	.L25
- 103:arp.cpp       ****                 if(curRepeats == intRepeats_)
- 328              		.loc 1 103 17 is_stmt 1 view .LVU110
- 104:arp.cpp       ****                 {
- 329              		.loc 1 104 20 is_stmt 0 view .LVU111
- 330 009c C46A     		ldr	r4, [r0, #44]
- 103:arp.cpp       ****                 if(curRepeats == intRepeats_)
- 331              		.loc 1 103 27 view .LVU112
- 332 009e 0126     		movs	r6, #1
- 104:arp.cpp       ****                 {
- 333              		.loc 1 104 17 view .LVU113
- 334 00a0 A342     		cmp	r3, r4
- 111:arp.cpp       ****             } else {
- 335              		.loc 1 111 37 view .LVU114
- 336 00a2 4FF00003 		mov	r3, #0
- 103:arp.cpp       ****                 if(curRepeats == intRepeats_)
- 337              		.loc 1 103 27 view .LVU115
- 338 00a6 80F83060 		strb	r6, [r0, #48]
- 104:arp.cpp       ****                 {
- 339              		.loc 1 104 17 is_stmt 1 view .LVU116
- 106:arp.cpp       ****                     curRepeats = 0;
- 340              		.loc 1 106 21 view .LVU117
- 109:arp.cpp       ****                 }
- 341              		.loc 1 109 31 is_stmt 0 view .LVU118
- 342 00aa 13BF     		iteet	ne
- 343 00ac 0134     		addne	r4, r4, #1
- 106:arp.cpp       ****                     curRepeats = 0;
- 344              		.loc 1 106 44 view .LVU119
- 345 00ae 80F82460 		strbeq	r6, [r0, #36]
- 107:arp.cpp       ****                 } else {
- 346              		.loc 1 107 21 is_stmt 1 view .LVU120
- 107:arp.cpp       ****                 } else {
- 347              		.loc 1 107 32 is_stmt 0 view .LVU121
- 348 00b2 C562     		streq	r5, [r0, #44]
- 109:arp.cpp       ****                 }
- 349              		.loc 1 109 21 is_stmt 1 view .LVU122
- 109:arp.cpp       ****                 }
- 350              		.loc 1 109 31 is_stmt 0 view .LVU123
- 351 00b4 C462     		strne	r4, [r0, #44]
- 111:arp.cpp       ****             } else {
- 352              		.loc 1 111 17 is_stmt 1 view .LVU124
- 353              	.L39:
- 115:arp.cpp       ****         }
- 354              		.loc 1 115 36 is_stmt 0 view .LVU125
- 355 00b6 023A     		subs	r2, r2, #2
- 113:arp.cpp       ****             }
- 356              		.loc 1 113 36 view .LVU126
- 357 00b8 0362     		str	r3, [r0, #32]
- 115:arp.cpp       ****         }
- 358              		.loc 1 115 13 is_stmt 1 view .LVU127
- 359 00ba C2E7     		b	.L42
- 360              	.L25:
- 113:arp.cpp       ****             }
- 361              		.loc 1 113 17 view .LVU128
- 113:arp.cpp       ****             }
- 362              		.loc 1 113 36 is_stmt 0 view .LVU129
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc8v187e.s 			page 12
+ 332              		.loc 1 105 20 is_stmt 0 view .LVU112
+ 333 00a0 C46A     		ldr	r4, [r0, #44]
+ 104:arp.cpp       ****                 if(curRepeats == intRepeats_)
+ 334              		.loc 1 104 27 view .LVU113
+ 335 00a2 0126     		movs	r6, #1
+ 105:arp.cpp       ****                 {
+ 336              		.loc 1 105 17 view .LVU114
+ 337 00a4 A342     		cmp	r3, r4
+ 112:arp.cpp       ****             } else {
+ 338              		.loc 1 112 37 view .LVU115
+ 339 00a6 4FF00003 		mov	r3, #0
+ 104:arp.cpp       ****                 if(curRepeats == intRepeats_)
+ 340              		.loc 1 104 27 view .LVU116
+ 341 00aa 80F83060 		strb	r6, [r0, #48]
+ 105:arp.cpp       ****                 {
+ 342              		.loc 1 105 17 is_stmt 1 view .LVU117
+ 107:arp.cpp       ****                     curRepeats = 0;
+ 343              		.loc 1 107 21 view .LVU118
+ 110:arp.cpp       ****                 }
+ 344              		.loc 1 110 31 is_stmt 0 view .LVU119
+ 345 00ae 13BF     		iteet	ne
+ 346 00b0 0134     		addne	r4, r4, #1
+ 107:arp.cpp       ****                     curRepeats = 0;
+ 347              		.loc 1 107 44 view .LVU120
+ 348 00b2 80F82460 		strbeq	r6, [r0, #36]
+ 108:arp.cpp       ****                 } else {
+ 349              		.loc 1 108 21 is_stmt 1 view .LVU121
+ 108:arp.cpp       ****                 } else {
+ 350              		.loc 1 108 32 is_stmt 0 view .LVU122
+ 351 00b6 C562     		streq	r5, [r0, #44]
+ 110:arp.cpp       ****                 }
+ 352              		.loc 1 110 21 is_stmt 1 view .LVU123
+ 110:arp.cpp       ****                 }
+ 353              		.loc 1 110 31 is_stmt 0 view .LVU124
+ 354 00b8 C462     		strne	r4, [r0, #44]
+ 112:arp.cpp       ****             } else {
+ 355              		.loc 1 112 17 is_stmt 1 view .LVU125
+ 356              	.L50:
+ 116:arp.cpp       ****         }
+ 357              		.loc 1 116 36 is_stmt 0 view .LVU126
+ 358 00ba 023A     		subs	r2, r2, #2
+ 114:arp.cpp       ****             }
+ 359              		.loc 1 114 36 view .LVU127
+ 360 00bc 0362     		str	r3, [r0, #32]
+ 116:arp.cpp       ****         }
+ 361              		.loc 1 116 13 is_stmt 1 view .LVU128
+ 362 00be C2E7     		b	.L39
+ 363              	.L27:
+ 114:arp.cpp       ****             }
+ 364              		.loc 1 114 17 view .LVU129
+ 114:arp.cpp       ****             }
+ 365              		.loc 1 114 36 is_stmt 0 view .LVU130
+ 366 00c0 036A     		ldr	r3, [r0, #32]
+ 367 00c2 0133     		adds	r3, r3, #1
+ 368 00c4 F9E7     		b	.L50
+ 369              	.L10:
+ 119:arp.cpp       ****     {
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccqLli2e.s 			page 13
 
 
- 363 00bc 036A     		ldr	r3, [r0, #32]
- 364 00be 0133     		adds	r3, r3, #1
- 365 00c0 F9E7     		b	.L39
- 366              	.L7:
- 118:arp.cpp       ****     {
- 367              		.loc 1 118 5 is_stmt 1 view .LVU130
- 119:arp.cpp       ****         if((curChordLength_-1) == idx) 
- 368              		.loc 1 119 5 view .LVU131
- 120:arp.cpp       ****         {
- 369              		.loc 1 120 9 view .LVU132
- 120:arp.cpp       ****         {
- 370              		.loc 1 120 28 is_stmt 0 view .LVU133
- 371 00c2 541E     		subs	r4, r2, #1
- 120:arp.cpp       ****         {
- 372              		.loc 1 120 9 view .LVU134
- 373 00c4 8C42     		cmp	r4, r1
- 374 00c6 10D1     		bne	.L29
- 122:arp.cpp       ****             {
- 375              		.loc 1 122 13 is_stmt 1 view .LVU135
- 122:arp.cpp       ****             {
- 376              		.loc 1 122 16 is_stmt 0 view .LVU136
- 377 00c8 C16A     		ldr	r1, [r0, #44]
- 378              	.LVL9:
- 122:arp.cpp       ****             {
- 379              		.loc 1 122 13 view .LVU137
- 380 00ca 8B42     		cmp	r3, r1
- 124:arp.cpp       ****                 curRepeats = 0;
- 381              		.loc 1 124 17 is_stmt 1 view .LVU138
- 124:arp.cpp       ****                 curRepeats = 0;
- 382              		.loc 1 124 40 is_stmt 0 view .LVU139
- 383 00cc 09BF     		itett	eq
- 384 00ce 0123     		moveq	r3, #1
- 127:arp.cpp       ****             }
- 385              		.loc 1 127 27 view .LVU140
- 386 00d0 0131     		addne	r1, r1, #1
- 124:arp.cpp       ****                 curRepeats = 0;
- 387              		.loc 1 124 40 view .LVU141
- 388 00d2 80F82430 		strbeq	r3, [r0, #36]
- 125:arp.cpp       ****             } else {
- 389              		.loc 1 125 17 is_stmt 1 view .LVU142
- 125:arp.cpp       ****             } else {
- 390              		.loc 1 125 28 is_stmt 0 view .LVU143
- 391 00d6 0023     		moveq	r3, #0
- 127:arp.cpp       ****             }
- 392              		.loc 1 127 27 view .LVU144
- 393 00d8 14BF     		ite	ne
- 394 00da C162     		strne	r1, [r0, #44]
- 125:arp.cpp       ****             } else {
- 395              		.loc 1 125 28 view .LVU145
- 396 00dc C362     		streq	r3, [r0, #44]
- 127:arp.cpp       ****             }
- 397              		.loc 1 127 17 is_stmt 1 view .LVU146
- 129:arp.cpp       ****         } else {
- 398              		.loc 1 129 13 view .LVU147
- 129:arp.cpp       ****         } else {
- 399              		.loc 1 129 33 is_stmt 0 view .LVU148
- 400 00de 0023     		movs	r3, #0
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc8v187e.s 			page 13
+ 370              		.loc 1 119 5 is_stmt 1 view .LVU131
+ 120:arp.cpp       ****         if((curChordLength_-1) == idx) 
+ 371              		.loc 1 120 5 view .LVU132
+ 121:arp.cpp       ****         {
+ 372              		.loc 1 121 9 view .LVU133
+ 121:arp.cpp       ****         {
+ 373              		.loc 1 121 28 is_stmt 0 view .LVU134
+ 374 00c6 541E     		subs	r4, r2, #1
+ 121:arp.cpp       ****         {
+ 375              		.loc 1 121 9 view .LVU135
+ 376 00c8 8C42     		cmp	r4, r1
+ 377 00ca 10D1     		bne	.L31
+ 123:arp.cpp       ****             {
+ 378              		.loc 1 123 13 is_stmt 1 view .LVU136
+ 123:arp.cpp       ****             {
+ 379              		.loc 1 123 16 is_stmt 0 view .LVU137
+ 380 00cc C16A     		ldr	r1, [r0, #44]
+ 381              	.LVL9:
+ 123:arp.cpp       ****             {
+ 382              		.loc 1 123 13 view .LVU138
+ 383 00ce 8B42     		cmp	r3, r1
+ 125:arp.cpp       ****                 curRepeats = 0;
+ 384              		.loc 1 125 17 is_stmt 1 view .LVU139
+ 125:arp.cpp       ****                 curRepeats = 0;
+ 385              		.loc 1 125 40 is_stmt 0 view .LVU140
+ 386 00d0 09BF     		itett	eq
+ 387 00d2 0123     		moveq	r3, #1
+ 128:arp.cpp       ****             }
+ 388              		.loc 1 128 27 view .LVU141
+ 389 00d4 0131     		addne	r1, r1, #1
+ 125:arp.cpp       ****                 curRepeats = 0;
+ 390              		.loc 1 125 40 view .LVU142
+ 391 00d6 80F82430 		strbeq	r3, [r0, #36]
+ 126:arp.cpp       ****             } else {
+ 392              		.loc 1 126 17 is_stmt 1 view .LVU143
+ 126:arp.cpp       ****             } else {
+ 393              		.loc 1 126 28 is_stmt 0 view .LVU144
+ 394 00da 0023     		moveq	r3, #0
+ 128:arp.cpp       ****             }
+ 395              		.loc 1 128 27 view .LVU145
+ 396 00dc 14BF     		ite	ne
+ 397 00de C162     		strne	r1, [r0, #44]
+ 126:arp.cpp       ****             } else {
+ 398              		.loc 1 126 28 view .LVU146
+ 399 00e0 C362     		streq	r3, [r0, #44]
+ 128:arp.cpp       ****             }
+ 400              		.loc 1 128 17 is_stmt 1 view .LVU147
+ 130:arp.cpp       ****         } else {
+ 401              		.loc 1 130 13 view .LVU148
+ 130:arp.cpp       ****         } else {
+ 402              		.loc 1 130 33 is_stmt 0 view .LVU149
+ 403 00e2 0023     		movs	r3, #0
+ 404              	.L51:
+ 134:arp.cpp       ****     }
+ 405              		.loc 1 134 21 view .LVU150
+ 406 00e4 0021     		movs	r1, #0
+ 132:arp.cpp       ****         }
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccqLli2e.s 			page 14
 
 
- 401              	.L40:
- 133:arp.cpp       ****     }
- 402              		.loc 1 133 21 view .LVU149
- 403 00e0 0021     		movs	r1, #0
- 131:arp.cpp       ****         }
- 404              		.loc 1 131 32 view .LVU150
- 405 00e2 0362     		str	r3, [r0, #32]
- 133:arp.cpp       ****     }
- 406              		.loc 1 133 9 is_stmt 1 view .LVU151
- 155:arp.cpp       **** 
- 407              		.loc 1 155 1 is_stmt 0 view .LVU152
- 408 00e4 70BC     		pop	{r4, r5, r6}
- 409              		.cfi_remember_state
- 410              		.cfi_restore 6
- 411              		.cfi_restore 5
- 412              		.cfi_restore 4
- 413              		.cfi_def_cfa_offset 0
- 133:arp.cpp       ****     }
- 414              		.loc 1 133 21 view .LVU153
- 415 00e6 FFF7FEBF 		b	_ZN3arp3Arp5irandEii
- 416              	.LVL10:
- 417              	.L29:
- 418              		.cfi_restore_state
- 131:arp.cpp       ****         }
- 419              		.loc 1 131 13 is_stmt 1 view .LVU154
- 131:arp.cpp       ****         }
- 420              		.loc 1 131 32 is_stmt 0 view .LVU155
- 421 00ea 036A     		ldr	r3, [r0, #32]
- 422 00ec 0133     		adds	r3, r3, #1
- 423 00ee F7E7     		b	.L40
- 424              	.L6:
- 135:arp.cpp       ****     {
- 425              		.loc 1 135 5 is_stmt 1 view .LVU156
- 136:arp.cpp       ****         if((curChordLength_-1) == idx) 
- 426              		.loc 1 136 5 view .LVU157
- 137:arp.cpp       ****         {
- 427              		.loc 1 137 9 view .LVU158
- 137:arp.cpp       ****         {
- 428              		.loc 1 137 28 is_stmt 0 view .LVU159
- 429 00f0 013A     		subs	r2, r2, #1
- 137:arp.cpp       ****         {
- 430              		.loc 1 137 9 view .LVU160
- 431 00f2 8A42     		cmp	r2, r1
- 432 00f4 B4D1     		bne	.L18
- 139:arp.cpp       ****             {
- 433              		.loc 1 139 13 is_stmt 1 view .LVU161
- 139:arp.cpp       ****             {
- 434              		.loc 1 139 16 is_stmt 0 view .LVU162
- 435 00f6 C26A     		ldr	r2, [r0, #44]
- 139:arp.cpp       ****             {
- 436              		.loc 1 139 13 view .LVU163
- 437 00f8 9342     		cmp	r3, r2
- 141:arp.cpp       ****                 curRepeats = 0;
- 438              		.loc 1 141 17 is_stmt 1 view .LVU164
- 141:arp.cpp       ****                 curRepeats = 0;
- 439              		.loc 1 141 40 is_stmt 0 view .LVU165
- 440 00fa 09BF     		itett	eq
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc8v187e.s 			page 14
+ 407              		.loc 1 132 32 view .LVU151
+ 408 00e6 0362     		str	r3, [r0, #32]
+ 134:arp.cpp       ****     }
+ 409              		.loc 1 134 9 is_stmt 1 view .LVU152
+ 203:arp.cpp       **** 
+ 410              		.loc 1 203 1 is_stmt 0 view .LVU153
+ 411 00e8 70BC     		pop	{r4, r5, r6}
+ 412              		.cfi_remember_state
+ 413              		.cfi_restore 6
+ 414              		.cfi_restore 5
+ 415              		.cfi_restore 4
+ 416              		.cfi_def_cfa_offset 0
+ 134:arp.cpp       ****     }
+ 417              		.loc 1 134 21 view .LVU154
+ 418 00ea FFF7FEBF 		b	_ZN3arp3Arp5irandEii
+ 419              	.LVL10:
+ 420              	.L31:
+ 421              		.cfi_restore_state
+ 132:arp.cpp       ****         }
+ 422              		.loc 1 132 13 is_stmt 1 view .LVU155
+ 132:arp.cpp       ****         }
+ 423              		.loc 1 132 32 is_stmt 0 view .LVU156
+ 424 00ee 036A     		ldr	r3, [r0, #32]
+ 425 00f0 0133     		adds	r3, r3, #1
+ 426 00f2 F7E7     		b	.L51
+ 427              	.L7:
+ 136:arp.cpp       ****     {
+ 428              		.loc 1 136 5 is_stmt 1 view .LVU157
+ 137:arp.cpp       ****         if((curChordLength_-1) == idx && x2cnt_ == 1) 
+ 429              		.loc 1 137 5 view .LVU158
+ 138:arp.cpp       ****         {
+ 430              		.loc 1 138 9 view .LVU159
+ 138:arp.cpp       ****         {
+ 431              		.loc 1 138 28 is_stmt 0 view .LVU160
+ 432 00f4 013A     		subs	r2, r2, #1
+ 138:arp.cpp       ****         {
+ 433              		.loc 1 138 42 view .LVU161
+ 434 00f6 456C     		ldr	r5, [r0, #68]
+ 138:arp.cpp       ****         {
+ 435              		.loc 1 138 9 view .LVU162
+ 436 00f8 8A42     		cmp	r2, r1
+ 437 00fa 0DD1     		bne	.L35
+ 138:arp.cpp       ****         {
+ 438              		.loc 1 138 39 discriminator 1 view .LVU163
+ 439 00fc 012D     		cmp	r5, #1
+ 440 00fe 13D1     		bne	.L36
+ 140:arp.cpp       ****             {
+ 441              		.loc 1 140 13 is_stmt 1 view .LVU164
+ 140:arp.cpp       ****             {
+ 442              		.loc 1 140 16 is_stmt 0 view .LVU165
+ 443 0100 C46A     		ldr	r4, [r0, #44]
+ 140:arp.cpp       ****             {
+ 444              		.loc 1 140 13 view .LVU166
+ 445 0102 A342     		cmp	r3, r4
+ 446 0104 4FF00003 		mov	r3, #0
+ 142:arp.cpp       ****                 curRepeats = 0;
+ 447              		.loc 1 142 17 is_stmt 1 view .LVU167
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccqLli2e.s 			page 15
 
 
- 441 00fc 0123     		moveq	r3, #1
- 144:arp.cpp       ****             }
- 442              		.loc 1 144 27 view .LVU166
- 443 00fe 0132     		addne	r2, r2, #1
- 141:arp.cpp       ****                 curRepeats = 0;
- 444              		.loc 1 141 40 view .LVU167
- 445 0100 80F82430 		strbeq	r3, [r0, #36]
- 142:arp.cpp       ****             } else {
- 446              		.loc 1 142 17 is_stmt 1 view .LVU168
- 142:arp.cpp       ****             } else {
- 447              		.loc 1 142 28 is_stmt 0 view .LVU169
- 448 0104 0023     		moveq	r3, #0
- 144:arp.cpp       ****             }
- 449              		.loc 1 144 27 view .LVU170
- 450 0106 14BF     		ite	ne
- 451 0108 C262     		strne	r2, [r0, #44]
- 142:arp.cpp       ****             } else {
- 452              		.loc 1 142 28 view .LVU171
- 453 010a C362     		streq	r3, [r0, #44]
- 144:arp.cpp       ****             }
- 454              		.loc 1 144 17 is_stmt 1 view .LVU172
- 146:arp.cpp       ****         } else {
- 455              		.loc 1 146 13 view .LVU173
- 146:arp.cpp       ****         } else {
- 456              		.loc 1 146 33 is_stmt 0 view .LVU174
- 457 010c 0023     		movs	r3, #0
- 458 010e A5E7     		b	.L41
- 459              		.cfi_endproc
- 460              	.LFE554:
- 462              		.section	.text._ZN3arp3Arp4TrigEv,"ax",%progbits
- 463              		.align	1
- 464              		.global	_ZN3arp3Arp4TrigEv
- 465              		.syntax unified
- 466              		.thumb
- 467              		.thumb_func
- 468              		.fpu fpv5-d16
- 470              	_ZN3arp3Arp4TrigEv:
- 471              	.LVL11:
- 472              	.LFB553:
-  18:arp.cpp       **** 
- 473              		.loc 1 18 1 is_stmt 1 view -0
- 474              		.cfi_startproc
- 475              		@ args = 0, pretend = 0, frame = 0
- 476              		@ frame_needed = 0, uses_anonymous_args = 0
-  20:arp.cpp       ****         arpsettings.chord_slot_idx = (arpsettings.chord_slot_idx + 1) % arpSlots;
- 477              		.loc 1 20 5 view .LVU176
-  18:arp.cpp       **** 
- 478              		.loc 1 18 1 is_stmt 0 view .LVU177
- 479 0000 38B5     		push	{r3, r4, r5, lr}
- 480              		.cfi_def_cfa_offset 16
- 481              		.cfi_offset 3, -16
- 482              		.cfi_offset 4, -12
- 483              		.cfi_offset 5, -8
- 484              		.cfi_offset 14, -4
-  20:arp.cpp       ****         arpsettings.chord_slot_idx = (arpsettings.chord_slot_idx + 1) % arpSlots;
- 485              		.loc 1 20 5 view .LVU178
- 486 0002 90F82430 		ldrb	r3, [r0, #36]	@ zero_extendqisi2
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc8v187e.s 			page 15
+ 145:arp.cpp       ****             }
+ 448              		.loc 1 145 27 is_stmt 0 view .LVU168
+ 449 0108 13BF     		iteet	ne
+ 450 010a 0134     		addne	r4, r4, #1
+ 142:arp.cpp       ****                 curRepeats = 0;
+ 451              		.loc 1 142 40 view .LVU169
+ 452 010c 80F82450 		strbeq	r5, [r0, #36]
+ 143:arp.cpp       ****             } else {
+ 453              		.loc 1 143 17 is_stmt 1 view .LVU170
+ 143:arp.cpp       ****             } else {
+ 454              		.loc 1 143 28 is_stmt 0 view .LVU171
+ 455 0110 C362     		streq	r3, [r0, #44]
+ 145:arp.cpp       ****             }
+ 456              		.loc 1 145 17 is_stmt 1 view .LVU172
+ 145:arp.cpp       ****             }
+ 457              		.loc 1 145 27 is_stmt 0 view .LVU173
+ 458 0112 C462     		strne	r4, [r0, #44]
+ 147:arp.cpp       ****             arpsettings.arp_idx = 0;
+ 459              		.loc 1 147 13 is_stmt 1 view .LVU174
+ 147:arp.cpp       ****             arpsettings.arp_idx = 0;
+ 460              		.loc 1 147 20 is_stmt 0 view .LVU175
+ 461 0114 4364     		str	r3, [r0, #68]
+ 148:arp.cpp       ****         } else {
+ 462              		.loc 1 148 13 is_stmt 1 view .LVU176
+ 463 0116 95E7     		b	.L49
+ 464              	.L35:
+ 150:arp.cpp       ****                 arpsettings.arp_idx++;
+ 465              		.loc 1 150 13 view .LVU177
+ 466 0118 012D     		cmp	r5, #1
+ 467 011a 05D1     		bne	.L36
+ 151:arp.cpp       ****                 x2cnt_ = 0;
+ 468              		.loc 1 151 17 view .LVU178
+ 151:arp.cpp       ****                 x2cnt_ = 0;
+ 469              		.loc 1 151 36 is_stmt 0 view .LVU179
+ 470 011c 036A     		ldr	r3, [r0, #32]
+ 471 011e 0133     		adds	r3, r3, #1
+ 472 0120 0362     		str	r3, [r0, #32]
+ 152:arp.cpp       ****             } else {
+ 473              		.loc 1 152 17 is_stmt 1 view .LVU180
+ 152:arp.cpp       ****             } else {
+ 474              		.loc 1 152 24 is_stmt 0 view .LVU181
+ 475 0122 0023     		movs	r3, #0
+ 476              	.L52:
+ 154:arp.cpp       ****             }
+ 477              		.loc 1 154 24 view .LVU182
+ 478 0124 4364     		str	r3, [r0, #68]
+ 479 0126 8EE7     		b	.L39
+ 480              	.L36:
+ 154:arp.cpp       ****             }
+ 481              		.loc 1 154 17 is_stmt 1 view .LVU183
+ 154:arp.cpp       ****             }
+ 482              		.loc 1 154 24 is_stmt 0 view .LVU184
+ 483 0128 0123     		movs	r3, #1
+ 484 012a FBE7     		b	.L52
+ 485              	.L9:
+ 159:arp.cpp       ****     {
+ 486              		.loc 1 159 5 is_stmt 1 view .LVU185
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccqLli2e.s 			page 16
 
 
-  18:arp.cpp       **** 
- 487              		.loc 1 18 1 view .LVU179
- 488 0006 0446     		mov	r4, r0
-  20:arp.cpp       ****         arpsettings.chord_slot_idx = (arpsettings.chord_slot_idx + 1) % arpSlots;
- 489              		.loc 1 20 5 view .LVU180
- 490 0008 4BB1     		cbz	r3, .L44
-  21:arp.cpp       ****     }
- 491              		.loc 1 21 9 is_stmt 1 view .LVU181
-  21:arp.cpp       ****     }
- 492              		.loc 1 21 66 is_stmt 0 view .LVU182
- 493 000a C369     		ldr	r3, [r0, #28]
- 494 000c 0133     		adds	r3, r3, #1
-  21:arp.cpp       ****     }
- 495              		.loc 1 21 71 view .LVU183
- 496 000e 5A42     		rsbs	r2, r3, #0
- 497 0010 03F00303 		and	r3, r3, #3
- 498 0014 02F00302 		and	r2, r2, #3
- 499 0018 58BF     		it	pl
- 500 001a 5342     		rsbpl	r3, r2, #0
-  21:arp.cpp       ****     }
- 501              		.loc 1 21 36 view .LVU184
- 502 001c C361     		str	r3, [r0, #28]
- 503              	.L44:
-  23:arp.cpp       ****     arpsettings.arp_idx = arpsettings.arp_idx % curChordLength_; // advance the kArpeggio, wrapping
- 504              		.loc 1 23 5 is_stmt 1 view .LVU185
-  23:arp.cpp       ****     arpsettings.arp_idx = arpsettings.arp_idx % curChordLength_; // advance the kArpeggio, wrapping
- 505              		.loc 1 23 108 is_stmt 0 view .LVU186
- 506 001e E369     		ldr	r3, [r4, #28]
-  23:arp.cpp       ****     arpsettings.arp_idx = arpsettings.arp_idx % curChordLength_; // advance the kArpeggio, wrapping
- 507              		.loc 1 23 111 view .LVU187
- 508 0020 4FF41C71 		mov	r1, #624
- 509 0024 2269     		ldr	r2, [r4, #16]
-  25:arp.cpp       ****     curArpNote_ = scaleChords[arpsettings.scaleIdx][arpsettings.slotChordIdx[arpsettings.chord_slot
- 510              		.loc 1 25 38 view .LVU188
- 511 0026 2046     		mov	r0, r4
- 512              	.LVL12:
-  23:arp.cpp       ****     arpsettings.arp_idx = arpsettings.arp_idx % curChordLength_; // advance the kArpeggio, wrapping
- 513              		.loc 1 23 111 view .LVU189
- 514 0028 54F82330 		ldr	r3, [r4, r3, lsl #2]
- 515 002c 4A43     		muls	r2, r1, r2
- 516 002e 3421     		movs	r1, #52
- 517 0030 0F4D     		ldr	r5, .L48
- 518 0032 01FB0322 		mla	r2, r1, r3, r2
-  24:arp.cpp       ****     int arpDirIdx = GetIdxByDirection(arpsettings.arp_idx);
- 519              		.loc 1 24 47 view .LVU190
- 520 0036 216A     		ldr	r1, [r4, #32]
-  23:arp.cpp       ****     arpsettings.arp_idx = arpsettings.arp_idx % curChordLength_; // advance the kArpeggio, wrapping
- 521              		.loc 1 23 111 view .LVU191
- 522 0038 AB58     		ldr	r3, [r5, r2]
-  24:arp.cpp       ****     int arpDirIdx = GetIdxByDirection(arpsettings.arp_idx);
- 523              		.loc 1 24 47 view .LVU192
- 524 003a 91FBF3F2 		sdiv	r2, r1, r3
- 525 003e 03FB1211 		mls	r1, r3, r2, r1
-  23:arp.cpp       ****     arpsettings.arp_idx = arpsettings.arp_idx % curChordLength_; // advance the kArpeggio, wrapping
- 526              		.loc 1 23 21 view .LVU193
- 527 0042 A363     		str	r3, [r4, #56]
-  24:arp.cpp       ****     int arpDirIdx = GetIdxByDirection(arpsettings.arp_idx);
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc8v187e.s 			page 16
+ 160:arp.cpp       ****         if((curChordLength_-1) == idx && x2cnt_ == 1) 
+ 487              		.loc 1 160 5 view .LVU186
+ 161:arp.cpp       ****         {
+ 488              		.loc 1 161 9 view .LVU187
+ 161:arp.cpp       ****         {
+ 489              		.loc 1 161 28 is_stmt 0 view .LVU188
+ 490 012c 013A     		subs	r2, r2, #1
+ 138:arp.cpp       ****         {
+ 491              		.loc 1 138 42 view .LVU189
+ 492 012e 446C     		ldr	r4, [r0, #68]
+ 161:arp.cpp       ****         {
+ 493              		.loc 1 161 9 view .LVU190
+ 494 0130 8A42     		cmp	r2, r1
+ 495 0132 0DD1     		bne	.L40
+ 161:arp.cpp       ****         {
+ 496              		.loc 1 161 39 discriminator 1 view .LVU191
+ 497 0134 012C     		cmp	r4, #1
+ 498 0136 13D1     		bne	.L41
+ 163:arp.cpp       ****             {
+ 499              		.loc 1 163 13 is_stmt 1 view .LVU192
+ 163:arp.cpp       ****             {
+ 500              		.loc 1 163 16 is_stmt 0 view .LVU193
+ 501 0138 C26A     		ldr	r2, [r0, #44]
+ 163:arp.cpp       ****             {
+ 502              		.loc 1 163 13 view .LVU194
+ 503 013a 9342     		cmp	r3, r2
+ 504 013c 4FF00003 		mov	r3, #0
+ 165:arp.cpp       ****                 curRepeats = 0;
+ 505              		.loc 1 165 17 is_stmt 1 view .LVU195
+ 168:arp.cpp       ****             }
+ 506              		.loc 1 168 27 is_stmt 0 view .LVU196
+ 507 0140 13BF     		iteet	ne
+ 508 0142 0132     		addne	r2, r2, #1
+ 165:arp.cpp       ****                 curRepeats = 0;
+ 509              		.loc 1 165 40 view .LVU197
+ 510 0144 80F82440 		strbeq	r4, [r0, #36]
+ 166:arp.cpp       ****             } else {
+ 511              		.loc 1 166 17 is_stmt 1 view .LVU198
+ 166:arp.cpp       ****             } else {
+ 512              		.loc 1 166 28 is_stmt 0 view .LVU199
+ 513 0148 C362     		streq	r3, [r0, #44]
+ 168:arp.cpp       ****             }
+ 514              		.loc 1 168 17 is_stmt 1 view .LVU200
+ 168:arp.cpp       ****             }
+ 515              		.loc 1 168 27 is_stmt 0 view .LVU201
+ 516 014a C262     		strne	r2, [r0, #44]
+ 170:arp.cpp       ****             arpsettings.arp_idx = 0;
+ 517              		.loc 1 170 13 is_stmt 1 view .LVU202
+ 170:arp.cpp       ****             arpsettings.arp_idx = 0;
+ 518              		.loc 1 170 20 is_stmt 0 view .LVU203
+ 519 014c 4364     		str	r3, [r0, #68]
+ 171:arp.cpp       ****         } else {
+ 520              		.loc 1 171 13 is_stmt 1 view .LVU204
+ 521 014e 87E7     		b	.L53
+ 522              	.L40:
+ 173:arp.cpp       ****                 arpsettings.arp_idx++;
+ 523              		.loc 1 173 13 view .LVU205
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccqLli2e.s 			page 17
 
 
- 528              		.loc 1 24 5 is_stmt 1 view .LVU194
-  24:arp.cpp       ****     int arpDirIdx = GetIdxByDirection(arpsettings.arp_idx);
- 529              		.loc 1 24 25 is_stmt 0 view .LVU195
- 530 0044 2162     		str	r1, [r4, #32]
-  25:arp.cpp       ****     curArpNote_ = scaleChords[arpsettings.scaleIdx][arpsettings.slotChordIdx[arpsettings.chord_slot
- 531              		.loc 1 25 5 is_stmt 1 view .LVU196
-  25:arp.cpp       ****     curArpNote_ = scaleChords[arpsettings.scaleIdx][arpsettings.slotChordIdx[arpsettings.chord_slot
- 532              		.loc 1 25 38 is_stmt 0 view .LVU197
- 533 0046 FFF7FEFF 		bl	_ZN3arp3Arp17GetIdxByDirectionEi
- 534              	.LVL13:
-  26:arp.cpp       ****     
- 535              		.loc 1 26 5 is_stmt 1 view .LVU198
-  26:arp.cpp       ****     
- 536              		.loc 1 26 104 is_stmt 0 view .LVU199
- 537 004a E369     		ldr	r3, [r4, #28]
-  26:arp.cpp       ****     
- 538              		.loc 1 26 122 view .LVU200
- 539 004c 9C21     		movs	r1, #156
- 540 004e 54F82320 		ldr	r2, [r4, r3, lsl #2]
- 541 0052 2369     		ldr	r3, [r4, #16]
- 542 0054 4B43     		muls	r3, r1, r3
- 543 0056 0D21     		movs	r1, #13
- 544 0058 01FB0233 		mla	r3, r1, r2, r3
- 545 005c 1844     		add	r0, r0, r3
- 546              	.LVL14:
-  26:arp.cpp       ****     
- 547              		.loc 1 26 122 view .LVU201
- 548 005e 05EB8003 		add	r3, r5, r0, lsl #2
-  26:arp.cpp       ****     
- 549              		.loc 1 26 17 view .LVU202
- 550 0062 D3ED017A 		vldr.32	s15, [r3, #4]	@ int
- 551 0066 F8EEE77A 		vcvt.f32.s32	s15, s15
- 552 006a C4ED0F7A 		vstr.32	s15, [r4, #60]
-  29:arp.cpp       **** 
- 553              		.loc 1 29 1 view .LVU203
- 554 006e 38BD     		pop	{r3, r4, r5, pc}
- 555              	.LVL15:
- 556              	.L49:
-  29:arp.cpp       **** 
- 557              		.loc 1 29 1 view .LVU204
- 558              		.align	2
- 559              	.L48:
- 560 0070 00000000 		.word	.LANCHOR0
- 561              		.cfi_endproc
- 562              	.LFE553:
- 564              		.section	.rodata._ZL11scaleChords,"a"
- 565              		.align	2
- 566              		.set	.LANCHOR0,. + 0
- 569              	_ZL11scaleChords:
- 570 0000 03000000 		.word	3
- 571 0004 00000000 		.word	0
- 572 0008 04000000 		.word	4
- 573 000c 07000000 		.word	7
- 574 0010 00000000 		.space	36
- 574      00000000 
- 574      00000000 
- 574      00000000 
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc8v187e.s 			page 17
+ 524 0150 012C     		cmp	r4, #1
+ 525 0152 05D1     		bne	.L41
+ 174:arp.cpp       ****                 x2cnt_ = 0;
+ 526              		.loc 1 174 17 view .LVU206
+ 174:arp.cpp       ****                 x2cnt_ = 0;
+ 527              		.loc 1 174 36 is_stmt 0 view .LVU207
+ 528 0154 036A     		ldr	r3, [r0, #32]
+ 529 0156 0133     		adds	r3, r3, #1
+ 530 0158 0362     		str	r3, [r0, #32]
+ 175:arp.cpp       ****             } else {
+ 531              		.loc 1 175 17 is_stmt 1 view .LVU208
+ 175:arp.cpp       ****             } else {
+ 532              		.loc 1 175 24 is_stmt 0 view .LVU209
+ 533 015a 0023     		movs	r3, #0
+ 534              	.L54:
+ 177:arp.cpp       ****             }
+ 535              		.loc 1 177 24 view .LVU210
+ 536 015c 4364     		str	r3, [r0, #68]
+ 537 015e 73E7     		b	.L18
+ 538              	.L41:
+ 177:arp.cpp       ****             }
+ 539              		.loc 1 177 17 is_stmt 1 view .LVU211
+ 177:arp.cpp       ****             }
+ 540              		.loc 1 177 24 is_stmt 0 view .LVU212
+ 541 0160 0123     		movs	r3, #1
+ 542 0162 FBE7     		b	.L54
+ 543              	.L6:
+ 183:arp.cpp       ****     {
+ 544              		.loc 1 183 5 is_stmt 1 view .LVU213
+ 184:arp.cpp       ****         if((curChordLength_-1) == idx) 
+ 545              		.loc 1 184 5 view .LVU214
+ 185:arp.cpp       ****         {
+ 546              		.loc 1 185 9 view .LVU215
+ 185:arp.cpp       ****         {
+ 547              		.loc 1 185 28 is_stmt 0 view .LVU216
+ 548 0164 013A     		subs	r2, r2, #1
+ 185:arp.cpp       ****         {
+ 549              		.loc 1 185 9 view .LVU217
+ 550 0166 8A42     		cmp	r2, r1
+ 551 0168 7FF47CAF 		bne	.L20
+ 187:arp.cpp       ****             {
+ 552              		.loc 1 187 13 is_stmt 1 view .LVU218
+ 187:arp.cpp       ****             {
+ 553              		.loc 1 187 16 is_stmt 0 view .LVU219
+ 554 016c C26A     		ldr	r2, [r0, #44]
+ 187:arp.cpp       ****             {
+ 555              		.loc 1 187 13 view .LVU220
+ 556 016e 9342     		cmp	r3, r2
+ 189:arp.cpp       ****                 curRepeats = 0;
+ 557              		.loc 1 189 17 is_stmt 1 view .LVU221
+ 189:arp.cpp       ****                 curRepeats = 0;
+ 558              		.loc 1 189 40 is_stmt 0 view .LVU222
+ 559 0170 09BF     		itett	eq
+ 560 0172 0123     		moveq	r3, #1
+ 192:arp.cpp       ****             }
+ 561              		.loc 1 192 27 view .LVU223
+ 562 0174 0132     		addne	r2, r2, #1
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccqLli2e.s 			page 18
 
 
- 574      00000000 
- 575 0034 03000000 		.word	3
- 576 0038 00000000 		.word	0
- 577 003c 02000000 		.word	2
- 578 0040 07000000 		.word	7
- 579 0044 00000000 		.space	36
- 579      00000000 
- 579      00000000 
- 579      00000000 
- 579      00000000 
- 580 0068 03000000 		.word	3
- 581 006c 00000000 		.word	0
- 582 0070 05000000 		.word	5
- 583 0074 07000000 		.word	7
- 584 0078 00000000 		.space	36
- 584      00000000 
- 584      00000000 
- 584      00000000 
- 584      00000000 
- 585 009c 04000000 		.word	4
- 586 00a0 00000000 		.word	0
- 587 00a4 04000000 		.word	4
- 588 00a8 07000000 		.word	7
- 589 00ac 0B000000 		.word	11
- 590 00b0 00000000 		.space	32
- 590      00000000 
- 590      00000000 
- 590      00000000 
- 590      00000000 
- 591 00d0 03000000 		.word	3
- 592 00d4 00000000 		.word	0
- 593 00d8 05000000 		.word	5
- 594 00dc 09000000 		.word	9
- 595 00e0 00000000 		.space	36
- 595      00000000 
- 595      00000000 
- 595      00000000 
- 595      00000000 
- 596 0104 04000000 		.word	4
- 597 0108 00000000 		.word	0
- 598 010c 04000000 		.word	4
- 599 0110 05000000 		.word	5
- 600 0114 09000000 		.word	9
- 601 0118 00000000 		.space	32
- 601      00000000 
- 601      00000000 
- 601      00000000 
- 601      00000000 
- 602 0138 03000000 		.word	3
- 603 013c 02000000 		.word	2
- 604 0140 07000000 		.word	7
- 605 0144 0B000000 		.word	11
- 606 0148 00000000 		.space	36
- 606      00000000 
- 606      00000000 
- 606      00000000 
- 606      00000000 
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc8v187e.s 			page 18
+ 189:arp.cpp       ****                 curRepeats = 0;
+ 563              		.loc 1 189 40 view .LVU224
+ 564 0176 80F82430 		strbeq	r3, [r0, #36]
+ 190:arp.cpp       ****             } else {
+ 565              		.loc 1 190 17 is_stmt 1 view .LVU225
+ 190:arp.cpp       ****             } else {
+ 566              		.loc 1 190 28 is_stmt 0 view .LVU226
+ 567 017a 0023     		moveq	r3, #0
+ 192:arp.cpp       ****             }
+ 568              		.loc 1 192 27 view .LVU227
+ 569 017c 14BF     		ite	ne
+ 570 017e C262     		strne	r2, [r0, #44]
+ 190:arp.cpp       ****             } else {
+ 571              		.loc 1 190 28 view .LVU228
+ 572 0180 C362     		streq	r3, [r0, #44]
+ 192:arp.cpp       ****             }
+ 573              		.loc 1 192 17 is_stmt 1 view .LVU229
+ 194:arp.cpp       ****         } else {
+ 574              		.loc 1 194 13 view .LVU230
+ 194:arp.cpp       ****         } else {
+ 575              		.loc 1 194 33 is_stmt 0 view .LVU231
+ 576 0182 0023     		movs	r3, #0
+ 577 0184 6CE7     		b	.L53
+ 578              		.cfi_endproc
+ 579              	.LFE554:
+ 581              		.section	.text._ZN3arp3Arp4TrigEv,"ax",%progbits
+ 582              		.align	1
+ 583              		.global	_ZN3arp3Arp4TrigEv
+ 584              		.syntax unified
+ 585              		.thumb
+ 586              		.thumb_func
+ 587              		.fpu fpv5-d16
+ 589              	_ZN3arp3Arp4TrigEv:
+ 590              	.LVL11:
+ 591              	.LFB553:
+  19:arp.cpp       **** 
+ 592              		.loc 1 19 1 is_stmt 1 view -0
+ 593              		.cfi_startproc
+ 594              		@ args = 0, pretend = 0, frame = 0
+ 595              		@ frame_needed = 0, uses_anonymous_args = 0
+  21:arp.cpp       ****         arpsettings.chord_slot_idx = (arpsettings.chord_slot_idx + 1) % arpSlots;
+ 596              		.loc 1 21 5 view .LVU233
+  19:arp.cpp       **** 
+ 597              		.loc 1 19 1 is_stmt 0 view .LVU234
+ 598 0000 38B5     		push	{r3, r4, r5, lr}
+ 599              		.cfi_def_cfa_offset 16
+ 600              		.cfi_offset 3, -16
+ 601              		.cfi_offset 4, -12
+ 602              		.cfi_offset 5, -8
+ 603              		.cfi_offset 14, -4
+  21:arp.cpp       ****         arpsettings.chord_slot_idx = (arpsettings.chord_slot_idx + 1) % arpSlots;
+ 604              		.loc 1 21 5 view .LVU235
+ 605 0002 90F82430 		ldrb	r3, [r0, #36]	@ zero_extendqisi2
+  19:arp.cpp       **** 
+ 606              		.loc 1 19 1 view .LVU236
+ 607 0006 0446     		mov	r4, r0
+  21:arp.cpp       ****         arpsettings.chord_slot_idx = (arpsettings.chord_slot_idx + 1) % arpSlots;
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccqLli2e.s 			page 19
 
 
- 607 016c 04000000 		.word	4
- 608 0170 02000000 		.word	2
- 609 0174 05000000 		.word	5
- 610 0178 07000000 		.word	7
- 611 017c 0B000000 		.word	11
- 612 0180 00000000 		.space	32
- 612      00000000 
- 612      00000000 
- 612      00000000 
- 612      00000000 
- 613 01a0 03000000 		.word	3
- 614 01a4 00000000 		.word	0
- 615 01a8 04000000 		.word	4
- 616 01ac 09000000 		.word	9
- 617 01b0 00000000 		.space	36
- 617      00000000 
- 617      00000000 
- 617      00000000 
- 617      00000000 
- 618 01d4 04000000 		.word	4
- 619 01d8 00000000 		.word	0
- 620 01dc 04000000 		.word	4
- 621 01e0 07000000 		.word	7
- 622 01e4 09000000 		.word	9
- 623 01e8 00000000 		.space	32
- 623      00000000 
- 623      00000000 
- 623      00000000 
- 623      00000000 
- 624 0208 03000000 		.word	3
- 625 020c 02000000 		.word	2
- 626 0210 05000000 		.word	5
- 627 0214 09000000 		.word	9
- 628 0218 00000000 		.space	36
- 628      00000000 
- 628      00000000 
- 628      00000000 
- 628      00000000 
- 629 023c 03000000 		.word	3
- 630 0240 04000000 		.word	4
- 631 0244 07000000 		.word	7
- 632 0248 0B000000 		.word	11
- 633 024c 00000000 		.space	36
- 633      00000000 
- 633      00000000 
- 633      00000000 
- 633      00000000 
- 634 0270 03000000 		.word	3
- 635 0274 00000000 		.word	0
- 636 0278 03000000 		.word	3
- 637 027c 07000000 		.word	7
- 638 0280 00000000 		.space	36
- 638      00000000 
- 638      00000000 
- 638      00000000 
- 638      00000000 
- 639 02a4 03000000 		.word	3
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc8v187e.s 			page 19
+ 608              		.loc 1 21 5 view .LVU237
+ 609 0008 4BB1     		cbz	r3, .L56
+  22:arp.cpp       ****     }
+ 610              		.loc 1 22 9 is_stmt 1 view .LVU238
+  22:arp.cpp       ****     }
+ 611              		.loc 1 22 66 is_stmt 0 view .LVU239
+ 612 000a C369     		ldr	r3, [r0, #28]
+ 613 000c 0133     		adds	r3, r3, #1
+  22:arp.cpp       ****     }
+ 614              		.loc 1 22 71 view .LVU240
+ 615 000e 5A42     		rsbs	r2, r3, #0
+ 616 0010 03F00303 		and	r3, r3, #3
+ 617 0014 02F00302 		and	r2, r2, #3
+ 618 0018 58BF     		it	pl
+ 619 001a 5342     		rsbpl	r3, r2, #0
+  22:arp.cpp       ****     }
+ 620              		.loc 1 22 36 view .LVU241
+ 621 001c C361     		str	r3, [r0, #28]
+ 622              	.L56:
+  24:arp.cpp       ****     arpsettings.arp_idx = arpsettings.arp_idx % curChordLength_; // advance the kArpeggio, wrapping
+ 623              		.loc 1 24 5 is_stmt 1 view .LVU242
+  24:arp.cpp       ****     arpsettings.arp_idx = arpsettings.arp_idx % curChordLength_; // advance the kArpeggio, wrapping
+ 624              		.loc 1 24 108 is_stmt 0 view .LVU243
+ 625 001e E369     		ldr	r3, [r4, #28]
+  24:arp.cpp       ****     arpsettings.arp_idx = arpsettings.arp_idx % curChordLength_; // advance the kArpeggio, wrapping
+ 626              		.loc 1 24 111 view .LVU244
+ 627 0020 4FF41C71 		mov	r1, #624
+ 628 0024 2269     		ldr	r2, [r4, #16]
+  26:arp.cpp       ****     curArpNote_ = scaleChords[arpsettings.scaleIdx][arpsettings.slotChordIdx[arpsettings.chord_slot
+ 629              		.loc 1 26 38 view .LVU245
+ 630 0026 2046     		mov	r0, r4
+ 631              	.LVL12:
+  24:arp.cpp       ****     arpsettings.arp_idx = arpsettings.arp_idx % curChordLength_; // advance the kArpeggio, wrapping
+ 632              		.loc 1 24 111 view .LVU246
+ 633 0028 54F82330 		ldr	r3, [r4, r3, lsl #2]
+ 634 002c 4A43     		muls	r2, r1, r2
+ 635 002e 3421     		movs	r1, #52
+ 636 0030 0F4D     		ldr	r5, .L60
+ 637 0032 01FB0322 		mla	r2, r1, r3, r2
+  25:arp.cpp       ****     int arpDirIdx = GetIdxByDirection(arpsettings.arp_idx);
+ 638              		.loc 1 25 47 view .LVU247
+ 639 0036 216A     		ldr	r1, [r4, #32]
+  24:arp.cpp       ****     arpsettings.arp_idx = arpsettings.arp_idx % curChordLength_; // advance the kArpeggio, wrapping
+ 640              		.loc 1 24 111 view .LVU248
+ 641 0038 AB58     		ldr	r3, [r5, r2]
+  25:arp.cpp       ****     int arpDirIdx = GetIdxByDirection(arpsettings.arp_idx);
+ 642              		.loc 1 25 47 view .LVU249
+ 643 003a 91FBF3F2 		sdiv	r2, r1, r3
+ 644 003e 03FB1211 		mls	r1, r3, r2, r1
+  24:arp.cpp       ****     arpsettings.arp_idx = arpsettings.arp_idx % curChordLength_; // advance the kArpeggio, wrapping
+ 645              		.loc 1 24 21 view .LVU250
+ 646 0042 A363     		str	r3, [r4, #56]
+  25:arp.cpp       ****     int arpDirIdx = GetIdxByDirection(arpsettings.arp_idx);
+ 647              		.loc 1 25 5 is_stmt 1 view .LVU251
+  25:arp.cpp       ****     int arpDirIdx = GetIdxByDirection(arpsettings.arp_idx);
+ 648              		.loc 1 25 25 is_stmt 0 view .LVU252
+ 649 0044 2162     		str	r1, [r4, #32]
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccqLli2e.s 			page 20
 
 
- 640 02a8 00000000 		.word	0
- 641 02ac 02000000 		.word	2
- 642 02b0 07000000 		.word	7
- 643 02b4 00000000 		.space	36
- 643      00000000 
- 643      00000000 
- 643      00000000 
- 643      00000000 
- 644 02d8 03000000 		.word	3
- 645 02dc 00000000 		.word	0
- 646 02e0 05000000 		.word	5
- 647 02e4 07000000 		.word	7
- 648 02e8 00000000 		.space	36
- 648      00000000 
- 648      00000000 
- 648      00000000 
- 648      00000000 
- 649 030c 04000000 		.word	4
- 650 0310 00000000 		.word	0
- 651 0314 03000000 		.word	3
- 652 0318 07000000 		.word	7
- 653 031c 0A000000 		.word	10
- 654 0320 00000000 		.space	32
- 654      00000000 
- 654      00000000 
- 654      00000000 
- 654      00000000 
- 655 0340 03000000 		.word	3
- 656 0344 00000000 		.word	0
- 657 0348 05000000 		.word	5
- 658 034c 08000000 		.word	8
- 659 0350 00000000 		.space	36
- 659      00000000 
- 659      00000000 
- 659      00000000 
- 659      00000000 
- 660 0374 04000000 		.word	4
- 661 0378 00000000 		.word	0
- 662 037c 03000000 		.word	3
- 663 0380 05000000 		.word	5
- 664 0384 08000000 		.word	8
- 665 0388 00000000 		.space	32
- 665      00000000 
- 665      00000000 
- 665      00000000 
- 665      00000000 
- 666 03a8 03000000 		.word	3
- 667 03ac 02000000 		.word	2
- 668 03b0 07000000 		.word	7
- 669 03b4 0A000000 		.word	10
- 670 03b8 00000000 		.space	36
- 670      00000000 
- 670      00000000 
- 670      00000000 
- 670      00000000 
- 671 03dc 04000000 		.word	4
- 672 03e0 02000000 		.word	2
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc8v187e.s 			page 20
+  26:arp.cpp       ****     curArpNote_ = scaleChords[arpsettings.scaleIdx][arpsettings.slotChordIdx[arpsettings.chord_slot
+ 650              		.loc 1 26 5 is_stmt 1 view .LVU253
+  26:arp.cpp       ****     curArpNote_ = scaleChords[arpsettings.scaleIdx][arpsettings.slotChordIdx[arpsettings.chord_slot
+ 651              		.loc 1 26 38 is_stmt 0 view .LVU254
+ 652 0046 FFF7FEFF 		bl	_ZN3arp3Arp17GetIdxByDirectionEi
+ 653              	.LVL13:
+  27:arp.cpp       ****     
+ 654              		.loc 1 27 5 is_stmt 1 view .LVU255
+  27:arp.cpp       ****     
+ 655              		.loc 1 27 104 is_stmt 0 view .LVU256
+ 656 004a E369     		ldr	r3, [r4, #28]
+  27:arp.cpp       ****     
+ 657              		.loc 1 27 122 view .LVU257
+ 658 004c 9C21     		movs	r1, #156
+ 659 004e 54F82320 		ldr	r2, [r4, r3, lsl #2]
+ 660 0052 2369     		ldr	r3, [r4, #16]
+ 661 0054 4B43     		muls	r3, r1, r3
+ 662 0056 0D21     		movs	r1, #13
+ 663 0058 01FB0233 		mla	r3, r1, r2, r3
+ 664 005c 1844     		add	r0, r0, r3
+ 665              	.LVL14:
+  27:arp.cpp       ****     
+ 666              		.loc 1 27 122 view .LVU258
+ 667 005e 05EB8003 		add	r3, r5, r0, lsl #2
+  27:arp.cpp       ****     
+ 668              		.loc 1 27 17 view .LVU259
+ 669 0062 D3ED017A 		vldr.32	s15, [r3, #4]	@ int
+ 670 0066 F8EEE77A 		vcvt.f32.s32	s15, s15
+ 671 006a C4ED0F7A 		vstr.32	s15, [r4, #60]
+  30:arp.cpp       **** 
+ 672              		.loc 1 30 1 view .LVU260
+ 673 006e 38BD     		pop	{r3, r4, r5, pc}
+ 674              	.LVL15:
+ 675              	.L61:
+  30:arp.cpp       **** 
+ 676              		.loc 1 30 1 view .LVU261
+ 677              		.align	2
+ 678              	.L60:
+ 679 0070 00000000 		.word	.LANCHOR0
+ 680              		.cfi_endproc
+ 681              	.LFE553:
+ 683              		.section	.rodata._ZL11scaleChords,"a"
+ 684              		.align	2
+ 685              		.set	.LANCHOR0,. + 0
+ 688              	_ZL11scaleChords:
+ 689 0000 03000000 		.word	3
+ 690 0004 00000000 		.word	0
+ 691 0008 04000000 		.word	4
+ 692 000c 07000000 		.word	7
+ 693 0010 00000000 		.space	36
+ 693      00000000 
+ 693      00000000 
+ 693      00000000 
+ 693      00000000 
+ 694 0034 03000000 		.word	3
+ 695 0038 00000000 		.word	0
+ 696 003c 02000000 		.word	2
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccqLli2e.s 			page 21
 
 
- 673 03e4 05000000 		.word	5
- 674 03e8 07000000 		.word	7
- 675 03ec 0A000000 		.word	10
- 676 03f0 00000000 		.space	32
- 676      00000000 
- 676      00000000 
- 676      00000000 
- 676      00000000 
- 677 0410 03000000 		.word	3
- 678 0414 00000000 		.word	0
- 679 0418 03000000 		.word	3
- 680 041c 08000000 		.word	8
- 681 0420 00000000 		.space	36
- 681      00000000 
- 681      00000000 
- 681      00000000 
- 681      00000000 
- 682 0444 04000000 		.word	4
- 683 0448 00000000 		.word	0
- 684 044c 03000000 		.word	3
- 685 0450 07000000 		.word	7
- 686 0454 08000000 		.word	8
- 687 0458 00000000 		.space	32
- 687      00000000 
- 687      00000000 
- 687      00000000 
- 687      00000000 
- 688 0478 03000000 		.word	3
- 689 047c 02000000 		.word	2
- 690 0480 05000000 		.word	5
- 691 0484 08000000 		.word	8
- 692 0488 00000000 		.space	36
- 692      00000000 
- 692      00000000 
- 692      00000000 
- 692      00000000 
- 693 04ac 03000000 		.word	3
- 694 04b0 03000000 		.word	3
- 695 04b4 07000000 		.word	7
- 696 04b8 0A000000 		.word	10
- 697 04bc 00000000 		.space	36
- 697      00000000 
- 697      00000000 
- 697      00000000 
- 697      00000000 
- 698 04e0 03000000 		.word	3
- 699 04e4 00000000 		.word	0
- 700 04e8 03000000 		.word	3
- 701 04ec 07000000 		.word	7
- 702 04f0 00000000 		.space	36
- 702      00000000 
- 702      00000000 
- 702      00000000 
- 702      00000000 
- 703 0514 03000000 		.word	3
- 704 0518 00000000 		.word	0
- 705 051c 02000000 		.word	2
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc8v187e.s 			page 21
+ 697 0040 07000000 		.word	7
+ 698 0044 00000000 		.space	36
+ 698      00000000 
+ 698      00000000 
+ 698      00000000 
+ 698      00000000 
+ 699 0068 03000000 		.word	3
+ 700 006c 00000000 		.word	0
+ 701 0070 05000000 		.word	5
+ 702 0074 07000000 		.word	7
+ 703 0078 00000000 		.space	36
+ 703      00000000 
+ 703      00000000 
+ 703      00000000 
+ 703      00000000 
+ 704 009c 04000000 		.word	4
+ 705 00a0 00000000 		.word	0
+ 706 00a4 04000000 		.word	4
+ 707 00a8 07000000 		.word	7
+ 708 00ac 0B000000 		.word	11
+ 709 00b0 00000000 		.space	32
+ 709      00000000 
+ 709      00000000 
+ 709      00000000 
+ 709      00000000 
+ 710 00d0 03000000 		.word	3
+ 711 00d4 00000000 		.word	0
+ 712 00d8 05000000 		.word	5
+ 713 00dc 09000000 		.word	9
+ 714 00e0 00000000 		.space	36
+ 714      00000000 
+ 714      00000000 
+ 714      00000000 
+ 714      00000000 
+ 715 0104 04000000 		.word	4
+ 716 0108 00000000 		.word	0
+ 717 010c 04000000 		.word	4
+ 718 0110 05000000 		.word	5
+ 719 0114 09000000 		.word	9
+ 720 0118 00000000 		.space	32
+ 720      00000000 
+ 720      00000000 
+ 720      00000000 
+ 720      00000000 
+ 721 0138 03000000 		.word	3
+ 722 013c 02000000 		.word	2
+ 723 0140 07000000 		.word	7
+ 724 0144 0B000000 		.word	11
+ 725 0148 00000000 		.space	36
+ 725      00000000 
+ 725      00000000 
+ 725      00000000 
+ 725      00000000 
+ 726 016c 04000000 		.word	4
+ 727 0170 02000000 		.word	2
+ 728 0174 05000000 		.word	5
+ 729 0178 07000000 		.word	7
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccqLli2e.s 			page 22
 
 
- 706 0520 07000000 		.word	7
- 707 0524 00000000 		.space	36
- 707      00000000 
- 707      00000000 
- 707      00000000 
- 707      00000000 
- 708 0548 03000000 		.word	3
- 709 054c 00000000 		.word	0
- 710 0550 05000000 		.word	5
- 711 0554 07000000 		.word	7
- 712 0558 00000000 		.space	36
- 712      00000000 
- 712      00000000 
- 712      00000000 
- 712      00000000 
- 713 057c 04000000 		.word	4
- 714 0580 00000000 		.word	0
- 715 0584 03000000 		.word	3
- 716 0588 07000000 		.word	7
- 717 058c 0A000000 		.word	10
- 718 0590 00000000 		.space	32
- 718      00000000 
- 718      00000000 
- 718      00000000 
- 718      00000000 
- 719 05b0 03000000 		.word	3
- 720 05b4 00000000 		.word	0
- 721 05b8 05000000 		.word	5
- 722 05bc 09000000 		.word	9
- 723 05c0 00000000 		.space	36
- 723      00000000 
- 723      00000000 
- 723      00000000 
- 723      00000000 
- 724 05e4 04000000 		.word	4
- 725 05e8 00000000 		.word	0
- 726 05ec 03000000 		.word	3
- 727 05f0 05000000 		.word	5
- 728 05f4 09000000 		.word	9
- 729 05f8 00000000 		.space	32
- 729      00000000 
- 729      00000000 
- 729      00000000 
- 729      00000000 
- 730 0618 03000000 		.word	3
- 731 061c 02000000 		.word	2
- 732 0620 07000000 		.word	7
- 733 0624 0A000000 		.word	10
- 734 0628 00000000 		.space	36
- 734      00000000 
- 734      00000000 
- 734      00000000 
- 734      00000000 
- 735 064c 04000000 		.word	4
- 736 0650 02000000 		.word	2
- 737 0654 05000000 		.word	5
- 738 0658 07000000 		.word	7
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc8v187e.s 			page 22
+ 730 017c 0B000000 		.word	11
+ 731 0180 00000000 		.space	32
+ 731      00000000 
+ 731      00000000 
+ 731      00000000 
+ 731      00000000 
+ 732 01a0 03000000 		.word	3
+ 733 01a4 00000000 		.word	0
+ 734 01a8 04000000 		.word	4
+ 735 01ac 09000000 		.word	9
+ 736 01b0 00000000 		.space	36
+ 736      00000000 
+ 736      00000000 
+ 736      00000000 
+ 736      00000000 
+ 737 01d4 04000000 		.word	4
+ 738 01d8 00000000 		.word	0
+ 739 01dc 04000000 		.word	4
+ 740 01e0 07000000 		.word	7
+ 741 01e4 09000000 		.word	9
+ 742 01e8 00000000 		.space	32
+ 742      00000000 
+ 742      00000000 
+ 742      00000000 
+ 742      00000000 
+ 743 0208 03000000 		.word	3
+ 744 020c 02000000 		.word	2
+ 745 0210 05000000 		.word	5
+ 746 0214 09000000 		.word	9
+ 747 0218 00000000 		.space	36
+ 747      00000000 
+ 747      00000000 
+ 747      00000000 
+ 747      00000000 
+ 748 023c 03000000 		.word	3
+ 749 0240 04000000 		.word	4
+ 750 0244 07000000 		.word	7
+ 751 0248 0B000000 		.word	11
+ 752 024c 00000000 		.space	36
+ 752      00000000 
+ 752      00000000 
+ 752      00000000 
+ 752      00000000 
+ 753 0270 03000000 		.word	3
+ 754 0274 00000000 		.word	0
+ 755 0278 03000000 		.word	3
+ 756 027c 07000000 		.word	7
+ 757 0280 00000000 		.space	36
+ 757      00000000 
+ 757      00000000 
+ 757      00000000 
+ 757      00000000 
+ 758 02a4 03000000 		.word	3
+ 759 02a8 00000000 		.word	0
+ 760 02ac 02000000 		.word	2
+ 761 02b0 07000000 		.word	7
+ 762 02b4 00000000 		.space	36
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccqLli2e.s 			page 23
 
 
- 739 065c 0A000000 		.word	10
- 740 0660 00000000 		.space	32
- 740      00000000 
- 740      00000000 
- 740      00000000 
- 740      00000000 
- 741 0680 03000000 		.word	3
- 742 0684 00000000 		.word	0
- 743 0688 03000000 		.word	3
- 744 068c 09000000 		.word	9
- 745 0690 00000000 		.space	36
- 745      00000000 
- 745      00000000 
- 745      00000000 
- 745      00000000 
- 746 06b4 04000000 		.word	4
- 747 06b8 00000000 		.word	0
- 748 06bc 03000000 		.word	3
- 749 06c0 07000000 		.word	7
- 750 06c4 09000000 		.word	9
- 751 06c8 00000000 		.space	32
- 751      00000000 
- 751      00000000 
- 751      00000000 
- 751      00000000 
- 752 06e8 03000000 		.word	3
- 753 06ec 02000000 		.word	2
- 754 06f0 05000000 		.word	5
- 755 06f4 09000000 		.word	9
- 756 06f8 00000000 		.space	36
- 756      00000000 
- 756      00000000 
- 756      00000000 
- 756      00000000 
- 757 071c 03000000 		.word	3
- 758 0720 03000000 		.word	3
- 759 0724 07000000 		.word	7
- 760 0728 0A000000 		.word	10
- 761 072c 00000000 		.space	36
- 761      00000000 
- 761      00000000 
- 761      00000000 
- 761      00000000 
- 762 0750 03000000 		.word	3
- 763 0754 00000000 		.word	0
- 764 0758 04000000 		.word	4
- 765 075c 07000000 		.word	7
- 766 0760 00000000 		.space	36
- 766      00000000 
- 766      00000000 
- 766      00000000 
- 766      00000000 
- 767 0784 03000000 		.word	3
- 768 0788 00000000 		.word	0
- 769 078c 02000000 		.word	2
- 770 0790 07000000 		.word	7
- 771 0794 00000000 		.space	36
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc8v187e.s 			page 23
+ 762      00000000 
+ 762      00000000 
+ 762      00000000 
+ 762      00000000 
+ 763 02d8 03000000 		.word	3
+ 764 02dc 00000000 		.word	0
+ 765 02e0 05000000 		.word	5
+ 766 02e4 07000000 		.word	7
+ 767 02e8 00000000 		.space	36
+ 767      00000000 
+ 767      00000000 
+ 767      00000000 
+ 767      00000000 
+ 768 030c 04000000 		.word	4
+ 769 0310 00000000 		.word	0
+ 770 0314 03000000 		.word	3
+ 771 0318 07000000 		.word	7
+ 772 031c 0A000000 		.word	10
+ 773 0320 00000000 		.space	32
+ 773      00000000 
+ 773      00000000 
+ 773      00000000 
+ 773      00000000 
+ 774 0340 03000000 		.word	3
+ 775 0344 00000000 		.word	0
+ 776 0348 05000000 		.word	5
+ 777 034c 08000000 		.word	8
+ 778 0350 00000000 		.space	36
+ 778      00000000 
+ 778      00000000 
+ 778      00000000 
+ 778      00000000 
+ 779 0374 04000000 		.word	4
+ 780 0378 00000000 		.word	0
+ 781 037c 03000000 		.word	3
+ 782 0380 05000000 		.word	5
+ 783 0384 08000000 		.word	8
+ 784 0388 00000000 		.space	32
+ 784      00000000 
+ 784      00000000 
+ 784      00000000 
+ 784      00000000 
+ 785 03a8 03000000 		.word	3
+ 786 03ac 02000000 		.word	2
+ 787 03b0 07000000 		.word	7
+ 788 03b4 0A000000 		.word	10
+ 789 03b8 00000000 		.space	36
+ 789      00000000 
+ 789      00000000 
+ 789      00000000 
+ 789      00000000 
+ 790 03dc 04000000 		.word	4
+ 791 03e0 02000000 		.word	2
+ 792 03e4 05000000 		.word	5
+ 793 03e8 07000000 		.word	7
+ 794 03ec 0A000000 		.word	10
+ 795 03f0 00000000 		.space	32
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccqLli2e.s 			page 24
 
 
- 771      00000000 
- 771      00000000 
- 771      00000000 
- 771      00000000 
- 772 07b8 03000000 		.word	3
- 773 07bc 00000000 		.word	0
- 774 07c0 06000000 		.word	6
- 775 07c4 07000000 		.word	7
- 776 07c8 00000000 		.space	36
- 776      00000000 
- 776      00000000 
- 776      00000000 
- 776      00000000 
- 777 07ec 04000000 		.word	4
- 778 07f0 00000000 		.word	0
- 779 07f4 04000000 		.word	4
- 780 07f8 07000000 		.word	7
- 781 07fc 0B000000 		.word	11
- 782 0800 00000000 		.space	32
- 782      00000000 
- 782      00000000 
- 782      00000000 
- 782      00000000 
- 783 0820 03000000 		.word	3
- 784 0824 00000000 		.word	0
- 785 0828 06000000 		.word	6
- 786 082c 09000000 		.word	9
- 787 0830 00000000 		.space	36
- 787      00000000 
- 787      00000000 
- 787      00000000 
- 787      00000000 
- 788 0854 04000000 		.word	4
- 789 0858 00000000 		.word	0
- 790 085c 04000000 		.word	4
- 791 0860 06000000 		.word	6
- 792 0864 09000000 		.word	9
- 793 0868 00000000 		.space	32
- 793      00000000 
- 793      00000000 
- 793      00000000 
- 793      00000000 
- 794 0888 03000000 		.word	3
- 795 088c 02000000 		.word	2
- 796 0890 07000000 		.word	7
- 797 0894 0B000000 		.word	11
- 798 0898 00000000 		.space	36
- 798      00000000 
- 798      00000000 
- 798      00000000 
- 798      00000000 
- 799 08bc 04000000 		.word	4
- 800 08c0 02000000 		.word	2
- 801 08c4 06000000 		.word	6
- 802 08c8 07000000 		.word	7
- 803 08cc 0B000000 		.word	11
- 804 08d0 00000000 		.space	32
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc8v187e.s 			page 24
+ 795      00000000 
+ 795      00000000 
+ 795      00000000 
+ 795      00000000 
+ 796 0410 03000000 		.word	3
+ 797 0414 00000000 		.word	0
+ 798 0418 03000000 		.word	3
+ 799 041c 08000000 		.word	8
+ 800 0420 00000000 		.space	36
+ 800      00000000 
+ 800      00000000 
+ 800      00000000 
+ 800      00000000 
+ 801 0444 04000000 		.word	4
+ 802 0448 00000000 		.word	0
+ 803 044c 03000000 		.word	3
+ 804 0450 07000000 		.word	7
+ 805 0454 08000000 		.word	8
+ 806 0458 00000000 		.space	32
+ 806      00000000 
+ 806      00000000 
+ 806      00000000 
+ 806      00000000 
+ 807 0478 03000000 		.word	3
+ 808 047c 02000000 		.word	2
+ 809 0480 05000000 		.word	5
+ 810 0484 08000000 		.word	8
+ 811 0488 00000000 		.space	36
+ 811      00000000 
+ 811      00000000 
+ 811      00000000 
+ 811      00000000 
+ 812 04ac 03000000 		.word	3
+ 813 04b0 03000000 		.word	3
+ 814 04b4 07000000 		.word	7
+ 815 04b8 0A000000 		.word	10
+ 816 04bc 00000000 		.space	36
+ 816      00000000 
+ 816      00000000 
+ 816      00000000 
+ 816      00000000 
+ 817 04e0 03000000 		.word	3
+ 818 04e4 00000000 		.word	0
+ 819 04e8 03000000 		.word	3
+ 820 04ec 07000000 		.word	7
+ 821 04f0 00000000 		.space	36
+ 821      00000000 
+ 821      00000000 
+ 821      00000000 
+ 821      00000000 
+ 822 0514 03000000 		.word	3
+ 823 0518 00000000 		.word	0
+ 824 051c 02000000 		.word	2
+ 825 0520 07000000 		.word	7
+ 826 0524 00000000 		.space	36
+ 826      00000000 
+ 826      00000000 
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccqLli2e.s 			page 25
 
 
- 804      00000000 
- 804      00000000 
- 804      00000000 
- 804      00000000 
- 805 08f0 03000000 		.word	3
- 806 08f4 00000000 		.word	0
- 807 08f8 04000000 		.word	4
- 808 08fc 09000000 		.word	9
- 809 0900 00000000 		.space	36
- 809      00000000 
- 809      00000000 
- 809      00000000 
- 809      00000000 
- 810 0924 04000000 		.word	4
- 811 0928 00000000 		.word	0
- 812 092c 04000000 		.word	4
- 813 0930 07000000 		.word	7
- 814 0934 09000000 		.word	9
- 815 0938 00000000 		.space	32
- 815      00000000 
- 815      00000000 
- 815      00000000 
- 815      00000000 
- 816 0958 03000000 		.word	3
- 817 095c 02000000 		.word	2
- 818 0960 06000000 		.word	6
- 819 0964 09000000 		.word	9
- 820 0968 00000000 		.space	36
- 820      00000000 
- 820      00000000 
- 820      00000000 
- 820      00000000 
- 821 098c 03000000 		.word	3
- 822 0990 04000000 		.word	4
- 823 0994 07000000 		.word	7
- 824 0998 0B000000 		.word	11
- 825 099c 00000000 		.space	36
- 825      00000000 
- 825      00000000 
- 825      00000000 
- 825      00000000 
- 826 09c0 08000000 		.word	8
- 827 09c4 00000000 		.word	0
- 828 09c8 04000000 		.word	4
- 829 09cc 07000000 		.word	7
- 830 09d0 0C000000 		.word	12
- 831 09d4 10000000 		.word	16
- 832 09d8 13000000 		.word	19
- 833 09dc 18000000 		.word	24
- 834 09e0 1C000000 		.word	28
- 835 09e4 00000000 		.space	16
- 835      00000000 
- 835      00000000 
- 835      00000000 
- 836 09f4 08000000 		.word	8
- 837 09f8 00000000 		.word	0
- 838 09fc 02000000 		.word	2
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc8v187e.s 			page 25
+ 826      00000000 
+ 826      00000000 
+ 827 0548 03000000 		.word	3
+ 828 054c 00000000 		.word	0
+ 829 0550 05000000 		.word	5
+ 830 0554 07000000 		.word	7
+ 831 0558 00000000 		.space	36
+ 831      00000000 
+ 831      00000000 
+ 831      00000000 
+ 831      00000000 
+ 832 057c 04000000 		.word	4
+ 833 0580 00000000 		.word	0
+ 834 0584 03000000 		.word	3
+ 835 0588 07000000 		.word	7
+ 836 058c 0A000000 		.word	10
+ 837 0590 00000000 		.space	32
+ 837      00000000 
+ 837      00000000 
+ 837      00000000 
+ 837      00000000 
+ 838 05b0 03000000 		.word	3
+ 839 05b4 00000000 		.word	0
+ 840 05b8 05000000 		.word	5
+ 841 05bc 09000000 		.word	9
+ 842 05c0 00000000 		.space	36
+ 842      00000000 
+ 842      00000000 
+ 842      00000000 
+ 842      00000000 
+ 843 05e4 04000000 		.word	4
+ 844 05e8 00000000 		.word	0
+ 845 05ec 03000000 		.word	3
+ 846 05f0 05000000 		.word	5
+ 847 05f4 09000000 		.word	9
+ 848 05f8 00000000 		.space	32
+ 848      00000000 
+ 848      00000000 
+ 848      00000000 
+ 848      00000000 
+ 849 0618 03000000 		.word	3
+ 850 061c 02000000 		.word	2
+ 851 0620 07000000 		.word	7
+ 852 0624 0A000000 		.word	10
+ 853 0628 00000000 		.space	36
+ 853      00000000 
+ 853      00000000 
+ 853      00000000 
+ 853      00000000 
+ 854 064c 04000000 		.word	4
+ 855 0650 02000000 		.word	2
+ 856 0654 05000000 		.word	5
+ 857 0658 07000000 		.word	7
+ 858 065c 0A000000 		.word	10
+ 859 0660 00000000 		.space	32
+ 859      00000000 
+ 859      00000000 
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccqLli2e.s 			page 26
 
 
- 839 0a00 07000000 		.word	7
- 840 0a04 0C000000 		.word	12
- 841 0a08 0E000000 		.word	14
- 842 0a0c 13000000 		.word	19
- 843 0a10 18000000 		.word	24
- 844 0a14 1A000000 		.word	26
- 845 0a18 00000000 		.space	16
- 845      00000000 
- 845      00000000 
- 845      00000000 
- 846 0a28 08000000 		.word	8
- 847 0a2c 00000000 		.word	0
- 848 0a30 05000000 		.word	5
- 849 0a34 07000000 		.word	7
- 850 0a38 0C000000 		.word	12
- 851 0a3c 11000000 		.word	17
- 852 0a40 13000000 		.word	19
- 853 0a44 18000000 		.word	24
- 854 0a48 1D000000 		.word	29
- 855 0a4c 00000000 		.space	16
- 855      00000000 
- 855      00000000 
- 855      00000000 
- 856 0a5c 08000000 		.word	8
- 857 0a60 00000000 		.word	0
- 858 0a64 04000000 		.word	4
- 859 0a68 07000000 		.word	7
- 860 0a6c 0B000000 		.word	11
- 861 0a70 0C000000 		.word	12
- 862 0a74 10000000 		.word	16
- 863 0a78 13000000 		.word	19
- 864 0a7c 17000000 		.word	23
- 865 0a80 00000000 		.space	16
- 865      00000000 
- 865      00000000 
- 865      00000000 
- 866 0a90 08000000 		.word	8
- 867 0a94 00000000 		.word	0
- 868 0a98 05000000 		.word	5
- 869 0a9c 09000000 		.word	9
- 870 0aa0 0C000000 		.word	12
- 871 0aa4 11000000 		.word	17
- 872 0aa8 15000000 		.word	21
- 873 0aac 18000000 		.word	24
- 874 0ab0 1D000000 		.word	29
- 875 0ab4 00000000 		.space	16
+ 859      00000000 
+ 859      00000000 
+ 860 0680 03000000 		.word	3
+ 861 0684 00000000 		.word	0
+ 862 0688 03000000 		.word	3
+ 863 068c 09000000 		.word	9
+ 864 0690 00000000 		.space	36
+ 864      00000000 
+ 864      00000000 
+ 864      00000000 
+ 864      00000000 
+ 865 06b4 04000000 		.word	4
+ 866 06b8 00000000 		.word	0
+ 867 06bc 03000000 		.word	3
+ 868 06c0 07000000 		.word	7
+ 869 06c4 09000000 		.word	9
+ 870 06c8 00000000 		.space	32
+ 870      00000000 
+ 870      00000000 
+ 870      00000000 
+ 870      00000000 
+ 871 06e8 03000000 		.word	3
+ 872 06ec 02000000 		.word	2
+ 873 06f0 05000000 		.word	5
+ 874 06f4 09000000 		.word	9
+ 875 06f8 00000000 		.space	36
  875      00000000 
  875      00000000 
  875      00000000 
- 876 0ac4 08000000 		.word	8
- 877 0ac8 00000000 		.word	0
- 878 0acc 04000000 		.word	4
- 879 0ad0 05000000 		.word	5
- 880 0ad4 09000000 		.word	9
- 881 0ad8 0C000000 		.word	12
- 882 0adc 10000000 		.word	16
- 883 0ae0 11000000 		.word	17
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc8v187e.s 			page 26
-
-
- 884 0ae4 15000000 		.word	21
- 885 0ae8 00000000 		.space	16
+ 875      00000000 
+ 876 071c 03000000 		.word	3
+ 877 0720 03000000 		.word	3
+ 878 0724 07000000 		.word	7
+ 879 0728 0A000000 		.word	10
+ 880 072c 00000000 		.space	36
+ 880      00000000 
+ 880      00000000 
+ 880      00000000 
+ 880      00000000 
+ 881 0750 03000000 		.word	3
+ 882 0754 00000000 		.word	0
+ 883 0758 04000000 		.word	4
+ 884 075c 07000000 		.word	7
+ 885 0760 00000000 		.space	36
  885      00000000 
  885      00000000 
  885      00000000 
- 886 0af8 08000000 		.word	8
- 887 0afc 02000000 		.word	2
- 888 0b00 07000000 		.word	7
- 889 0b04 0B000000 		.word	11
- 890 0b08 0E000000 		.word	14
- 891 0b0c 13000000 		.word	19
- 892 0b10 17000000 		.word	23
- 893 0b14 1A000000 		.word	26
- 894 0b18 1F000000 		.word	31
- 895 0b1c 00000000 		.space	16
+ 885      00000000 
+ 886 0784 03000000 		.word	3
+ 887 0788 00000000 		.word	0
+ 888 078c 02000000 		.word	2
+ 889 0790 07000000 		.word	7
+ 890 0794 00000000 		.space	36
+ 890      00000000 
+ 890      00000000 
+ 890      00000000 
+ 890      00000000 
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccqLli2e.s 			page 27
+
+
+ 891 07b8 03000000 		.word	3
+ 892 07bc 00000000 		.word	0
+ 893 07c0 06000000 		.word	6
+ 894 07c4 07000000 		.word	7
+ 895 07c8 00000000 		.space	36
  895      00000000 
  895      00000000 
  895      00000000 
- 896 0b2c 08000000 		.word	8
- 897 0b30 02000000 		.word	2
- 898 0b34 05000000 		.word	5
- 899 0b38 07000000 		.word	7
- 900 0b3c 0B000000 		.word	11
- 901 0b40 0E000000 		.word	14
- 902 0b44 11000000 		.word	17
- 903 0b48 13000000 		.word	19
- 904 0b4c 17000000 		.word	23
- 905 0b50 00000000 		.space	16
- 905      00000000 
- 905      00000000 
- 905      00000000 
- 906 0b60 08000000 		.word	8
- 907 0b64 00000000 		.word	0
- 908 0b68 04000000 		.word	4
- 909 0b6c 09000000 		.word	9
- 910 0b70 0C000000 		.word	12
- 911 0b74 10000000 		.word	16
- 912 0b78 15000000 		.word	21
- 913 0b7c 18000000 		.word	24
- 914 0b80 1C000000 		.word	28
- 915 0b84 00000000 		.space	16
- 915      00000000 
- 915      00000000 
- 915      00000000 
- 916 0b94 08000000 		.word	8
- 917 0b98 00000000 		.word	0
- 918 0b9c 04000000 		.word	4
- 919 0ba0 07000000 		.word	7
- 920 0ba4 09000000 		.word	9
- 921 0ba8 0C000000 		.word	12
- 922 0bac 10000000 		.word	16
- 923 0bb0 13000000 		.word	19
- 924 0bb4 15000000 		.word	21
- 925 0bb8 00000000 		.space	16
- 925      00000000 
- 925      00000000 
- 925      00000000 
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc8v187e.s 			page 27
+ 895      00000000 
+ 896 07ec 04000000 		.word	4
+ 897 07f0 00000000 		.word	0
+ 898 07f4 04000000 		.word	4
+ 899 07f8 07000000 		.word	7
+ 900 07fc 0B000000 		.word	11
+ 901 0800 00000000 		.space	32
+ 901      00000000 
+ 901      00000000 
+ 901      00000000 
+ 901      00000000 
+ 902 0820 03000000 		.word	3
+ 903 0824 00000000 		.word	0
+ 904 0828 06000000 		.word	6
+ 905 082c 09000000 		.word	9
+ 906 0830 00000000 		.space	36
+ 906      00000000 
+ 906      00000000 
+ 906      00000000 
+ 906      00000000 
+ 907 0854 04000000 		.word	4
+ 908 0858 00000000 		.word	0
+ 909 085c 04000000 		.word	4
+ 910 0860 06000000 		.word	6
+ 911 0864 09000000 		.word	9
+ 912 0868 00000000 		.space	32
+ 912      00000000 
+ 912      00000000 
+ 912      00000000 
+ 912      00000000 
+ 913 0888 03000000 		.word	3
+ 914 088c 02000000 		.word	2
+ 915 0890 07000000 		.word	7
+ 916 0894 0B000000 		.word	11
+ 917 0898 00000000 		.space	36
+ 917      00000000 
+ 917      00000000 
+ 917      00000000 
+ 917      00000000 
+ 918 08bc 04000000 		.word	4
+ 919 08c0 02000000 		.word	2
+ 920 08c4 06000000 		.word	6
+ 921 08c8 07000000 		.word	7
+ 922 08cc 0B000000 		.word	11
+ 923 08d0 00000000 		.space	32
+ 923      00000000 
+ 923      00000000 
+ 923      00000000 
+ 923      00000000 
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccqLli2e.s 			page 28
 
 
- 926 0bc8 08000000 		.word	8
- 927 0bcc 02000000 		.word	2
- 928 0bd0 05000000 		.word	5
- 929 0bd4 09000000 		.word	9
- 930 0bd8 0E000000 		.word	14
- 931 0bdc 11000000 		.word	17
- 932 0be0 15000000 		.word	21
- 933 0be4 1A000000 		.word	26
- 934 0be8 1D000000 		.word	29
- 935 0bec 00000000 		.space	16
- 935      00000000 
- 935      00000000 
- 935      00000000 
- 936 0bfc 08000000 		.word	8
- 937 0c00 04000000 		.word	4
- 938 0c04 07000000 		.word	7
- 939 0c08 0B000000 		.word	11
- 940 0c0c 10000000 		.word	16
- 941 0c10 13000000 		.word	19
- 942 0c14 17000000 		.word	23
- 943 0c18 1C000000 		.word	28
- 944 0c1c 1F000000 		.word	31
- 945 0c20 00000000 		.space	16
- 945      00000000 
- 945      00000000 
- 945      00000000 
- 946 0c30 08000000 		.word	8
- 947 0c34 00000000 		.word	0
- 948 0c38 03000000 		.word	3
- 949 0c3c 07000000 		.word	7
- 950 0c40 0C000000 		.word	12
- 951 0c44 0F000000 		.word	15
- 952 0c48 13000000 		.word	19
- 953 0c4c 18000000 		.word	24
- 954 0c50 1B000000 		.word	27
- 955 0c54 00000000 		.space	16
- 955      00000000 
- 955      00000000 
- 955      00000000 
- 956 0c64 08000000 		.word	8
- 957 0c68 00000000 		.word	0
- 958 0c6c 02000000 		.word	2
- 959 0c70 07000000 		.word	7
- 960 0c74 0C000000 		.word	12
- 961 0c78 0E000000 		.word	14
- 962 0c7c 13000000 		.word	19
- 963 0c80 18000000 		.word	24
- 964 0c84 1A000000 		.word	26
- 965 0c88 00000000 		.space	16
- 965      00000000 
- 965      00000000 
- 965      00000000 
- 966 0c98 08000000 		.word	8
- 967 0c9c 00000000 		.word	0
- 968 0ca0 05000000 		.word	5
- 969 0ca4 07000000 		.word	7
- 970 0ca8 0C000000 		.word	12
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc8v187e.s 			page 28
+ 924 08f0 03000000 		.word	3
+ 925 08f4 00000000 		.word	0
+ 926 08f8 04000000 		.word	4
+ 927 08fc 09000000 		.word	9
+ 928 0900 00000000 		.space	36
+ 928      00000000 
+ 928      00000000 
+ 928      00000000 
+ 928      00000000 
+ 929 0924 04000000 		.word	4
+ 930 0928 00000000 		.word	0
+ 931 092c 04000000 		.word	4
+ 932 0930 07000000 		.word	7
+ 933 0934 09000000 		.word	9
+ 934 0938 00000000 		.space	32
+ 934      00000000 
+ 934      00000000 
+ 934      00000000 
+ 934      00000000 
+ 935 0958 03000000 		.word	3
+ 936 095c 02000000 		.word	2
+ 937 0960 06000000 		.word	6
+ 938 0964 09000000 		.word	9
+ 939 0968 00000000 		.space	36
+ 939      00000000 
+ 939      00000000 
+ 939      00000000 
+ 939      00000000 
+ 940 098c 03000000 		.word	3
+ 941 0990 04000000 		.word	4
+ 942 0994 07000000 		.word	7
+ 943 0998 0B000000 		.word	11
+ 944 099c 00000000 		.space	36
+ 944      00000000 
+ 944      00000000 
+ 944      00000000 
+ 944      00000000 
+ 945 09c0 08000000 		.word	8
+ 946 09c4 00000000 		.word	0
+ 947 09c8 04000000 		.word	4
+ 948 09cc 07000000 		.word	7
+ 949 09d0 0C000000 		.word	12
+ 950 09d4 10000000 		.word	16
+ 951 09d8 13000000 		.word	19
+ 952 09dc 18000000 		.word	24
+ 953 09e0 1C000000 		.word	28
+ 954 09e4 00000000 		.space	16
+ 954      00000000 
+ 954      00000000 
+ 954      00000000 
+ 955 09f4 08000000 		.word	8
+ 956 09f8 00000000 		.word	0
+ 957 09fc 02000000 		.word	2
+ 958 0a00 07000000 		.word	7
+ 959 0a04 0C000000 		.word	12
+ 960 0a08 0E000000 		.word	14
+ 961 0a0c 13000000 		.word	19
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccqLli2e.s 			page 29
 
 
- 971 0cac 11000000 		.word	17
- 972 0cb0 13000000 		.word	19
- 973 0cb4 18000000 		.word	24
- 974 0cb8 1D000000 		.word	29
- 975 0cbc 00000000 		.space	16
- 975      00000000 
- 975      00000000 
- 975      00000000 
- 976 0ccc 08000000 		.word	8
- 977 0cd0 00000000 		.word	0
- 978 0cd4 03000000 		.word	3
- 979 0cd8 07000000 		.word	7
- 980 0cdc 0A000000 		.word	10
- 981 0ce0 0C000000 		.word	12
- 982 0ce4 0F000000 		.word	15
- 983 0ce8 13000000 		.word	19
- 984 0cec 16000000 		.word	22
- 985 0cf0 00000000 		.space	16
- 985      00000000 
- 985      00000000 
- 985      00000000 
- 986 0d00 08000000 		.word	8
- 987 0d04 00000000 		.word	0
- 988 0d08 05000000 		.word	5
- 989 0d0c 08000000 		.word	8
- 990 0d10 0C000000 		.word	12
- 991 0d14 11000000 		.word	17
- 992 0d18 14000000 		.word	20
- 993 0d1c 18000000 		.word	24
- 994 0d20 1D000000 		.word	29
- 995 0d24 00000000 		.space	16
- 995      00000000 
- 995      00000000 
- 995      00000000 
- 996 0d34 08000000 		.word	8
- 997 0d38 00000000 		.word	0
- 998 0d3c 03000000 		.word	3
- 999 0d40 05000000 		.word	5
- 1000 0d44 08000000 		.word	8
- 1001 0d48 0C000000 		.word	12
- 1002 0d4c 0F000000 		.word	15
- 1003 0d50 11000000 		.word	17
- 1004 0d54 14000000 		.word	20
- 1005 0d58 00000000 		.space	16
- 1005      00000000 
- 1005      00000000 
- 1005      00000000 
- 1006 0d68 08000000 		.word	8
- 1007 0d6c 02000000 		.word	2
- 1008 0d70 07000000 		.word	7
- 1009 0d74 0A000000 		.word	10
- 1010 0d78 0E000000 		.word	14
- 1011 0d7c 13000000 		.word	19
- 1012 0d80 16000000 		.word	22
- 1013 0d84 1A000000 		.word	26
- 1014 0d88 1F000000 		.word	31
- 1015 0d8c 00000000 		.space	16
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc8v187e.s 			page 29
+ 962 0a10 18000000 		.word	24
+ 963 0a14 1A000000 		.word	26
+ 964 0a18 00000000 		.space	16
+ 964      00000000 
+ 964      00000000 
+ 964      00000000 
+ 965 0a28 08000000 		.word	8
+ 966 0a2c 00000000 		.word	0
+ 967 0a30 05000000 		.word	5
+ 968 0a34 07000000 		.word	7
+ 969 0a38 0C000000 		.word	12
+ 970 0a3c 11000000 		.word	17
+ 971 0a40 13000000 		.word	19
+ 972 0a44 18000000 		.word	24
+ 973 0a48 1D000000 		.word	29
+ 974 0a4c 00000000 		.space	16
+ 974      00000000 
+ 974      00000000 
+ 974      00000000 
+ 975 0a5c 08000000 		.word	8
+ 976 0a60 00000000 		.word	0
+ 977 0a64 04000000 		.word	4
+ 978 0a68 07000000 		.word	7
+ 979 0a6c 0B000000 		.word	11
+ 980 0a70 0C000000 		.word	12
+ 981 0a74 10000000 		.word	16
+ 982 0a78 13000000 		.word	19
+ 983 0a7c 17000000 		.word	23
+ 984 0a80 00000000 		.space	16
+ 984      00000000 
+ 984      00000000 
+ 984      00000000 
+ 985 0a90 08000000 		.word	8
+ 986 0a94 00000000 		.word	0
+ 987 0a98 05000000 		.word	5
+ 988 0a9c 09000000 		.word	9
+ 989 0aa0 0C000000 		.word	12
+ 990 0aa4 11000000 		.word	17
+ 991 0aa8 15000000 		.word	21
+ 992 0aac 18000000 		.word	24
+ 993 0ab0 1D000000 		.word	29
+ 994 0ab4 00000000 		.space	16
+ 994      00000000 
+ 994      00000000 
+ 994      00000000 
+ 995 0ac4 08000000 		.word	8
+ 996 0ac8 00000000 		.word	0
+ 997 0acc 04000000 		.word	4
+ 998 0ad0 05000000 		.word	5
+ 999 0ad4 09000000 		.word	9
+ 1000 0ad8 0C000000 		.word	12
+ 1001 0adc 10000000 		.word	16
+ 1002 0ae0 11000000 		.word	17
+ 1003 0ae4 15000000 		.word	21
+ 1004 0ae8 00000000 		.space	16
+ 1004      00000000 
+ 1004      00000000 
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccqLli2e.s 			page 30
 
 
- 1015      00000000 
- 1015      00000000 
- 1015      00000000 
- 1016 0d9c 08000000 		.word	8
- 1017 0da0 02000000 		.word	2
- 1018 0da4 05000000 		.word	5
- 1019 0da8 07000000 		.word	7
- 1020 0dac 0A000000 		.word	10
- 1021 0db0 0E000000 		.word	14
- 1022 0db4 11000000 		.word	17
- 1023 0db8 13000000 		.word	19
- 1024 0dbc 16000000 		.word	22
- 1025 0dc0 00000000 		.space	16
- 1025      00000000 
- 1025      00000000 
- 1025      00000000 
- 1026 0dd0 08000000 		.word	8
- 1027 0dd4 00000000 		.word	0
- 1028 0dd8 03000000 		.word	3
- 1029 0ddc 08000000 		.word	8
- 1030 0de0 0C000000 		.word	12
- 1031 0de4 0F000000 		.word	15
- 1032 0de8 14000000 		.word	20
- 1033 0dec 18000000 		.word	24
- 1034 0df0 1B000000 		.word	27
- 1035 0df4 00000000 		.space	16
- 1035      00000000 
- 1035      00000000 
- 1035      00000000 
- 1036 0e04 08000000 		.word	8
- 1037 0e08 00000000 		.word	0
- 1038 0e0c 03000000 		.word	3
- 1039 0e10 07000000 		.word	7
- 1040 0e14 08000000 		.word	8
- 1041 0e18 0C000000 		.word	12
- 1042 0e1c 0F000000 		.word	15
- 1043 0e20 13000000 		.word	19
- 1044 0e24 14000000 		.word	20
- 1045 0e28 00000000 		.space	16
- 1045      00000000 
- 1045      00000000 
- 1045      00000000 
- 1046 0e38 08000000 		.word	8
- 1047 0e3c 02000000 		.word	2
- 1048 0e40 05000000 		.word	5
- 1049 0e44 08000000 		.word	8
- 1050 0e48 0E000000 		.word	14
- 1051 0e4c 11000000 		.word	17
- 1052 0e50 14000000 		.word	20
- 1053 0e54 1A000000 		.word	26
- 1054 0e58 1D000000 		.word	29
- 1055 0e5c 00000000 		.space	16
- 1055      00000000 
- 1055      00000000 
- 1055      00000000 
- 1056 0e6c 08000000 		.word	8
- 1057 0e70 03000000 		.word	3
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc8v187e.s 			page 30
+ 1004      00000000 
+ 1005 0af8 08000000 		.word	8
+ 1006 0afc 02000000 		.word	2
+ 1007 0b00 07000000 		.word	7
+ 1008 0b04 0B000000 		.word	11
+ 1009 0b08 0E000000 		.word	14
+ 1010 0b0c 13000000 		.word	19
+ 1011 0b10 17000000 		.word	23
+ 1012 0b14 1A000000 		.word	26
+ 1013 0b18 1F000000 		.word	31
+ 1014 0b1c 00000000 		.space	16
+ 1014      00000000 
+ 1014      00000000 
+ 1014      00000000 
+ 1015 0b2c 08000000 		.word	8
+ 1016 0b30 02000000 		.word	2
+ 1017 0b34 05000000 		.word	5
+ 1018 0b38 07000000 		.word	7
+ 1019 0b3c 0B000000 		.word	11
+ 1020 0b40 0E000000 		.word	14
+ 1021 0b44 11000000 		.word	17
+ 1022 0b48 13000000 		.word	19
+ 1023 0b4c 17000000 		.word	23
+ 1024 0b50 00000000 		.space	16
+ 1024      00000000 
+ 1024      00000000 
+ 1024      00000000 
+ 1025 0b60 08000000 		.word	8
+ 1026 0b64 00000000 		.word	0
+ 1027 0b68 04000000 		.word	4
+ 1028 0b6c 09000000 		.word	9
+ 1029 0b70 0C000000 		.word	12
+ 1030 0b74 10000000 		.word	16
+ 1031 0b78 15000000 		.word	21
+ 1032 0b7c 18000000 		.word	24
+ 1033 0b80 1C000000 		.word	28
+ 1034 0b84 00000000 		.space	16
+ 1034      00000000 
+ 1034      00000000 
+ 1034      00000000 
+ 1035 0b94 08000000 		.word	8
+ 1036 0b98 00000000 		.word	0
+ 1037 0b9c 04000000 		.word	4
+ 1038 0ba0 07000000 		.word	7
+ 1039 0ba4 09000000 		.word	9
+ 1040 0ba8 0C000000 		.word	12
+ 1041 0bac 10000000 		.word	16
+ 1042 0bb0 13000000 		.word	19
+ 1043 0bb4 15000000 		.word	21
+ 1044 0bb8 00000000 		.space	16
+ 1044      00000000 
+ 1044      00000000 
+ 1044      00000000 
+ 1045 0bc8 08000000 		.word	8
+ 1046 0bcc 02000000 		.word	2
+ 1047 0bd0 05000000 		.word	5
+ 1048 0bd4 09000000 		.word	9
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccqLli2e.s 			page 31
 
 
- 1058 0e74 07000000 		.word	7
- 1059 0e78 0A000000 		.word	10
- 1060 0e7c 0F000000 		.word	15
- 1061 0e80 13000000 		.word	19
- 1062 0e84 16000000 		.word	22
- 1063 0e88 19000000 		.word	25
- 1064 0e8c 1F000000 		.word	31
- 1065 0e90 00000000 		.space	16
- 1065      00000000 
- 1065      00000000 
- 1065      00000000 
- 1066              		.text
- 1067              	.Letext0:
- 1068              		.file 2 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\inc
- 1069              		.file 3 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\inc
- 1070              		.file 4 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\inc
- 1071              		.file 5 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\inc
- 1072              		.file 6 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\lib\\gcc\\arm-none
- 1073              		.file 7 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\inc
- 1074              		.file 8 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\inc
- 1075              		.file 9 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\inc
- 1076              		.file 10 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
- 1077              		.file 11 "scales_chords.h"
- 1078              		.file 12 "arp.h"
- 1079              		.file 13 "<built-in>"
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc8v187e.s 			page 31
+ 1049 0bd8 0E000000 		.word	14
+ 1050 0bdc 11000000 		.word	17
+ 1051 0be0 15000000 		.word	21
+ 1052 0be4 1A000000 		.word	26
+ 1053 0be8 1D000000 		.word	29
+ 1054 0bec 00000000 		.space	16
+ 1054      00000000 
+ 1054      00000000 
+ 1054      00000000 
+ 1055 0bfc 08000000 		.word	8
+ 1056 0c00 04000000 		.word	4
+ 1057 0c04 07000000 		.word	7
+ 1058 0c08 0B000000 		.word	11
+ 1059 0c0c 10000000 		.word	16
+ 1060 0c10 13000000 		.word	19
+ 1061 0c14 17000000 		.word	23
+ 1062 0c18 1C000000 		.word	28
+ 1063 0c1c 1F000000 		.word	31
+ 1064 0c20 00000000 		.space	16
+ 1064      00000000 
+ 1064      00000000 
+ 1064      00000000 
+ 1065 0c30 08000000 		.word	8
+ 1066 0c34 00000000 		.word	0
+ 1067 0c38 03000000 		.word	3
+ 1068 0c3c 07000000 		.word	7
+ 1069 0c40 0C000000 		.word	12
+ 1070 0c44 0F000000 		.word	15
+ 1071 0c48 13000000 		.word	19
+ 1072 0c4c 18000000 		.word	24
+ 1073 0c50 1B000000 		.word	27
+ 1074 0c54 00000000 		.space	16
+ 1074      00000000 
+ 1074      00000000 
+ 1074      00000000 
+ 1075 0c64 08000000 		.word	8
+ 1076 0c68 00000000 		.word	0
+ 1077 0c6c 02000000 		.word	2
+ 1078 0c70 07000000 		.word	7
+ 1079 0c74 0C000000 		.word	12
+ 1080 0c78 0E000000 		.word	14
+ 1081 0c7c 13000000 		.word	19
+ 1082 0c80 18000000 		.word	24
+ 1083 0c84 1A000000 		.word	26
+ 1084 0c88 00000000 		.space	16
+ 1084      00000000 
+ 1084      00000000 
+ 1084      00000000 
+ 1085 0c98 08000000 		.word	8
+ 1086 0c9c 00000000 		.word	0
+ 1087 0ca0 05000000 		.word	5
+ 1088 0ca4 07000000 		.word	7
+ 1089 0ca8 0C000000 		.word	12
+ 1090 0cac 11000000 		.word	17
+ 1091 0cb0 13000000 		.word	19
+ 1092 0cb4 18000000 		.word	24
+ 1093 0cb8 1D000000 		.word	29
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccqLli2e.s 			page 32
+
+
+ 1094 0cbc 00000000 		.space	16
+ 1094      00000000 
+ 1094      00000000 
+ 1094      00000000 
+ 1095 0ccc 08000000 		.word	8
+ 1096 0cd0 00000000 		.word	0
+ 1097 0cd4 03000000 		.word	3
+ 1098 0cd8 07000000 		.word	7
+ 1099 0cdc 0A000000 		.word	10
+ 1100 0ce0 0C000000 		.word	12
+ 1101 0ce4 0F000000 		.word	15
+ 1102 0ce8 13000000 		.word	19
+ 1103 0cec 16000000 		.word	22
+ 1104 0cf0 00000000 		.space	16
+ 1104      00000000 
+ 1104      00000000 
+ 1104      00000000 
+ 1105 0d00 08000000 		.word	8
+ 1106 0d04 00000000 		.word	0
+ 1107 0d08 05000000 		.word	5
+ 1108 0d0c 08000000 		.word	8
+ 1109 0d10 0C000000 		.word	12
+ 1110 0d14 11000000 		.word	17
+ 1111 0d18 14000000 		.word	20
+ 1112 0d1c 18000000 		.word	24
+ 1113 0d20 1D000000 		.word	29
+ 1114 0d24 00000000 		.space	16
+ 1114      00000000 
+ 1114      00000000 
+ 1114      00000000 
+ 1115 0d34 08000000 		.word	8
+ 1116 0d38 00000000 		.word	0
+ 1117 0d3c 03000000 		.word	3
+ 1118 0d40 05000000 		.word	5
+ 1119 0d44 08000000 		.word	8
+ 1120 0d48 0C000000 		.word	12
+ 1121 0d4c 0F000000 		.word	15
+ 1122 0d50 11000000 		.word	17
+ 1123 0d54 14000000 		.word	20
+ 1124 0d58 00000000 		.space	16
+ 1124      00000000 
+ 1124      00000000 
+ 1124      00000000 
+ 1125 0d68 08000000 		.word	8
+ 1126 0d6c 02000000 		.word	2
+ 1127 0d70 07000000 		.word	7
+ 1128 0d74 0A000000 		.word	10
+ 1129 0d78 0E000000 		.word	14
+ 1130 0d7c 13000000 		.word	19
+ 1131 0d80 16000000 		.word	22
+ 1132 0d84 1A000000 		.word	26
+ 1133 0d88 1F000000 		.word	31
+ 1134 0d8c 00000000 		.space	16
+ 1134      00000000 
+ 1134      00000000 
+ 1134      00000000 
+ 1135 0d9c 08000000 		.word	8
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccqLli2e.s 			page 33
+
+
+ 1136 0da0 02000000 		.word	2
+ 1137 0da4 05000000 		.word	5
+ 1138 0da8 07000000 		.word	7
+ 1139 0dac 0A000000 		.word	10
+ 1140 0db0 0E000000 		.word	14
+ 1141 0db4 11000000 		.word	17
+ 1142 0db8 13000000 		.word	19
+ 1143 0dbc 16000000 		.word	22
+ 1144 0dc0 00000000 		.space	16
+ 1144      00000000 
+ 1144      00000000 
+ 1144      00000000 
+ 1145 0dd0 08000000 		.word	8
+ 1146 0dd4 00000000 		.word	0
+ 1147 0dd8 03000000 		.word	3
+ 1148 0ddc 08000000 		.word	8
+ 1149 0de0 0C000000 		.word	12
+ 1150 0de4 0F000000 		.word	15
+ 1151 0de8 14000000 		.word	20
+ 1152 0dec 18000000 		.word	24
+ 1153 0df0 1B000000 		.word	27
+ 1154 0df4 00000000 		.space	16
+ 1154      00000000 
+ 1154      00000000 
+ 1154      00000000 
+ 1155 0e04 08000000 		.word	8
+ 1156 0e08 00000000 		.word	0
+ 1157 0e0c 03000000 		.word	3
+ 1158 0e10 07000000 		.word	7
+ 1159 0e14 08000000 		.word	8
+ 1160 0e18 0C000000 		.word	12
+ 1161 0e1c 0F000000 		.word	15
+ 1162 0e20 13000000 		.word	19
+ 1163 0e24 14000000 		.word	20
+ 1164 0e28 00000000 		.space	16
+ 1164      00000000 
+ 1164      00000000 
+ 1164      00000000 
+ 1165 0e38 08000000 		.word	8
+ 1166 0e3c 02000000 		.word	2
+ 1167 0e40 05000000 		.word	5
+ 1168 0e44 08000000 		.word	8
+ 1169 0e48 0E000000 		.word	14
+ 1170 0e4c 11000000 		.word	17
+ 1171 0e50 14000000 		.word	20
+ 1172 0e54 1A000000 		.word	26
+ 1173 0e58 1D000000 		.word	29
+ 1174 0e5c 00000000 		.space	16
+ 1174      00000000 
+ 1174      00000000 
+ 1174      00000000 
+ 1175 0e6c 08000000 		.word	8
+ 1176 0e70 03000000 		.word	3
+ 1177 0e74 07000000 		.word	7
+ 1178 0e78 0A000000 		.word	10
+ 1179 0e7c 0F000000 		.word	15
+ 1180 0e80 13000000 		.word	19
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccqLli2e.s 			page 34
+
+
+ 1181 0e84 16000000 		.word	22
+ 1182 0e88 19000000 		.word	25
+ 1183 0e8c 1F000000 		.word	31
+ 1184 0e90 00000000 		.space	16
+ 1184      00000000 
+ 1184      00000000 
+ 1184      00000000 
+ 1185              		.text
+ 1186              	.Letext0:
+ 1187              		.file 2 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\inc
+ 1188              		.file 3 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\inc
+ 1189              		.file 4 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\inc
+ 1190              		.file 5 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\inc
+ 1191              		.file 6 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\lib\\gcc\\arm-none
+ 1192              		.file 7 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\inc
+ 1193              		.file 8 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\inc
+ 1194              		.file 9 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\inc
+ 1195              		.file 10 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
+ 1196              		.file 11 "scales_chords.h"
+ 1197              		.file 12 "arp.h"
+ 1198              		.file 13 "<built-in>"
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccqLli2e.s 			page 35
 
 
 DEFINED SYMBOLS
                             *ABS*:00000000 arp.cpp
-C:\Users\tomoff\AppData\Local\Temp\cc8v187e.s:17     .text._ZN3arp3Arp4InitEv:00000000 $t
-C:\Users\tomoff\AppData\Local\Temp\cc8v187e.s:25     .text._ZN3arp3Arp4InitEv:00000000 _ZN3arp3Arp4InitEv
-C:\Users\tomoff\AppData\Local\Temp\cc8v187e.s:71     .text._ZN3arp3Arp10GetArpNoteEf:00000000 $t
-C:\Users\tomoff\AppData\Local\Temp\cc8v187e.s:78     .text._ZN3arp3Arp10GetArpNoteEf:00000000 _ZN3arp3Arp10GetArpNoteEf
-C:\Users\tomoff\AppData\Local\Temp\cc8v187e.s:100    .text._ZN3arp3Arp5irandEii:00000000 $t
-C:\Users\tomoff\AppData\Local\Temp\cc8v187e.s:107    .text._ZN3arp3Arp5irandEii:00000000 _ZN3arp3Arp5irandEii
-C:\Users\tomoff\AppData\Local\Temp\cc8v187e.s:143    .text._ZN3arp3Arp17GetIdxByDirectionEi:00000000 $t
-C:\Users\tomoff\AppData\Local\Temp\cc8v187e.s:150    .text._ZN3arp3Arp17GetIdxByDirectionEi:00000000 _ZN3arp3Arp17GetIdxByDirectionEi
-C:\Users\tomoff\AppData\Local\Temp\cc8v187e.s:192    .text._ZN3arp3Arp17GetIdxByDirectionEi:00000024 $d
-C:\Users\tomoff\AppData\Local\Temp\cc8v187e.s:196    .text._ZN3arp3Arp17GetIdxByDirectionEi:00000028 $t
-C:\Users\tomoff\AppData\Local\Temp\cc8v187e.s:463    .text._ZN3arp3Arp4TrigEv:00000000 $t
-C:\Users\tomoff\AppData\Local\Temp\cc8v187e.s:470    .text._ZN3arp3Arp4TrigEv:00000000 _ZN3arp3Arp4TrigEv
-C:\Users\tomoff\AppData\Local\Temp\cc8v187e.s:560    .text._ZN3arp3Arp4TrigEv:00000070 $d
-C:\Users\tomoff\AppData\Local\Temp\cc8v187e.s:565    .rodata._ZL11scaleChords:00000000 $d
-C:\Users\tomoff\AppData\Local\Temp\cc8v187e.s:569    .rodata._ZL11scaleChords:00000000 _ZL11scaleChords
+C:\Users\tomoff\AppData\Local\Temp\ccqLli2e.s:17     .text._ZN3arp3Arp4InitEv:00000000 $t
+C:\Users\tomoff\AppData\Local\Temp\ccqLli2e.s:25     .text._ZN3arp3Arp4InitEv:00000000 _ZN3arp3Arp4InitEv
+C:\Users\tomoff\AppData\Local\Temp\ccqLli2e.s:71     .text._ZN3arp3Arp10GetArpNoteEf:00000000 $t
+C:\Users\tomoff\AppData\Local\Temp\ccqLli2e.s:78     .text._ZN3arp3Arp10GetArpNoteEf:00000000 _ZN3arp3Arp10GetArpNoteEf
+C:\Users\tomoff\AppData\Local\Temp\ccqLli2e.s:100    .text._ZN3arp3Arp5irandEii:00000000 $t
+C:\Users\tomoff\AppData\Local\Temp\ccqLli2e.s:107    .text._ZN3arp3Arp5irandEii:00000000 _ZN3arp3Arp5irandEii
+C:\Users\tomoff\AppData\Local\Temp\ccqLli2e.s:143    .text._ZN3arp3Arp17GetIdxByDirectionEi:00000000 $t
+C:\Users\tomoff\AppData\Local\Temp\ccqLli2e.s:150    .text._ZN3arp3Arp17GetIdxByDirectionEi:00000000 _ZN3arp3Arp17GetIdxByDirectionEi
+C:\Users\tomoff\AppData\Local\Temp\ccqLli2e.s:192    .text._ZN3arp3Arp17GetIdxByDirectionEi:00000026 $d
+C:\Users\tomoff\AppData\Local\Temp\ccqLli2e.s:198    .text._ZN3arp3Arp17GetIdxByDirectionEi:0000002c $t
+C:\Users\tomoff\AppData\Local\Temp\ccqLli2e.s:582    .text._ZN3arp3Arp4TrigEv:00000000 $t
+C:\Users\tomoff\AppData\Local\Temp\ccqLli2e.s:589    .text._ZN3arp3Arp4TrigEv:00000000 _ZN3arp3Arp4TrigEv
+C:\Users\tomoff\AppData\Local\Temp\ccqLli2e.s:679    .text._ZN3arp3Arp4TrigEv:00000070 $d
+C:\Users\tomoff\AppData\Local\Temp\ccqLli2e.s:684    .rodata._ZL11scaleChords:00000000 $d
+C:\Users\tomoff\AppData\Local\Temp\ccqLli2e.s:688    .rodata._ZL11scaleChords:00000000 _ZL11scaleChords
 
 UNDEFINED SYMBOLS
 rand

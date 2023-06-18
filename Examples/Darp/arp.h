@@ -16,6 +16,8 @@ enum arpdirection {
     UP_DOWN_IN,
     UP_DOWN_EX,
     RAND,
+    UPX2,
+    DOWNX2,
     LAST_DIR
 };
 
@@ -71,6 +73,7 @@ class Arp {
   int curChordLength_;
   float curArpNote_;
   int intRepeats_;
+  int x2cnt_;
 
 };
 

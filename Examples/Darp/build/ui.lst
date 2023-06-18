@@ -1,4 +1,4 @@
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 1
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccOYYhNI.s 			page 1
 
 
    1              		.cpu cortex-m7
@@ -58,7 +58,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 1
   28:pot_controller.h **** // A pot can be in 4 states:
   29:pot_controller.h **** // - POT_STATE_TRACKING: the main parameter tracks the position of the pot.
   30:pot_controller.h **** // - POT_STATE_LOCKING: the main parameter no longer tracks the position of
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 2
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccOYYhNI.s 			page 2
 
 
   31:pot_controller.h **** //   the pot. We wait for the pot to move further from its original position
@@ -118,7 +118,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 1
   35              		.loc 1 78 9 is_stmt 0 view .LVU2
   36 0000 0378     		ldrb	r3, [r0]	@ zero_extendqisi2
   37              		.loc 1 78 5 view .LVU3
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 3
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccOYYhNI.s 			page 3
 
 
   38 0002 5A1E     		subs	r2, r3, #1
@@ -178,7 +178,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 1
   16:ui.cc         **** // IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
   17:ui.cc         **** // FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
   18:ui.cc         **** // AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 4
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccOYYhNI.s 			page 4
 
 
   19:ui.cc         **** // LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
@@ -238,7 +238,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 1
   73:ui.cc         ****   mode_[1] = UI_MODE_NORMAL;
   74:ui.cc         ****   lock_mode_[0] = false;
   75:ui.cc         ****   lock_mode_[1] = false;
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 5
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccOYYhNI.s 			page 5
 
 
   76:ui.cc         ****   engineCounter_[0] = 0;
@@ -298,7 +298,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 1
  117:ui.cc         ****   arpR_->arpsettings.scaleIdx = state.scaleR;
   84              		.loc 2 117 3 view .LVU14
   85 0006 D0F80C12 		ldr	r1, [r0, #524]
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 6
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccOYYhNI.s 			page 6
 
 
  111:ui.cc         ****   arpL_->arpsettings.scaleIdx = state.scaleL;
@@ -358,7 +358,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 1
  123:ui.cc         ****   for(int i = 0; i < arpSlots; i++)
  126              		.loc 2 123 3 is_stmt 1 view .LVU34
  127              	.LVL2:
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 7
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccOYYhNI.s 			page 7
 
 
  128              	.LBB120:
@@ -418,7 +418,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 1
  172              		.loc 2 133 3 view .LVU47
  132:ui.cc         ****   State* state = settings_->mutable_state();
  173              		.loc 2 132 22 is_stmt 0 view .LVU48
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 8
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccOYYhNI.s 			page 8
 
 
  174 0000 0346     		mov	r3, r0
@@ -478,7 +478,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 1
  217              		.loc 2 143 18 is_stmt 0 view .LVU68
  218 002e D3F85442 		ldr	r4, [r3, #596]
  144:ui.cc         ****   state->panR = panR;
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 9
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccOYYhNI.s 			page 9
 
 
  219              		.loc 2 144 15 view .LVU69
@@ -538,7 +538,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 1
  259              		.cfi_restore 5
  260              		.cfi_restore 4
  261              		.cfi_def_cfa_offset 0
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 10
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccOYYhNI.s 			page 10
 
 
  152:ui.cc         **** }
@@ -598,7 +598,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 1
   25:settings.h    **** // -----------------------------------------------------------------------------
   26:settings.h    **** //
   27:settings.h    **** // Settings storage.
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 11
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccOYYhNI.s 			page 11
 
 
   28:settings.h    **** 
@@ -658,7 +658,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 1
   82:settings.h    **** 
   83:settings.h    ****   /**@brief checks sameness */
   84:settings.h    ****     bool operator==(const State &rhs)
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 12
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccOYYhNI.s 			page 12
 
 
   85:settings.h    ****     {
@@ -718,7 +718,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 1
  139:settings.h    ****     float cv_offset[DaisyWhite::CV_LAST];
  140:settings.h    ****     
  141:settings.h    ****     
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 13
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccOYYhNI.s 			page 13
 
 
  142:settings.h    **** 
@@ -778,7 +778,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 1
  196:settings.h    **** 
  197:settings.h    ****   /** @brief Sets the cv offset from an externally array of data */
  198:settings.h    ****   inline void GetStateData(State &statedata);
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 14
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccOYYhNI.s 			page 14
 
 
  199:settings.h    **** 
@@ -838,7 +838,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 1
    5:../../libDaisy/src/util/VoctCalibration.h **** /** @brief Helper class for calibrating an input to 1V/oct response 
    6:../../libDaisy/src/util/VoctCalibration.h ****  *  @author shensley
    7:../../libDaisy/src/util/VoctCalibration.h ****  * 
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 15
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccOYYhNI.s 			page 15
 
 
    8:../../libDaisy/src/util/VoctCalibration.h ****  *  This provides a scale and offset value for converting
@@ -898,7 +898,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 1
   62:../../libDaisy/src/util/VoctCalibration.h ****     void SetData(float scale, float offset)
   63:../../libDaisy/src/util/VoctCalibration.h ****     {
   64:../../libDaisy/src/util/VoctCalibration.h ****         scale_  = scale;
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 16
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccOYYhNI.s 			page 16
 
 
   65:../../libDaisy/src/util/VoctCalibration.h ****         offset_ = offset;
@@ -958,7 +958,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 1
   23:ui.h          **** // See http://creativecommons.org/licenses/MIT/ for more information.
   24:ui.h          **** //
   25:ui.h          **** // -----------------------------------------------------------------------------
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 17
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccOYYhNI.s 			page 17
 
 
   26:ui.h          **** //
@@ -1018,7 +1018,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 1
   80:ui.h          ****  public:
   81:ui.h          ****   Ui() { }
   82:ui.h          ****   ~Ui() { }
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 18
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccOYYhNI.s 			page 18
 
 
   83:ui.h          ****   
@@ -1078,7 +1078,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 1
  137:ui.h          **** 
  138:ui.h          ****   void RealignPots() {
  139:ui.h          ****     pots_[DaisyWhite::KNOB_9].Realign();
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 19
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccOYYhNI.s 			page 19
 
 
  140:ui.h          ****     pots_[DaisyWhite::KNOB_10].Realign();
@@ -1138,7 +1138,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 1
  194:ui.h          **** 
  195:ui.h          ****     /** @brief called during a customized calibration UI to record the 3V value 
  196:ui.h          ****      *         and set that calibraiton has completed and can be saved. 
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 20
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccOYYhNI.s 			page 20
 
 
  197:ui.h          ****      */
@@ -1198,7 +1198,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 1
  163:ui.cc         ****   SetWarpCalDataR(scaleR, offsetR);
  354              		.loc 2 163 3 is_stmt 1 view .LVU120
  355              	.LBB129:
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 21
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccOYYhNI.s 			page 21
 
 
  356              	.LBI129:
@@ -1258,7 +1258,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 1
  388              		.thumb
  389              		.thumb_func
  390              		.fpu fpv5-d16
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 22
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccOYYhNI.s 			page 22
 
 
  392              	_ZN6plaits2Ui7SaveCalEv:
@@ -1318,7 +1318,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 1
  430              		.loc 2 175 33 view .LVU149
  431              		.cfi_endproc
  432              	.LFE2975:
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 23
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccOYYhNI.s 			page 23
 
 
  434              		.section	.text._ZN6plaits2Ui17ReadSwitchesRightEv,"ax",%progbits
@@ -1378,7 +1378,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 1
  220:ui.cc         ****           
  221:ui.cc         ****             int chord1 = arpL_->arpsettings.slotChordIdx[0];
  222:ui.cc         ****             SetChordColor(chord1,DaisyWhite::RGB_LED_1);
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 24
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccOYYhNI.s 			page 24
 
 
  223:ui.cc         ****             int chord2 = arpL_->arpsettings.slotChordIdx[1];
@@ -1438,7 +1438,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 1
  277:ui.cc         ****               
  278:ui.cc         ****               default:
  279:ui.cc         ****                 
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 25
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccOYYhNI.s 			page 25
 
 
  280:ui.cc         ****                 break;
@@ -1498,7 +1498,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 1
  334:ui.cc         ****       break;
  335:ui.cc         **** 
  336:ui.cc         ****     
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 26
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccOYYhNI.s 			page 26
 
 
  337:ui.cc         ****     case UI_MODE_ERROR:
@@ -1558,7 +1558,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 1
  391:ui.cc         ****             int chord1 = arpR_->arpsettings.slotChordIdx[0];
  392:ui.cc         ****             SetChordColor(chord1,DaisyWhite::RGB_LED_1);
  393:ui.cc         ****             int chord2 = arpR_->arpsettings.slotChordIdx[1];
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 27
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccOYYhNI.s 			page 27
 
 
  394:ui.cc         ****             SetChordColor(chord2,DaisyWhite::RGB_LED_2);
@@ -1618,7 +1618,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 1
  448:ui.cc         ****             hw_->SetGreenDirectLeds(hw_->GREEN_D_LED_6,1.f);
  449:ui.cc         ****             break;
  450:ui.cc         ****               
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 28
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccOYYhNI.s 			page 28
 
 
  451:ui.cc         ****               default:
@@ -1678,7 +1678,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 1
  505:ui.cc         ****   hw_->UpdateLeds();
  506:ui.cc         **** }
  507:ui.cc         **** 
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 29
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccOYYhNI.s 			page 29
 
 
  508:ui.cc         **** void Ui::ReadSwitchesLeft() {
@@ -1738,7 +1738,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 1
  562:ui.cc         ****           if (hw_->SwitchRisingEdge(hw_->S4)) {
  563:ui.cc         ****                 
  564:ui.cc         ****                 if(engineCounter_[0] > kNumEngines -1 ) 
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 30
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccOYYhNI.s 			page 30
 
 
  565:ui.cc         ****                 { 
@@ -1798,7 +1798,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 1
  619:ui.cc         ****         if (press_time_[1] >= kLongPressTime) {
  620:ui.cc         ****           press_time_[1] = 0;
  621:ui.cc         ****           readyToSaveState = true;
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 31
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccOYYhNI.s 			page 31
 
 
  622:ui.cc         ****           mode_slotchord_count_[0] = 0;
@@ -1858,7 +1858,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 1
  676:ui.cc         ****                 arpL_->arpsettings.scaleIdx = 0;
  677:ui.cc         ****             } else {
  678:ui.cc         ****                 arpL_->arpsettings.scaleIdx = (arpL_->arpsettings.scaleIdx + 1) % LAST_SCALE; 
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 32
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccOYYhNI.s 			page 32
 
 
  679:ui.cc         ****             }
@@ -1918,7 +1918,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 1
  733:ui.cc         ****             /* code */
  734:ui.cc         ****             break;
  735:ui.cc         ****           
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 33
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccOYYhNI.s 			page 33
 
 
  736:ui.cc         ****           default:
@@ -1978,7 +1978,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 1
  790:ui.cc         ****           ignore_release_[7] = true;
  791:ui.cc         ****           CalibrateC3_R();
  792:ui.cc         ****           break;
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 34
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccOYYhNI.s 			page 34
 
 
  793:ui.cc         ****         }
@@ -2038,7 +2038,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 1
  464              		.loc 2 822 30 view .LVU155
  465 0008 0446     		mov	r4, r0
  466              		.loc 2 824 7 view .LVU156
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 35
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccOYYhNI.s 			page 35
 
 
  467 000a 6D46     		mov	r5, sp
@@ -2098,7 +2098,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 1
  833:ui.cc         ****           }
  834:ui.cc         ****           if (!hw_->SwitchState(hw_->S6)) {
  513              		.loc 2 834 11 is_stmt 1 view .LVU169
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 36
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccOYYhNI.s 			page 36
 
 
  514              		.loc 2 834 32 is_stmt 0 view .LVU170
@@ -2158,7 +2158,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 1
  846:ui.cc         ****             press_time_[6] = 0;
  847:ui.cc         ****           }
  848:ui.cc         ****          
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 37
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccOYYhNI.s 			page 37
 
 
  849:ui.cc         ****         if (hw_->SwitchRisingEdge(hw_->S8)) {
@@ -2218,7 +2218,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 1
  594              		.loc 2 855 20 is_stmt 0 view .LVU201
  595 00b2 0323     		moveq	r3, #3
  596 00b4 84F83930 		strbeq	r3, [r4, #57]
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 38
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccOYYhNI.s 			page 38
 
 
  597              		.loc 2 857 9 is_stmt 1 view .LVU202
@@ -2278,7 +2278,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 1
  636 00ee 09DD     		ble	.L32
  871:ui.cc         ****           press_time_[5] = 0;
  637              		.loc 2 871 11 view .LVU219
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 39
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccOYYhNI.s 			page 39
 
 
  638              		.loc 2 871 26 is_stmt 0 view .LVU220
@@ -2338,7 +2338,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 1
  892:ui.cc         ****         
  893:ui.cc         ****         if (hw_->SwitchFallingEdge(hw_->S6) && !ignore_release_[5]) {
  894:ui.cc         ****           mode_slotchord_count_[1] = (mode_slotchord_count_[1] + 1) % arpSlots;
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 40
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccOYYhNI.s 			page 40
 
 
  895:ui.cc         ****         }
@@ -2398,7 +2398,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 1
  949:ui.cc         ****           lock_mode_[0] = false;
  950:ui.cc         ****           mode_[1] = UI_MODE_NORMAL;
  951:ui.cc         ****         }
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 41
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccOYYhNI.s 			page 41
 
 
  952:ui.cc         ****         if (hw_->SwitchRisingEdge(hw_->S4)) {
@@ -2458,7 +2458,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 1
 1006:ui.cc         ****                 arpR_->arpsettings.chordRepeats =  maxRepeats-1;
 1007:ui.cc         ****             } else {
 1008:ui.cc         ****                 arpR_->arpsettings.chordRepeats = (arpR_->arpsettings.chordRepeats - 1) % maxRepeat
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 42
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccOYYhNI.s 			page 42
 
 
 1009:ui.cc         ****             }
@@ -2518,7 +2518,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 1
  890:ui.cc         ****           }
  699              		.loc 2 890 32 is_stmt 0 view .LVU247
  700 0140 84F83D32 		strb	r3, [r4, #573]
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 43
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccOYYhNI.s 			page 43
 
 
  701              	.L35:
@@ -2578,7 +2578,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 1
  740              		.loc 2 901 9 is_stmt 1 view .LVU262
  741 0180 9342     		cmp	r3, r2
  742 0182 2CDC     		bgt	.L38
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 44
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccOYYhNI.s 			page 44
 
 
  743              	.L37:
@@ -2638,7 +2638,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 1
  780              		.loc 2 916 34 is_stmt 0 view .LVU279
  781 01b6 0B21     		movs	r1, #11
  782 01b8 A06D     		ldr	r0, [r4, #88]
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 45
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccOYYhNI.s 			page 45
 
 
  783 01ba FFF7FEFF 		bl	_ZNK5white10DaisyWhite16SwitchRisingEdgeEj
@@ -2698,7 +2698,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 1
 1047:ui.cc         ****       
 1048:ui.cc         ****       break;
 1049:ui.cc         **** 
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 46
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccOYYhNI.s 			page 46
 
 
 1050:ui.cc         ****      
@@ -2758,7 +2758,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 1
  837              		.loc 2 906 20 is_stmt 0 view .LVU302
  838 01ee 84F83900 		strb	r0, [r4, #57]
  839 01f2 C9E7     		b	.L39
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 47
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccOYYhNI.s 			page 47
 
 
  840              	.L43:
@@ -2818,7 +2818,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 1
  878              		.loc 2 937 45 discriminator 1 view .LVU318
  879 0220 94F83E32 		ldrb	r3, [r4, #574]	@ zero_extendqisi2
  880 0224 5BB9     		cbnz	r3, .L45
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 48
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccOYYhNI.s 			page 48
 
 
  938:ui.cc         ****         }
@@ -2878,7 +2878,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 1
  921              		.loc 2 952 9 view .LVU332
  922 0264 A0B1     		cbz	r0, .L49
  953:ui.cc         ****           {
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 49
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccOYYhNI.s 			page 49
 
 
  923              		.loc 2 953 11 is_stmt 1 view .LVU333
@@ -2938,7 +2938,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 1
  961              		.loc 2 984 9 view .LVU349
  962 0298 0028     		cmp	r0, #0
  963 029a 9BD0     		beq	.L14
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 50
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccOYYhNI.s 			page 50
 
 
  985:ui.cc         ****           {
@@ -2998,7 +2998,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 1
  1003              		.loc 2 947 11 is_stmt 1 view .LVU364
  948:ui.cc         ****           lock_mode_[0] = false;
  1004              		.loc 2 948 36 is_stmt 0 view .LVU365
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 51
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccOYYhNI.s 			page 51
 
 
  1005 02ca C4F84402 		str	r0, [r4, #580]
@@ -3031,7 +3031,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 1
  1022 02de 8B69     		ldr	r3, [r1, #24]
  964:ui.cc         ****             { 
  1023              		.loc 2 964 13 view .LVU376
- 1024 02e0 042B     		cmp	r3, #4
+ 1024 02e0 062B     		cmp	r3, #6
  966:ui.cc         ****             } else {
  1025              		.loc 2 966 17 is_stmt 1 view .LVU377
  968:ui.cc         ****             }
@@ -3040,7 +3040,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 1
  1028 02e4 0133     		addle	r3, r3, #1
  968:ui.cc         ****             }
  1029              		.loc 2 968 93 view .LVU379
- 1030 02e6 0522     		movle	r2, #5
+ 1030 02e6 0722     		movle	r2, #7
  966:ui.cc         ****             } else {
  1031              		.loc 2 966 51 view .LVU380
  1032 02e8 0023     		movgt	r3, #0
@@ -3050,7 +3050,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 1
  1034              		.loc 2 968 93 is_stmt 0 view .LVU382
  1035 02ea 93FBF2F2 		sdivle	r2, r3, r2
  1036 02ee DCBF     		itt	le
- 1037 02f0 02EB8202 		addle	r2, r2, r2, lsl #2
+ 1037 02f0 C2EBC202 		rsble	r2, r2, r2, lsl #3
  1038 02f4 9B1A     		suble	r3, r3, r2
  968:ui.cc         ****             }
  1039              		.loc 2 968 51 view .LVU383
@@ -3058,7 +3058,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 1
  1041 02f8 CAE7     		b	.L49
  1042              	.L51:
  971:ui.cc         ****             if(arpR_->arpsettings.chordRepeats > maxRepeats-1 ) 
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 52
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccOYYhNI.s 			page 52
 
 
  1043              		.loc 2 971 11 is_stmt 1 view .LVU384
@@ -3118,7 +3118,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 1
  996:ui.cc         ****             { 
  1082              		.loc 2 996 16 is_stmt 0 view .LVU400
  1083 032a D4F80C12 		ldr	r1, [r4, #524]
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 53
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccOYYhNI.s 			page 53
 
 
  996:ui.cc         ****             { 
@@ -3131,7 +3131,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 1
  1088              		.loc 2 998 17 is_stmt 1 view .LVU403
  998:ui.cc         ****             } else {
  1089              		.loc 2 998 51 is_stmt 0 view .LVU404
- 1090 0332 0423     		movs	r3, #4
+ 1090 0332 0623     		movs	r3, #6
  1091              	.L120:
 1000:ui.cc         ****             }
  1092              		.loc 2 1000 51 view .LVU405
@@ -3145,9 +3145,9 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 1
  1098 0338 013B     		subs	r3, r3, #1
 1000:ui.cc         ****             }
  1099              		.loc 2 1000 93 view .LVU408
- 1100 033a 0522     		movs	r2, #5
+ 1100 033a 0722     		movs	r2, #7
  1101 033c 93FBF2F2 		sdiv	r2, r3, r2
- 1102 0340 02EB8202 		add	r2, r2, r2, lsl #2
+ 1102 0340 C2EBC202 		rsb	r2, r2, r2, lsl #3
  1103 0344 9B1A     		subs	r3, r3, r2
  1104 0346 F5E7     		b	.L120
  1105              	.L56:
@@ -3178,7 +3178,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 1
 1008:ui.cc         ****             }
  1122              		.loc 2 1008 17 is_stmt 1 view .LVU417
 1008:ui.cc         ****             }
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 54
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccOYYhNI.s 			page 54
 
 
  1123              		.loc 2 1008 84 is_stmt 0 view .LVU418
@@ -3238,7 +3238,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 1
  1162              		.loc 2 1023 26 view .LVU429
  1163 0388 0023     		movs	r3, #0
 1024:ui.cc         ****           lock_mode_[0] = false;
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 55
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccOYYhNI.s 			page 55
 
 
  1164              		.loc 2 1024 28 view .LVU430
@@ -3298,7 +3298,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 1
 1055:ui.cc         ****           mode_[0] = UI_MODE_NORMAL;
  1203              		.loc 2 1055 30 is_stmt 0 view .LVU446
  1204 03ba 3270     		strb	r2, [r6]
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 56
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccOYYhNI.s 			page 56
 
 
 1056:ui.cc         ****         }
@@ -3358,7 +3358,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 1
  1252              	.LVL53:
  1253              		.loc 2 1064 32 view .LVU457
  1254 0008 FFF7FEFF 		bl	_ZNK5white10DaisyWhite11SwitchStateEj
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 57
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccOYYhNI.s 			page 57
 
 
  1255              	.LVL54:
@@ -3418,7 +3418,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 1
  1304              		.loc 2 1067 161 view .LVU478
  1305 0050 4FF00401 		mov	r1, #4
  1306              		.loc 2 1067 132 view .LVU479
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 58
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccOYYhNI.s 			page 58
 
 
  1307 0054 0CBF     		ite	eq
@@ -3478,7 +3478,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 1
  1351 0000 00F5C072 		add	r2, r0, #384
  1352              	.LVL61:
  1353              	.L150:
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 59
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccOYYhNI.s 			page 59
 
 
 1080:ui.cc         ****     pots_[i].ProcessUIRate();
@@ -3538,7 +3538,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 1
  1384 0018 D0ED226A 		vldr.32	s13, [r0, #136]
  1385              		.loc 1 118 9 view .LVU499
  1386 001c 9FED426A 		vldr.32	s12, .L164
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 60
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccOYYhNI.s 			page 60
 
 
  1387              		.loc 1 118 26 view .LVU500
@@ -3598,7 +3598,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 1
  124:pot_controller.h ****         break;
  125:pot_controller.h ****       
  126:pot_controller.h ****       
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 61
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccOYYhNI.s 			page 61
 
 
  127:pot_controller.h ****       case POT_STATE_HIDDEN_PARAMETER:
@@ -3658,7 +3658,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 1
  1473 007a F5EEC05A 		vcmpe.f32	s11, #0
  1474              		.loc 1 138 27 view .LVU534
  1475 007e D0ED217A 		vldr.32	s15, [r0, #132]
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 62
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccOYYhNI.s 			page 62
 
 
  1476              		.loc 1 138 15 view .LVU535
@@ -3718,7 +3718,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 1
  145:pot_controller.h ****             if (fabsf(stored_value_ - value_) < 0.005f) {
  1521              		.loc 1 145 13 view .LVU551
  1522              		.loc 1 145 23 is_stmt 0 view .LVU552
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 63
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccOYYhNI.s 			page 63
 
 
  1523 00d8 90ED217A 		vldr.32	s14, [r0, #132]
@@ -3778,7 +3778,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 1
  1562              		.loc 1 143 13 is_stmt 1 view .LVU568
  1563 0112 B7EE007A 		vmov.f32	s14, #1.0e+0
  1564              	.LVL70:
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 64
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccOYYhNI.s 			page 64
 
 
  142:pot_controller.h ****             CONSTRAIN(stored_value_, 0.0f, 1.0f);
@@ -3838,7 +3838,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 1
  1617              	_ZN6plaits2Ui16StartCalibrationEv:
  1618              	.LVL72:
  1619              	.LFB2986:
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 65
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccOYYhNI.s 			page 65
 
 
 1088:ui.cc         **** 
@@ -3898,7 +3898,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 1
 1142:ui.cc         ****     patchR_->note = 24.0f + transpositionR_ * 48.0f;
 1143:ui.cc         ****   }
 1144:ui.cc         **** #endif  // ENABLE_LFO_MODE
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 66
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccOYYhNI.s 			page 66
 
 
 1145:ui.cc         **** }
@@ -3958,7 +3958,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 1
  1663              		.cfi_def_cfa_offset 48
 1152:ui.cc         ****   // Acquire offsets for all channels.
  1664              		.loc 2 1152 26 view .LVU582
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 67
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccOYYhNI.s 			page 67
 
 
  1665 0004 0346     		mov	r3, r0
@@ -4018,7 +4018,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 1
  1696 0022 03CA     		ldmia	r2!, {r0, r1}
  1697 0024 B242     		cmp	r2, r6
  1698 0026 45F8080C 		str	r0, [r5, #-8]	@ unaligned
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 68
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccOYYhNI.s 			page 68
 
 
  1699 002a 45F8041C 		str	r1, [r5, #-4]	@ unaligned
@@ -4078,7 +4078,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 1
  1739              		.file 6 "../../libDaisy/src/hid/ctrl.h"
    1:../../libDaisy/src/hid/ctrl.h **** #pragma once
    2:../../libDaisy/src/hid/ctrl.h **** #ifndef DSY_KNOB_H
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 69
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccOYYhNI.s 			page 69
 
 
    3:../../libDaisy/src/hid/ctrl.h **** #define DSY_KNOB_H /**< & */
@@ -4138,7 +4138,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 1
  1740              		.loc 6 56 18 view .LVU602
  1741              	.LBB189:
  1742              		.loc 6 56 34 view .LVU603
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 70
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccOYYhNI.s 			page 70
 
 
  1743              		.loc 6 56 41 is_stmt 0 view .LVU604
@@ -4198,7 +4198,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 1
  1792 0004 B3EE086A 		vmov.f32	s12, #2.4e+1
  1793              	.LBE207:
  1794              	.LBE206:
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 71
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccOYYhNI.s 			page 71
 
 
  201:ui.h          ****         //settings_->cal_save_flag_ = true;
@@ -4258,7 +4258,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 1
 1170:ui.cc         ****     if(settings_->ReadyToSaveCal()) {
  1838              		.loc 2 1170 5 view .LVU625
  1839 0022 1B78     		ldrb	r3, [r3]	@ zero_extendqisi2
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 72
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccOYYhNI.s 			page 72
 
 
 1171:ui.cc         ****        mode_[0] = UI_MODE_CALIBRATION_C1_R;
@@ -4318,7 +4318,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 1
  1877              		.loc 2 1175 1 view .LVU639
  1878 0040 7047     		bx	lr
  1879              		.cfi_endproc
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 73
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccOYYhNI.s 			page 73
 
 
  1880              	.LFE2988:
@@ -4378,7 +4378,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 1
  1930              	.LFB2990:
 1180:ui.cc         **** 
 1181:ui.cc         **** void Ui::CalibrateC3_R() {
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 74
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccOYYhNI.s 			page 74
 
 
  1931              		.loc 2 1181 26 is_stmt 1 view -0
@@ -4438,7 +4438,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 1
  1972              		.loc 4 41 15 view .LVU663
  1973              	.LBE237:
  1974              	.LBE240:
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 75
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccOYYhNI.s 			page 75
 
 
  215:ui.h          ****     }
@@ -4498,7 +4498,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 1
 1185:ui.cc         ****   } else {
 1186:ui.cc         ****       mode_[0] = UI_MODE_ERROR;
 1187:ui.cc         ****   }
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 76
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccOYYhNI.s 			page 76
 
 
 1188:ui.cc         **** }
@@ -4558,7 +4558,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 1
  2058              	.LBB260:
  512:ui.cc         ****     case UI_MODE_NORMAL:
  2059              		.loc 2 512 18 is_stmt 0 view .LVU692
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 77
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccOYYhNI.s 			page 77
 
 
  2060 0018 94F83850 		ldrb	r5, [r4, #56]	@ zero_extendqisi2
@@ -4618,7 +4618,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 1
  2102              		.loc 2 520 11 view .LVU704
  2103 0056 0028     		cmp	r0, #0
  2104 0058 40F09B80 		bne	.L242
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 78
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccOYYhNI.s 			page 78
 
 
  521:ui.cc         ****           } else {
@@ -4678,7 +4678,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 1
  2144              		.loc 2 534 11 is_stmt 1 view .LVU719
  534:ui.cc         ****             press_time_[0] = 0;
  2145              		.loc 2 534 36 is_stmt 0 view .LVU720
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 79
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccOYYhNI.s 			page 79
 
 
  2146 0096 FFF7FEFF 		bl	_ZNK5white10DaisyWhite16SwitchRisingEdgeEj
@@ -4738,7 +4738,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 1
  545:ui.cc         ****           }
  2185              		.loc 2 545 13 is_stmt 1 view .LVU736
  545:ui.cc         ****           }
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 80
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccOYYhNI.s 			page 80
 
 
  2186              		.loc 2 545 32 is_stmt 0 view .LVU737
@@ -4798,7 +4798,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 1
  2226              	.LBE262:
  557:ui.cc         ****           lock_mode_[1] = true;
  2227              		.loc 2 557 9 view .LVU752
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 81
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccOYYhNI.s 			page 81
 
 
  2228 00f8 94F89431 		ldrb	r3, [r4, #404]	@ zero_extendqisi2
@@ -4858,7 +4858,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 1
  2265              		.loc 2 570 33 view .LVU769
  2266 0130 E26D     		ldr	r2, [r4, #92]
  571:ui.cc         ****             }
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 82
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccOYYhNI.s 			page 82
 
 
  2267              		.loc 2 571 34 view .LVU770
@@ -4918,7 +4918,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 1
  2303 015c D4F81822 		ldr	r2, [r4, #536]
  2304 0160 40F6B733 		movw	r3, #2999
  2305 0164 9A42     		cmp	r2, r3
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 83
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccOYYhNI.s 			page 83
 
 
  2306 0166 40F38380 		ble	.L180
@@ -4978,7 +4978,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 1
  2348              	.LBE261:
  2349              	.LBE260:
  139:ui.h          ****     pots_[DaisyWhite::KNOB_10].Realign();
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 84
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccOYYhNI.s 			page 84
 
 
  2350              		.loc 5 139 5 view .LVU801
@@ -5038,7 +5038,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 1
  804:ui.cc         ****         }
  2391              		.loc 2 804 11 is_stmt 1 view .LVU815
  2392 0190 6EE0     		b	.L180
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 85
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccOYYhNI.s 			page 85
 
 
  2393              	.L242:
@@ -5098,7 +5098,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 1
  2431              		.loc 2 590 9 is_stmt 1 view .LVU831
  2432 01ba 40F2DB51 		movw	r1, #1499
  2433 01be 8A42     		cmp	r2, r1
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 86
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccOYYhNI.s 			page 86
 
 
  2434 01c0 CCDD     		ble	.L209
@@ -5158,7 +5158,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 1
  2472              		.loc 2 612 11 is_stmt 1 view .LVU847
  612:ui.cc         ****         }
  2473              		.loc 2 612 64 is_stmt 0 view .LVU848
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 87
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccOYYhNI.s 			page 87
 
 
  2474 01f0 D4F84032 		ldr	r3, [r4, #576]
@@ -5218,7 +5218,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 1
  2514              		.loc 2 627 14 is_stmt 0 view .LVU862
  2515 022e D4F80822 		ldr	r2, [r4, #520]
  627:ui.cc         ****           { 
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 88
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccOYYhNI.s 			page 88
 
 
  2516              		.loc 2 627 69 view .LVU863
@@ -5278,7 +5278,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 1
  2553              		.loc 2 635 11 view .LVU880
  2554 0268 93B9     		cbnz	r3, .L220
  637:ui.cc         ****           } else {
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 89
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccOYYhNI.s 			page 89
 
 
  2555              		.loc 2 637 15 is_stmt 1 view .LVU881
@@ -5338,7 +5338,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 1
  624:ui.cc         ****         }
  2595              		.loc 2 624 11 is_stmt 1 view .LVU896
  624:ui.cc         ****         }
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 90
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccOYYhNI.s 			page 90
 
 
  2596              		.loc 2 624 20 is_stmt 0 view .LVU897
@@ -5398,7 +5398,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 1
  2636 02ba A06D     		ldr	r0, [r4, #88]
  2637 02bc FFF7FEFF 		bl	_ZNK5white10DaisyWhite17SwitchFallingEdgeEj
  2638              	.LVL122:
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 91
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccOYYhNI.s 			page 91
 
 
  655:ui.cc         ****           mode_slotchord_count_[0] = (mode_slotchord_count_[0] + 1) % arpSlots;
@@ -5458,7 +5458,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 1
  670:ui.cc         ****           switch (mode_slotchord_count_[0])
  2679              		.loc 2 670 34 is_stmt 0 view .LVU926
  2680 02fe 0C21     		movs	r1, #12
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 92
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccOYYhNI.s 			page 92
 
 
  2681 0300 A06D     		ldr	r0, [r4, #88]
@@ -5518,7 +5518,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 1
  705:ui.cc         ****           switch (mode_slotchord_count_[0])
  2719              		.loc 2 705 34 is_stmt 0 view .LVU943
  2720 0332 0B21     		movs	r1, #11
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 93
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccOYYhNI.s 			page 93
 
 
  2721 0334 A06D     		ldr	r0, [r4, #88]
@@ -5578,7 +5578,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 1
  2760 0362 C4F82002 		str	r0, [r4, #544]
  665:ui.cc         ****           mode_slotchord_count_[0] = 0;
  2761              		.loc 2 665 11 is_stmt 1 view .LVU959
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 94
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccOYYhNI.s 			page 94
 
 
  666:ui.cc         ****           lock_mode_[1] = false;
@@ -5613,7 +5613,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 1
  2780 037a 8B69     		ldr	r3, [r1, #24]
  682:ui.cc         ****             { 
  2781              		.loc 2 682 13 view .LVU971
- 2782 037c 042B     		cmp	r3, #4
+ 2782 037c 062B     		cmp	r3, #6
  684:ui.cc         ****             } else {
  2783              		.loc 2 684 17 is_stmt 1 view .LVU972
  686:ui.cc         ****             }
@@ -5622,7 +5622,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 1
  2786 0380 0133     		addle	r3, r3, #1
  686:ui.cc         ****             }
  2787              		.loc 2 686 93 view .LVU974
- 2788 0382 0522     		movle	r2, #5
+ 2788 0382 0722     		movle	r2, #7
  684:ui.cc         ****             } else {
  2789              		.loc 2 684 51 view .LVU975
  2790 0384 0023     		movgt	r3, #0
@@ -5632,13 +5632,13 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 1
  2792              		.loc 2 686 93 is_stmt 0 view .LVU977
  2793 0386 93FBF2F2 		sdivle	r2, r3, r2
  2794 038a DCBF     		itt	le
- 2795 038c 02EB8202 		addle	r2, r2, r2, lsl #2
+ 2795 038c C2EBC202 		rsble	r2, r2, r2, lsl #3
  2796 0390 9B1A     		suble	r3, r3, r2
  686:ui.cc         ****             }
  2797              		.loc 2 686 51 view .LVU978
  2798 0392 8B61     		str	r3, [r1, #24]
  2799 0394 CDE7     		b	.L226
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 95
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccOYYhNI.s 			page 95
 
 
  2800              	.L228:
@@ -5698,7 +5698,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 1
  717:ui.cc         ****             { 
  2839              		.loc 2 717 13 view .LVU994
  717:ui.cc         ****             { 
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 96
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccOYYhNI.s 			page 96
 
 
  2840              		.loc 2 717 16 is_stmt 0 view .LVU995
@@ -5713,7 +5713,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 1
  2846              		.loc 2 719 17 is_stmt 1 view .LVU998
  719:ui.cc         ****             } else {
  2847              		.loc 2 719 51 is_stmt 0 view .LVU999
- 2848 03ce 0423     		movs	r3, #4
+ 2848 03ce 0623     		movs	r3, #6
  2849              	.L320:
  721:ui.cc         ****             }
  2850              		.loc 2 721 51 view .LVU1000
@@ -5727,9 +5727,9 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 1
  2856 03d4 013B     		subs	r3, r3, #1
  721:ui.cc         ****             }
  2857              		.loc 2 721 93 view .LVU1003
- 2858 03d6 0522     		movs	r2, #5
+ 2858 03d6 0722     		movs	r2, #7
  2859 03d8 93FBF2F2 		sdiv	r2, r3, r2
- 2860 03dc 02EB8202 		add	r2, r2, r2, lsl #2
+ 2860 03dc C2EBC202 		rsb	r2, r2, r2, lsl #3
  2861 03e0 9B1A     		subs	r3, r3, r2
  2862 03e2 F5E7     		b	.L320
  2863              	.L233:
@@ -5758,7 +5758,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 1
  2878 03f0 3EE7     		b	.L180
  2879              	.L236:
  729:ui.cc         ****             }
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 97
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccOYYhNI.s 			page 97
 
 
  2880              		.loc 2 729 17 is_stmt 1 view .LVU1012
@@ -5818,7 +5818,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 1
  748:ui.cc         ****           lock_mode_[1] = false;
  2922              		.loc 2 748 28 view .LVU1025
  2923 0426 0122     		movs	r2, #1
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 98
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccOYYhNI.s 			page 98
 
 
  2924 0428 84F89451 		strb	r5, [r4, #404]
@@ -5878,7 +5878,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 1
  2960              		.loc 2 759 11 is_stmt 1 view .LVU1043
  2961              	.LBE289:
  2962              	.LBE295:
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 99
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccOYYhNI.s 			page 99
 
 
  820:ui.cc         **** 
@@ -5938,7 +5938,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 1
  770:ui.cc         ****           break;
  3005              		.loc 2 770 11 is_stmt 1 view .LVU1056
  3006              	.LBE290:
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 100
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccOYYhNI.s 			page 100
 
 
  3007              	.LBE296:
@@ -5998,7 +5998,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 1
  3050              	.LBI282:
 1176:ui.cc         ****   CalibrateV1_R(pitch_lp_calibration_[1]);
  3051              		.loc 2 1176 6 view .LVU1068
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 101
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccOYYhNI.s 			page 101
 
 
  3052              	.LBB283:
@@ -6058,7 +6058,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 1
  3090              		.loc 2 789 26 view .LVU1084
  3091 04bc C4F83432 		str	r3, [r4, #564]
  790:ui.cc         ****           CalibrateC3_R();
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 102
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccOYYhNI.s 			page 102
 
 
  3092              		.loc 2 790 11 is_stmt 1 view .LVU1085
@@ -6118,7 +6118,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 1
  800:ui.cc         ****           ignore_release_[0] = ignore_release_[1] = true;
  3135              		.loc 2 800 26 view .LVU1097
  3136 04e0 C4F81832 		str	r3, [r4, #536]
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 103
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccOYYhNI.s 			page 103
 
 
  801:ui.cc         ****           lock_mode_[1] = false;
@@ -6178,7 +6178,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 1
  3177              		.loc 2 814 11 is_stmt 1 view .LVU1111
  814:ui.cc         ****           mode_[0] = UI_MODE_NORMAL;
  3178              		.loc 2 814 30 is_stmt 0 view .LVU1112
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 104
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccOYYhNI.s 			page 104
 
 
  3179 051a 3270     		strb	r2, [r6]
@@ -6238,7 +6238,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 1
  3225 0006 FFF7FEFF 		bl	_ZN5white10DaisyWhite22ProcessDigitalControlsEv
  3226              	.LVL149:
 1073:ui.cc         ****   ReadSwitchesRight();
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 105
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccOYYhNI.s 			page 105
 
 
  3227              		.loc 2 1073 3 is_stmt 1 view .LVU1123
@@ -6298,7 +6298,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 1
  3267              		@ frame_needed = 0, uses_anonymous_args = 0
 1197:ui.cc         ****     hw_->SetRGBColor(DaisyWhite::RGB_LED_1,(idx == 1 || idx == 5 || idx == 6 || idx == 7 || idx == 
  3268              		.loc 2 1197 5 view .LVU1133
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 106
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccOYYhNI.s 			page 106
 
 
  3269              		.loc 2 1197 21 is_stmt 0 view .LVU1134
@@ -6358,7 +6358,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 1
  3320 0034 FFF7FEFF 		bl	_ZN5white10DaisyWhite11SetRGBColorENS0_13LeddriverLedsENS0_6ColorsE
  3321              	.LVL158:
 1199:ui.cc         ****     hw_->SetRGBColor(DaisyWhite::RGB_LED_3,(idx == 3 || idx == 6 || idx == 8 ? DaisyWhite::YELLOW :
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 107
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccOYYhNI.s 			page 107
 
 
  3322              		.loc 2 1199 5 is_stmt 1 discriminator 8 view .LVU1150
@@ -6418,7 +6418,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 1
  3373              	.L331:
  3374              		.cfi_restore_state
 1197:ui.cc         ****     hw_->SetRGBColor(DaisyWhite::RGB_LED_2,(idx == 2 || idx == 5 || idx == 8 ? DaisyWhite::YELLOW :
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 108
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccOYYhNI.s 			page 108
 
 
  3375              		.loc 2 1197 21 view .LVU1166
@@ -6478,7 +6478,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 1
  3421 000c 06       		.byte	(.L349-.L344)/2
  3422 000d 0A       		.byte	(.L354-.L344)/2
  3423 000e 0C       		.byte	(.L353-.L344)/2
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 109
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccOYYhNI.s 			page 109
 
 
  3424 000f 0E       		.byte	(.L352-.L344)/2
@@ -6538,7 +6538,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 1
  3442              	.LVL168:
  3443              		.loc 2 1242 23 view .LVU1178
  3444 001c FFF7FEBF 		b	_ZN5white10DaisyWhite11SetRGBColorENS0_13LeddriverLedsENS0_6ColorsE
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 110
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccOYYhNI.s 			page 110
 
 
  3445              	.LVL169:
@@ -6598,7 +6598,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 1
  3481 0036 F0E7     		b	.L355
  3482              	.L347:
 1232:ui.cc         ****       hw_->SetRGBColor(rgb_idx,DaisyWhite::ORANGE);
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 111
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccOYYhNI.s 			page 111
 
 
  3483              		.loc 2 1232 5 is_stmt 1 view .LVU1197
@@ -6658,7 +6658,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 1
 1250:ui.cc         **** void Ui::SetConfigColor(int idx, DaisyWhite::LeddriverLeds rgb_idx)
 1251:ui.cc         **** {
  3523              		.loc 2 1251 1 is_stmt 1 view -0
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 112
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccOYYhNI.s 			page 112
 
 
  3524              		.cfi_startproc
@@ -6718,7 +6718,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 1
 1274:ui.cc         ****       hw_->SetRGBColor(rgb_idx,DaisyWhite::ORANGE);
 1275:ui.cc         ****       break;
 1276:ui.cc         ****     case 7:
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 113
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccOYYhNI.s 			page 113
 
 
 1277:ui.cc         ****       hw_->SetRGBColor(rgb_idx,DaisyWhite::WHITE);
@@ -6778,7 +6778,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 1
  3591              		.loc 2 1273 5 is_stmt 1 view .LVU1234
 1274:ui.cc         ****       break;
  3592              		.loc 2 1274 7 view .LVU1235
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 114
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccOYYhNI.s 			page 114
 
 
 1274:ui.cc         ****       break;
@@ -6838,7 +6838,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 1
 1290:ui.cc         ****     case 0:
 1291:ui.cc         ****       hw_->SetRGBColor(rgb_idx,DaisyWhite::BLUE);
 1292:ui.cc         ****       break;
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 115
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccOYYhNI.s 			page 115
 
 
 1293:ui.cc         ****     case 1:
@@ -6898,7 +6898,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 1
  3654              		.loc 2 1321 1 view .LVU1248
  3655 000a 0446     		mov	r4, r0
 1323:ui.cc         ****     idx = static_cast<int>(pan * 5);
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 116
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccOYYhNI.s 			page 116
 
 
  3656              		.loc 2 1323 9 view .LVU1249
@@ -6958,7 +6958,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 1
  3686              		.loc 2 1343 23 view .LVU1255
  3687 002c FFF7FEBF 		b	_ZN5white10DaisyWhite11SetRGBColorENS0_13LeddriverLedsENS0_6ColorsE
  3688              	.LVL179:
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 117
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccOYYhNI.s 			page 117
 
 
  3689              	.L375:
@@ -7018,7 +7018,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 1
  3728 0050 0322     		movs	r2, #3
  3729 0052 0221     		movs	r1, #2
  3730 0054 806D     		ldr	r0, [r0, #88]
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 118
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccOYYhNI.s 			page 118
 
 
  3731              	.LVL186:
@@ -7078,7 +7078,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 1
  3777              		.loc 2 181 7 view .LVU1281
  3778 000c 03F00F06 		and	r6, r3, #15
  179:ui.cc         ****   
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 119
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccOYYhNI.s 			page 119
 
 
  3779              		.loc 2 179 3 view .LVU1282
@@ -7138,7 +7138,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 1
  3821 004a D0F80832 		ldr	r3, [r0, #520]
  3822 004e DB69     		ldr	r3, [r3, #28]
  3823 0050 032B     		cmp	r3, #3
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 120
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccOYYhNI.s 			page 120
 
 
  3824 0052 09D8     		bhi	.L394
@@ -7198,7 +7198,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 1
  3866              	.LVL196:
  211:ui.cc         ****         }
  3867              		.loc 2 211 58 is_stmt 0 view .LVU1307
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 121
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccOYYhNI.s 			page 121
 
 
  3868 0088 2046     		mov	r0, r4
@@ -7258,7 +7258,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 1
  198:ui.cc         ****               break;
  3912              		.loc 2 198 38 is_stmt 0 view .LVU1318
  3913 00b2 B7EE000A 		vmov.f32	s0, #1.0e+0
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 122
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccOYYhNI.s 			page 122
 
 
  3914 00b6 0021     		movs	r1, #0
@@ -7318,7 +7318,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 1
  3954              		.loc 2 223 13 is_stmt 1 view .LVU1332
  224:ui.cc         ****             int chord3 = arpL_->arpsettings.slotChordIdx[2];
  3955              		.loc 2 224 13 view .LVU1333
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 123
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccOYYhNI.s 			page 123
 
 
  223:ui.cc         ****             SetChordColor(chord2,DaisyWhite::RGB_LED_2);
@@ -7378,7 +7378,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 1
  3997 0116 2B       		.byte	(.L409-.L408)/2
  3998 0117 07       		.byte	(.L402-.L408)/2
  3999              		.p2align 1
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 124
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccOYYhNI.s 			page 124
 
 
  4000              	.L406:
@@ -7438,7 +7438,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 1
  4044              		.loc 2 255 7 is_stmt 1 view .LVU1356
  256:ui.cc         ****         if(!lock_mode_[0]) {
  4045              		.loc 2 256 7 view .LVU1357
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 125
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccOYYhNI.s 			page 125
 
 
  257:ui.cc         ****         
@@ -7498,7 +7498,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 1
  4087              	.LVL213:
  4088              	.L388:
  288:ui.cc         ****       {
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 126
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccOYYhNI.s 			page 126
 
 
  4089              		.loc 2 288 7 is_stmt 1 view .LVU1371
@@ -7558,7 +7558,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 1
  4130              		.loc 2 299 25 is_stmt 0 view .LVU1384
  4131 0194 0622     		movs	r2, #6
  4132              	.L427:
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 127
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccOYYhNI.s 			page 127
 
 
  306:ui.cc         ****       }
@@ -7618,7 +7618,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 1
  4175              		.loc 2 309 5 is_stmt 1 view .LVU1396
  310:ui.cc         ****       hw_->SetRGBColor(DaisyWhite::RGB_LED_2,DaisyWhite::GREEN);
  4176              		.loc 2 310 7 view .LVU1397
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 128
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccOYYhNI.s 			page 128
 
 
  310:ui.cc         ****       hw_->SetRGBColor(DaisyWhite::RGB_LED_2,DaisyWhite::GREEN);
@@ -7678,7 +7678,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 1
  319:ui.cc         ****       hw_->SetRGBColor(DaisyWhite::RGB_LED_2,DaisyWhite::GREEN);
  4218              		.loc 2 319 23 view .LVU1411
  4219 01e2 FFF7FEFF 		bl	_ZN5white10DaisyWhite11SetRGBColorENS0_13LeddriverLedsENS0_6ColorsE
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 129
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccOYYhNI.s 			page 129
 
 
  4220              	.LVL229:
@@ -7738,7 +7738,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 1
  331:ui.cc         ****         hw_->SetRGBColor(DaisyWhite::RGB_LED_4,DaisyWhite::GREEN);
  4261              		.loc 2 331 9 is_stmt 1 view .LVU1425
  331:ui.cc         ****         hw_->SetRGBColor(DaisyWhite::RGB_LED_4,DaisyWhite::GREEN);
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 130
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccOYYhNI.s 			page 130
 
 
  4262              		.loc 2 331 25 is_stmt 0 view .LVU1426
@@ -7798,7 +7798,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 1
  4304              	.LBE315:
  4305              	.LBE320:
  346:ui.cc         **** 
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 131
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccOYYhNI.s 			page 131
 
 
  4306              		.loc 2 346 1 view .LVU1439
@@ -7858,7 +7858,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 1
  4352 0014 48BF     		it	mi
  4353 0016 C2F11F02 		rsbmi	r2, r2, #31
  350:ui.cc         ****   
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 132
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccOYYhNI.s 			page 132
 
 
  4354              		.loc 2 350 3 view .LVU1450
@@ -7918,7 +7918,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 1
  4398 004b 29       		.byte	(.L446-.L444)/2
  4399 004c 2D       		.byte	(.L445-.L444)/2
  4400 004d 31       		.byte	(.L443-.L444)/2
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 133
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccOYYhNI.s 			page 133
 
 
  4401              		.p2align 1
@@ -7978,7 +7978,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 1
  4442 0086 9FED410A 		vldr.32	s0, .L471
  4443 008a 2046     		mov	r0, r4
  4444 008c 4FF00D01 		mov	r1, #13
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 134
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccOYYhNI.s 			page 134
 
 
  4445 0090 07FE800A 		vseleq.f32	s0, s15, s0
@@ -8038,7 +8038,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 1
  4486              		.loc 2 388 7 view .LVU1486
  4487              	.LBE331:
  4488              	.LBE336:
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 135
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccOYYhNI.s 			page 135
 
 
  389:ui.cc         ****           
@@ -8098,7 +8098,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 1
  4529              	.LVL260:
  397:ui.cc         ****             SetChordColor(chord4,DaisyWhite::RGB_LED_4);
  4530              		.loc 2 397 13 is_stmt 1 view .LVU1501
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 136
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccOYYhNI.s 			page 136
 
 
  398:ui.cc         **** 
@@ -8158,7 +8158,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 1
  4575              		.cfi_restore 4
  4576              		.cfi_restore 3
  4577              		.cfi_def_cfa_offset 0
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 137
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccOYYhNI.s 			page 137
 
 
  4578              	.LVL262:
@@ -8218,7 +8218,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 1
  4619 0138 2046     		mov	r0, r4
  4620 013a 5969     		ldr	r1, [r3, #20]
  4621 013c FFF7FEFF 		bl	_ZN6plaits2Ui14SetConfigColorEiN5white10DaisyWhite13LeddriverLedsE
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 138
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccOYYhNI.s 			page 138
 
 
  4622              	.LVL268:
@@ -8278,7 +8278,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 1
  4660              		.loc 2 499 1 view .LVU1540
  4661 0166 BDE83840 		pop	{r3, r4, r5, lr}
  4662              		.cfi_remember_state
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 139
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccOYYhNI.s 			page 139
 
 
  4663              		.cfi_restore 14
@@ -8338,7 +8338,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 1
  492:ui.cc         ****           hw_->SetRGBColor(static_cast<DaisyWhite::LeddriverLeds>(i),DaisyWhite::RED);
  4706              		.loc 2 492 27 discriminator 2 view .LVU1552
  4707 0184 042D     		cmp	r5, #4
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 140
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccOYYhNI.s 			page 140
 
 
  4708 0186 F7D1     		bne	.L460
@@ -8398,7 +8398,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 1
  4755              	.LVL281:
  503:ui.cc         ****   UpdateLEDsRight();
  4756              		.loc 2 503 3 is_stmt 1 view .LVU1562
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 141
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccOYYhNI.s 			page 141
 
 
  503:ui.cc         ****   UpdateLEDsRight();
@@ -8458,7 +8458,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 1
 1089:ui.cc         **** 
  4802              		.loc 2 1089 17 view .LVU1574
  4803 0002 38B5     		push	{r3, r4, r5, lr}
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 142
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccOYYhNI.s 			page 142
 
 
  4804              		.cfi_def_cfa_offset 16
@@ -8518,7 +8518,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 1
  107:pot_controller.h ****     }
  4848              		.loc 1 107 8 view .LVU1588
  4849 0034 9D6F     		ldr	r5, [r3, #120]
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 143
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccOYYhNI.s 			page 143
 
 
  107:pot_controller.h ****     }
@@ -8578,7 +8578,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 1
  4880              	.LVL290:
  4881              		.loc 6 56 41 view .LVU1600
  4882              	.LBE374:
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 144
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccOYYhNI.s 			page 144
 
 
  4883              	.LBE373:
@@ -8638,7 +8638,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 1
  4925              	.LBE383:
  4926              	.LBE382:
  4927              	.LBE381:
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 145
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccOYYhNI.s 			page 145
 
 
 1095:ui.cc         ****   ONE_POLE(pitch_lp_calibration_[0], hw_->cv[DaisyWhite::CV_0].Value(), 0.1f);
@@ -8698,7 +8698,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 1
  4965 008e D4ED9D7A 		vldr.32	s15, [r4, #628]
  4966              	.LBE387:
  4967              	.LBE386:
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 146
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccOYYhNI.s 			page 146
 
 
  4968              	.LBE391:
@@ -8758,7 +8758,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 1
 1104:ui.cc         ****     case 0:
  5009              		.loc 2 1104 3 view .LVU1647
  5010 00ca 012B     		cmp	r3, #1
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 147
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccOYYhNI.s 			page 147
 
 
 1103:ui.cc         ****   switch (ui_task_) {
@@ -8818,7 +8818,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 1
 1133:ui.cc         ****   } else {
  5051              		.loc 2 1133 5 view .LVU1662
 1133:ui.cc         ****   } else {
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 148
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccOYYhNI.s 			page 148
 
 
  5052              		.loc 2 1133 57 is_stmt 0 view .LVU1663
@@ -8878,7 +8878,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 1
  5092 0128 17EE902A 		vmov	r2, s15	@ int
  5093              	.LVL302:
 1138:ui.cc         ****     const float fineR = transpositionR_ * 7.0f;
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 149
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccOYYhNI.s 			page 149
 
 
  5094              		.loc 2 1138 3 is_stmt 0 view .LVU1678
@@ -8938,7 +8938,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 1
  5133 0154 C2E7     		b	.L479
  5134              	.L478:
 1112:ui.cc         ****       ProcessPotsHiddenParameters();
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 150
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccOYYhNI.s 			page 150
 
 
  5135              		.loc 2 1112 5 view .LVU1694
@@ -8998,7 +8998,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 1
  5181              		.thumb_func
  5182              		.fpu fpv5-d16
  5184              	_ZN6plaits2Ui8PotsInitEii:
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 151
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccOYYhNI.s 			page 151
 
 
  5185              	.LVL313:
@@ -9058,7 +9058,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 1
 1356:ui.cc         ****   pots_[DaisyWhite::KNOB_1].Init(
  5225              		.loc 2 1356 33 view .LVU1714
  5226 000e 06F12007 		add	r7, r6, #32
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 152
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccOYYhNI.s 			page 152
 
 
  5227              	.LBB412:
@@ -9118,7 +9118,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 1
   68:pot_controller.h **** 
  5263              		.loc 1 68 5 is_stmt 1 view .LVU1733
   70:pot_controller.h ****     stored_value_ = 0.0f;
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 153
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccOYYhNI.s 			page 153
 
 
  5264              		.loc 1 70 5 view .LVU1734
@@ -9178,7 +9178,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 1
  5302              		.loc 1 64 12 view .LVU1751
  5303 003a A0F89440 		strh	r4, [r0, #148]	@ movhi
   67:pot_controller.h ****     hidden_parameter_ = hidden_parameter;
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 154
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccOYYhNI.s 			page 154
 
 
  5304              		.loc 1 67 5 is_stmt 1 view .LVU1752
@@ -9238,7 +9238,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 1
  5344 0072 C0F82031 		str	r3, [r0, #288]	@ float
  5345              	.LBE431:
  5346              	.LBE430:
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 155
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccOYYhNI.s 			page 155
 
 
  5347              	.LBB437:
@@ -9298,7 +9298,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 1
   74:pot_controller.h ****   }
  5382              		.loc 1 74 5 view .LVU1786
  5383              	.LVL320:
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 156
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccOYYhNI.s 			page 156
 
 
   74:pot_controller.h ****   }
@@ -9358,7 +9358,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 1
  5422              	.LBB444:
   67:pot_controller.h ****     hidden_parameter_ = hidden_parameter;
  5423              		.loc 1 67 21 is_stmt 0 view .LVU1802
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 157
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccOYYhNI.s 			page 157
 
 
  5424 0096 C0F89871 		str	r7, [r0, #408]
@@ -9418,7 +9418,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 1
  5464 00ae C0F87C41 		str	r4, [r0, #380]
   70:pot_controller.h ****     stored_value_ = 0.0f;
  5465              		.loc 1 70 12 view .LVU1815
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 158
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccOYYhNI.s 			page 158
 
 
  5466 00b2 C0F88031 		str	r3, [r0, #384]	@ float
@@ -9478,7 +9478,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 1
 1365:ui.cc         ****   patchL_->lpg_colour = static_cast<float>(0.5f) / 256.0f;
  5502              		.loc 2 1365 3 is_stmt 1 view .LVU1834
 1365:ui.cc         ****   patchL_->lpg_colour = static_cast<float>(0.5f) / 256.0f;
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 159
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccOYYhNI.s 			page 159
 
 
  5503              		.loc 2 1365 19 is_stmt 0 view .LVU1835
@@ -9538,7 +9538,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 1
  5542              	.LBB464:
  5543              	.LBB456:
   68:pot_controller.h **** 
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 160
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccOYYhNI.s 			page 160
 
 
  5544              		.loc 1 68 23 view .LVU1852
@@ -9598,7 +9598,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 1
  5579              	.LBE461:
  5580              	.LBE466:
 1372:ui.cc         ****   pots_[DaisyWhite::KNOB_2].Init(
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 161
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccOYYhNI.s 			page 161
 
 
  5581              		.loc 2 1372 33 is_stmt 0 view .LVU1871
@@ -9658,7 +9658,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 1
  5620              		.loc 1 64 12 view .LVU1887
  5621 0136 A0F8D440 		strh	r4, [r0, #212]	@ movhi
  5622              	.LVL333:
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 162
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccOYYhNI.s 			page 162
 
 
   64:pot_controller.h ****     was_catching_up_ = false;
@@ -9718,7 +9718,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 1
  5659 0162 C0F85031 		str	r3, [r0, #336]	@ float
  5660              	.LBE477:
  5661              	.LBE476:
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 163
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccOYYhNI.s 			page 163
 
 
  5662              	.LBB480:
@@ -9778,7 +9778,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 1
  5702              	.LBB488:
  5703              	.LBI476:
   59:pot_controller.h ****       float* main_parameter,
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 164
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccOYYhNI.s 			page 164
 
 
  5704              		.loc 1 59 15 view .LVU1919
@@ -9838,7 +9838,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 1
  5744              	.LBB485:
   68:pot_controller.h **** 
  5745              		.loc 1 68 23 view .LVU1935
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 165
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccOYYhNI.s 			page 165
 
 
  5746 019a C0F8BC61 		str	r6, [r0, #444]
@@ -9898,7 +9898,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 1
  5785              	_ZN6plaits2Ui4InitEPNS_5PatchES2_PNS_11ModulationsES4_PNS_5VoiceES6_PN3arp3ArpES9_PNS_8SettingsEPN5
  5786              	.LVL339:
  5787              	.LFB2971:
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 166
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccOYYhNI.s 			page 166
 
 
   56:ui.cc         ****   hw_ = hw;
@@ -9958,7 +9958,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 1
  5826 001c 069B     		ldr	r3, [sp, #24]
  5827 001e 0367     		str	r3, [r0, #112]
   66:ui.cc         **** 
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 167
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccOYYhNI.s 			page 167
 
 
  5828              		.loc 2 66 9 view .LVU1966
@@ -10018,7 +10018,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 1
   79:ui.cc         ****   
  5860              		.loc 2 79 3 is_stmt 1 view .LVU1989
   81:ui.cc         ****   LoadCal();
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 168
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccOYYhNI.s 			page 168
 
 
  5861              		.loc 2 81 3 view .LVU1990
@@ -10078,7 +10078,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 1
   29:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****  *
   30:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****  * Permission to use, copy, modify, distribute and sell this software
   31:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****  * and its documentation for any purpose is hereby granted without fee,
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 169
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccOYYhNI.s 			page 169
 
 
   32:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****  * provided that the above copyright notice appear in all copies and
@@ -10138,7 +10138,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 1
   86:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****    */
   87:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****   template<typename _Tp, typename _Up>
   88:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****     _GLIBCXX14_CONSTEXPR
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 170
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccOYYhNI.s 			page 170
 
 
   89:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****     inline int
@@ -10198,7 +10198,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 1
  143:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****    *  @param  __b  Another iterator.
  144:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****    *  @return   Nothing.
  145:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****    *
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 171
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccOYYhNI.s 			page 171
 
 
  146:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****    *  This function swaps the values pointed to by two iterators, not the
@@ -10258,7 +10258,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 1
  200:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****     _ForwardIterator2
  201:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****     swap_ranges(_ForwardIterator1 __first1, _ForwardIterator1 __last1,
  202:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** 		_ForwardIterator2 __first2)
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 172
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccOYYhNI.s 			page 172
 
 
  203:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****     {
@@ -10318,7 +10318,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 1
  257:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****       __glibcxx_function_requires(_LessThanComparableConcept<_Tp>)
  258:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****       //return  __a < __b ? __b : __a;
  259:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****       if (__a < __b)
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 173
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccOYYhNI.s 			page 173
 
 
  260:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** 	return __b;
@@ -10378,7 +10378,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 1
  314:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****     _GLIBCXX_NOEXCEPT_IF(std::is_nothrow_copy_constructible<_Iterator>::value)
  315:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****     { return __it; }
  316:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** 
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 174
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccOYYhNI.s 			page 174
 
 
  317:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****   // Reverse the __niter_base transformation to get a
@@ -10438,7 +10438,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 1
  371:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****     {
  372:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****       template<typename _II, typename _OI>
  373:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** 	_GLIBCXX20_CONSTEXPR
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 175
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccOYYhNI.s 			page 175
 
 
  374:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** 	static _OI
@@ -10498,7 +10498,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 1
  428:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** 	}
  429:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****     };
  430:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** 
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 176
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccOYYhNI.s 			page 176
 
 
  431:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****   // Helpers for streambuf iterators (either istream or ostream).
@@ -10558,7 +10558,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 1
  485:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****     __copy_move_a1(_GLIBCXX_STD_C::_Deque_iterator<_Tp, _Ref, _Ptr>,
  486:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** 		   _GLIBCXX_STD_C::_Deque_iterator<_Tp, _Ref, _Ptr>,
  487:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** 		   _OI);
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 177
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccOYYhNI.s 			page 177
 
 
  488:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** 
@@ -10618,7 +10618,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 1
  542:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****    *  @ingroup mutating_algorithms
  543:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****    *  @param  __first  An input iterator.
  544:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****    *  @param  __last   An input iterator.
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 178
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccOYYhNI.s 			page 178
 
 
  545:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****    *  @param  __result An output iterator.
@@ -10678,7 +10678,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 1
  599:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****       __glibcxx_requires_can_increment_range(__first, __last, __result);
  600:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** 
  601:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****       return std::__copy_move_a<true>(std::__miter_base(__first),
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 179
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccOYYhNI.s 			page 179
 
 
  602:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** 				      std::__miter_base(__last), __result);
@@ -10738,7 +10738,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 1
  656:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** #if __cplusplus >= 201103L
  657:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****   template<>
  658:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****     struct __copy_move_backward<true, false, random_access_iterator_tag>
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 180
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccOYYhNI.s 			page 180
 
 
  659:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****     {
@@ -10798,7 +10798,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 1
  713:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** 
  714:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****   template<bool _IsMove, typename _BI1, typename _BI2>
  715:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****     _GLIBCXX20_CONSTEXPR
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 181
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccOYYhNI.s 			page 181
 
 
  716:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****     inline _BI2
@@ -10858,7 +10858,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 1
  770:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****     ::__gnu_debug::_Safe_iterator<_OIte, _OSeq, _OCat>
  771:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****     __copy_move_backward_a(
  772:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** 		const ::__gnu_debug::_Safe_iterator<_IIte, _ISeq, _ICat>&,
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 182
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccOYYhNI.s 			page 182
 
 
  773:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** 		const ::__gnu_debug::_Safe_iterator<_IIte, _ISeq, _ICat>&,
@@ -10918,7 +10918,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 1
  827:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****    *  Result may not be in the range (first,last].  Use move instead.  Note
  828:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****    *  that the start of the output range may overlap [first,last).
  829:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****   */
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 183
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccOYYhNI.s 			page 183
 
 
  830:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****   template<typename _BI1, typename _BI2>
@@ -10978,7 +10978,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 1
  5890 0054 C4E98455 		strd	r5, r5, [r4, #528]
   89:ui.cc         ****   fill(&ignore_release_[0], &ignore_release_[kNumSWs], false);
  5891              		.loc 2 89 3 is_stmt 1 view .LVU1999
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 184
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccOYYhNI.s 			page 184
 
 
  5892              	.LVL344:
@@ -11038,7 +11038,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 1
  925:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****    *  @param  __first  A forward iterator.
  926:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****    *  @param  __last   A forward iterator.
  927:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****    *  @param  __value  A reference-to-const of arbitrary type.
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 185
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccOYYhNI.s 			page 185
 
 
  928:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****    *  @return   Nothing.
@@ -11098,7 +11098,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 1
  5930              	.LBB515:
  873:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****     }
  5931              		.loc 7 873 11 view .LVU2011
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 186
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccOYYhNI.s 			page 186
 
 
  5932 0060 C4F83852 		str	r5, [r4, #568]	@ unaligned
@@ -11158,7 +11158,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 1
  107:ui.cc         **** 
  5967              		.loc 2 107 1 is_stmt 0 view .LVU2031
  5968 0086 70BD     		pop	{r4, r5, r6, pc}
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 187
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccOYYhNI.s 			page 187
 
 
  107:ui.cc         **** 
@@ -11218,7 +11218,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 1
  6023              		.file 44 "../../libDaisy/src/per/i2c.h"
  6024              		.file 45 "../../libDaisy/src/per/sai.h"
  6025              		.file 46 "../../libDaisy/src/hid/audio.h"
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 188
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccOYYhNI.s 			page 188
 
 
  6026              		.file 47 "../../libDaisy/src/per/adc.h"
@@ -11251,102 +11251,102 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 1
  6053              		.file 74 "scales_chords.h"
  6054              		.file 75 "arp.h"
  6055              		.file 76 "<built-in>"
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 189
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccOYYhNI.s 			page 189
 
 
 DEFINED SYMBOLS
                             *ABS*:00000000 ui.cc
-C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s:17     .text._ZN6plaits13PotController4LockEv:00000000 $t
-C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s:25     .text._ZN6plaits13PotController4LockEv:00000000 _ZN6plaits13PotController4LockEv
-C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s:61     .text._ZN6plaits2Ui9LoadStateEv:00000000 $t
-C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s:68     .text._ZN6plaits2Ui9LoadStateEv:00000000 _ZN6plaits2Ui9LoadStateEv
-C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s:157    .text._ZN6plaits2Ui9SaveStateEv:00000000 $t
-C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s:164    .text._ZN6plaits2Ui9SaveStateEv:00000000 _ZN6plaits2Ui9SaveStateEv
-C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s:270    .text._ZN6plaits2Ui7LoadCalEv:00000000 $t
-C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s:277    .text._ZN6plaits2Ui7LoadCalEv:00000000 _ZN6plaits2Ui7LoadCalEv
-C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s:385    .text._ZN6plaits2Ui7SaveCalEv:00000000 $t
-C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s:392    .text._ZN6plaits2Ui7SaveCalEv:00000000 _ZN6plaits2Ui7SaveCalEv
-C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s:435    .text._ZN6plaits2Ui17ReadSwitchesRightEv:00000000 $t
-C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s:442    .text._ZN6plaits2Ui17ReadSwitchesRightEv:00000000 _ZN6plaits2Ui17ReadSwitchesRightEv
-C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s:482    .text._ZN6plaits2Ui17ReadSwitchesRightEv:00000026 $d
-C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s:492    .text._ZN6plaits2Ui17ReadSwitchesRightEv:0000003a $t
-C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s:996    .text._ZN6plaits2Ui17ReadSwitchesRightEv:000002c0 $d
-C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s:1000   .text._ZN6plaits2Ui17ReadSwitchesRightEv:000002c4 $t
-C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s:1224   .text._ZN6plaits2Ui6ReadS3Ev:00000000 $t
-C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s:1231   .text._ZN6plaits2Ui6ReadS3Ev:00000000 _ZN6plaits2Ui6ReadS3Ev
-C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s:1333   .text._ZN6plaits2Ui27ProcessPotsHiddenParametersEv:00000000 $t
-C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s:1340   .text._ZN6plaits2Ui27ProcessPotsHiddenParametersEv:00000000 _ZN6plaits2Ui27ProcessPotsHiddenParametersEv
-C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s:1366   .text._ZN6plaits2Ui27ProcessPotsHiddenParametersEv:00000010 $d
-C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s:1370   .text._ZN6plaits2Ui27ProcessPotsHiddenParametersEv:00000014 $t
-C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s:1574   .text._ZN6plaits2Ui27ProcessPotsHiddenParametersEv:00000128 $d
-C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s:1589   .text._ZN6plaits2Ui19DetectNormalizationEv:00000000 $t
-C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s:1596   .text._ZN6plaits2Ui19DetectNormalizationEv:00000000 _ZN6plaits2Ui19DetectNormalizationEv
-C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s:1610   .text._ZN6plaits2Ui16StartCalibrationEv:00000000 $t
-C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s:1617   .text._ZN6plaits2Ui16StartCalibrationEv:00000000 _ZN6plaits2Ui16StartCalibrationEv
-C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s:1635   .text._ZN6plaits2Ui13CalibrateC1_LEv:00000000 $t
-C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s:1642   .text._ZN6plaits2Ui13CalibrateC1_LEv:00000000 _ZN6plaits2Ui13CalibrateC1_LEv
-C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s:1765   .text._ZN6plaits2Ui13CalibrateC3_LEv:00000000 $t
-C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s:1772   .text._ZN6plaits2Ui13CalibrateC3_LEv:00000000 _ZN6plaits2Ui13CalibrateC3_LEv
-C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s:1883   .text._ZN6plaits2Ui13CalibrateC1_REv:00000000 $t
-C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s:1890   .text._ZN6plaits2Ui13CalibrateC1_REv:00000000 _ZN6plaits2Ui13CalibrateC1_REv
-C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s:1921   .text._ZN6plaits2Ui13CalibrateC3_REv:00000000 $t
-C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s:1928   .text._ZN6plaits2Ui13CalibrateC3_REv:00000000 _ZN6plaits2Ui13CalibrateC3_REv
-C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s:2018   .text._ZN6plaits2Ui16ReadSwitchesLeftEv:00000000 $t
-C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s:2025   .text._ZN6plaits2Ui16ReadSwitchesLeftEv:00000000 _ZN6plaits2Ui16ReadSwitchesLeftEv
-C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s:2065   .text._ZN6plaits2Ui16ReadSwitchesLeftEv:00000026 $d
-C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s:2075   .text._ZN6plaits2Ui16ReadSwitchesLeftEv:0000003a $t
-C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s:2613   .text._ZN6plaits2Ui16ReadSwitchesLeftEv:000002a0 $d
-C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s:2619   .text._ZN6plaits2Ui16ReadSwitchesLeftEv:000002a4 $t
-C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s:3199   .text._ZN6plaits2Ui12ReadSwitchesEv:00000000 $t
-C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s:3206   .text._ZN6plaits2Ui12ReadSwitchesEv:00000000 _ZN6plaits2Ui12ReadSwitchesEv
-C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s:3254   .text._ZN6plaits2Ui15SetLedsOctRangeEi:00000000 $t
-C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s:3261   .text._ZN6plaits2Ui15SetLedsOctRangeEi:00000000 _ZN6plaits2Ui15SetLedsOctRangeEi
-C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s:3395   .text._ZN6plaits2Ui13SetChordColorEiN5white10DaisyWhite13LeddriverLedsE:00000000 $t
-C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s:3402   .text._ZN6plaits2Ui13SetChordColorEiN5white10DaisyWhite13LeddriverLedsE:00000000 _ZN6plaits2Ui13SetChordColorEiN5white10DaisyWhite13LeddriverLedsE
-C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s:3421   .text._ZN6plaits2Ui13SetChordColorEiN5white10DaisyWhite13LeddriverLedsE:0000000c $d
-C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s:3433   .text._ZN6plaits2Ui13SetChordColorEiN5white10DaisyWhite13LeddriverLedsE:00000018 $t
-C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s:3513   .text._ZN6plaits2Ui14SetConfigColorEiN5white10DaisyWhite13LeddriverLedsE:00000000 $t
-C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s:3520   .text._ZN6plaits2Ui14SetConfigColorEiN5white10DaisyWhite13LeddriverLedsE:00000000 _ZN6plaits2Ui14SetConfigColorEiN5white10DaisyWhite13LeddriverLedsE
-C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s:3539   .text._ZN6plaits2Ui14SetConfigColorEiN5white10DaisyWhite13LeddriverLedsE:0000000c $d
-C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s:3547   .text._ZN6plaits2Ui14SetConfigColorEiN5white10DaisyWhite13LeddriverLedsE:00000014 $t
-C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s:3609   .text._ZN6plaits2Ui14SetEngineColorEiN5white10DaisyWhite13LeddriverLedsE:00000000 $t
-C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s:3616   .text._ZN6plaits2Ui14SetEngineColorEiN5white10DaisyWhite13LeddriverLedsE:00000000 _ZN6plaits2Ui14SetEngineColorEiN5white10DaisyWhite13LeddriverLedsE
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s 			page 190
+C:\Users\tomoff\AppData\Local\Temp\ccOYYhNI.s:17     .text._ZN6plaits13PotController4LockEv:00000000 $t
+C:\Users\tomoff\AppData\Local\Temp\ccOYYhNI.s:25     .text._ZN6plaits13PotController4LockEv:00000000 _ZN6plaits13PotController4LockEv
+C:\Users\tomoff\AppData\Local\Temp\ccOYYhNI.s:61     .text._ZN6plaits2Ui9LoadStateEv:00000000 $t
+C:\Users\tomoff\AppData\Local\Temp\ccOYYhNI.s:68     .text._ZN6plaits2Ui9LoadStateEv:00000000 _ZN6plaits2Ui9LoadStateEv
+C:\Users\tomoff\AppData\Local\Temp\ccOYYhNI.s:157    .text._ZN6plaits2Ui9SaveStateEv:00000000 $t
+C:\Users\tomoff\AppData\Local\Temp\ccOYYhNI.s:164    .text._ZN6plaits2Ui9SaveStateEv:00000000 _ZN6plaits2Ui9SaveStateEv
+C:\Users\tomoff\AppData\Local\Temp\ccOYYhNI.s:270    .text._ZN6plaits2Ui7LoadCalEv:00000000 $t
+C:\Users\tomoff\AppData\Local\Temp\ccOYYhNI.s:277    .text._ZN6plaits2Ui7LoadCalEv:00000000 _ZN6plaits2Ui7LoadCalEv
+C:\Users\tomoff\AppData\Local\Temp\ccOYYhNI.s:385    .text._ZN6plaits2Ui7SaveCalEv:00000000 $t
+C:\Users\tomoff\AppData\Local\Temp\ccOYYhNI.s:392    .text._ZN6plaits2Ui7SaveCalEv:00000000 _ZN6plaits2Ui7SaveCalEv
+C:\Users\tomoff\AppData\Local\Temp\ccOYYhNI.s:435    .text._ZN6plaits2Ui17ReadSwitchesRightEv:00000000 $t
+C:\Users\tomoff\AppData\Local\Temp\ccOYYhNI.s:442    .text._ZN6plaits2Ui17ReadSwitchesRightEv:00000000 _ZN6plaits2Ui17ReadSwitchesRightEv
+C:\Users\tomoff\AppData\Local\Temp\ccOYYhNI.s:482    .text._ZN6plaits2Ui17ReadSwitchesRightEv:00000026 $d
+C:\Users\tomoff\AppData\Local\Temp\ccOYYhNI.s:492    .text._ZN6plaits2Ui17ReadSwitchesRightEv:0000003a $t
+C:\Users\tomoff\AppData\Local\Temp\ccOYYhNI.s:996    .text._ZN6plaits2Ui17ReadSwitchesRightEv:000002c0 $d
+C:\Users\tomoff\AppData\Local\Temp\ccOYYhNI.s:1000   .text._ZN6plaits2Ui17ReadSwitchesRightEv:000002c4 $t
+C:\Users\tomoff\AppData\Local\Temp\ccOYYhNI.s:1224   .text._ZN6plaits2Ui6ReadS3Ev:00000000 $t
+C:\Users\tomoff\AppData\Local\Temp\ccOYYhNI.s:1231   .text._ZN6plaits2Ui6ReadS3Ev:00000000 _ZN6plaits2Ui6ReadS3Ev
+C:\Users\tomoff\AppData\Local\Temp\ccOYYhNI.s:1333   .text._ZN6plaits2Ui27ProcessPotsHiddenParametersEv:00000000 $t
+C:\Users\tomoff\AppData\Local\Temp\ccOYYhNI.s:1340   .text._ZN6plaits2Ui27ProcessPotsHiddenParametersEv:00000000 _ZN6plaits2Ui27ProcessPotsHiddenParametersEv
+C:\Users\tomoff\AppData\Local\Temp\ccOYYhNI.s:1366   .text._ZN6plaits2Ui27ProcessPotsHiddenParametersEv:00000010 $d
+C:\Users\tomoff\AppData\Local\Temp\ccOYYhNI.s:1370   .text._ZN6plaits2Ui27ProcessPotsHiddenParametersEv:00000014 $t
+C:\Users\tomoff\AppData\Local\Temp\ccOYYhNI.s:1574   .text._ZN6plaits2Ui27ProcessPotsHiddenParametersEv:00000128 $d
+C:\Users\tomoff\AppData\Local\Temp\ccOYYhNI.s:1589   .text._ZN6plaits2Ui19DetectNormalizationEv:00000000 $t
+C:\Users\tomoff\AppData\Local\Temp\ccOYYhNI.s:1596   .text._ZN6plaits2Ui19DetectNormalizationEv:00000000 _ZN6plaits2Ui19DetectNormalizationEv
+C:\Users\tomoff\AppData\Local\Temp\ccOYYhNI.s:1610   .text._ZN6plaits2Ui16StartCalibrationEv:00000000 $t
+C:\Users\tomoff\AppData\Local\Temp\ccOYYhNI.s:1617   .text._ZN6plaits2Ui16StartCalibrationEv:00000000 _ZN6plaits2Ui16StartCalibrationEv
+C:\Users\tomoff\AppData\Local\Temp\ccOYYhNI.s:1635   .text._ZN6plaits2Ui13CalibrateC1_LEv:00000000 $t
+C:\Users\tomoff\AppData\Local\Temp\ccOYYhNI.s:1642   .text._ZN6plaits2Ui13CalibrateC1_LEv:00000000 _ZN6plaits2Ui13CalibrateC1_LEv
+C:\Users\tomoff\AppData\Local\Temp\ccOYYhNI.s:1765   .text._ZN6plaits2Ui13CalibrateC3_LEv:00000000 $t
+C:\Users\tomoff\AppData\Local\Temp\ccOYYhNI.s:1772   .text._ZN6plaits2Ui13CalibrateC3_LEv:00000000 _ZN6plaits2Ui13CalibrateC3_LEv
+C:\Users\tomoff\AppData\Local\Temp\ccOYYhNI.s:1883   .text._ZN6plaits2Ui13CalibrateC1_REv:00000000 $t
+C:\Users\tomoff\AppData\Local\Temp\ccOYYhNI.s:1890   .text._ZN6plaits2Ui13CalibrateC1_REv:00000000 _ZN6plaits2Ui13CalibrateC1_REv
+C:\Users\tomoff\AppData\Local\Temp\ccOYYhNI.s:1921   .text._ZN6plaits2Ui13CalibrateC3_REv:00000000 $t
+C:\Users\tomoff\AppData\Local\Temp\ccOYYhNI.s:1928   .text._ZN6plaits2Ui13CalibrateC3_REv:00000000 _ZN6plaits2Ui13CalibrateC3_REv
+C:\Users\tomoff\AppData\Local\Temp\ccOYYhNI.s:2018   .text._ZN6plaits2Ui16ReadSwitchesLeftEv:00000000 $t
+C:\Users\tomoff\AppData\Local\Temp\ccOYYhNI.s:2025   .text._ZN6plaits2Ui16ReadSwitchesLeftEv:00000000 _ZN6plaits2Ui16ReadSwitchesLeftEv
+C:\Users\tomoff\AppData\Local\Temp\ccOYYhNI.s:2065   .text._ZN6plaits2Ui16ReadSwitchesLeftEv:00000026 $d
+C:\Users\tomoff\AppData\Local\Temp\ccOYYhNI.s:2075   .text._ZN6plaits2Ui16ReadSwitchesLeftEv:0000003a $t
+C:\Users\tomoff\AppData\Local\Temp\ccOYYhNI.s:2613   .text._ZN6plaits2Ui16ReadSwitchesLeftEv:000002a0 $d
+C:\Users\tomoff\AppData\Local\Temp\ccOYYhNI.s:2619   .text._ZN6plaits2Ui16ReadSwitchesLeftEv:000002a4 $t
+C:\Users\tomoff\AppData\Local\Temp\ccOYYhNI.s:3199   .text._ZN6plaits2Ui12ReadSwitchesEv:00000000 $t
+C:\Users\tomoff\AppData\Local\Temp\ccOYYhNI.s:3206   .text._ZN6plaits2Ui12ReadSwitchesEv:00000000 _ZN6plaits2Ui12ReadSwitchesEv
+C:\Users\tomoff\AppData\Local\Temp\ccOYYhNI.s:3254   .text._ZN6plaits2Ui15SetLedsOctRangeEi:00000000 $t
+C:\Users\tomoff\AppData\Local\Temp\ccOYYhNI.s:3261   .text._ZN6plaits2Ui15SetLedsOctRangeEi:00000000 _ZN6plaits2Ui15SetLedsOctRangeEi
+C:\Users\tomoff\AppData\Local\Temp\ccOYYhNI.s:3395   .text._ZN6plaits2Ui13SetChordColorEiN5white10DaisyWhite13LeddriverLedsE:00000000 $t
+C:\Users\tomoff\AppData\Local\Temp\ccOYYhNI.s:3402   .text._ZN6plaits2Ui13SetChordColorEiN5white10DaisyWhite13LeddriverLedsE:00000000 _ZN6plaits2Ui13SetChordColorEiN5white10DaisyWhite13LeddriverLedsE
+C:\Users\tomoff\AppData\Local\Temp\ccOYYhNI.s:3421   .text._ZN6plaits2Ui13SetChordColorEiN5white10DaisyWhite13LeddriverLedsE:0000000c $d
+C:\Users\tomoff\AppData\Local\Temp\ccOYYhNI.s:3433   .text._ZN6plaits2Ui13SetChordColorEiN5white10DaisyWhite13LeddriverLedsE:00000018 $t
+C:\Users\tomoff\AppData\Local\Temp\ccOYYhNI.s:3513   .text._ZN6plaits2Ui14SetConfigColorEiN5white10DaisyWhite13LeddriverLedsE:00000000 $t
+C:\Users\tomoff\AppData\Local\Temp\ccOYYhNI.s:3520   .text._ZN6plaits2Ui14SetConfigColorEiN5white10DaisyWhite13LeddriverLedsE:00000000 _ZN6plaits2Ui14SetConfigColorEiN5white10DaisyWhite13LeddriverLedsE
+C:\Users\tomoff\AppData\Local\Temp\ccOYYhNI.s:3539   .text._ZN6plaits2Ui14SetConfigColorEiN5white10DaisyWhite13LeddriverLedsE:0000000c $d
+C:\Users\tomoff\AppData\Local\Temp\ccOYYhNI.s:3547   .text._ZN6plaits2Ui14SetConfigColorEiN5white10DaisyWhite13LeddriverLedsE:00000014 $t
+C:\Users\tomoff\AppData\Local\Temp\ccOYYhNI.s:3609   .text._ZN6plaits2Ui14SetEngineColorEiN5white10DaisyWhite13LeddriverLedsE:00000000 $t
+C:\Users\tomoff\AppData\Local\Temp\ccOYYhNI.s:3616   .text._ZN6plaits2Ui14SetEngineColorEiN5white10DaisyWhite13LeddriverLedsE:00000000 _ZN6plaits2Ui14SetEngineColorEiN5white10DaisyWhite13LeddriverLedsE
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccOYYhNI.s 			page 190
 
 
-C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s:3627   .text._ZN6plaits2Ui10SetPanLedsEf:00000000 $t
-C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s:3634   .text._ZN6plaits2Ui10SetPanLedsEf:00000000 _ZN6plaits2Ui10SetPanLedsEf
-C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s:3663   .text._ZN6plaits2Ui10SetPanLedsEf:0000001c $d
-C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s:3751   .text._ZN6plaits2Ui14UpdateLEDsLeftEv:00000000 $t
-C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s:3758   .text._ZN6plaits2Ui14UpdateLEDsLeftEv:00000000 _ZN6plaits2Ui14UpdateLEDsLeftEv
-C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s:3799   .text._ZN6plaits2Ui14UpdateLEDsLeftEv:0000002c $d
-C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s:3809   .text._ZN6plaits2Ui14UpdateLEDsLeftEv:00000040 $t
-C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s:3827   .text._ZN6plaits2Ui14UpdateLEDsLeftEv:00000058 $d
-C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s:3831   .text._ZN6plaits2Ui14UpdateLEDsLeftEv:0000005c $t
-C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s:3995   .text._ZN6plaits2Ui14UpdateLEDsLeftEv:00000114 $d
-C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s:3999   .text._ZN6plaits2Ui14UpdateLEDsLeftEv:00000118 $t
-C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s:4313   .text._ZN6plaits2Ui14UpdateLEDsLeftEv:0000023c $d
-C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s:4318   .text._ZN6plaits2Ui15UpdateLEDsRightEv:00000000 $t
-C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s:4325   .text._ZN6plaits2Ui15UpdateLEDsRightEv:00000000 _ZN6plaits2Ui15UpdateLEDsRightEv
-C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s:4366   .text._ZN6plaits2Ui15UpdateLEDsRightEv:00000028 $d
-C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s:4376   .text._ZN6plaits2Ui15UpdateLEDsRightEv:00000032 $t
-C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s:4397   .text._ZN6plaits2Ui15UpdateLEDsRightEv:0000004a $d
-C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s:4401   .text._ZN6plaits2Ui15UpdateLEDsRightEv:0000004e $t
-C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s:4551   .text._ZN6plaits2Ui15UpdateLEDsRightEv:000000fe $d
-C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s:4555   .text._ZN6plaits2Ui15UpdateLEDsRightEv:00000102 $t
-C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s:4723   .text._ZN6plaits2Ui15UpdateLEDsRightEv:0000018c $d
-C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s:4728   .text._ZN6plaits2Ui10UpdateLEDsEv:00000000 $t
-C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s:4735   .text._ZN6plaits2Ui10UpdateLEDsEv:00000000 _ZN6plaits2Ui10UpdateLEDsEv
-C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s:4782   .text._ZN6plaits2Ui4PollEv:00000000 $t
-C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s:4789   .text._ZN6plaits2Ui4PollEv:00000000 _ZN6plaits2Ui4PollEv
-C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s:5168   .text._ZN6plaits2Ui4PollEv:0000017c $d
-C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s:5177   .text._ZN6plaits2Ui8PotsInitEii:00000000 $t
-C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s:5184   .text._ZN6plaits2Ui8PotsInitEii:00000000 _ZN6plaits2Ui8PotsInitEii
-C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s:5778   .text._ZN6plaits2Ui4InitEPNS_5PatchES2_PNS_11ModulationsES4_PNS_5VoiceES6_PN3arp3ArpES9_PNS_8SettingsEPN5white10DaisyWhiteE:00000000 $t
-C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s:5785   .text._ZN6plaits2Ui4InitEPNS_5PatchES2_PNS_11ModulationsES4_PNS_5VoiceES6_PN3arp3ArpES9_PNS_8SettingsEPN5white10DaisyWhiteE:00000000 _ZN6plaits2Ui4InitEPNS_5PatchES2_PNS_11ModulationsES4_PNS_5VoiceES6_PN3arp3ArpES9_PNS_8SettingsEPN5white10DaisyWhiteE
-C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s:5974   .rodata:00000000 $d
-C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s:3668   .text._ZN6plaits2Ui10SetPanLedsEf:00000021 $d
-C:\Users\tomoff\AppData\Local\Temp\ccAPFOfj.s:3668   .text._ZN6plaits2Ui10SetPanLedsEf:00000022 $t
+C:\Users\tomoff\AppData\Local\Temp\ccOYYhNI.s:3627   .text._ZN6plaits2Ui10SetPanLedsEf:00000000 $t
+C:\Users\tomoff\AppData\Local\Temp\ccOYYhNI.s:3634   .text._ZN6plaits2Ui10SetPanLedsEf:00000000 _ZN6plaits2Ui10SetPanLedsEf
+C:\Users\tomoff\AppData\Local\Temp\ccOYYhNI.s:3663   .text._ZN6plaits2Ui10SetPanLedsEf:0000001c $d
+C:\Users\tomoff\AppData\Local\Temp\ccOYYhNI.s:3751   .text._ZN6plaits2Ui14UpdateLEDsLeftEv:00000000 $t
+C:\Users\tomoff\AppData\Local\Temp\ccOYYhNI.s:3758   .text._ZN6plaits2Ui14UpdateLEDsLeftEv:00000000 _ZN6plaits2Ui14UpdateLEDsLeftEv
+C:\Users\tomoff\AppData\Local\Temp\ccOYYhNI.s:3799   .text._ZN6plaits2Ui14UpdateLEDsLeftEv:0000002c $d
+C:\Users\tomoff\AppData\Local\Temp\ccOYYhNI.s:3809   .text._ZN6plaits2Ui14UpdateLEDsLeftEv:00000040 $t
+C:\Users\tomoff\AppData\Local\Temp\ccOYYhNI.s:3827   .text._ZN6plaits2Ui14UpdateLEDsLeftEv:00000058 $d
+C:\Users\tomoff\AppData\Local\Temp\ccOYYhNI.s:3831   .text._ZN6plaits2Ui14UpdateLEDsLeftEv:0000005c $t
+C:\Users\tomoff\AppData\Local\Temp\ccOYYhNI.s:3995   .text._ZN6plaits2Ui14UpdateLEDsLeftEv:00000114 $d
+C:\Users\tomoff\AppData\Local\Temp\ccOYYhNI.s:3999   .text._ZN6plaits2Ui14UpdateLEDsLeftEv:00000118 $t
+C:\Users\tomoff\AppData\Local\Temp\ccOYYhNI.s:4313   .text._ZN6plaits2Ui14UpdateLEDsLeftEv:0000023c $d
+C:\Users\tomoff\AppData\Local\Temp\ccOYYhNI.s:4318   .text._ZN6plaits2Ui15UpdateLEDsRightEv:00000000 $t
+C:\Users\tomoff\AppData\Local\Temp\ccOYYhNI.s:4325   .text._ZN6plaits2Ui15UpdateLEDsRightEv:00000000 _ZN6plaits2Ui15UpdateLEDsRightEv
+C:\Users\tomoff\AppData\Local\Temp\ccOYYhNI.s:4366   .text._ZN6plaits2Ui15UpdateLEDsRightEv:00000028 $d
+C:\Users\tomoff\AppData\Local\Temp\ccOYYhNI.s:4376   .text._ZN6plaits2Ui15UpdateLEDsRightEv:00000032 $t
+C:\Users\tomoff\AppData\Local\Temp\ccOYYhNI.s:4397   .text._ZN6plaits2Ui15UpdateLEDsRightEv:0000004a $d
+C:\Users\tomoff\AppData\Local\Temp\ccOYYhNI.s:4401   .text._ZN6plaits2Ui15UpdateLEDsRightEv:0000004e $t
+C:\Users\tomoff\AppData\Local\Temp\ccOYYhNI.s:4551   .text._ZN6plaits2Ui15UpdateLEDsRightEv:000000fe $d
+C:\Users\tomoff\AppData\Local\Temp\ccOYYhNI.s:4555   .text._ZN6plaits2Ui15UpdateLEDsRightEv:00000102 $t
+C:\Users\tomoff\AppData\Local\Temp\ccOYYhNI.s:4723   .text._ZN6plaits2Ui15UpdateLEDsRightEv:0000018c $d
+C:\Users\tomoff\AppData\Local\Temp\ccOYYhNI.s:4728   .text._ZN6plaits2Ui10UpdateLEDsEv:00000000 $t
+C:\Users\tomoff\AppData\Local\Temp\ccOYYhNI.s:4735   .text._ZN6plaits2Ui10UpdateLEDsEv:00000000 _ZN6plaits2Ui10UpdateLEDsEv
+C:\Users\tomoff\AppData\Local\Temp\ccOYYhNI.s:4782   .text._ZN6plaits2Ui4PollEv:00000000 $t
+C:\Users\tomoff\AppData\Local\Temp\ccOYYhNI.s:4789   .text._ZN6plaits2Ui4PollEv:00000000 _ZN6plaits2Ui4PollEv
+C:\Users\tomoff\AppData\Local\Temp\ccOYYhNI.s:5168   .text._ZN6plaits2Ui4PollEv:0000017c $d
+C:\Users\tomoff\AppData\Local\Temp\ccOYYhNI.s:5177   .text._ZN6plaits2Ui8PotsInitEii:00000000 $t
+C:\Users\tomoff\AppData\Local\Temp\ccOYYhNI.s:5184   .text._ZN6plaits2Ui8PotsInitEii:00000000 _ZN6plaits2Ui8PotsInitEii
+C:\Users\tomoff\AppData\Local\Temp\ccOYYhNI.s:5778   .text._ZN6plaits2Ui4InitEPNS_5PatchES2_PNS_11ModulationsES4_PNS_5VoiceES6_PN3arp3ArpES9_PNS_8SettingsEPN5white10DaisyWhiteE:00000000 $t
+C:\Users\tomoff\AppData\Local\Temp\ccOYYhNI.s:5785   .text._ZN6plaits2Ui4InitEPNS_5PatchES2_PNS_11ModulationsES4_PNS_5VoiceES6_PN3arp3ArpES9_PNS_8SettingsEPN5white10DaisyWhiteE:00000000 _ZN6plaits2Ui4InitEPNS_5PatchES2_PNS_11ModulationsES4_PNS_5VoiceES6_PN3arp3ArpES9_PNS_8SettingsEPN5white10DaisyWhiteE
+C:\Users\tomoff\AppData\Local\Temp\ccOYYhNI.s:5974   .rodata:00000000 $d
+C:\Users\tomoff\AppData\Local\Temp\ccOYYhNI.s:3668   .text._ZN6plaits2Ui10SetPanLedsEf:00000021 $d
+C:\Users\tomoff\AppData\Local\Temp\ccOYYhNI.s:3668   .text._ZN6plaits2Ui10SetPanLedsEf:00000022 $t
 
 UNDEFINED SYMBOLS
 _ZN6plaits8Settings9SaveStateEv

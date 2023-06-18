@@ -12,6 +12,7 @@ void Arp::Init() {
     firstrun_ = true;
     curRepeats = 0;
     intRepeats_ = 0;
+    x2cnt_ = 0;
 }
 
 void Arp::Trig() 
@@ -131,6 +132,53 @@ int Arp::GetIdxByDirection(int idx)
             arpsettings.arp_idx++;
         }
         return irand(0,curChordLength_);
+    }
+    case DOWNX2:
+    {
+        if((curChordLength_-1) == idx && x2cnt_ == 1) 
+        {
+            if(curRepeats == intRepeats_)
+            {
+                arpsettings.slotChange = true;
+                curRepeats = 0;
+            } else {
+                curRepeats++;
+            }
+            x2cnt_ = 0;
+            arpsettings.arp_idx = 0;
+        } else {
+            if(x2cnt_ == 1) {
+                arpsettings.arp_idx++;
+                x2cnt_ = 0;
+            } else {
+                x2cnt_ = 1;
+            }
+        }
+        return (curChordLength_-1)-idx;
+    }
+    case UPX2:
+    {
+        if((curChordLength_-1) == idx && x2cnt_ == 1) 
+        {
+            if(curRepeats == intRepeats_)
+            {
+                arpsettings.slotChange = true;
+                curRepeats = 0;
+            } else {
+                curRepeats++;
+            }
+            x2cnt_ = 0;
+            arpsettings.arp_idx = 0;
+        } else {
+            if(x2cnt_ == 1) {
+                arpsettings.arp_idx++;
+                x2cnt_ = 0;
+            } else {
+                x2cnt_ = 1;
+            }
+            
+        }
+        return idx;
     }
     default:
     {
