@@ -1,0 +1,1464 @@
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccDokBra.s 			page 1
+
+
+   1              		.cpu cortex-m7
+   2              		.eabi_attribute 28, 1
+   3              		.eabi_attribute 20, 1
+   4              		.eabi_attribute 21, 1
+   5              		.eabi_attribute 23, 3
+   6              		.eabi_attribute 24, 1
+   7              		.eabi_attribute 25, 1
+   8              		.eabi_attribute 26, 1
+   9              		.eabi_attribute 30, 2
+  10              		.eabi_attribute 34, 1
+  11              		.eabi_attribute 18, 4
+  12              		.file	"SliceBuffer.cpp"
+  13              		.text
+  14              	.Ltext0:
+  15              		.cfi_sections	.debug_frame
+  16              		.section	.text._ZN11SliceBuffer9writeHeadEv,"axG",%progbits,_ZN11SliceBuffer9writeHeadEv,comdat
+  17              		.align	1
+  18              		.p2align 2,,3
+  19              		.weak	_ZN11SliceBuffer9writeHeadEv
+  20              		.arch armv7e-m
+  21              		.syntax unified
+  22              		.thumb
+  23              		.thumb_func
+  24              		.fpu fpv5-d16
+  26              	_ZN11SliceBuffer9writeHeadEv:
+  27              	.LVL0:
+  28              	.LFB3112:
+  29              		.file 1 "core/SliceBuffer.h"
+   1:core/SliceBuffer.h **** //
+   2:core/SliceBuffer.h **** //  SliceBuffer.h
+   3:core/SliceBuffer.h **** //  spotykach_core
+   4:core/SliceBuffer.h **** //
+   5:core/SliceBuffer.h **** //  Created by Vladyslav Lytvynenko on 17.05.22.
+   6:core/SliceBuffer.h **** //
+   7:core/SliceBuffer.h **** 
+   8:core/SliceBuffer.h **** #ifndef SliceBuffer_h
+   9:core/SliceBuffer.h **** #define SliceBuffer_h
+  10:core/SliceBuffer.h **** 
+  11:core/SliceBuffer.h **** #include <vector>
+  12:core/SliceBuffer.h **** #include "ISliceBuffer.h"
+  13:core/SliceBuffer.h **** 
+  14:core/SliceBuffer.h **** class SliceBuffer: public ISliceBuffer {
+  15:core/SliceBuffer.h **** public:
+  16:core/SliceBuffer.h ****     SliceBuffer();
+  17:core/SliceBuffer.h **** 
+  18:core/SliceBuffer.h ****     void initialize() override;
+  19:core/SliceBuffer.h ****     float read(int, uint32_t) override;
+  20:core/SliceBuffer.h ****     void write(float, float) override;
+  21:core/SliceBuffer.h ****     unsigned long writeHead() override { return _writeHead; }
+  30              		.loc 1 21 19 view -0
+  31              		.cfi_startproc
+  32              		@ args = 0, pretend = 0, frame = 0
+  33              		@ frame_needed = 0, uses_anonymous_args = 0
+  34              		@ link register save eliminated.
+  35              		.loc 1 21 42 view .LVU1
+  36              		.loc 1 21 61 is_stmt 0 view .LVU2
+  37 0000 8068     		ldr	r0, [r0, #8]
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccDokBra.s 			page 2
+
+
+  38              	.LVL1:
+  39              		.loc 1 21 61 view .LVU3
+  40 0002 7047     		bx	lr
+  41              		.cfi_endproc
+  42              	.LFE3112:
+  44              		.section	.text._ZN11SliceBufferD2Ev,"axG",%progbits,_ZN11SliceBufferD5Ev,comdat
+  45              		.align	1
+  46              		.p2align 2,,3
+  47              		.weak	_ZN11SliceBufferD2Ev
+  48              		.syntax unified
+  49              		.thumb
+  50              		.thumb_func
+  51              		.fpu fpv5-d16
+  53              	_ZN11SliceBufferD2Ev:
+  54              	.LVL2:
+  55              	.LFB3114:
+  22:core/SliceBuffer.h ****     void rewind() override;
+  23:core/SliceBuffer.h ****     bool isFull() override;
+  24:core/SliceBuffer.h ****     void reset() override;
+  25:core/SliceBuffer.h ****     
+  26:core/SliceBuffer.h ****     ~SliceBuffer() {};
+  56              		.loc 1 26 5 is_stmt 1 view -0
+  57              		.cfi_startproc
+  58              		@ args = 0, pretend = 0, frame = 0
+  59              		@ frame_needed = 0, uses_anonymous_args = 0
+  60              		@ link register save eliminated.
+  61              	.LBB17:
+  62              	.LBI17:
+  63              		.file 2 "core/ISliceBuffer.h"
+   1:core/ISliceBuffer.h **** //
+   2:core/ISliceBuffer.h **** //  ISliceBuffer.h
+   3:core/ISliceBuffer.h **** //  spotykach_core
+   4:core/ISliceBuffer.h **** //
+   5:core/ISliceBuffer.h **** //  Created by Vladyslav Lytvynenko on 17.05.22.
+   6:core/ISliceBuffer.h **** //
+   7:core/ISliceBuffer.h **** 
+   8:core/ISliceBuffer.h **** #ifndef ISliceBuffer_h
+   9:core/ISliceBuffer.h **** #define ISliceBuffer_h
+  10:core/ISliceBuffer.h **** 
+  11:core/ISliceBuffer.h **** class ISliceBuffer {
+  12:core/ISliceBuffer.h **** public:
+  13:core/ISliceBuffer.h ****     virtual void initialize() = 0;
+  14:core/ISliceBuffer.h ****     
+  15:core/ISliceBuffer.h ****     virtual float read(int channel, uint32_t frame) = 0;
+  16:core/ISliceBuffer.h ****     
+  17:core/ISliceBuffer.h ****     virtual void write(float in0, float in1) = 0;
+  18:core/ISliceBuffer.h ****     virtual uint32_t writeHead() = 0;
+  19:core/ISliceBuffer.h ****     virtual void rewind() = 0;
+  20:core/ISliceBuffer.h ****     virtual bool isFull() = 0;
+  21:core/ISliceBuffer.h ****     
+  22:core/ISliceBuffer.h ****     virtual void reset() = 0;
+  23:core/ISliceBuffer.h ****     
+  24:core/ISliceBuffer.h ****     virtual ~ISliceBuffer() {};
+  64              		.loc 2 24 13 view .LVU5
+  65              		.loc 2 24 13 is_stmt 0 view .LVU6
+  66              	.LBE17:
+  67              		.loc 1 26 21 view .LVU7
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccDokBra.s 			page 3
+
+
+  68 0000 7047     		bx	lr
+  69              		.cfi_endproc
+  70              	.LFE3114:
+  72              		.weak	_ZN11SliceBufferD1Ev
+  73              		.thumb_set _ZN11SliceBufferD1Ev,_ZN11SliceBufferD2Ev
+  74 0002 00BF     		.section	.text._ZN11SliceBuffer4readEim,"ax",%progbits
+  75              		.align	1
+  76              		.p2align 2,,3
+  77              		.global	_ZN11SliceBuffer4readEim
+  78              		.syntax unified
+  79              		.thumb
+  80              		.thumb_func
+  81              		.fpu fpv5-d16
+  83              	_ZN11SliceBuffer4readEim:
+  84              	.LVL3:
+  85              	.LFB4503:
+  86              		.file 3 "core/SliceBuffer.cpp"
+   1:core/SliceBuffer.cpp **** //
+   2:core/SliceBuffer.cpp **** //  SliceBuffer.cpp
+   3:core/SliceBuffer.cpp **** //  spotykach_core
+   4:core/SliceBuffer.cpp **** //
+   5:core/SliceBuffer.cpp **** //  Created by Vladyslav Lytvynenko on 17.05.22.
+   6:core/SliceBuffer.cpp **** //
+   7:core/SliceBuffer.cpp **** 
+   8:core/SliceBuffer.cpp **** #include <stdio.h>
+   9:core/SliceBuffer.cpp **** #include <algorithm>
+  10:core/SliceBuffer.cpp **** #include <cstring>
+  11:core/SliceBuffer.cpp **** #include "SliceBuffer.h"
+  12:core/SliceBuffer.cpp **** #include "Buffers.h"
+  13:core/SliceBuffer.cpp **** 
+  14:core/SliceBuffer.cpp **** SliceBuffer::SliceBuffer(): _size { kSliceBufferLength } {
+  15:core/SliceBuffer.cpp **** }
+  16:core/SliceBuffer.cpp **** 
+  17:core/SliceBuffer.cpp **** void SliceBuffer::initialize() {
+  18:core/SliceBuffer.cpp ****     _buffer[0] = Buffers::pool().sliceBuffer();
+  19:core/SliceBuffer.cpp ****     _buffer[1] = Buffers::pool().sliceBuffer();
+  20:core/SliceBuffer.cpp ****     reset();
+  21:core/SliceBuffer.cpp **** }
+  22:core/SliceBuffer.cpp **** 
+  23:core/SliceBuffer.cpp **** float SliceBuffer::read(int channel, uint32_t frame) {
+  87              		.loc 3 23 54 is_stmt 1 view -0
+  88              		.cfi_startproc
+  89              		@ args = 0, pretend = 0, frame = 0
+  90              		@ frame_needed = 0, uses_anonymous_args = 0
+  91              		@ link register save eliminated.
+  24:core/SliceBuffer.cpp ****     if (frame >= _writeHead) return 0;
+  92              		.loc 3 24 5 view .LVU9
+  93 0000 8368     		ldr	r3, [r0, #8]
+  94 0002 9342     		cmp	r3, r2
+  95 0004 07D9     		bls	.L6
+  25:core/SliceBuffer.cpp ****     return _buffer[channel][frame];
+  96              		.loc 3 25 5 view .LVU10
+  97              		.loc 3 25 27 is_stmt 0 view .LVU11
+  98 0006 00EB8100 		add	r0, r0, r1, lsl #2
+  99              	.LVL4:
+ 100              		.loc 3 25 34 view .LVU12
+ 101 000a C368     		ldr	r3, [r0, #12]
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccDokBra.s 			page 4
+
+
+ 102 000c 03EB8202 		add	r2, r3, r2, lsl #2
+ 103              	.LVL5:
+ 104              		.loc 3 25 34 view .LVU13
+ 105 0010 92ED000A 		vldr.32	s0, [r2]
+ 106 0014 7047     		bx	lr
+ 107              	.LVL6:
+ 108              	.L6:
+  24:core/SliceBuffer.cpp ****     if (frame >= _writeHead) return 0;
+ 109              		.loc 3 24 37 view .LVU14
+ 110 0016 9FED010A 		vldr.32	s0, .L7
+  26:core/SliceBuffer.cpp **** }
+ 111              		.loc 3 26 1 view .LVU15
+ 112 001a 7047     		bx	lr
+ 113              	.L8:
+ 114              		.align	2
+ 115              	.L7:
+ 116 001c 00000000 		.word	0
+ 117              		.cfi_endproc
+ 118              	.LFE4503:
+ 120              		.section	.text._ZN11SliceBuffer5writeEff,"ax",%progbits
+ 121              		.align	1
+ 122              		.p2align 2,,3
+ 123              		.global	_ZN11SliceBuffer5writeEff
+ 124              		.syntax unified
+ 125              		.thumb
+ 126              		.thumb_func
+ 127              		.fpu fpv5-d16
+ 129              	_ZN11SliceBuffer5writeEff:
+ 130              	.LVL7:
+ 131              	.LFB4504:
+  27:core/SliceBuffer.cpp **** 
+  28:core/SliceBuffer.cpp **** void SliceBuffer::write(float in0, float in1) {
+ 132              		.loc 3 28 47 is_stmt 1 view -0
+ 133              		.cfi_startproc
+ 134              		@ args = 0, pretend = 0, frame = 0
+ 135              		@ frame_needed = 0, uses_anonymous_args = 0
+ 136              		@ link register save eliminated.
+  29:core/SliceBuffer.cpp ****     _buffer[0][_writeHead] = in0;
+ 137              		.loc 3 29 5 view .LVU17
+ 138              		.loc 3 29 28 is_stmt 0 view .LVU18
+ 139 0000 D0E90223 		ldrd	r2, r3, [r0, #8]
+ 140 0004 03EB8203 		add	r3, r3, r2, lsl #2
+  30:core/SliceBuffer.cpp ****     _buffer[1][_writeHead] = in1;
+  31:core/SliceBuffer.cpp ****     _writeHead ++;
+ 141              		.loc 3 31 16 view .LVU19
+ 142 0008 511C     		adds	r1, r2, #1
+  29:core/SliceBuffer.cpp ****     _buffer[0][_writeHead] = in0;
+ 143              		.loc 3 29 28 view .LVU20
+ 144 000a 83ED000A 		vstr.32	s0, [r3]
+  30:core/SliceBuffer.cpp ****     _buffer[1][_writeHead] = in1;
+ 145              		.loc 3 30 5 is_stmt 1 view .LVU21
+  30:core/SliceBuffer.cpp ****     _buffer[1][_writeHead] = in1;
+ 146              		.loc 3 30 28 is_stmt 0 view .LVU22
+ 147 000e 0369     		ldr	r3, [r0, #16]
+ 148 0010 03EB8203 		add	r3, r3, r2, lsl #2
+ 149 0014 C3ED000A 		vstr.32	s1, [r3]
+ 150              		.loc 3 31 5 is_stmt 1 view .LVU23
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccDokBra.s 			page 5
+
+
+ 151              		.loc 3 31 16 is_stmt 0 view .LVU24
+ 152 0018 8160     		str	r1, [r0, #8]
+  32:core/SliceBuffer.cpp **** }
+ 153              		.loc 3 32 1 view .LVU25
+ 154 001a 7047     		bx	lr
+ 155              		.cfi_endproc
+ 156              	.LFE4504:
+ 158              		.section	.text._ZN11SliceBuffer6rewindEv,"ax",%progbits
+ 159              		.align	1
+ 160              		.p2align 2,,3
+ 161              		.global	_ZN11SliceBuffer6rewindEv
+ 162              		.syntax unified
+ 163              		.thumb
+ 164              		.thumb_func
+ 165              		.fpu fpv5-d16
+ 167              	_ZN11SliceBuffer6rewindEv:
+ 168              	.LVL8:
+ 169              	.LFB4505:
+  33:core/SliceBuffer.cpp **** 
+  34:core/SliceBuffer.cpp **** void SliceBuffer::rewind() {
+ 170              		.loc 3 34 28 is_stmt 1 view -0
+ 171              		.cfi_startproc
+ 172              		@ args = 0, pretend = 0, frame = 0
+ 173              		@ frame_needed = 0, uses_anonymous_args = 0
+ 174              		@ link register save eliminated.
+  35:core/SliceBuffer.cpp ****     _writeHead = 0;
+ 175              		.loc 3 35 5 view .LVU27
+ 176              		.loc 3 35 16 is_stmt 0 view .LVU28
+ 177 0000 0023     		movs	r3, #0
+ 178 0002 8360     		str	r3, [r0, #8]
+  36:core/SliceBuffer.cpp **** }
+ 179              		.loc 3 36 1 view .LVU29
+ 180 0004 7047     		bx	lr
+ 181              		.cfi_endproc
+ 182              	.LFE4505:
+ 184 0006 00BF     		.section	.text._ZN11SliceBuffer6isFullEv,"ax",%progbits
+ 185              		.align	1
+ 186              		.p2align 2,,3
+ 187              		.global	_ZN11SliceBuffer6isFullEv
+ 188              		.syntax unified
+ 189              		.thumb
+ 190              		.thumb_func
+ 191              		.fpu fpv5-d16
+ 193              	_ZN11SliceBuffer6isFullEv:
+ 194              	.LVL9:
+ 195              	.LFB4506:
+  37:core/SliceBuffer.cpp **** 
+  38:core/SliceBuffer.cpp **** bool SliceBuffer::isFull() {
+ 196              		.loc 3 38 28 is_stmt 1 view -0
+ 197              		.cfi_startproc
+ 198              		@ args = 0, pretend = 0, frame = 0
+ 199              		@ frame_needed = 0, uses_anonymous_args = 0
+ 200              		@ link register save eliminated.
+  39:core/SliceBuffer.cpp ****     return _writeHead == _size;
+ 201              		.loc 3 39 5 view .LVU31
+ 202              		.loc 3 39 26 is_stmt 0 view .LVU32
+ 203 0000 D0E90102 		ldrd	r0, r2, [r0, #4]
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccDokBra.s 			page 6
+
+
+ 204              	.LVL10:
+  40:core/SliceBuffer.cpp **** }
+ 205              		.loc 3 40 1 view .LVU33
+ 206 0004 101A     		subs	r0, r2, r0
+ 207 0006 B0FA80F0 		clz	r0, r0
+ 208 000a 4009     		lsrs	r0, r0, #5
+ 209 000c 7047     		bx	lr
+ 210              		.cfi_endproc
+ 211              	.LFE4506:
+ 213 000e 00BF     		.section	.text._ZN11SliceBufferD0Ev,"axG",%progbits,_ZN11SliceBufferD5Ev,comdat
+ 214              		.align	1
+ 215              		.p2align 2,,3
+ 216              		.weak	_ZN11SliceBufferD0Ev
+ 217              		.syntax unified
+ 218              		.thumb
+ 219              		.thumb_func
+ 220              		.fpu fpv5-d16
+ 222              	_ZN11SliceBufferD0Ev:
+ 223              	.LVL11:
+ 224              	.LFB3116:
+ 225              		.loc 1 26 5 is_stmt 1 view -0
+ 226              		.cfi_startproc
+ 227              		@ args = 0, pretend = 0, frame = 0
+ 228              		@ frame_needed = 0, uses_anonymous_args = 0
+ 229              		.loc 1 26 5 is_stmt 0 view .LVU35
+ 230 0000 10B5     		push	{r4, lr}
+ 231              		.cfi_def_cfa_offset 8
+ 232              		.cfi_offset 4, -8
+ 233              		.cfi_offset 14, -4
+ 234              		.loc 1 26 5 view .LVU36
+ 235 0002 0446     		mov	r4, r0
+ 236              	.LVL12:
+ 237              	.LBB18:
+ 238              	.LBI18:
+ 239              		.loc 1 26 5 is_stmt 1 view .LVU37
+ 240              	.LBB19:
+ 241              	.LBI19:
+ 242              		.loc 2 24 13 view .LVU38
+ 243              		.loc 2 24 13 is_stmt 0 view .LVU39
+ 244              	.LBE19:
+ 245              	.LBE18:
+ 246              		.loc 1 26 21 view .LVU40
+ 247 0004 1421     		movs	r1, #20
+ 248 0006 FFF7FEFF 		bl	_ZdlPvj
+ 249              	.LVL13:
+ 250              		.loc 1 26 21 view .LVU41
+ 251 000a 2046     		mov	r0, r4
+ 252 000c 10BD     		pop	{r4, pc}
+ 253              		.loc 1 26 21 view .LVU42
+ 254              		.cfi_endproc
+ 255              	.LFE3116:
+ 257 000e 00BF     		.section	.rodata._ZN7Buffers11sliceBufferEv.part.0.str1.4,"aMS",%progbits,1
+ 258              		.align	2
+ 259              	.LC3:
+ 260 0000 5F70726F 		.ascii	"_providedSliceBufCount < _slcBufsCount\000"
+ 260      76696465 
+ 260      64536C69 
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccDokBra.s 			page 7
+
+
+ 260      63654275 
+ 260      66436F75 
+ 261 0027 00       		.align	2
+ 262              	.LC4:
+ 263 0028 666C6F61 		.ascii	"float* Buffers::sliceBuffer()\000"
+ 263      742A2042 
+ 263      75666665 
+ 263      72733A3A 
+ 263      736C6963 
+ 264 0046 0000     		.align	2
+ 265              	.LC5:
+ 266 0048 636F7265 		.ascii	"core/Buffers.h\000"
+ 266      2F427566 
+ 266      66657273 
+ 266      2E6800
+ 267              		.section	.text._ZN7Buffers11sliceBufferEv.part.0,"ax",%progbits
+ 268              		.align	1
+ 269              		.p2align 2,,3
+ 270              		.syntax unified
+ 271              		.thumb
+ 272              		.thumb_func
+ 273              		.fpu fpv5-d16
+ 275              	_ZN7Buffers11sliceBufferEv.part.0:
+ 276              	.LFB4700:
+ 277              		.file 4 "core/Buffers.h"
+   1:core/Buffers.h **** #pragma once
+   2:core/Buffers.h **** 
+   3:core/Buffers.h **** #include <assert.h>
+   4:core/Buffers.h **** #include "dev/sdram.h"
+   5:core/Buffers.h **** #include "daisy_seed.h"
+   6:core/Buffers.h **** #include "globals.h"
+   7:core/Buffers.h **** 
+   8:core/Buffers.h **** static const size_t kSourceBufferLength = kSourceMaxSeconds * kSampleRate;
+   9:core/Buffers.h **** static const size_t kSliceBufferLength = kSliceMaxSeconds * kSampleRate;
+  10:core/Buffers.h **** 
+  11:core/Buffers.h **** static float DSY_SDRAM_BSS _srcBuf1L[kSourceBufferLength];
+  12:core/Buffers.h **** static float DSY_SDRAM_BSS _srcBuf1R[kSourceBufferLength];
+  13:core/Buffers.h **** 
+  14:core/Buffers.h **** static float DSY_SDRAM_BSS _srcBuf2L[kSourceBufferLength];
+  15:core/Buffers.h **** static float DSY_SDRAM_BSS _srcBuf2R[kSourceBufferLength];
+  16:core/Buffers.h **** 
+  17:core/Buffers.h **** static float DSY_SDRAM_BSS _slcBuf1L[kSliceBufferLength];
+  18:core/Buffers.h **** static float DSY_SDRAM_BSS _slcBuf1R[kSliceBufferLength];
+  19:core/Buffers.h **** 
+  20:core/Buffers.h **** static float DSY_SDRAM_BSS _slcBuf2L[kSliceBufferLength];
+  21:core/Buffers.h **** static float DSY_SDRAM_BSS _slcBuf2R[kSliceBufferLength];
+  22:core/Buffers.h **** 
+  23:core/Buffers.h **** static float DSY_SDRAM_BSS _slcBuf3L[kSliceBufferLength];
+  24:core/Buffers.h **** static float DSY_SDRAM_BSS _slcBuf3R[kSliceBufferLength];
+  25:core/Buffers.h **** 
+  26:core/Buffers.h **** static float DSY_SDRAM_BSS _slcBuf4L[kSliceBufferLength];
+  27:core/Buffers.h **** static float DSY_SDRAM_BSS _slcBuf4R[kSliceBufferLength];
+  28:core/Buffers.h **** 
+  29:core/Buffers.h **** static float DSY_SDRAM_BSS _slcBuf5L[kSliceBufferLength];
+  30:core/Buffers.h **** static float DSY_SDRAM_BSS _slcBuf5R[kSliceBufferLength];
+  31:core/Buffers.h **** 
+  32:core/Buffers.h **** static float DSY_SDRAM_BSS _slcBuf6L[kSliceBufferLength];
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccDokBra.s 			page 8
+
+
+  33:core/Buffers.h **** static float DSY_SDRAM_BSS _slcBuf6R[kSliceBufferLength];
+  34:core/Buffers.h **** 
+  35:core/Buffers.h **** static const int _pitch_buf_length { 4096 };
+  36:core/Buffers.h **** 
+  37:core/Buffers.h **** static uint16_t DSY_SDRAM_BSS _pitch_buf_1[_pitch_buf_length];
+  38:core/Buffers.h **** static uint16_t DSY_SDRAM_BSS _pitch_buf_2[_pitch_buf_length];
+  39:core/Buffers.h **** static uint16_t DSY_SDRAM_BSS _pitch_buf_3[_pitch_buf_length];
+  40:core/Buffers.h **** static uint16_t DSY_SDRAM_BSS _pitch_buf_4[_pitch_buf_length];
+  41:core/Buffers.h **** static uint16_t DSY_SDRAM_BSS _pitch_buf_5[_pitch_buf_length];
+  42:core/Buffers.h **** static uint16_t DSY_SDRAM_BSS _pitch_buf_6[_pitch_buf_length];
+  43:core/Buffers.h **** static uint16_t DSY_SDRAM_BSS _pitch_buf_7[_pitch_buf_length];
+  44:core/Buffers.h **** static uint16_t DSY_SDRAM_BSS _pitch_buf_8[_pitch_buf_length];
+  45:core/Buffers.h **** 
+  46:core/Buffers.h **** class Buffers {
+  47:core/Buffers.h **** public:
+  48:core/Buffers.h ****     static Buffers& pool() {
+  49:core/Buffers.h ****         static Buffers instance;
+  50:core/Buffers.h ****         return instance;
+  51:core/Buffers.h ****     }
+  52:core/Buffers.h ****     Buffers(Buffers const&) = delete;
+  53:core/Buffers.h ****     void operator=(Buffers const&)  = delete;
+  54:core/Buffers.h **** 
+  55:core/Buffers.h ****     float* sourceBuffer() {
+  56:core/Buffers.h ****         assert(_providedSourceBufCount < _srcBufsCount);
+  57:core/Buffers.h ****         return _srcBufs[_providedSourceBufCount++];
+  58:core/Buffers.h ****     };
+  59:core/Buffers.h **** 
+  60:core/Buffers.h ****     float* sliceBuffer() {
+ 278              		.loc 4 60 12 is_stmt 1 view -0
+ 279              		.cfi_startproc
+ 280              		@ Volatile: function does not return.
+ 281              		@ args = 0, pretend = 0, frame = 0
+ 282              		@ frame_needed = 0, uses_anonymous_args = 0
+ 283              	.LVL14:
+ 284              		.loc 4 60 12 is_stmt 0 view .LVU44
+ 285 0000 08B5     		push	{r3, lr}
+ 286              		.cfi_def_cfa_offset 8
+ 287              		.cfi_offset 3, -8
+ 288              		.cfi_offset 14, -4
+  61:core/Buffers.h ****         assert(_providedSliceBufCount < _slcBufsCount);
+ 289              		.loc 4 61 9 view .LVU45
+ 290 0002 034A     		ldr	r2, .L16
+ 291 0004 3D21     		movs	r1, #61
+ 292 0006 034B     		ldr	r3, .L16+4
+ 293 0008 0348     		ldr	r0, .L16+8
+ 294 000a FFF7FEFF 		bl	__assert_func
+ 295              	.LVL15:
+ 296              	.L17:
+ 297 000e 00BF     		.align	2
+ 298              	.L16:
+ 299 0010 28000000 		.word	.LC4
+ 300 0014 00000000 		.word	.LC3
+ 301 0018 48000000 		.word	.LC5
+ 302              		.cfi_endproc
+ 303              	.LFE4700:
+ 305              		.section	.text._ZN11SliceBuffer5resetEv,"ax",%progbits
+ 306              		.align	1
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccDokBra.s 			page 9
+
+
+ 307              		.p2align 2,,3
+ 308              		.global	_ZN11SliceBuffer5resetEv
+ 309              		.syntax unified
+ 310              		.thumb
+ 311              		.thumb_func
+ 312              		.fpu fpv5-d16
+ 314              	_ZN11SliceBuffer5resetEv:
+ 315              	.LVL16:
+ 316              	.LFB4507:
+  41:core/SliceBuffer.cpp **** 
+  42:core/SliceBuffer.cpp **** void SliceBuffer::reset() {
+ 317              		.loc 3 42 27 is_stmt 1 view -0
+ 318              		.cfi_startproc
+ 319              		@ args = 0, pretend = 0, frame = 0
+ 320              		@ frame_needed = 0, uses_anonymous_args = 0
+ 321              		@ link register save eliminated.
+  43:core/SliceBuffer.cpp ****     rewind();
+ 322              		.loc 3 43 5 view .LVU47
+ 323              		.loc 3 43 12 is_stmt 0 view .LVU48
+ 324 0000 0268     		ldr	r2, [r0]
+ 325 0002 0449     		ldr	r1, .L22
+ 326 0004 1269     		ldr	r2, [r2, #16]
+ 327 0006 8A42     		cmp	r2, r1
+ 328 0008 02D1     		bne	.L19
+ 329              	.LVL17:
+ 330              	.LBB22:
+ 331              	.LBI22:
+  34:core/SliceBuffer.cpp ****     _writeHead = 0;
+ 332              		.loc 3 34 6 is_stmt 1 view .LVU49
+ 333              	.LBB23:
+  35:core/SliceBuffer.cpp **** }
+ 334              		.loc 3 35 5 view .LVU50
+  35:core/SliceBuffer.cpp **** }
+ 335              		.loc 3 35 16 is_stmt 0 view .LVU51
+ 336 000a 0022     		movs	r2, #0
+ 337 000c 8260     		str	r2, [r0, #8]
+ 338              	.LBE23:
+ 339              	.LBE22:
+  44:core/SliceBuffer.cpp **** }
+ 340              		.loc 3 44 1 view .LVU52
+ 341 000e 7047     		bx	lr
+ 342              	.LVL18:
+ 343              	.L19:
+  43:core/SliceBuffer.cpp **** }
+ 344              		.loc 3 43 11 view .LVU53
+ 345 0010 1047     		bx	r2	@ indirect register sibling call
+ 346              	.LVL19:
+ 347              	.L23:
+  43:core/SliceBuffer.cpp **** }
+ 348              		.loc 3 43 11 view .LVU54
+ 349 0012 00BF     		.align	2
+ 350              	.L22:
+ 351 0014 00000000 		.word	_ZN11SliceBuffer6rewindEv
+ 352              		.cfi_endproc
+ 353              	.LFE4507:
+ 355              		.section	.text._ZN11SliceBuffer10initializeEv,"ax",%progbits
+ 356              		.align	1
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccDokBra.s 			page 10
+
+
+ 357              		.p2align 2,,3
+ 358              		.global	_ZN11SliceBuffer10initializeEv
+ 359              		.syntax unified
+ 360              		.thumb
+ 361              		.thumb_func
+ 362              		.fpu fpv5-d16
+ 364              	_ZN11SliceBuffer10initializeEv:
+ 365              	.LVL20:
+ 366              	.LFB4502:
+  17:core/SliceBuffer.cpp ****     _buffer[0] = Buffers::pool().sliceBuffer();
+ 367              		.loc 3 17 32 is_stmt 1 view -0
+ 368              		.cfi_startproc
+ 369              		@ args = 0, pretend = 0, frame = 8
+ 370              		@ frame_needed = 0, uses_anonymous_args = 0
+  18:core/SliceBuffer.cpp ****     _buffer[1] = Buffers::pool().sliceBuffer();
+ 371              		.loc 3 18 5 view .LVU56
+ 372              	.LBB52:
+ 373              	.LBI52:
+  48:core/Buffers.h ****         static Buffers instance;
+ 374              		.loc 4 48 21 view .LVU57
+ 375              	.LBB53:
+  49:core/Buffers.h ****         return instance;
+ 376              		.loc 4 49 9 view .LVU58
+ 377              	.LBE53:
+ 378              	.LBE52:
+  17:core/SliceBuffer.cpp ****     _buffer[0] = Buffers::pool().sliceBuffer();
+ 379              		.loc 3 17 32 is_stmt 0 view .LVU59
+ 380 0000 2DE9F04F 		push	{r4, r5, r6, r7, r8, r9, r10, fp, lr}
+ 381              		.cfi_def_cfa_offset 36
+ 382              		.cfi_offset 4, -36
+ 383              		.cfi_offset 5, -32
+ 384              		.cfi_offset 6, -28
+ 385              		.cfi_offset 7, -24
+ 386              		.cfi_offset 8, -20
+ 387              		.cfi_offset 9, -16
+ 388              		.cfi_offset 10, -12
+ 389              		.cfi_offset 11, -8
+ 390              		.cfi_offset 14, -4
+ 391              	.LBB70:
+ 392              	.LBB67:
+  49:core/Buffers.h ****         return instance;
+ 393              		.loc 4 49 24 view .LVU60
+ 394 0004 614F     		ldr	r7, .L53
+ 395              	.LBE67:
+ 396              	.LBE70:
+  17:core/SliceBuffer.cpp ****     _buffer[0] = Buffers::pool().sliceBuffer();
+ 397              		.loc 3 17 32 view .LVU61
+ 398 0006 83B0     		sub	sp, sp, #12
+ 399              		.cfi_def_cfa_offset 48
+  17:core/SliceBuffer.cpp ****     _buffer[0] = Buffers::pool().sliceBuffer();
+ 400              		.loc 3 17 32 view .LVU62
+ 401 0008 0546     		mov	r5, r0
+ 402              	.LBB71:
+ 403              	.LBB68:
+  49:core/Buffers.h ****         return instance;
+ 404              		.loc 4 49 24 view .LVU63
+ 405 000a 3E78     		ldrb	r6, [r7]	@ zero_extendqisi2
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccDokBra.s 			page 11
+
+
+ 406 000c BFF35B8F 		dmb	ish
+ 407 0010 16F00103 		ands	r3, r6, #1
+ 408 0014 0193     		str	r3, [sp, #4]
+ 409 0016 2DD0     		beq	.L25
+ 410 0018 5D4C     		ldr	r4, .L53+4
+ 411              	.LVL21:
+ 412              	.L26:
+  50:core/Buffers.h ****     }
+ 413              		.loc 4 50 9 is_stmt 1 view .LVU64
+  50:core/Buffers.h ****     }
+ 414              		.loc 4 50 9 is_stmt 0 view .LVU65
+ 415              	.LBE68:
+ 416              	.LBE71:
+ 417              	.LBB72:
+ 418              	.LBI72:
+  60:core/Buffers.h ****         assert(_providedSliceBufCount < _slcBufsCount);
+ 419              		.loc 4 60 12 is_stmt 1 view .LVU66
+ 420              	.LBB73:
+ 421              		.loc 4 61 9 view .LVU67
+ 422 001a 6369     		ldr	r3, [r4, #20]
+ 423 001c 0B2B     		cmp	r3, #11
+ 424 001e 00F3B380 		bgt	.L36
+  62:core/Buffers.h ****         return _slcBufs[_providedSliceBufCount++];
+ 425              		.loc 4 62 9 view .LVU68
+ 426              		.loc 4 62 47 is_stmt 0 view .LVU69
+ 427 0022 5A1C     		adds	r2, r3, #1
+ 428              		.loc 4 62 49 view .LVU70
+ 429 0024 0633     		adds	r3, r3, #6
+ 430              	.LBE73:
+ 431              	.LBE72:
+  18:core/SliceBuffer.cpp ****     _buffer[1] = Buffers::pool().sliceBuffer();
+ 432              		.loc 3 18 16 view .LVU71
+ 433 0026 54F82330 		ldr	r3, [r4, r3, lsl #2]
+ 434              	.LBB76:
+ 435              	.LBB74:
+ 436              		.loc 4 62 47 view .LVU72
+ 437 002a 6261     		str	r2, [r4, #20]
+ 438              	.LVL22:
+ 439              		.loc 4 62 47 view .LVU73
+ 440              	.LBE74:
+ 441              	.LBE76:
+  18:core/SliceBuffer.cpp ****     _buffer[1] = Buffers::pool().sliceBuffer();
+ 442              		.loc 3 18 16 view .LVU74
+ 443 002c EB60     		str	r3, [r5, #12]
+  19:core/SliceBuffer.cpp ****     reset();
+ 444              		.loc 3 19 5 is_stmt 1 view .LVU75
+ 445              	.LBB77:
+ 446              	.LBI77:
+  48:core/Buffers.h ****         static Buffers instance;
+ 447              		.loc 4 48 21 view .LVU76
+ 448              	.LBB78:
+  49:core/Buffers.h ****         return instance;
+ 449              		.loc 4 49 9 view .LVU77
+  49:core/Buffers.h ****         return instance;
+ 450              		.loc 4 49 24 is_stmt 0 view .LVU78
+ 451 002e 3B78     		ldrb	r3, [r7]	@ zero_extendqisi2
+ 452 0030 BFF35B8F 		dmb	ish
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccDokBra.s 			page 12
+
+
+ 453 0034 13F00106 		ands	r6, r3, #1
+ 454 0038 64D0     		beq	.L52
+ 455              	.L32:
+  50:core/Buffers.h ****     }
+ 456              		.loc 4 50 9 is_stmt 1 view .LVU79
+ 457              	.LVL23:
+  50:core/Buffers.h ****     }
+ 458              		.loc 4 50 9 is_stmt 0 view .LVU80
+ 459              	.LBE78:
+ 460              	.LBE77:
+ 461              	.LBB88:
+ 462              	.LBI88:
+  60:core/Buffers.h ****         assert(_providedSliceBufCount < _slcBufsCount);
+ 463              		.loc 4 60 12 is_stmt 1 view .LVU81
+ 464              	.LBB89:
+  61:core/Buffers.h ****         return _slcBufs[_providedSliceBufCount++];
+ 465              		.loc 4 61 9 view .LVU82
+ 466 003a 6369     		ldr	r3, [r4, #20]
+ 467 003c 0B2B     		cmp	r3, #11
+ 468 003e 00F3A380 		bgt	.L36
+ 469              		.loc 4 62 9 view .LVU83
+ 470              		.loc 4 62 49 is_stmt 0 view .LVU84
+ 471 0042 991D     		adds	r1, r3, #6
+ 472              	.LBE89:
+ 473              	.LBE88:
+  20:core/SliceBuffer.cpp **** }
+ 474              		.loc 3 20 11 view .LVU85
+ 475 0044 2A68     		ldr	r2, [r5]
+ 476              	.LBB92:
+ 477              	.LBB90:
+ 478              		.loc 4 62 47 view .LVU86
+ 479 0046 0133     		adds	r3, r3, #1
+ 480              	.LBE90:
+ 481              	.LBE92:
+  19:core/SliceBuffer.cpp ****     reset();
+ 482              		.loc 3 19 16 view .LVU87
+ 483 0048 54F82110 		ldr	r1, [r4, r1, lsl #2]
+ 484              	.LBB93:
+ 485              	.LBB91:
+ 486              		.loc 4 62 47 view .LVU88
+ 487 004c 6361     		str	r3, [r4, #20]
+ 488              	.LVL24:
+ 489              		.loc 4 62 47 view .LVU89
+ 490              	.LBE91:
+ 491              	.LBE93:
+  20:core/SliceBuffer.cpp **** }
+ 492              		.loc 3 20 11 view .LVU90
+ 493 004e 9369     		ldr	r3, [r2, #24]
+  19:core/SliceBuffer.cpp ****     reset();
+ 494              		.loc 3 19 16 view .LVU91
+ 495 0050 2961     		str	r1, [r5, #16]
+  20:core/SliceBuffer.cpp **** }
+ 496              		.loc 3 20 5 is_stmt 1 view .LVU92
+ 497 0052 5049     		ldr	r1, .L53+8
+ 498 0054 8B42     		cmp	r3, r1
+ 499 0056 08D1     		bne	.L37
+ 500              	.LVL25:
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccDokBra.s 			page 13
+
+
+ 501              	.LBB94:
+ 502              	.LBI94:
+  42:core/SliceBuffer.cpp ****     rewind();
+ 503              		.loc 3 42 6 view .LVU93
+ 504              	.LBB95:
+  43:core/SliceBuffer.cpp **** }
+ 505              		.loc 3 43 5 view .LVU94
+  43:core/SliceBuffer.cpp **** }
+ 506              		.loc 3 43 12 is_stmt 0 view .LVU95
+ 507 0058 1369     		ldr	r3, [r2, #16]
+ 508 005a 4F4A     		ldr	r2, .L53+12
+ 509 005c 9342     		cmp	r3, r2
+ 510 005e 04D1     		bne	.L37
+ 511              	.LVL26:
+ 512              	.LBB96:
+ 513              	.LBI96:
+  34:core/SliceBuffer.cpp ****     _writeHead = 0;
+ 514              		.loc 3 34 6 is_stmt 1 view .LVU96
+ 515              	.LBB97:
+  35:core/SliceBuffer.cpp **** }
+ 516              		.loc 3 35 5 view .LVU97
+  35:core/SliceBuffer.cpp **** }
+ 517              		.loc 3 35 16 is_stmt 0 view .LVU98
+ 518 0060 0023     		movs	r3, #0
+ 519 0062 AB60     		str	r3, [r5, #8]
+ 520              	.LBE97:
+ 521              	.LBE96:
+ 522              	.LBE95:
+ 523              	.LBE94:
+  21:core/SliceBuffer.cpp **** 
+ 524              		.loc 3 21 1 view .LVU99
+ 525 0064 03B0     		add	sp, sp, #12
+ 526              		.cfi_remember_state
+ 527              		.cfi_def_cfa_offset 36
+ 528              		@ sp needed
+ 529 0066 BDE8F08F 		pop	{r4, r5, r6, r7, r8, r9, r10, fp, pc}
+ 530              	.LVL27:
+ 531              	.L37:
+ 532              		.cfi_restore_state
+  20:core/SliceBuffer.cpp **** }
+ 533              		.loc 3 20 10 view .LVU100
+ 534 006a 2846     		mov	r0, r5
+  21:core/SliceBuffer.cpp **** 
+ 535              		.loc 3 21 1 view .LVU101
+ 536 006c 03B0     		add	sp, sp, #12
+ 537              		.cfi_remember_state
+ 538              		.cfi_def_cfa_offset 36
+ 539              		@ sp needed
+ 540 006e BDE8F04F 		pop	{r4, r5, r6, r7, r8, r9, r10, fp, lr}
+ 541              		.cfi_restore 14
+ 542              		.cfi_restore 11
+ 543              		.cfi_restore 10
+ 544              		.cfi_restore 9
+ 545              		.cfi_restore 8
+ 546              		.cfi_restore 7
+ 547              		.cfi_restore 6
+ 548              		.cfi_restore 5
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccDokBra.s 			page 14
+
+
+ 549              		.cfi_restore 4
+ 550              		.cfi_def_cfa_offset 0
+ 551              	.LVL28:
+  20:core/SliceBuffer.cpp **** }
+ 552              		.loc 3 20 10 view .LVU102
+ 553 0072 1847     		bx	r3	@ indirect register sibling call
+ 554              	.LVL29:
+ 555              	.L25:
+ 556              		.cfi_restore_state
+ 557              	.LBB98:
+ 558              	.LBB69:
+  49:core/Buffers.h ****         return instance;
+ 559              		.loc 4 49 24 view .LVU103
+ 560 0074 3846     		mov	r0, r7
+ 561              	.LVL30:
+ 562              	.LBB54:
+ 563              	.LBB55:
+ 564              	.LBB56:
+ 565              	.LBB57:
+ 566              	.LBB58:
+  63:core/Buffers.h ****     };
+  64:core/Buffers.h **** 
+  65:core/Buffers.h ****     uint16_t* pitch_buf() {
+  66:core/Buffers.h ****         assert(_provided_pitch_buf_count < _pitch_buf_count);
+  67:core/Buffers.h ****         return _pitch_bufs[_provided_pitch_buf_count++];
+  68:core/Buffers.h ****     };
+  69:core/Buffers.h **** 
+  70:core/Buffers.h **** private:
+  71:core/Buffers.h ****     Buffers() {
+ 567              		.loc 4 71 15 view .LVU104
+ 568 0076 464C     		ldr	r4, .L53+4
+ 569              	.LBE58:
+ 570              	.LBE57:
+ 571              	.LBE56:
+ 572              	.LBE55:
+ 573              	.LBE54:
+  49:core/Buffers.h ****         return instance;
+ 574              		.loc 4 49 24 view .LVU105
+ 575 0078 FFF7FEFF 		bl	__cxa_guard_acquire
+ 576              	.LVL31:
+ 577 007c 0028     		cmp	r0, #0
+ 578 007e CCD0     		beq	.L26
+ 579              	.LBB66:
+ 580              	.LBI54:
+  48:core/Buffers.h ****         static Buffers instance;
+ 581              		.loc 4 48 21 is_stmt 1 view .LVU106
+ 582              	.LVL32:
+ 583              	.LBB65:
+ 584              	.LBB64:
+ 585              	.LBI56:
+ 586              		.loc 4 71 5 view .LVU107
+ 587              	.LBB63:
+ 588              	.LBB62:
+ 589              		.loc 4 71 15 is_stmt 0 view .LVU108
+ 590 0080 019A     		ldr	r2, [sp, #4]
+ 591 0082 2346     		mov	r3, r4
+ 592 0084 04F1180C 		add	ip, r4, #24
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccDokBra.s 			page 15
+
+
+ 593 0088 04F14C08 		add	r8, r4, #76
+ 594 008c 43F8042B 		str	r2, [r3], #4
+ 595 0090 1E46     		mov	r6, r3
+ 596 0092 424B     		ldr	r3, .L53+16
+ 597 0094 04F11409 		add	r9, r4, #20
+ 598 0098 6261     		str	r2, [r4, #20]
+ 599 009a B346     		mov	fp, r6
+ 600 009c 03F1100E 		add	lr, r3, #16
+ 601 00a0 03F1400A 		add	r10, r3, #64
+ 602 00a4 0FCB     		ldm	r3, {r0, r1, r2, r3}
+ 603 00a6 86E80F00 		stm	r6, {r0, r1, r2, r3}
+ 604 00aa BEE80F00 		ldmia	lr!, {r0, r1, r2, r3}
+ 605 00ae ACE80F00 		stmia	ip!, {r0, r1, r2, r3}
+ 606 00b2 BEE80F00 		ldmia	lr!, {r0, r1, r2, r3}
+ 607 00b6 ACE80F00 		stmia	ip!, {r0, r1, r2, r3}
+ 608 00ba 9EE80F00 		ldm	lr, {r0, r1, r2, r3}
+ 609 00be 8CE80F00 		stm	ip, {r0, r1, r2, r3}
+ 610 00c2 019A     		ldr	r2, [sp, #4]
+ 611 00c4 A264     		str	r2, [r4, #72]
+ 612 00c6 BAE80F00 		ldmia	r10!, {r0, r1, r2, r3}
+ 613 00ca A8E80F00 		stmia	r8!, {r0, r1, r2, r3}
+ 614 00ce 9AE80F00 		ldm	r10, {r0, r1, r2, r3}
+ 615 00d2 88E80F00 		stm	r8, {r0, r1, r2, r3}
+ 616              	.LBB59:
+  72:core/Buffers.h ****         auto srcbs = kSourceBufferLength * sizeof(float);
+ 617              		.loc 4 72 9 is_stmt 1 view .LVU109
+ 618              	.LVL33:
+  73:core/Buffers.h ****         for (size_t i = 0; i < _srcBufsCount; i++) {
+ 619              		.loc 4 73 9 view .LVU110
+ 620              	.LBB60:
+ 621              		.loc 4 73 30 view .LVU111
+ 622              	.L28:
+  74:core/Buffers.h ****             memset(_srcBufs[i], 0, srcbs);
+ 623              		.loc 4 74 13 view .LVU112
+ 624              		.loc 4 74 19 is_stmt 0 view .LVU113
+ 625 00d6 5BF8040B 		ldr	r0, [fp], #4
+ 626 00da 0021     		movs	r1, #0
+ 627 00dc 304A     		ldr	r2, .L53+20
+ 628 00de FFF7FEFF 		bl	memset
+ 629              	.LVL34:
+  73:core/Buffers.h ****         for (size_t i = 0; i < _srcBufsCount; i++) {
+ 630              		.loc 4 73 9 is_stmt 1 view .LVU114
+  73:core/Buffers.h ****         for (size_t i = 0; i < _srcBufsCount; i++) {
+ 631              		.loc 4 73 30 view .LVU115
+ 632 00e2 CB45     		cmp	fp, r9
+ 633 00e4 F7D1     		bne	.L28
+ 634 00e6 2F4E     		ldr	r6, .L53+24
+ 635 00e8 06F13008 		add	r8, r6, #48
+ 636              	.L29:
+ 637              	.LBE60:
+ 638              	.LBB61:
+  75:core/Buffers.h ****         }
+  76:core/Buffers.h **** 
+  77:core/Buffers.h ****         auto slcbs = kSliceBufferLength * sizeof(float);
+  78:core/Buffers.h ****         for (size_t i = 0; i < _slcBufsCount; i++) {
+  79:core/Buffers.h ****             memset(_slcBufs[i], 0, slcbs);
+ 639              		.loc 4 79 13 view .LVU116
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccDokBra.s 			page 16
+
+
+ 640              		.loc 4 79 19 is_stmt 0 view .LVU117
+ 641 00ec 56F8040F 		ldr	r0, [r6, #4]!
+ 642 00f0 0021     		movs	r1, #0
+ 643 00f2 2D4A     		ldr	r2, .L53+28
+ 644 00f4 FFF7FEFF 		bl	memset
+ 645              	.LVL35:
+  78:core/Buffers.h ****             memset(_slcBufs[i], 0, slcbs);
+ 646              		.loc 4 78 9 is_stmt 1 view .LVU118
+  78:core/Buffers.h ****             memset(_slcBufs[i], 0, slcbs);
+ 647              		.loc 4 78 30 view .LVU119
+ 648 00f8 4645     		cmp	r6, r8
+ 649 00fa F7D1     		bne	.L29
+ 650              	.LVL36:
+  78:core/Buffers.h ****             memset(_slcBufs[i], 0, slcbs);
+ 651              		.loc 4 78 30 is_stmt 0 view .LVU120
+ 652              	.LBE61:
+ 653              	.LBE59:
+ 654              	.LBE62:
+ 655              	.LBE63:
+ 656              	.LBE64:
+  49:core/Buffers.h ****         return instance;
+ 657              		.loc 4 49 24 view .LVU121
+ 658 00fc 2348     		ldr	r0, .L53
+ 659 00fe FFF7FEFF 		bl	__cxa_guard_release
+ 660              	.LVL37:
+ 661 0102 8AE7     		b	.L26
+ 662              	.LVL38:
+ 663              	.L52:
+  49:core/Buffers.h ****         return instance;
+ 664              		.loc 4 49 24 view .LVU122
+ 665              	.LBE65:
+ 666              	.LBE66:
+ 667              	.LBE69:
+ 668              	.LBE98:
+ 669              	.LBB99:
+ 670              	.LBB87:
+ 671 0104 2148     		ldr	r0, .L53
+ 672 0106 FFF7FEFF 		bl	__cxa_guard_acquire
+ 673              	.LVL39:
+ 674 010a 0028     		cmp	r0, #0
+ 675 010c 95D0     		beq	.L32
+ 676              	.LBB79:
+ 677              	.LBI79:
+  48:core/Buffers.h ****         static Buffers instance;
+ 678              		.loc 4 48 21 is_stmt 1 view .LVU123
+ 679              	.LVL40:
+ 680              	.LBB80:
+ 681              	.LBB81:
+ 682              	.LBI81:
+  71:core/Buffers.h ****         auto srcbs = kSourceBufferLength * sizeof(float);
+ 683              		.loc 4 71 5 view .LVU124
+ 684              	.LBB82:
+ 685              	.LBB83:
+  71:core/Buffers.h ****         auto srcbs = kSourceBufferLength * sizeof(float);
+ 686              		.loc 4 71 15 is_stmt 0 view .LVU125
+ 687 010e 234B     		ldr	r3, .L53+16
+ 688 0110 DFF898B0 		ldr	fp, .L53+32
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccDokBra.s 			page 17
+
+
+ 689 0114 03F1100C 		add	ip, r3, #16
+ 690 0118 03F1400A 		add	r10, r3, #64
+ 691 011c 0BF11407 		add	r7, fp, #20
+ 692 0120 0BF1480E 		add	lr, fp, #72
+ 693 0124 2660     		str	r6, [r4]
+ 694 0126 D846     		mov	r8, fp
+ 695 0128 6661     		str	r6, [r4, #20]
+ 696 012a 0BF11009 		add	r9, fp, #16
+ 697 012e 0FCB     		ldm	r3, {r0, r1, r2, r3}
+ 698 0130 8BE80F00 		stm	fp, {r0, r1, r2, r3}
+ 699 0134 BCE80F00 		ldmia	ip!, {r0, r1, r2, r3}
+ 700 0138 0FC7     		stmia	r7!, {r0, r1, r2, r3}
+ 701 013a BCE80F00 		ldmia	ip!, {r0, r1, r2, r3}
+ 702 013e 0FC7     		stmia	r7!, {r0, r1, r2, r3}
+ 703 0140 9CE80F00 		ldm	ip, {r0, r1, r2, r3}
+ 704 0144 87E80F00 		stm	r7, {r0, r1, r2, r3}
+ 705 0148 BAE80F00 		ldmia	r10!, {r0, r1, r2, r3}
+ 706 014c AEE80F00 		stmia	lr!, {r0, r1, r2, r3}
+ 707 0150 9AE80F00 		ldm	r10, {r0, r1, r2, r3}
+ 708 0154 A664     		str	r6, [r4, #72]
+ 709 0156 8EE80F00 		stm	lr, {r0, r1, r2, r3}
+ 710              	.LBB84:
+  72:core/Buffers.h ****         for (size_t i = 0; i < _srcBufsCount; i++) {
+ 711              		.loc 4 72 9 is_stmt 1 view .LVU126
+ 712              	.LVL41:
+  73:core/Buffers.h ****             memset(_srcBufs[i], 0, srcbs);
+ 713              		.loc 4 73 9 view .LVU127
+ 714              	.LBB85:
+  73:core/Buffers.h ****             memset(_srcBufs[i], 0, srcbs);
+ 715              		.loc 4 73 30 view .LVU128
+ 716              	.L34:
+  74:core/Buffers.h ****         }
+ 717              		.loc 4 74 13 view .LVU129
+  74:core/Buffers.h ****         }
+ 718              		.loc 4 74 19 is_stmt 0 view .LVU130
+ 719 015a 58F8040B 		ldr	r0, [r8], #4
+ 720 015e 0021     		movs	r1, #0
+ 721 0160 0F4A     		ldr	r2, .L53+20
+ 722 0162 FFF7FEFF 		bl	memset
+ 723              	.LVL42:
+  73:core/Buffers.h ****             memset(_srcBufs[i], 0, srcbs);
+ 724              		.loc 4 73 9 is_stmt 1 view .LVU131
+  73:core/Buffers.h ****             memset(_srcBufs[i], 0, srcbs);
+ 725              		.loc 4 73 30 view .LVU132
+ 726 0166 C845     		cmp	r8, r9
+ 727 0168 F7D1     		bne	.L34
+ 728 016a 0E4E     		ldr	r6, .L53+24
+ 729 016c 06F13007 		add	r7, r6, #48
+ 730              	.L35:
+ 731              	.LBE85:
+ 732              	.LBB86:
+ 733              		.loc 4 79 13 view .LVU133
+ 734              		.loc 4 79 19 is_stmt 0 view .LVU134
+ 735 0170 56F8040F 		ldr	r0, [r6, #4]!
+ 736 0174 0021     		movs	r1, #0
+ 737 0176 0C4A     		ldr	r2, .L53+28
+ 738 0178 FFF7FEFF 		bl	memset
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccDokBra.s 			page 18
+
+
+ 739              	.LVL43:
+  78:core/Buffers.h ****             memset(_slcBufs[i], 0, slcbs);
+ 740              		.loc 4 78 9 is_stmt 1 view .LVU135
+  78:core/Buffers.h ****             memset(_slcBufs[i], 0, slcbs);
+ 741              		.loc 4 78 30 view .LVU136
+ 742 017c B742     		cmp	r7, r6
+ 743 017e F7D1     		bne	.L35
+ 744              	.LVL44:
+  78:core/Buffers.h ****             memset(_slcBufs[i], 0, slcbs);
+ 745              		.loc 4 78 30 is_stmt 0 view .LVU137
+ 746              	.LBE86:
+ 747              	.LBE84:
+ 748              	.LBE83:
+ 749              	.LBE82:
+ 750              	.LBE81:
+  49:core/Buffers.h ****         return instance;
+ 751              		.loc 4 49 24 view .LVU138
+ 752 0180 0248     		ldr	r0, .L53
+ 753 0182 FFF7FEFF 		bl	__cxa_guard_release
+ 754              	.LVL45:
+ 755 0186 58E7     		b	.L32
+ 756              	.LVL46:
+ 757              	.L36:
+  49:core/Buffers.h ****         return instance;
+ 758              		.loc 4 49 24 view .LVU139
+ 759              	.LBE80:
+ 760              	.LBE79:
+ 761              	.LBE87:
+ 762              	.LBE99:
+ 763              	.LBB100:
+ 764              	.LBB75:
+ 765 0188 FFF7FEFF 		bl	_ZN7Buffers11sliceBufferEv.part.0
+ 766              	.LVL47:
+ 767              	.L54:
+ 768              		.align	2
+ 769              	.L53:
+ 770 018c 00000000 		.word	_ZGVZN7Buffers4poolEvE8instance
+ 771 0190 00000000 		.word	_ZZN7Buffers4poolEvE8instance
+ 772 0194 00000000 		.word	_ZN11SliceBuffer5resetEv
+ 773 0198 00000000 		.word	_ZN11SliceBuffer6rewindEv
+ 774 019c 00000000 		.word	.LANCHOR0
+ 775 01a0 004C1D00 		.word	1920000
+ 776 01a4 14000000 		.word	_ZZN7Buffers4poolEvE8instance+20
+ 777 01a8 00DC0500 		.word	384000
+ 778 01ac 04000000 		.word	_ZZN7Buffers4poolEvE8instance+4
+ 779              	.LBE75:
+ 780              	.LBE100:
+ 781              		.cfi_endproc
+ 782              	.LFE4502:
+ 784              		.section	.text._ZN11SliceBufferC2Ev,"ax",%progbits
+ 785              		.align	1
+ 786              		.p2align 2,,3
+ 787              		.global	_ZN11SliceBufferC2Ev
+ 788              		.syntax unified
+ 789              		.thumb
+ 790              		.thumb_func
+ 791              		.fpu fpv5-d16
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccDokBra.s 			page 19
+
+
+ 793              	_ZN11SliceBufferC2Ev:
+ 794              	.LVL48:
+ 795              	.LFB4500:
+  14:core/SliceBuffer.cpp **** }
+ 796              		.loc 3 14 1 is_stmt 1 view -0
+ 797              		.cfi_startproc
+ 798              		@ args = 0, pretend = 0, frame = 0
+ 799              		@ frame_needed = 0, uses_anonymous_args = 0
+ 800              		@ link register save eliminated.
+ 801              	.LBB101:
+  14:core/SliceBuffer.cpp **** }
+ 802              		.loc 3 14 56 is_stmt 0 view .LVU141
+ 803 0000 0249     		ldr	r1, .L56
+ 804 0002 034A     		ldr	r2, .L56+4
+ 805              	.LVL49:
+ 806              	.LBB102:
+ 807              	.LBI102:
+  11:core/ISliceBuffer.h **** public:
+ 808              		.loc 2 11 7 is_stmt 1 view .LVU142
+  11:core/ISliceBuffer.h **** public:
+ 809              		.loc 2 11 7 is_stmt 0 view .LVU143
+ 810              	.LBE102:
+  14:core/SliceBuffer.cpp **** }
+ 811              		.loc 3 14 56 view .LVU144
+ 812 0004 C0E90012 		strd	r1, r2, [r0]
+ 813              	.LBE101:
+  15:core/SliceBuffer.cpp **** 
+ 814              		.loc 3 15 1 view .LVU145
+ 815 0008 7047     		bx	lr
+ 816              	.L57:
+ 817 000a 00BF     		.align	2
+ 818              	.L56:
+ 819 000c 08000000 		.word	.LANCHOR1+8
+ 820 0010 00770100 		.word	96000
+ 821              		.cfi_endproc
+ 822              	.LFE4500:
+ 824              		.global	_ZN11SliceBufferC1Ev
+ 825              		.thumb_set _ZN11SliceBufferC1Ev,_ZN11SliceBufferC2Ev
+ 826              		.global	_ZTV11SliceBuffer
+ 827              		.weak	_ZGVZN7Buffers4poolEvE8instance
+ 828              		.section	.bss._ZGVZN7Buffers4poolEvE8instance,"awG",%nobits,_ZGVZN7Buffers4poolEvE8instance,comdat
+ 829              		.align	2
+ 832              	_ZGVZN7Buffers4poolEvE8instance:
+ 833 0000 00000000 		.space	4
+ 834              		.weak	_ZZN7Buffers4poolEvE8instance
+ 835              		.section	.bss._ZZN7Buffers4poolEvE8instance,"awG",%nobits,_ZZN7Buffers4poolEvE8instance,comdat
+ 836              		.align	2
+ 839              	_ZZN7Buffers4poolEvE8instance:
+ 840 0000 00000000 		.space	108
+ 840      00000000 
+ 840      00000000 
+ 840      00000000 
+ 840      00000000 
+ 841              		.section	.rodata
+ 842              		.align	2
+ 843              		.set	.LANCHOR0,. + 0
+ 844              	.LC6:
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccDokBra.s 			page 20
+
+
+ 845 0000 00349F00 		.word	_ZL9_srcBuf1L
+ 846 0004 00E88100 		.word	_ZL9_srcBuf1R
+ 847 0008 009C6400 		.word	_ZL9_srcBuf2L
+ 848 000c 00504700 		.word	_ZL9_srcBuf2R
+ 849              	.LC7:
+ 850 0010 00744100 		.word	_ZL9_slcBuf1L
+ 851 0014 00983B00 		.word	_ZL9_slcBuf1R
+ 852 0018 00BC3500 		.word	_ZL9_slcBuf2L
+ 853 001c 00E02F00 		.word	_ZL9_slcBuf2R
+ 854 0020 00042A00 		.word	_ZL9_slcBuf3L
+ 855 0024 00282400 		.word	_ZL9_slcBuf3R
+ 856 0028 004C1E00 		.word	_ZL9_slcBuf4L
+ 857 002c 00701800 		.word	_ZL9_slcBuf4R
+ 858 0030 00941200 		.word	_ZL9_slcBuf5L
+ 859 0034 00B80C00 		.word	_ZL9_slcBuf5R
+ 860 0038 00DC0600 		.word	_ZL9_slcBuf6L
+ 861 003c 00000100 		.word	_ZL9_slcBuf6R
+ 862              	.LC8:
+ 863 0040 00E00000 		.word	_ZL12_pitch_buf_1
+ 864 0044 00C00000 		.word	_ZL12_pitch_buf_2
+ 865 0048 00A00000 		.word	_ZL12_pitch_buf_3
+ 866 004c 00800000 		.word	_ZL12_pitch_buf_4
+ 867 0050 00600000 		.word	_ZL12_pitch_buf_5
+ 868 0054 00400000 		.word	_ZL12_pitch_buf_6
+ 869 0058 00200000 		.word	_ZL12_pitch_buf_7
+ 870 005c 00000000 		.word	_ZL12_pitch_buf_8
+ 871              		.section	.rodata._ZTV11SliceBuffer,"a"
+ 872              		.align	2
+ 873              		.set	.LANCHOR1,. + 0
+ 876              	_ZTV11SliceBuffer:
+ 877 0000 00000000 		.word	0
+ 878 0004 00000000 		.word	0
+ 879 0008 00000000 		.word	_ZN11SliceBuffer10initializeEv
+ 880 000c 00000000 		.word	_ZN11SliceBuffer4readEim
+ 881 0010 00000000 		.word	_ZN11SliceBuffer5writeEff
+ 882 0014 00000000 		.word	_ZN11SliceBuffer9writeHeadEv
+ 883 0018 00000000 		.word	_ZN11SliceBuffer6rewindEv
+ 884 001c 00000000 		.word	_ZN11SliceBuffer6isFullEv
+ 885 0020 00000000 		.word	_ZN11SliceBuffer5resetEv
+ 886 0024 00000000 		.word	_ZN11SliceBufferD1Ev
+ 887 0028 00000000 		.word	_ZN11SliceBufferD0Ev
+ 888              		.section	.sdram_bss,"aw"
+ 889              		.align	2
+ 892              	_ZL12_pitch_buf_8:
+ 893 0000 00000000 		.space	8192
+ 893      00000000 
+ 893      00000000 
+ 893      00000000 
+ 893      00000000 
+ 896              	_ZL12_pitch_buf_7:
+ 897 2000 00000000 		.space	8192
+ 897      00000000 
+ 897      00000000 
+ 897      00000000 
+ 897      00000000 
+ 900              	_ZL12_pitch_buf_6:
+ 901 4000 00000000 		.space	8192
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccDokBra.s 			page 21
+
+
+ 901      00000000 
+ 901      00000000 
+ 901      00000000 
+ 901      00000000 
+ 904              	_ZL12_pitch_buf_5:
+ 905 6000 00000000 		.space	8192
+ 905      00000000 
+ 905      00000000 
+ 905      00000000 
+ 905      00000000 
+ 908              	_ZL12_pitch_buf_4:
+ 909 8000 00000000 		.space	8192
+ 909      00000000 
+ 909      00000000 
+ 909      00000000 
+ 909      00000000 
+ 912              	_ZL12_pitch_buf_3:
+ 913 a000 00000000 		.space	8192
+ 913      00000000 
+ 913      00000000 
+ 913      00000000 
+ 913      00000000 
+ 916              	_ZL12_pitch_buf_2:
+ 917 c000 00000000 		.space	8192
+ 917      00000000 
+ 917      00000000 
+ 917      00000000 
+ 917      00000000 
+ 920              	_ZL12_pitch_buf_1:
+ 921 e000 00000000 		.space	8192
+ 921      00000000 
+ 921      00000000 
+ 921      00000000 
+ 921      00000000 
+ 924              	_ZL9_slcBuf6R:
+ 925 10000 00000000 		.space	384000
+ 925      00000000 
+ 925      00000000 
+ 925      00000000 
+ 925      00000000 
+ 928              	_ZL9_slcBuf6L:
+ 929 6dc00 00000000 		.space	384000
+ 929      00000000 
+ 929      00000000 
+ 929      00000000 
+ 929      00000000 
+ 932              	_ZL9_slcBuf5R:
+ 933 cb800 00000000 		.space	384000
+ 933      00000000 
+ 933      00000000 
+ 933      00000000 
+ 933      00000000 
+ 936              	_ZL9_slcBuf5L:
+ 937 129400 00000000 		.space	384000
+ 937      00000000 
+ 937      00000000 
+ 937      00000000 
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccDokBra.s 			page 22
+
+
+ 937      00000000 
+ 940              	_ZL9_slcBuf4R:
+ 941 187000 00000000 		.space	384000
+ 941      00000000 
+ 941      00000000 
+ 941      00000000 
+ 941      00000000 
+ 944              	_ZL9_slcBuf4L:
+ 945 1e4c00 00000000 		.space	384000
+ 945      00000000 
+ 945      00000000 
+ 945      00000000 
+ 945      00000000 
+ 948              	_ZL9_slcBuf3R:
+ 949 242800 00000000 		.space	384000
+ 949      00000000 
+ 949      00000000 
+ 949      00000000 
+ 949      00000000 
+ 952              	_ZL9_slcBuf3L:
+ 953 2a0400 00000000 		.space	384000
+ 953      00000000 
+ 953      00000000 
+ 953      00000000 
+ 953      00000000 
+ 956              	_ZL9_slcBuf2R:
+ 957 2fe000 00000000 		.space	384000
+ 957      00000000 
+ 957      00000000 
+ 957      00000000 
+ 957      00000000 
+ 960              	_ZL9_slcBuf2L:
+ 961 35bc00 00000000 		.space	384000
+ 961      00000000 
+ 961      00000000 
+ 961      00000000 
+ 961      00000000 
+ 964              	_ZL9_slcBuf1R:
+ 965 3b9800 00000000 		.space	384000
+ 965      00000000 
+ 965      00000000 
+ 965      00000000 
+ 965      00000000 
+ 968              	_ZL9_slcBuf1L:
+ 969 417400 00000000 		.space	384000
+ 969      00000000 
+ 969      00000000 
+ 969      00000000 
+ 969      00000000 
+ 972              	_ZL9_srcBuf2R:
+ 973 475000 00000000 		.space	1920000
+ 973      00000000 
+ 973      00000000 
+ 973      00000000 
+ 973      00000000 
+ 976              	_ZL9_srcBuf2L:
+ 977 649c00 00000000 		.space	1920000
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccDokBra.s 			page 23
+
+
+ 977      00000000 
+ 977      00000000 
+ 977      00000000 
+ 977      00000000 
+ 980              	_ZL9_srcBuf1R:
+ 981 81e800 00000000 		.space	1920000
+ 981      00000000 
+ 981      00000000 
+ 981      00000000 
+ 981      00000000 
+ 984              	_ZL9_srcBuf1L:
+ 985 9f3400 00000000 		.space	1920000
+ 985      00000000 
+ 985      00000000 
+ 985      00000000 
+ 985      00000000 
+ 986              		.text
+ 987              	.Letext0:
+ 988              		.file 5 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\inc
+ 989              		.file 6 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\inc
+ 990              		.file 7 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\inc
+ 991              		.file 8 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\lib\\gcc\\arm-none
+ 992              		.file 9 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\inc
+ 993              		.file 10 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
+ 994              		.file 11 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
+ 995              		.file 12 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
+ 996              		.file 13 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
+ 997              		.file 14 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
+ 998              		.file 15 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
+ 999              		.file 16 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
+ 1000              		.file 17 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
+ 1001              		.file 18 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
+ 1002              		.file 19 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
+ 1003              		.file 20 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
+ 1004              		.file 21 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
+ 1005              		.file 22 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
+ 1006              		.file 23 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
+ 1007              		.file 24 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
+ 1008              		.file 25 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
+ 1009              		.file 26 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
+ 1010              		.file 27 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
+ 1011              		.file 28 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
+ 1012              		.file 29 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
+ 1013              		.file 30 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
+ 1014              		.file 31 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
+ 1015              		.file 32 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\lib\\gcc\\arm-non
+ 1016              		.file 33 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
+ 1017              		.file 34 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
+ 1018              		.file 35 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
+ 1019              		.file 36 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
+ 1020              		.file 37 "../../libDaisy/src/daisy_core.h"
+ 1021              		.file 38 "../../libDaisy/src/util/wav_format.h"
+ 1022              		.file 39 "../../libDaisy/src/dev/max11300.h"
+ 1023              		.file 40 "../../libDaisy/src/daisy_seed.h"
+ 1024              		.file 41 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
+ 1025              		.file 42 "../../libDaisy/src/dev/sr_595.h"
+ 1026              		.file 43 "core/globals.h"
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccDokBra.s 			page 24
+
+
+ 1027              		.file 44 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
+ 1028              		.file 45 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
+ 1029              		.file 46 "<built-in>"
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccDokBra.s 			page 25
+
+
+DEFINED SYMBOLS
+                            *ABS*:00000000 SliceBuffer.cpp
+C:\Users\tomoff\AppData\Local\Temp\ccDokBra.s:17     .text._ZN11SliceBuffer9writeHeadEv:00000000 $t
+C:\Users\tomoff\AppData\Local\Temp\ccDokBra.s:26     .text._ZN11SliceBuffer9writeHeadEv:00000000 _ZN11SliceBuffer9writeHeadEv
+C:\Users\tomoff\AppData\Local\Temp\ccDokBra.s:45     .text._ZN11SliceBufferD2Ev:00000000 $t
+C:\Users\tomoff\AppData\Local\Temp\ccDokBra.s:53     .text._ZN11SliceBufferD2Ev:00000000 _ZN11SliceBufferD2Ev
+C:\Users\tomoff\AppData\Local\Temp\ccDokBra.s:53     .text._ZN11SliceBufferD2Ev:00000000 _ZN11SliceBufferD1Ev
+C:\Users\tomoff\AppData\Local\Temp\ccDokBra.s:75     .text._ZN11SliceBuffer4readEim:00000000 $t
+C:\Users\tomoff\AppData\Local\Temp\ccDokBra.s:83     .text._ZN11SliceBuffer4readEim:00000000 _ZN11SliceBuffer4readEim
+C:\Users\tomoff\AppData\Local\Temp\ccDokBra.s:116    .text._ZN11SliceBuffer4readEim:0000001c $d
+C:\Users\tomoff\AppData\Local\Temp\ccDokBra.s:121    .text._ZN11SliceBuffer5writeEff:00000000 $t
+C:\Users\tomoff\AppData\Local\Temp\ccDokBra.s:129    .text._ZN11SliceBuffer5writeEff:00000000 _ZN11SliceBuffer5writeEff
+C:\Users\tomoff\AppData\Local\Temp\ccDokBra.s:159    .text._ZN11SliceBuffer6rewindEv:00000000 $t
+C:\Users\tomoff\AppData\Local\Temp\ccDokBra.s:167    .text._ZN11SliceBuffer6rewindEv:00000000 _ZN11SliceBuffer6rewindEv
+C:\Users\tomoff\AppData\Local\Temp\ccDokBra.s:185    .text._ZN11SliceBuffer6isFullEv:00000000 $t
+C:\Users\tomoff\AppData\Local\Temp\ccDokBra.s:193    .text._ZN11SliceBuffer6isFullEv:00000000 _ZN11SliceBuffer6isFullEv
+C:\Users\tomoff\AppData\Local\Temp\ccDokBra.s:214    .text._ZN11SliceBufferD0Ev:00000000 $t
+C:\Users\tomoff\AppData\Local\Temp\ccDokBra.s:222    .text._ZN11SliceBufferD0Ev:00000000 _ZN11SliceBufferD0Ev
+C:\Users\tomoff\AppData\Local\Temp\ccDokBra.s:258    .rodata._ZN7Buffers11sliceBufferEv.part.0.str1.4:00000000 $d
+C:\Users\tomoff\AppData\Local\Temp\ccDokBra.s:268    .text._ZN7Buffers11sliceBufferEv.part.0:00000000 $t
+C:\Users\tomoff\AppData\Local\Temp\ccDokBra.s:275    .text._ZN7Buffers11sliceBufferEv.part.0:00000000 _ZN7Buffers11sliceBufferEv.part.0
+C:\Users\tomoff\AppData\Local\Temp\ccDokBra.s:299    .text._ZN7Buffers11sliceBufferEv.part.0:00000010 $d
+C:\Users\tomoff\AppData\Local\Temp\ccDokBra.s:306    .text._ZN11SliceBuffer5resetEv:00000000 $t
+C:\Users\tomoff\AppData\Local\Temp\ccDokBra.s:314    .text._ZN11SliceBuffer5resetEv:00000000 _ZN11SliceBuffer5resetEv
+C:\Users\tomoff\AppData\Local\Temp\ccDokBra.s:351    .text._ZN11SliceBuffer5resetEv:00000014 $d
+C:\Users\tomoff\AppData\Local\Temp\ccDokBra.s:356    .text._ZN11SliceBuffer10initializeEv:00000000 $t
+C:\Users\tomoff\AppData\Local\Temp\ccDokBra.s:364    .text._ZN11SliceBuffer10initializeEv:00000000 _ZN11SliceBuffer10initializeEv
+C:\Users\tomoff\AppData\Local\Temp\ccDokBra.s:770    .text._ZN11SliceBuffer10initializeEv:0000018c $d
+C:\Users\tomoff\AppData\Local\Temp\ccDokBra.s:832    .bss._ZGVZN7Buffers4poolEvE8instance:00000000 _ZGVZN7Buffers4poolEvE8instance
+C:\Users\tomoff\AppData\Local\Temp\ccDokBra.s:839    .bss._ZZN7Buffers4poolEvE8instance:00000000 _ZZN7Buffers4poolEvE8instance
+C:\Users\tomoff\AppData\Local\Temp\ccDokBra.s:785    .text._ZN11SliceBufferC2Ev:00000000 $t
+C:\Users\tomoff\AppData\Local\Temp\ccDokBra.s:793    .text._ZN11SliceBufferC2Ev:00000000 _ZN11SliceBufferC2Ev
+C:\Users\tomoff\AppData\Local\Temp\ccDokBra.s:819    .text._ZN11SliceBufferC2Ev:0000000c $d
+C:\Users\tomoff\AppData\Local\Temp\ccDokBra.s:793    .text._ZN11SliceBufferC2Ev:00000000 _ZN11SliceBufferC1Ev
+C:\Users\tomoff\AppData\Local\Temp\ccDokBra.s:876    .rodata._ZTV11SliceBuffer:00000000 _ZTV11SliceBuffer
+C:\Users\tomoff\AppData\Local\Temp\ccDokBra.s:829    .bss._ZGVZN7Buffers4poolEvE8instance:00000000 $d
+C:\Users\tomoff\AppData\Local\Temp\ccDokBra.s:836    .bss._ZZN7Buffers4poolEvE8instance:00000000 $d
+C:\Users\tomoff\AppData\Local\Temp\ccDokBra.s:842    .rodata:00000000 $d
+C:\Users\tomoff\AppData\Local\Temp\ccDokBra.s:984    .sdram_bss:009f3400 _ZL9_srcBuf1L
+C:\Users\tomoff\AppData\Local\Temp\ccDokBra.s:980    .sdram_bss:0081e800 _ZL9_srcBuf1R
+C:\Users\tomoff\AppData\Local\Temp\ccDokBra.s:976    .sdram_bss:00649c00 _ZL9_srcBuf2L
+C:\Users\tomoff\AppData\Local\Temp\ccDokBra.s:972    .sdram_bss:00475000 _ZL9_srcBuf2R
+C:\Users\tomoff\AppData\Local\Temp\ccDokBra.s:968    .sdram_bss:00417400 _ZL9_slcBuf1L
+C:\Users\tomoff\AppData\Local\Temp\ccDokBra.s:964    .sdram_bss:003b9800 _ZL9_slcBuf1R
+C:\Users\tomoff\AppData\Local\Temp\ccDokBra.s:960    .sdram_bss:0035bc00 _ZL9_slcBuf2L
+C:\Users\tomoff\AppData\Local\Temp\ccDokBra.s:956    .sdram_bss:002fe000 _ZL9_slcBuf2R
+C:\Users\tomoff\AppData\Local\Temp\ccDokBra.s:952    .sdram_bss:002a0400 _ZL9_slcBuf3L
+C:\Users\tomoff\AppData\Local\Temp\ccDokBra.s:948    .sdram_bss:00242800 _ZL9_slcBuf3R
+C:\Users\tomoff\AppData\Local\Temp\ccDokBra.s:944    .sdram_bss:001e4c00 _ZL9_slcBuf4L
+C:\Users\tomoff\AppData\Local\Temp\ccDokBra.s:940    .sdram_bss:00187000 _ZL9_slcBuf4R
+C:\Users\tomoff\AppData\Local\Temp\ccDokBra.s:936    .sdram_bss:00129400 _ZL9_slcBuf5L
+C:\Users\tomoff\AppData\Local\Temp\ccDokBra.s:932    .sdram_bss:000cb800 _ZL9_slcBuf5R
+C:\Users\tomoff\AppData\Local\Temp\ccDokBra.s:928    .sdram_bss:0006dc00 _ZL9_slcBuf6L
+C:\Users\tomoff\AppData\Local\Temp\ccDokBra.s:924    .sdram_bss:00010000 _ZL9_slcBuf6R
+C:\Users\tomoff\AppData\Local\Temp\ccDokBra.s:920    .sdram_bss:0000e000 _ZL12_pitch_buf_1
+C:\Users\tomoff\AppData\Local\Temp\ccDokBra.s:916    .sdram_bss:0000c000 _ZL12_pitch_buf_2
+C:\Users\tomoff\AppData\Local\Temp\ccDokBra.s:912    .sdram_bss:0000a000 _ZL12_pitch_buf_3
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccDokBra.s 			page 26
+
+
+C:\Users\tomoff\AppData\Local\Temp\ccDokBra.s:908    .sdram_bss:00008000 _ZL12_pitch_buf_4
+C:\Users\tomoff\AppData\Local\Temp\ccDokBra.s:904    .sdram_bss:00006000 _ZL12_pitch_buf_5
+C:\Users\tomoff\AppData\Local\Temp\ccDokBra.s:900    .sdram_bss:00004000 _ZL12_pitch_buf_6
+C:\Users\tomoff\AppData\Local\Temp\ccDokBra.s:896    .sdram_bss:00002000 _ZL12_pitch_buf_7
+C:\Users\tomoff\AppData\Local\Temp\ccDokBra.s:892    .sdram_bss:00000000 _ZL12_pitch_buf_8
+C:\Users\tomoff\AppData\Local\Temp\ccDokBra.s:872    .rodata._ZTV11SliceBuffer:00000000 $d
+C:\Users\tomoff\AppData\Local\Temp\ccDokBra.s:889    .sdram_bss:00000000 $d
+                           .group:00000000 _ZN11SliceBufferD5Ev
+
+UNDEFINED SYMBOLS
+_ZdlPvj
+__assert_func
+__cxa_guard_acquire
+memset
+__cxa_guard_release
