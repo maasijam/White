@@ -110,12 +110,9 @@ build/voice.o: dsp/voice.cc \
  ../../stmlib/dsp/polyblep.h dsp/engine/../oscillator/oscillator.h \
  dsp/engine/../oscillator/variable_shape_oscillator.h \
  dsp/engine/waveshaping_engine.h dsp/engine/../oscillator/oscillator.h \
- dsp/engine/wavetable_engine.h ../../stmlib/dsp/hysteresis_quantizer.h \
- dsp/engine/../oscillator/wavetable_oscillator.h \
- dsp/engine2/virtual_analog_vcf_engine.h dsp/engine2/../engine/engine.h \
- dsp/engine2/../oscillator/variable_saw_oscillator.h \
- dsp/engine2/../oscillator/variable_shape_oscillator.h \
- dsp/engine2/phase_distortion_engine.h dsp/envelope.h \
+ ../../stmlib/dsp/hysteresis_quantizer.h \
+ dsp/engine2/phase_distortion_engine.h dsp/engine2/../engine/engine.h \
+ dsp/engine2/../oscillator/variable_shape_oscillator.h dsp/envelope.h \
  dsp/fx/low_pass_gate.h ../../DaisySP/Source/daisysp.h \
  ../../DaisySP/Source/Control/adenv.h ../../DaisySP/Source/Control/adsr.h \
  ../../DaisySP/Source/Control/line.h \
@@ -303,14 +300,10 @@ dsp/engine/../oscillator/oscillator.h:
 dsp/engine/../oscillator/variable_shape_oscillator.h:
 dsp/engine/waveshaping_engine.h:
 dsp/engine/../oscillator/oscillator.h:
-dsp/engine/wavetable_engine.h:
 ../../stmlib/dsp/hysteresis_quantizer.h:
-dsp/engine/../oscillator/wavetable_oscillator.h:
-dsp/engine2/virtual_analog_vcf_engine.h:
-dsp/engine2/../engine/engine.h:
-dsp/engine2/../oscillator/variable_saw_oscillator.h:
-dsp/engine2/../oscillator/variable_shape_oscillator.h:
 dsp/engine2/phase_distortion_engine.h:
+dsp/engine2/../engine/engine.h:
+dsp/engine2/../oscillator/variable_shape_oscillator.h:
 dsp/envelope.h:
 dsp/fx/low_pass_gate.h:
 ../../DaisySP/Source/daisysp.h:

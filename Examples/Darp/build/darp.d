@@ -226,12 +226,9 @@ build/darp.o: darp.cpp \
  ../../stmlib/dsp/polyblep.h dsp/engine/../oscillator/oscillator.h \
  dsp/engine/../oscillator/variable_shape_oscillator.h \
  dsp/engine/waveshaping_engine.h dsp/engine/../oscillator/oscillator.h \
- dsp/engine/wavetable_engine.h ../../stmlib/dsp/hysteresis_quantizer.h \
- dsp/engine/../oscillator/wavetable_oscillator.h \
- dsp/engine2/virtual_analog_vcf_engine.h dsp/engine2/../engine/engine.h \
- dsp/engine2/../oscillator/variable_saw_oscillator.h \
- dsp/engine2/../oscillator/variable_shape_oscillator.h \
- dsp/engine2/phase_distortion_engine.h dsp/envelope.h \
+ ../../stmlib/dsp/hysteresis_quantizer.h \
+ dsp/engine2/phase_distortion_engine.h dsp/engine2/../engine/engine.h \
+ dsp/engine2/../oscillator/variable_shape_oscillator.h dsp/envelope.h \
  dsp/fx/low_pass_gate.h arp.h scales_chords.h settings.h ui.h \
  pot_controller.h
 ../../libDaisy/Drivers/CMSIS/Device/ST/STM32H7xx/Include/stm32h7xx.h:
@@ -513,14 +510,10 @@ dsp/engine/../oscillator/oscillator.h:
 dsp/engine/../oscillator/variable_shape_oscillator.h:
 dsp/engine/waveshaping_engine.h:
 dsp/engine/../oscillator/oscillator.h:
-dsp/engine/wavetable_engine.h:
 ../../stmlib/dsp/hysteresis_quantizer.h:
-dsp/engine/../oscillator/wavetable_oscillator.h:
-dsp/engine2/virtual_analog_vcf_engine.h:
-dsp/engine2/../engine/engine.h:
-dsp/engine2/../oscillator/variable_saw_oscillator.h:
-dsp/engine2/../oscillator/variable_shape_oscillator.h:
 dsp/engine2/phase_distortion_engine.h:
+dsp/engine2/../engine/engine.h:
+dsp/engine2/../oscillator/variable_shape_oscillator.h:
 dsp/envelope.h:
 dsp/fx/low_pass_gate.h:
 arp.h:

@@ -51,9 +51,10 @@
 //#include "engine/swarm_engine.h"
 #include "engine/virtual_analog_engine.h"
 #include "engine/waveshaping_engine.h"
-#include "engine/wavetable_engine.h"
+//#include "engine/wavetable_engine.h"
+#include "stmlib/dsp/hysteresis_quantizer.h"
 
-#include "engine2/virtual_analog_vcf_engine.h"
+//#include "engine2/virtual_analog_vcf_engine.h"
 #include "engine2/phase_distortion_engine.h"
 
 #include "envelope.h"
@@ -212,7 +213,7 @@ class Voice {
   VirtualAnalogEngine virtual_analog_engine_;
   WaveshapingEngine waveshaping_engine_;
   //WavetableEngine wavetable_engine_;
-  VirtualAnalogVCFEngine virtual_analog_vcf_engine_;
+  //VirtualAnalogVCFEngine virtual_analog_vcf_engine_;
   PhaseDistortionEngine phase_distortion_engine_;
 
   stmlib::HysteresisQuantizer2 engine_quantizer_;
