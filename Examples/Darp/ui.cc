@@ -102,7 +102,7 @@ void Ui::Init(Patch* patchL,
   octaveR_ = 1.0f;
 
   muteL = muteR = false;
-
+  tunerMode = false;
   
 }
 
@@ -333,6 +333,12 @@ void Ui::UpdateLEDsLeft() {
 
       break;
 
+      case UI_MODE_TUNER:
+     
+       
+
+      break;
+
     
     case UI_MODE_ERROR:
       if (pwm_counter < triangle) {
@@ -485,6 +491,19 @@ void Ui::UpdateLEDsRight() {
     case UI_MODE_CALIBRATION_FINISH:
      
       break;
+    case UI_MODE_TUNER:
+      if(freqL_ / freqR_ > 0.995f && freqL_ / freqR_ < 1.005f) {
+        hw_->SetRGBColor(DaisyWhite::RGB_LED_1,DaisyWhite::GREEN);
+        hw_->SetRGBColor(DaisyWhite::RGB_LED_2,DaisyWhite::GREEN);
+        hw_->SetRGBColor(DaisyWhite::RGB_LED_3,DaisyWhite::GREEN);
+        hw_->SetRGBColor(DaisyWhite::RGB_LED_4,DaisyWhite::GREEN);
+      } else {
+        hw_->SetRGBColor(DaisyWhite::RGB_LED_1,DaisyWhite::GREEN);
+        hw_->SetRGBColor(DaisyWhite::RGB_LED_2,DaisyWhite::WHITE);
+        hw_->SetRGBColor(DaisyWhite::RGB_LED_3,DaisyWhite::WHITE);
+        hw_->SetRGBColor(DaisyWhite::RGB_LED_4,DaisyWhite::GREEN);
+      }
+      break;
 
     
     case UI_MODE_ERROR:
@@ -590,7 +609,8 @@ void Ui::ReadSwitchesLeft() {
         if (press_time_[1] >= kLongPressTime && press_time_[2] >= kLongPressTime) {
             readyToRestore = true;
         }
-        
+
+                
 
         if (press_time_[0] >= kLongCalPressTime && press_time_[7] >= kLongCalPressTime) {
           press_time_[0] = press_time_[7]  = 0;
@@ -806,6 +826,10 @@ void Ui::ReadSwitchesLeft() {
       
       break;
 
+      case UI_MODE_TUNER:
+      
+      break;
+
      
     case UI_MODE_ERROR:
       for (int i = 0; i < kNumSWs; ++i) {
@@ -867,18 +891,25 @@ void Ui::ReadSwitchesRight() {
           }
         }
 
-        if (press_time_[5] >= kLongPressTime) {
+        if (press_time_[5] >= kLongPressTime && !press_time_[6]) {
           press_time_[5] = 0;
           ignore_release_[5] = true;
           lock_mode_[0] = true;
           mode_[1] = UI_MODE_SLOT_CHORD;
         }
 
-        if (press_time_[6] >= kLongPressTime) {
+        if (press_time_[6] >= kLongPressTime && !press_time_[5]) {
           press_time_[6] = 0;
           ignore_release_[6] = true;
           lock_mode_[0] = true;
           mode_[1] = UI_MODE_CONFIG;
+        }
+
+        if (press_time_[5] >= kLongPressTime && press_time_[6] >= kLongPressTime) {
+            tunerMode = true;
+            press_time_[5] = press_time_[6] = 0;
+            mode_[1] = UI_MODE_TUNER;
+            mode_[0] = UI_MODE_TUNER;
         }
         
       }
@@ -1045,6 +1076,15 @@ void Ui::ReadSwitchesRight() {
     
     case UI_MODE_CALIBRATION_FINISH:
       
+      break;
+    case UI_MODE_TUNER:
+        if (hw_->SwitchRisingEdge(sw_pins[5]) || hw_->SwitchRisingEdge(sw_pins[6])) {
+          press_time_[5] = press_time_[6] = 0;
+          ignore_release_[5] = ignore_release_[6] = true;
+          tunerMode = false;
+          mode_[1] = UI_MODE_NORMAL;
+          mode_[0] = UI_MODE_NORMAL;
+        }
       break;
 
      

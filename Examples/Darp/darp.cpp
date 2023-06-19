@@ -54,6 +54,7 @@ Voice voiceR;
 Arp arpeggiatorL;
 Arp arpeggiatorR;
 CrossFade panL, panR;
+daisysp::Oscillator tunerL,tunerR;
 
 char shared_bufferL[16384] = {};
 char shared_bufferR[16384] = {};
@@ -87,90 +88,112 @@ void AudioCallback(AudioHandle::InputBuffer in, AudioHandle::OutputBuffer out, s
   hw.ProcessAnalogControls();
   ui.Poll();
 
-  panL.SetPos(ui.panL);
-  panR.SetPos(ui.panR);
+  if(!ui.tunerMode) 
+  {
 
-  
-  modulationsL.level = 1;
-  modulationsR.level = 1;
+    panL.SetPos(ui.panL);
+    panR.SetPos(ui.panR);
 
-  patchL.frequency_modulation_amount = 1.f;
-	patchL.timbre_modulation_amount = 1.f;
-	patchL.morph_modulation_amount = 1.f;
-
-  patchR.frequency_modulation_amount = 1.f;
-	patchR.timbre_modulation_amount = 1.f;
-	patchR.morph_modulation_amount = 1.f;
-
-  modulationsL.timbre_patched = true;
-  modulationsL.frequency_patched = true;
-  modulationsL.morph_patched = true;
-  modulationsL.trigger_patched = true;
-  modulationsL.level_patched = false;
-
-  modulationsR.timbre_patched = true;
-  modulationsR.frequency_patched = true;
-  modulationsR.morph_patched = true;
-  modulationsR.trigger_patched = true;
-  modulationsR.level_patched = false;
-
-  if(hw.gate_in[0].Trig())
-    {
-        arpeggiatorL.Trig();
-    }
-  if(hw.gate_in[1].Trig())
-    {
-        arpeggiatorR.Trig();
-    }
-  modulationsL.note = arpeggiatorL.GetArpNote(modulationsL.note);
-  modulationsL.trigger = 5.f * (hw.gate_in[0].State() ? 1.f : 0.f);
-  modulationsR.note = arpeggiatorR.GetArpNote(modulationsR.note);
-  modulationsR.trigger = 5.f * (hw.gate_in[1].State() ? 1.f : 0.f);
-  
-  if(!ui.muteL) {
-      voiceL.Render(patchL, modulationsL, outputPlaitsL, BLOCK_SIZE);
-  }
-  if(!ui.muteR) {
-      voiceR.Render(patchR, modulationsR, outputPlaitsR, BLOCK_SIZE);
-  }
-
-  
-
-	for (size_t i = 0; i < size; i++) {
-    arpLout = !ui.muteL ? (outputPlaitsL[i].out / 32768.f) * ui.levelL : 0.f;
-		arpLaux = !ui.muteL ? (outputPlaitsL[i].aux / 32768.f) * ui.levelL : 0.f;
-    arpRout = !ui.muteR ? (outputPlaitsR[i].out / 32768.f) * ui.levelR : 0.f;
-		arpRaux = !ui.muteR ? (outputPlaitsR[i].aux / 32768.f) * ui.levelR : 0.f;
-
-    arpLmono = arpLout + arpLaux;
-    arpRmono = arpRout + arpRaux;
-
-    switch (ui.outputSwState)
-    {
-    case MONO_STEREO:
-    case MONO_OFF:
-      outL = panL.Process(arpLmono,levelNull) + arpRout;
-      outR = panL.Process(levelNull,arpLmono) + arpRaux;
-      break;
-    case STEREO_MONO:
-    case OFF_MONO:
-    outL = arpLout + panR.Process(arpRmono,levelNull);
-    outR = arpLaux + panR.Process(levelNull,arpRmono);
-      break;
-    case MONO_MONO:
-    outL = panL.Process(arpLmono,levelNull) + panR.Process(arpRmono,levelNull);
-    outR = panL.Process(levelNull,arpLmono) + panR.Process(levelNull,arpRmono);
-      break;
     
-    default:
-    outL = arpLout + arpRout;
-    outR = arpLaux + arpRaux;
-      break;
-    }
+    modulationsL.level = 1;
+    modulationsR.level = 1;
+
+    patchL.frequency_modulation_amount = 1.f;
+    patchL.timbre_modulation_amount = 1.f;
+    patchL.morph_modulation_amount = 1.f;
+
+    patchR.frequency_modulation_amount = 1.f;
+    patchR.timbre_modulation_amount = 1.f;
+    patchR.morph_modulation_amount = 1.f;
+
+    modulationsL.timbre_patched = true;
+    modulationsL.frequency_patched = true;
+    modulationsL.morph_patched = true;
+    modulationsL.trigger_patched = true;
+    modulationsL.level_patched = false;
+
+    modulationsR.timbre_patched = true;
+    modulationsR.frequency_patched = true;
+    modulationsR.morph_patched = true;
+    modulationsR.trigger_patched = true;
+    modulationsR.level_patched = false;
+
+    if(hw.gate_in[0].Trig())
+      {
+          arpeggiatorL.Trig();
+      }
+    if(hw.gate_in[1].Trig())
+      {
+          arpeggiatorR.Trig();
+      }
+    modulationsL.note = arpeggiatorL.GetArpNote(modulationsL.note);
+    modulationsL.trigger = 5.f * (hw.gate_in[0].State() ? 1.f : 0.f);
+    modulationsR.note = arpeggiatorR.GetArpNote(modulationsR.note);
+    modulationsR.trigger = 5.f * (hw.gate_in[1].State() ? 1.f : 0.f);
     
-		OUT_L[i] = outL;
-		OUT_R[i] = outR;
-	}
+    if(!ui.muteL) {
+        voiceL.Render(patchL, modulationsL, outputPlaitsL, BLOCK_SIZE);
+    }
+    if(!ui.muteR) {
+        voiceR.Render(patchR, modulationsR, outputPlaitsR, BLOCK_SIZE);
+    }
+
+    
+
+    for (size_t i = 0; i < size; i++) {
+      arpLout = !ui.muteL ? (outputPlaitsL[i].out / 32768.f) * ui.levelL : 0.f;
+      arpLaux = !ui.muteL ? (outputPlaitsL[i].aux / 32768.f) * ui.levelL : 0.f;
+      arpRout = !ui.muteR ? (outputPlaitsR[i].out / 32768.f) * ui.levelR : 0.f;
+      arpRaux = !ui.muteR ? (outputPlaitsR[i].aux / 32768.f) * ui.levelR : 0.f;
+
+      arpLmono = arpLout + arpLaux;
+      arpRmono = arpRout + arpRaux;
+
+      switch (ui.outputSwState)
+      {
+      case MONO_STEREO:
+      case MONO_OFF:
+        outL = panL.Process(arpLmono,levelNull) + arpRout;
+        outR = panL.Process(levelNull,arpLmono) + arpRaux;
+        break;
+      case STEREO_MONO:
+      case OFF_MONO:
+      outL = arpLout + panR.Process(arpRmono,levelNull);
+      outR = arpLaux + panR.Process(levelNull,arpRmono);
+        break;
+      case MONO_MONO:
+      outL = panL.Process(arpLmono,levelNull) + panR.Process(arpRmono,levelNull);
+      outR = panL.Process(levelNull,arpLmono) + panR.Process(levelNull,arpRmono);
+        break;
+      
+      default:
+      outL = arpLout + arpRout;
+      outR = arpLaux + arpRaux;
+        break;
+      }
+      
+      OUT_L[i] = outL;
+      OUT_R[i] = outR;
+    }
+  } else {
+    float tuneLFreq = fmap(hw.knob[hw.KNOB_0].Value(),220.f,880.f);
+    tunerL.SetFreq(tuneLFreq);
+    float tuneRFreq = fmap(hw.knob[hw.KNOB_3].Value(),220.f,880.f);
+    tunerR.SetFreq(tuneRFreq);
+    ui.TunerFreqs(tuneLFreq,tuneRFreq);
+
+    for (size_t i = 0; i < size; i++) 
+    {
+        outL = tunerL.Process();
+        outR = tunerR.Process();
+
+        // left out
+        OUT_L[i] = outL;
+
+        // right out
+        OUT_R[i] = outR;
+    }
+  }
 
 }
 
@@ -212,6 +235,18 @@ void Init() {
           &arpeggiatorR, 
           &settings, 
           &hw);
+
+  tunerL.Init(hw.AudioSampleRate());
+  // Set parameters for oscillator
+  tunerL.SetWaveform(tunerL.WAVE_SIN);
+  tunerL.SetFreq(220);
+  tunerL.SetAmp(0.4);
+
+  tunerR.Init(hw.AudioSampleRate());
+  // Set parameters for oscillator
+  tunerR.SetWaveform(tunerR.WAVE_SIN);
+  tunerR.SetFreq(220);
+  tunerR.SetAmp(0.4);
 
   hw.StartAdc();
 	hw.StartAudio(AudioCallback);

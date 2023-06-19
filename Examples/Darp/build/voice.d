@@ -100,8 +100,7 @@ build/voice.o: dsp/voice.cc \
  dsp/engine/../oscillator/harmonic_oscillator.h \
  ../../stmlib/dsp/parameter_interpolator.h \
  dsp/engine/../oscillator/../../resources.h dsp/engine/engine.h \
- dsp/engine/modal_engine.h dsp/engine/../physical_modelling/modal_voice.h \
- dsp/engine/../physical_modelling/resonator.h dsp/engine/string_engine.h \
+ dsp/engine/string_engine.h \
  dsp/engine/../physical_modelling/string_voice.h \
  dsp/engine/../physical_modelling/string.h \
  dsp/engine/../physical_modelling/delay_line.h \
@@ -286,9 +285,6 @@ dsp/engine/../oscillator/harmonic_oscillator.h:
 ../../stmlib/dsp/parameter_interpolator.h:
 dsp/engine/../oscillator/../../resources.h:
 dsp/engine/engine.h:
-dsp/engine/modal_engine.h:
-dsp/engine/../physical_modelling/modal_voice.h:
-dsp/engine/../physical_modelling/resonator.h:
 dsp/engine/string_engine.h:
 dsp/engine/../physical_modelling/string_voice.h:
 dsp/engine/../physical_modelling/string.h:

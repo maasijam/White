@@ -61,6 +61,7 @@ enum UiMode {
   UI_MODE_CALIBRATION_C3_R,
   UI_MODE_CALIBRATION_FINISH,
   UI_MODE_ERROR,
+  UI_MODE_TUNER
 };
 
 enum CvCtrlState {
@@ -104,6 +105,11 @@ class Ui {
   void CalibrateC3_L();
   void CalibrateC1_R();
   void CalibrateC3_R();
+
+  void TunerFreqs(float freqL, float freqR) {
+    freqL_ = freqL;
+    freqR_ = freqR;
+  };
   
 
   bool readyToSaveState = false;
@@ -117,6 +123,7 @@ class Ui {
 
   bool muteL,muteR;
   int outputSwState;
+  bool tunerMode = false;
   
  private:
   void UpdateLEDs();
@@ -178,6 +185,8 @@ class Ui {
   Arp* arpL_;
   Arp* arpR_;
   
+  float freqL_;
+  float freqR_;
 
 
   int pwm_counter_[2];
