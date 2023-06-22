@@ -88,23 +88,15 @@ void AudioCallback(AudioHandle::InputBuffer in, AudioHandle::OutputBuffer out, s
   ui.Poll();
 
 
-
   for(size_t i = 0; i < NUM_ARPS; i++) {
     
     pan[i].SetPos(ui.pan[i]);
-    //panR.SetPos(ui.panR);
-
     
     modulationsArr_[i]->level = 1;
-    //modulationsR.level = 1;
 
     patchArr_[i]->frequency_modulation_amount = 1.f;
     patchArr_[i]->timbre_modulation_amount = 1.f;
     patchArr_[i]->morph_modulation_amount = 1.f;
-
-    //patchR.frequency_modulation_amount = 1.f;
-    //patchR.timbre_modulation_amount = 1.f;
-    //patchR.morph_modulation_amount = 1.f;
 
     modulationsArr_[i]->timbre_patched = true;
     modulationsArr_[i]->frequency_patched = true;
@@ -112,36 +104,21 @@ void AudioCallback(AudioHandle::InputBuffer in, AudioHandle::OutputBuffer out, s
     modulationsArr_[i]->trigger_patched = true;
     modulationsArr_[i]->level_patched = false;
 
-    //modulationsR.timbre_patched = true;
-    //modulationsR.frequency_patched = true;
-    //modulationsR.morph_patched = true;
-    //modulationsR.trigger_patched = true;
-    //modulationsR.level_patched = false;
 
     if(hw.gate_in[i].Trig())
       {
           arpeggiatorArr_[i]->Trig();
       }
-    //if(hw.gate_in[1].Trig())
-    //  {
-    //      arpeggiatorR.Trig();
-    //  }
+
     modulationsArr_[i]->note = arpeggiatorArr_[i]->GetArpNote(modulationsArr_[i]->note);
     modulationsArr_[i]->trigger = 5.f * (hw.gate_in[i].State() ? 1.f : 0.f);
-    //modulationsR.note = arpeggiatorR.GetArpNote(modulationsR.note);
-    //modulationsR.trigger = 5.f * (hw.gate_in[1].State() ? 1.f : 0.f);
+
 
     if(!ui.mute[i]) {
       voiceArr_[i]->Render(*patchArr_[i], *modulationsArr_[i], outputPlaits[i], BLOCK_SIZE);
     }
 
   } 
-    
-  
-  //if(!ui.muteR) {
-  //    voice[1].Render(patch[1], modulations[1], outputPlaits[1], BLOCK_SIZE);
-  //}
-  
     
 
     for (size_t i = 0; i < size; i++) 
@@ -197,9 +174,7 @@ void Init() {
 	hw.SetAudioSampleRate(SaiHandle::Config::SampleRate::SAI_48KHZ);
 
   hw.ClearLeds();
-  //hw.SetGreenLeds(hw.GREEN_LED_1,1.f);
   hw.UpdateLeds();
-  //hw.UpdateLeds();
 
   stmlib::BufferAllocator allocator1(shared_buffer1, sizeof(shared_buffer1));
   stmlib::BufferAllocator allocator2(shared_buffer2, sizeof(shared_buffer2));
@@ -216,23 +191,7 @@ void Init() {
     arpeggiatorArr_[i]->Init();
   }
   
-
-  
-  //stmlib::BufferAllocator allocatorL(shared_bufferL, sizeof(shared_bufferL));
-  //voiceL.Init(&allocatorL);
-  //stmlib::BufferAllocator allocatorR(shared_bufferR, sizeof(shared_bufferR));
-  //voiceR.Init(&allocatorR);
-
   settings.Init(&hw);
-
-  //settings.RestoreState();
-  //settings.RestoreState();
-  //settings.RestoreCal();
-
-  
-  
-  
-  //arpeggiatorR.Init();
 
   ui.Init(patchArr_, 
           modulationsArr_, 
@@ -240,10 +199,6 @@ void Init() {
           arpeggiatorArr_, 
           &settings, 
           &hw);
-
-  
-
-  
 
   hw.StartAdc();
 	hw.StartAudio(AudioCallback);

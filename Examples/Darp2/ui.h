@@ -148,7 +148,7 @@ class Ui {
   void SetEngineColor(int idx, DaisyWhite::LeddriverLeds rgb_idx);
   void SetPanLeds(float pan);
 
-  void PotsInit(int engineL, int engineR);
+  void PotsInit(int engine);
   //bool PotsCalCheck();
     
   UiMode mode_[NUM_ARPS];

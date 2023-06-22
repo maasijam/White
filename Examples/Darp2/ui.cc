@@ -85,12 +85,13 @@ void Ui::Init(Patch** patch,
     octave_[i] = 1.0f;
 
     mute[i] = false;
+    PotsInit(engineCounter_[i]); 
   }
 
   fill(&press_time_[0], &press_time_[kNumSWs], 0);
   fill(&ignore_release_[0], &ignore_release_[kNumSWs], false);
 
-  PotsInit(engineCounter_[0],engineCounter_[1]); 
+  
 
   cblind_ = 0;
  
@@ -361,7 +362,7 @@ void Ui::ReadSwitches() {
     switch (mode_[i]) {
       case UI_MODE_NORMAL:
         {
-
+            
             if (hw_->SwitchRisingEdge(hw_->S2)) {
               press_time_[1] = 0;
               ignore_release_[1] = false;
@@ -425,7 +426,7 @@ void Ui::ReadSwitches() {
         }
           
           if (pots_[DaisyWhite::KNOB_9].editing_hidden_parameter()) {
-            lock_mode_[i == 0 ? 1 : 0] = true;
+            lock_mode_[1] = true;
             mode_[i] = UI_MODE_HIDDEN; 
           }
           if (pots_[DaisyWhite::KNOB_10].editing_hidden_parameter()) {
@@ -1061,41 +1062,27 @@ void Ui::SetPanLeds(float pan)
     }
 }
 
-void Ui::PotsInit(int engineL, int engineR){
+void Ui::PotsInit(int e){
+  for (size_t i = 0; i < NUM_ARPS; i++)
+  {
 
-  pots_[DaisyWhite::KNOB_0].Init(
-      &transposition_[0], NULL, 1.0f, 0.0f);
-  pots_[DaisyWhite::KNOB_4].Init(
-      &patch_[0]->harmonics, NULL,1.0f, 0.0f);
-  pots_[DaisyWhite::KNOB_1].Init(
-        &patch_[0]->decay, NULL ,1.0f, 0.0f);
-  pots_[DaisyWhite::KNOB_8].Init(
-        &patch_[0]->morph, NULL ,1.0f, 0.0f);
-  pots_[DaisyWhite::KNOB_5].Init(
-      &patch_[0]->timbre, NULL, 1.0f, 0.0f);
-  pots_[DaisyWhite::KNOB_9].Init(
-      &level[0], &pan[0], 1.0f, 0.0f);
+    pots_[i == 0 ? DaisyWhite::KNOB_0 : DaisyWhite::KNOB_3].Init(
+        &transposition_[i], NULL, 1.0f, 0.0f);
+    pots_[i == 0 ? DaisyWhite::KNOB_4 : DaisyWhite::KNOB_7].Init(
+        &patch_[i]->harmonics, NULL,1.0f, 0.0f);
+    pots_[i == 0 ? DaisyWhite::KNOB_1 : DaisyWhite::KNOB_2].Init(
+          &patch_[i]->decay, NULL ,1.0f, 0.0f);
+    pots_[i == 0 ? DaisyWhite::KNOB_8 : DaisyWhite::KNOB_11].Init(
+          &patch_[i]->morph, NULL ,1.0f, 0.0f);
+    pots_[i == 0 ? DaisyWhite::KNOB_5 : DaisyWhite::KNOB_6].Init(
+        &patch_[i]->timbre, NULL, 1.0f, 0.0f);
+    pots_[i == 0 ? DaisyWhite::KNOB_9 : DaisyWhite::KNOB_10].Init(
+        &level[i], &pan[i], 1.0f, 0.0f);
 
-  patch_[0]->engine = engineL;
-  patch_[0]->lpg_colour = static_cast<float>(0.5f) / 256.0f;
+    patch_[i]->engine = e;
+    patch_[i]->lpg_colour = static_cast<float>(0.5f) / 256.0f;
 
-  pots_[DaisyWhite::KNOB_3].Init(
-      &transposition_[1], NULL, 1.0f, 0.0f);
-  pots_[DaisyWhite::KNOB_7].Init(
-      &patch_[1]->harmonics, NULL,1.0f, 0.0f);
-  pots_[DaisyWhite::KNOB_2].Init(
-        &patch_[1]->decay, NULL ,1.0f, 0.0f);
-  pots_[DaisyWhite::KNOB_11].Init(
-        &patch_[1]->morph, NULL ,1.0f, 0.0f);
-  pots_[DaisyWhite::KNOB_6].Init(
-      &patch_[1]->timbre, NULL, 1.0f, 0.0f);
-  pots_[DaisyWhite::KNOB_10].Init(
-      &level[1], &pan[1], 1.0f, 0.0f);
-
-  patch_[1]->engine = engineR;
-  patch_[1]->lpg_colour = static_cast<float>(0.5f) / 256.0f;
-  
-  
+  }
 
 }
 
