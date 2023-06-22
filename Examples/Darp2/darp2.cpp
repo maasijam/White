@@ -45,12 +45,13 @@ using namespace stmlib;
 
 const bool test_adc_noise = false;
 
-Modulations modulationsArr[NUM_ARPS];
-Patch patchArr[NUM_ARPS];
+Patch* patchArr_[NUM_ARPS];
+Modulations* modulationsArr_[NUM_ARPS];
+Voice* voiceArr_[NUM_ARPS];
+Arp* arpeggiatorArr_[NUM_ARPS];
 Settings settings;
 Ui ui;
-Voice voiceArr[NUM_ARPS];
-Arp arpeggiatorArr[NUM_ARPS];
+
 CrossFade pan[NUM_ARPS];
 
 
@@ -86,7 +87,7 @@ void AudioCallback(AudioHandle::InputBuffer in, AudioHandle::OutputBuffer out, s
   hw.ProcessAnalogControls();
   ui.Poll();
 
-  
+
 
   for(size_t i = 0; i < NUM_ARPS; i++) {
     
@@ -94,22 +95,22 @@ void AudioCallback(AudioHandle::InputBuffer in, AudioHandle::OutputBuffer out, s
     //panR.SetPos(ui.panR);
 
     
-    modulationsArr[i].level = 1;
+    modulationsArr_[i]->level = 1;
     //modulationsR.level = 1;
 
-    patchArr[i].frequency_modulation_amount = 1.f;
-    patchArr[i].timbre_modulation_amount = 1.f;
-    patchArr[i].morph_modulation_amount = 1.f;
+    patchArr_[i]->frequency_modulation_amount = 1.f;
+    patchArr_[i]->timbre_modulation_amount = 1.f;
+    patchArr_[i]->morph_modulation_amount = 1.f;
 
     //patchR.frequency_modulation_amount = 1.f;
     //patchR.timbre_modulation_amount = 1.f;
     //patchR.morph_modulation_amount = 1.f;
 
-    modulationsArr[i].timbre_patched = true;
-    modulationsArr[i].frequency_patched = true;
-    modulationsArr[i].morph_patched = true;
-    modulationsArr[i].trigger_patched = true;
-    modulationsArr[i].level_patched = false;
+    modulationsArr_[i]->timbre_patched = true;
+    modulationsArr_[i]->frequency_patched = true;
+    modulationsArr_[i]->morph_patched = true;
+    modulationsArr_[i]->trigger_patched = true;
+    modulationsArr_[i]->level_patched = false;
 
     //modulationsR.timbre_patched = true;
     //modulationsR.frequency_patched = true;
@@ -119,19 +120,19 @@ void AudioCallback(AudioHandle::InputBuffer in, AudioHandle::OutputBuffer out, s
 
     if(hw.gate_in[i].Trig())
       {
-          arpeggiatorArr[i].Trig();
+          arpeggiatorArr_[i]->Trig();
       }
     //if(hw.gate_in[1].Trig())
     //  {
     //      arpeggiatorR.Trig();
     //  }
-    modulationsArr[i].note = arpeggiatorArr[i].GetArpNote(modulationsArr[i].note);
-    modulationsArr[i].trigger = 5.f * (hw.gate_in[i].State() ? 1.f : 0.f);
+    modulationsArr_[i]->note = arpeggiatorArr_[i]->GetArpNote(modulationsArr_[i]->note);
+    modulationsArr_[i]->trigger = 5.f * (hw.gate_in[i].State() ? 1.f : 0.f);
     //modulationsR.note = arpeggiatorR.GetArpNote(modulationsR.note);
     //modulationsR.trigger = 5.f * (hw.gate_in[1].State() ? 1.f : 0.f);
 
     if(!ui.mute[i]) {
-      voiceArr[i].Render(patchArr[i], modulationsArr[i], outputPlaits[i], BLOCK_SIZE);
+      voiceArr_[i]->Render(*patchArr_[i], *modulationsArr_[i], outputPlaits[i], BLOCK_SIZE);
     }
 
   } 
@@ -203,19 +204,16 @@ void Init() {
   stmlib::BufferAllocator allocator1(shared_buffer1, sizeof(shared_buffer1));
   stmlib::BufferAllocator allocator2(shared_buffer2, sizeof(shared_buffer2));
 
-  Patch* patchArr_[NUM_ARPS];
-  Modulations* modulationsArr_[NUM_ARPS];
-  Voice* voiceArr_[NUM_ARPS];
-  Arp* arpeggiatorArr_[NUM_ARPS];
+  
   for(size_t i = 0; i < NUM_ARPS; i++) {
-    patchArr_[i] = &patchArr[i];
-    modulationsArr_[i] = &modulationsArr[i];
-    voiceArr_[i] = &voiceArr[i];
+    patchArr_[i] = new Patch();
+    modulationsArr_[i] = new Modulations();
+    voiceArr_[i] = new Voice();
     pan[i].Init();
-    arpeggiatorArr_[i] = &arpeggiatorArr[i];
+    arpeggiatorArr_[i] = new Arp();
     
-    voiceArr[i].Init(i == 0 ? &allocator1 : &allocator2);
-    arpeggiatorArr[i].Init();
+    voiceArr_[i]->Init(i == 0 ? &allocator1 : &allocator2);
+    arpeggiatorArr_[i]->Init();
   }
   
 
@@ -228,7 +226,8 @@ void Init() {
   settings.Init(&hw);
 
   //settings.RestoreState();
-  
+  //settings.RestoreState();
+  //settings.RestoreCal();
 
   
   
@@ -257,8 +256,8 @@ int main(void) {
   uint32_t last_save_time = System::GetNow(); 
 
   while (1) {
-        hw.SetGreenLeds(hw.GREEN_LED_1,hw.GateIn1() ? 0 : 1.f);
-        hw.UpdateLeds();
+        //hw.SetGreenLeds(hw.GREEN_LED_1,hw.GateIn1() ? 0 : 1.f);
+        //hw.UpdateLeds();
         
     
         if (System::GetNow() - last_save_time > 100 && ui.readyToSaveState)

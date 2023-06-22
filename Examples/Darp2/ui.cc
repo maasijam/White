@@ -167,9 +167,6 @@ void Ui::UpdateLEDs() {
   hw_->ClearLeds();
   for (size_t i = 0; i < NUM_ARPS; i++)
   {
-   
-  
-
     ++pwm_counter_[i];
     
     int pwm_counter = pwm_counter_[i] & 15;
@@ -179,6 +176,8 @@ void Ui::UpdateLEDs() {
     switch (mode_[i]) {
       case UI_MODE_NORMAL:
         {
+          
+          
           if(!lock_mode_[i]) {
             switch (arp_[i]->arpsettings.chord_slot_idx)
             {
