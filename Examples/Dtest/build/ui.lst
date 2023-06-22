@@ -1,0 +1,495 @@
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccVcuz3L.s 			page 1
+
+
+   1              		.cpu cortex-m7
+   2              		.eabi_attribute 28, 1
+   3              		.eabi_attribute 20, 1
+   4              		.eabi_attribute 21, 1
+   5              		.eabi_attribute 23, 3
+   6              		.eabi_attribute 24, 1
+   7              		.eabi_attribute 25, 1
+   8              		.eabi_attribute 26, 1
+   9              		.eabi_attribute 30, 2
+  10              		.eabi_attribute 34, 1
+  11              		.eabi_attribute 18, 4
+  12              		.file	"ui.cpp"
+  13              		.text
+  14              	.Ltext0:
+  15              		.cfi_sections	.debug_frame
+  16              		.section	.text._ZN2Ui4InitEPP3ArpPN5white10DaisyWhiteE,"ax",%progbits
+  17              		.align	1
+  18              		.p2align 2,,3
+  19              		.global	_ZN2Ui4InitEPP3ArpPN5white10DaisyWhiteE
+  20              		.arch armv7e-m
+  21              		.syntax unified
+  22              		.thumb
+  23              		.thumb_func
+  24              		.fpu fpv5-d16
+  26              	_ZN2Ui4InitEPP3ArpPN5white10DaisyWhiteE:
+  27              	.LVL0:
+  28              	.LFB2581:
+  29              		.file 1 "ui.cpp"
+   1:ui.cpp        **** // Copyright 2016 Emilie Gillet.
+   2:ui.cpp        **** //
+   3:ui.cpp        **** // Author: Emilie Gillet (emilie.o.gillet@gmail.com)
+   4:ui.cpp        **** //
+   5:ui.cpp        **** // Permission is hereby granted, free of charge, to any person obtaining a copy
+   6:ui.cpp        **** // of this software and associated documentation files (the "Software"), to deal
+   7:ui.cpp        **** // in the Software without restriction, including without limitation the rights
+   8:ui.cpp        **** // to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+   9:ui.cpp        **** // copies of the Software, and to permit persons to whom the Software is
+  10:ui.cpp        **** // furnished to do so, subject to the following conditions:
+  11:ui.cpp        **** // 
+  12:ui.cpp        **** // The above copyright notice and this permission notice shall be included in
+  13:ui.cpp        **** // all copies or substantial portions of the Software.
+  14:ui.cpp        **** // 
+  15:ui.cpp        **** // THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+  16:ui.cpp        **** // IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+  17:ui.cpp        **** // FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+  18:ui.cpp        **** // AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+  19:ui.cpp        **** // LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+  20:ui.cpp        **** // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+  21:ui.cpp        **** // THE SOFTWARE.
+  22:ui.cpp        **** // 
+  23:ui.cpp        **** // See http://creativecommons.org/licenses/MIT/ for more information.
+  24:ui.cpp        **** //
+  25:ui.cpp        **** // -----------------------------------------------------------------------------
+  26:ui.cpp        **** //
+  27:ui.cpp        **** // UI and CV processing ("controller" and "view")
+  28:ui.cpp        **** 
+  29:ui.cpp        **** #include "ui.h"
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccVcuz3L.s 			page 2
+
+
+  30:ui.cpp        **** 
+  31:ui.cpp        **** #include <algorithm>
+  32:ui.cpp        **** 
+  33:ui.cpp        ****   
+  34:ui.cpp        **** using namespace white;
+  35:ui.cpp        **** 
+  36:ui.cpp        **** 
+  37:ui.cpp        **** 
+  38:ui.cpp        **** void Ui::Init(Arp** arp, DaisyWhite* hw) {
+  30              		.loc 1 38 42 view -0
+  31              		.cfi_startproc
+  32              		@ args = 0, pretend = 0, frame = 0
+  33              		@ frame_needed = 0, uses_anonymous_args = 0
+  34              		@ link register save eliminated.
+  39:ui.cpp        ****   hw_ = hw;
+  35              		.loc 1 39 3 view .LVU1
+  36              	.LBB2:
+  40:ui.cpp        ****   ui_task_ = 0;  
+  41:ui.cpp        **** 
+  42:ui.cpp        ****   for (size_t i = 0; i < NUM_ARPS; i++)
+  43:ui.cpp        ****   {
+  44:ui.cpp        ****    
+  45:ui.cpp        ****     
+  46:ui.cpp        ****     
+  47:ui.cpp        ****     
+  48:ui.cpp        ****     arp_[i] = arp[i];
+  37              		.loc 1 48 20 is_stmt 0 view .LVU2
+  38 0000 0B68     		ldr	r3, [r1]
+  39              	.LBE2:
+  39:ui.cpp        ****   hw_ = hw;
+  40              		.loc 1 39 7 view .LVU3
+  41 0002 0260     		str	r2, [r0]
+  40:ui.cpp        ****   ui_task_ = 0;  
+  42              		.loc 1 40 3 is_stmt 1 view .LVU4
+  43              	.LBB3:
+  44              		.loc 1 48 13 is_stmt 0 view .LVU5
+  45 0004 4360     		str	r3, [r0, #4]
+  46              		.loc 1 48 20 view .LVU6
+  47 0006 4B68     		ldr	r3, [r1, #4]
+  48              	.LBE3:
+  38:ui.cpp        ****   hw_ = hw;
+  49              		.loc 1 38 42 view .LVU7
+  50 0008 10B4     		push	{r4}
+  51              		.cfi_def_cfa_offset 4
+  52              		.cfi_offset 4, -4
+  40:ui.cpp        ****   ui_task_ = 0;  
+  53              		.loc 1 40 12 view .LVU8
+  54 000a 0024     		movs	r4, #0
+  55              	.LBB4:
+  56              		.loc 1 48 13 view .LVU9
+  57 000c 8360     		str	r3, [r0, #8]
+  58              	.LBE4:
+  40:ui.cpp        ****   ui_task_ = 0;  
+  59              		.loc 1 40 12 view .LVU10
+  60 000e C460     		str	r4, [r0, #12]
+  42:ui.cpp        ****   {
+  61              		.loc 1 42 3 is_stmt 1 view .LVU11
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccVcuz3L.s 			page 3
+
+
+  62              	.LVL1:
+  63              	.LBB5:
+  42:ui.cpp        ****   {
+  64              		.loc 1 42 24 view .LVU12
+  65              		.loc 1 48 5 view .LVU13
+  42:ui.cpp        ****   {
+  66              		.loc 1 42 3 view .LVU14
+  42:ui.cpp        ****   {
+  67              		.loc 1 42 24 view .LVU15
+  68              		.loc 1 48 5 view .LVU16
+  42:ui.cpp        ****   {
+  69              		.loc 1 42 3 view .LVU17
+  42:ui.cpp        ****   {
+  70              		.loc 1 42 24 view .LVU18
+  71              	.LBE5:
+  49:ui.cpp        ****    
+  50:ui.cpp        ****    
+  51:ui.cpp        ****   }
+  52:ui.cpp        **** 
+  53:ui.cpp        ****   
+  54:ui.cpp        **** }
+  72              		.loc 1 54 1 is_stmt 0 view .LVU19
+  73 0010 5DF8044B 		ldr	r4, [sp], #4
+  74              		.cfi_restore 4
+  75              		.cfi_def_cfa_offset 0
+  76 0014 7047     		bx	lr
+  77              		.cfi_endproc
+  78              	.LFE2581:
+  80 0016 00BF     		.section	.text._ZN2Ui10UpdateLEDsEv,"ax",%progbits
+  81              		.align	1
+  82              		.p2align 2,,3
+  83              		.global	_ZN2Ui10UpdateLEDsEv
+  84              		.syntax unified
+  85              		.thumb
+  86              		.thumb_func
+  87              		.fpu fpv5-d16
+  89              	_ZN2Ui10UpdateLEDsEv:
+  90              	.LVL2:
+  91              	.LFB2582:
+  55:ui.cpp        **** 
+  56:ui.cpp        **** 
+  57:ui.cpp        **** 
+  58:ui.cpp        **** 
+  59:ui.cpp        **** 
+  60:ui.cpp        **** 
+  61:ui.cpp        **** 
+  62:ui.cpp        **** 
+  63:ui.cpp        **** void Ui::UpdateLEDs() {
+  92              		.loc 1 63 23 is_stmt 1 view -0
+  93              		.cfi_startproc
+  94              		@ args = 0, pretend = 0, frame = 0
+  95              		@ frame_needed = 0, uses_anonymous_args = 0
+  64:ui.cpp        ****   hw_->ClearLeds();
+  96              		.loc 1 64 3 view .LVU21
+  63:ui.cpp        ****   hw_->ClearLeds();
+  97              		.loc 1 63 23 is_stmt 0 view .LVU22
+  98 0000 70B5     		push	{r4, r5, r6, lr}
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccVcuz3L.s 			page 4
+
+
+  99              		.cfi_def_cfa_offset 16
+ 100              		.cfi_offset 4, -16
+ 101              		.cfi_offset 5, -12
+ 102              		.cfi_offset 6, -8
+ 103              		.cfi_offset 14, -4
+ 104              		.loc 1 64 17 view .LVU23
+ 105 0002 0446     		mov	r4, r0
+  63:ui.cpp        ****   hw_->ClearLeds();
+ 106              		.loc 1 63 23 view .LVU24
+ 107 0004 0546     		mov	r5, r0
+ 108              	.LBB6:
+  65:ui.cpp        ****   for (size_t i = 0; i < NUM_ARPS; i++)
+ 109              		.loc 1 65 15 view .LVU25
+ 110 0006 0026     		movs	r6, #0
+ 111              	.LBE6:
+  64:ui.cpp        ****   hw_->ClearLeds();
+ 112              		.loc 1 64 17 view .LVU26
+ 113 0008 54F8100B 		ldr	r0, [r4], #16
+ 114              	.LVL3:
+  64:ui.cpp        ****   hw_->ClearLeds();
+ 115              		.loc 1 64 17 view .LVU27
+ 116 000c FFF7FEFF 		bl	_ZN5white10DaisyWhite9ClearLedsEv
+ 117              	.LVL4:
+ 118              		.loc 1 65 3 is_stmt 1 view .LVU28
+ 119              	.LBB10:
+ 120              		.loc 1 65 24 view .LVU29
+ 121              	.L8:
+ 122              	.LBB7:
+  66:ui.cpp        ****   {
+  67:ui.cpp        ****          ++pwm_counter_[i];
+ 123              		.loc 1 67 10 view .LVU30
+ 124              		.loc 1 67 26 is_stmt 0 view .LVU31
+ 125 0010 2368     		ldr	r3, [r4]
+ 126              		.loc 1 67 10 view .LVU32
+ 127 0012 0133     		adds	r3, r3, #1
+  68:ui.cpp        ****     
+  69:ui.cpp        ****     int pwm_counter = pwm_counter_[i] & 15;
+  70:ui.cpp        ****     int triangle = (pwm_counter_[i] >> 4) & 31;
+ 128              		.loc 1 70 9 view .LVU33
+ 129 0014 C3F30412 		ubfx	r2, r3, #4, #5
+  69:ui.cpp        ****     int triangle = (pwm_counter_[i] >> 4) & 31;
+ 130              		.loc 1 69 9 view .LVU34
+ 131 0018 03F00F01 		and	r1, r3, #15
+  67:ui.cpp        ****     
+ 132              		.loc 1 67 10 view .LVU35
+ 133 001c 44F8043B 		str	r3, [r4], #4
+  69:ui.cpp        ****     int triangle = (pwm_counter_[i] >> 4) & 31;
+ 134              		.loc 1 69 5 is_stmt 1 view .LVU36
+ 135              	.LVL5:
+ 136              		.loc 1 70 5 view .LVU37
+  71:ui.cpp        ****     triangle = triangle < 16 ? triangle : 31 - triangle;
+ 137              		.loc 1 71 5 view .LVU38
+ 138              		.loc 1 71 30 is_stmt 0 view .LVU39
+ 139 0020 DB05     		lsls	r3, r3, #23
+ 140 0022 48BF     		it	mi
+ 141 0024 C2F11F02 		rsbmi	r2, r2, #31
+ 142              	.LVL6:
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccVcuz3L.s 			page 5
+
+
+  72:ui.cpp        ****     if (pwm_counter < triangle) {
+ 143              		.loc 1 72 5 is_stmt 1 view .LVU40
+ 144 0028 8A42     		cmp	r2, r1
+ 145 002a 12DC     		bgt	.L17
+ 146              	.LVL7:
+ 147              	.L6:
+  73:ui.cpp        ****         hw_->SetRGBColor(static_cast<DaisyWhite::LeddriverLeds>(i),DaisyWhite::ORANGE);
+  74:ui.cpp        ****     }
+  75:ui.cpp        ****     if (arp_[i]->isTrig) {
+ 148              		.loc 1 75 5 view .LVU41
+ 149              		.loc 1 75 18 is_stmt 0 view .LVU42
+ 150 002c 54F8103C 		ldr	r3, [r4, #-16]
+ 151              		.loc 1 75 5 view .LVU43
+ 152 0030 1B78     		ldrb	r3, [r3]	@ zero_extendqisi2
+ 153 0032 2BB9     		cbnz	r3, .L18
+ 154              	.LBE7:
+  65:ui.cpp        ****   {
+ 155              		.loc 1 65 3 is_stmt 1 discriminator 2 view .LVU44
+ 156              	.LVL8:
+  65:ui.cpp        ****   {
+ 157              		.loc 1 65 24 discriminator 2 view .LVU45
+ 158 0034 5EB1     		cbz	r6, .L9
+ 159              	.LVL9:
+ 160              	.L19:
+  65:ui.cpp        ****   {
+ 161              		.loc 1 65 24 is_stmt 0 discriminator 2 view .LVU46
+ 162              	.LBE10:
+  76:ui.cpp        ****         hw_->SetRGBColor(static_cast<DaisyWhite::LeddriverLeds>(i+2),DaisyWhite::BLUE);
+  77:ui.cpp        ****     }
+  78:ui.cpp        ****   }
+  79:ui.cpp        ****   hw_->UpdateLeds();
+ 163              		.loc 1 79 3 is_stmt 1 view .LVU47
+ 164              		.loc 1 79 18 is_stmt 0 view .LVU48
+ 165 0036 2868     		ldr	r0, [r5]
+  80:ui.cpp        **** }
+ 166              		.loc 1 80 1 view .LVU49
+ 167 0038 BDE87040 		pop	{r4, r5, r6, lr}
+ 168              		.cfi_remember_state
+ 169              		.cfi_restore 14
+ 170              		.cfi_restore 6
+ 171              		.cfi_restore 5
+ 172              		.cfi_restore 4
+ 173              		.cfi_def_cfa_offset 0
+ 174              	.LVL10:
+  79:ui.cpp        **** }
+ 175              		.loc 1 79 18 view .LVU50
+ 176 003c FFF7FEBF 		b	_ZN5white10DaisyWhite10UpdateLedsEv
+ 177              	.LVL11:
+ 178              	.L18:
+ 179              		.cfi_restore_state
+ 180              	.LBB11:
+ 181              	.LBB8:
+  76:ui.cpp        ****         hw_->SetRGBColor(static_cast<DaisyWhite::LeddriverLeds>(i+2),DaisyWhite::BLUE);
+ 182              		.loc 1 76 9 is_stmt 1 view .LVU51
+  76:ui.cpp        ****         hw_->SetRGBColor(static_cast<DaisyWhite::LeddriverLeds>(i+2),DaisyWhite::BLUE);
+ 183              		.loc 1 76 25 is_stmt 0 view .LVU52
+ 184 0040 B11C     		adds	r1, r6, #2
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccVcuz3L.s 			page 6
+
+
+ 185 0042 0222     		movs	r2, #2
+ 186 0044 2868     		ldr	r0, [r5]
+ 187 0046 FFF7FEFF 		bl	_ZN5white10DaisyWhite11SetRGBColorENS0_13LeddriverLedsENS0_6ColorsE
+ 188              	.LVL12:
+ 189              	.LBE8:
+  65:ui.cpp        ****   {
+ 190              		.loc 1 65 3 is_stmt 1 view .LVU53
+  65:ui.cpp        ****   {
+ 191              		.loc 1 65 24 view .LVU54
+ 192 004a 002E     		cmp	r6, #0
+ 193 004c F3D1     		bne	.L19
+ 194              	.LVL13:
+ 195              	.L9:
+  65:ui.cpp        ****   {
+ 196              		.loc 1 65 24 is_stmt 0 view .LVU55
+ 197 004e 0126     		movs	r6, #1
+ 198 0050 DEE7     		b	.L8
+ 199              	.LVL14:
+ 200              	.L17:
+ 201              	.LBB9:
+  73:ui.cpp        ****     }
+ 202              		.loc 1 73 9 is_stmt 1 view .LVU56
+  73:ui.cpp        ****     }
+ 203              		.loc 1 73 25 is_stmt 0 view .LVU57
+ 204 0052 3146     		mov	r1, r6
+ 205              	.LVL15:
+  73:ui.cpp        ****     }
+ 206              		.loc 1 73 25 view .LVU58
+ 207 0054 0622     		movs	r2, #6
+ 208              	.LVL16:
+  73:ui.cpp        ****     }
+ 209              		.loc 1 73 25 view .LVU59
+ 210 0056 2868     		ldr	r0, [r5]
+ 211 0058 FFF7FEFF 		bl	_ZN5white10DaisyWhite11SetRGBColorENS0_13LeddriverLedsENS0_6ColorsE
+ 212              	.LVL17:
+  73:ui.cpp        ****     }
+ 213              		.loc 1 73 25 view .LVU60
+ 214 005c E6E7     		b	.L6
+ 215              	.LBE9:
+ 216              	.LBE11:
+ 217              		.cfi_endproc
+ 218              	.LFE2582:
+ 220 005e 00BF     		.section	.text._ZN2Ui4PollEv,"ax",%progbits
+ 221              		.align	1
+ 222              		.p2align 2,,3
+ 223              		.global	_ZN2Ui4PollEv
+ 224              		.syntax unified
+ 225              		.thumb
+ 226              		.thumb_func
+ 227              		.fpu fpv5-d16
+ 229              	_ZN2Ui4PollEv:
+ 230              	.LVL18:
+ 231              	.LFB2583:
+  81:ui.cpp        **** 
+  82:ui.cpp        **** void Ui::Poll() {
+ 232              		.loc 1 82 17 is_stmt 1 view -0
+ 233              		.cfi_startproc
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccVcuz3L.s 			page 7
+
+
+ 234              		@ args = 0, pretend = 0, frame = 0
+ 235              		@ frame_needed = 0, uses_anonymous_args = 0
+ 236              		@ link register save eliminated.
+  83:ui.cpp        **** 
+  84:ui.cpp        ****   
+  85:ui.cpp        ****   ui_task_ = (ui_task_ + 1) % 3;
+ 237              		.loc 1 85 3 view .LVU62
+ 238              		.loc 1 85 24 is_stmt 0 view .LVU63
+ 239 0000 C268     		ldr	r2, [r0, #12]
+ 240              		.loc 1 85 29 view .LVU64
+ 241 0002 074B     		ldr	r3, .L23
+ 242              		.loc 1 85 24 view .LVU65
+ 243 0004 0132     		adds	r2, r2, #1
+ 244              		.loc 1 85 29 view .LVU66
+ 245 0006 83FB02C3 		smull	ip, r3, r3, r2
+ 246 000a A3EBE273 		sub	r3, r3, r2, asr #31
+ 247 000e 03EB4303 		add	r3, r3, r3, lsl #1
+ 248 0012 D31A     		subs	r3, r2, r3
+ 249              		.loc 1 85 12 view .LVU67
+ 250 0014 C360     		str	r3, [r0, #12]
+  86:ui.cpp        ****   switch (ui_task_) {
+ 251              		.loc 1 86 3 is_stmt 1 view .LVU68
+ 252 0016 03B1     		cbz	r3, .L22
+  87:ui.cpp        ****     case 0:
+  88:ui.cpp        ****       UpdateLEDs();
+  89:ui.cpp        ****       break;
+  90:ui.cpp        ****     case 1:
+  91:ui.cpp        ****       //ReadAllSwitches();
+  92:ui.cpp        ****       break;
+  93:ui.cpp        ****     
+  94:ui.cpp        ****     case 2:
+  95:ui.cpp        ****       //ProcessPotsHiddenParameters();
+  96:ui.cpp        ****       break;
+  97:ui.cpp        ****     
+  98:ui.cpp        ****   }
+  99:ui.cpp        ****   
+ 100:ui.cpp        **** 
+ 101:ui.cpp        **** }
+ 253              		.loc 1 101 1 is_stmt 0 view .LVU69
+ 254 0018 7047     		bx	lr
+ 255              	.L22:
+  87:ui.cpp        ****     case 0:
+ 256              		.loc 1 87 5 is_stmt 1 view .LVU70
+  88:ui.cpp        ****       break;
+ 257              		.loc 1 88 7 view .LVU71
+  88:ui.cpp        ****       break;
+ 258              		.loc 1 88 17 is_stmt 0 view .LVU72
+ 259 001a FFF7FEBF 		b	_ZN2Ui10UpdateLEDsEv
+ 260              	.LVL19:
+ 261              	.L24:
+  88:ui.cpp        ****       break;
+ 262              		.loc 1 88 17 view .LVU73
+ 263 001e 00BF     		.align	2
+ 264              	.L23:
+ 265 0020 56555555 		.word	1431655766
+ 266              		.cfi_endproc
+ 267              	.LFE2583:
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccVcuz3L.s 			page 8
+
+
+ 269              		.text
+ 270              	.Letext0:
+ 271              		.file 2 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\inc
+ 272              		.file 3 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\inc
+ 273              		.file 4 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\inc
+ 274              		.file 5 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\lib\\gcc\\arm-none
+ 275              		.file 6 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\inc
+ 276              		.file 7 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\inc
+ 277              		.file 8 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\inc
+ 278              		.file 9 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\inc
+ 279              		.file 10 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
+ 280              		.file 11 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
+ 281              		.file 12 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
+ 282              		.file 13 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
+ 283              		.file 14 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
+ 284              		.file 15 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
+ 285              		.file 16 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
+ 286              		.file 17 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
+ 287              		.file 18 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
+ 288              		.file 19 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
+ 289              		.file 20 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
+ 290              		.file 21 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
+ 291              		.file 22 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
+ 292              		.file 23 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
+ 293              		.file 24 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
+ 294              		.file 25 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
+ 295              		.file 26 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
+ 296              		.file 27 "../../libdaisy/src/daisy_core.h"
+ 297              		.file 28 "../../libdaisy/src/per/tim.h"
+ 298              		.file 29 "../../libdaisy/src/sys/system.h"
+ 299              		.file 30 "../../libdaisy/src/per/qspi.h"
+ 300              		.file 31 "../../libdaisy/src/per/dac.h"
+ 301              		.file 32 "../../libdaisy/src/per/gpio.h"
+ 302              		.file 33 "../../libdaisy/src/per/i2c.h"
+ 303              		.file 34 "../../libdaisy/src/per/sai.h"
+ 304              		.file 35 "../../libdaisy/src/hid/audio.h"
+ 305              		.file 36 "../../libdaisy/src/per/adc.h"
+ 306              		.file 37 "../../libdaisy/src/hid/usb.h"
+ 307              		.file 38 "../../libdaisy/src/hid/ctrl.h"
+ 308              		.file 39 "../../libdaisy/src/hid/gatein.h"
+ 309              		.file 40 "../../libdaisy/src/util/wav_format.h"
+ 310              		.file 41 "../../libdaisy/src/hid/led.h"
+ 311              		.file 42 "../../libdaisy/src/dev/max11300.h"
+ 312              		.file 43 "../../libdaisy/src/daisy_seed.h"
+ 313              		.file 44 "../../libdaisy/src/dev/leddriver.h"
+ 314              		.file 45 "../../libdaisy/src/dev/sr_4021.h"
+ 315              		.file 46 "../../libdaisy/src/dev/sdram.h"
+ 316              		.file 47 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\lib\\gcc\\arm-non
+ 317              		.file 48 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
+ 318              		.file 49 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
+ 319              		.file 50 "../../daisy_white.h"
+ 320              		.file 51 "arp.h"
+ 321              		.file 52 "ui.h"
+ 322              		.file 53 "<built-in>"
+ 323              		.file 54 "../../libdaisy/src/dev/sr_595.h"
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccVcuz3L.s 			page 9
+
+
+DEFINED SYMBOLS
+                            *ABS*:00000000 ui.cpp
+C:\Users\tomoff\AppData\Local\Temp\ccVcuz3L.s:17     .text._ZN2Ui4InitEPP3ArpPN5white10DaisyWhiteE:00000000 $t
+C:\Users\tomoff\AppData\Local\Temp\ccVcuz3L.s:26     .text._ZN2Ui4InitEPP3ArpPN5white10DaisyWhiteE:00000000 _ZN2Ui4InitEPP3ArpPN5white10DaisyWhiteE
+C:\Users\tomoff\AppData\Local\Temp\ccVcuz3L.s:81     .text._ZN2Ui10UpdateLEDsEv:00000000 $t
+C:\Users\tomoff\AppData\Local\Temp\ccVcuz3L.s:89     .text._ZN2Ui10UpdateLEDsEv:00000000 _ZN2Ui10UpdateLEDsEv
+C:\Users\tomoff\AppData\Local\Temp\ccVcuz3L.s:221    .text._ZN2Ui4PollEv:00000000 $t
+C:\Users\tomoff\AppData\Local\Temp\ccVcuz3L.s:229    .text._ZN2Ui4PollEv:00000000 _ZN2Ui4PollEv
+C:\Users\tomoff\AppData\Local\Temp\ccVcuz3L.s:265    .text._ZN2Ui4PollEv:00000020 $d
+
+UNDEFINED SYMBOLS
+_ZN5white10DaisyWhite9ClearLedsEv
+_ZN5white10DaisyWhite10UpdateLedsEv
+_ZN5white10DaisyWhite11SetRGBColorENS0_13LeddriverLedsENS0_6ColorsE
