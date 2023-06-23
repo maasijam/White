@@ -193,7 +193,7 @@ class Ui {
     {
         warp_v3_L_ = v3;
         voct_cal_L.Record(warp_v1_L_, warp_v3_L_);
-        //settings_->cal_save_flag_ = true;
+        settings_->cal_save_flag_ = true;
     }
 
     /** @brief called during a customized calibration UI to record the 1V value */

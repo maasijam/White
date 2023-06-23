@@ -332,8 +332,17 @@ void Ui::UpdateLEDs() {
         break;
 
         case UI_MODE_TUNER:
-      
-        
+          if(hw_->knob[hw_->KNOB_0].Value() / hw_->knob[hw_->KNOB_3].Value() > 0.993f && hw_->knob[hw_->KNOB_0].Value() / hw_->knob[hw_->KNOB_3].Value() < 1.007f) {
+            hw_->SetRGBColor(DaisyWhite::RGB_LED_1,DaisyWhite::GREEN);
+            hw_->SetRGBColor(DaisyWhite::RGB_LED_2,DaisyWhite::GREEN);
+            hw_->SetRGBColor(DaisyWhite::RGB_LED_3,DaisyWhite::GREEN);
+            hw_->SetRGBColor(DaisyWhite::RGB_LED_4,DaisyWhite::GREEN);
+          } else {
+            hw_->SetRGBColor(DaisyWhite::RGB_LED_1,DaisyWhite::GREEN);
+            hw_->SetRGBColor(DaisyWhite::RGB_LED_2,DaisyWhite::WHITE);
+            hw_->SetRGBColor(DaisyWhite::RGB_LED_3,DaisyWhite::WHITE);
+            hw_->SetRGBColor(DaisyWhite::RGB_LED_4,DaisyWhite::GREEN);
+          }
 
         break;
 
@@ -355,6 +364,7 @@ void Ui::UpdateLEDs() {
 void Ui::ReadSwitches() {
 
   int sw_pins[kNumSWs] = {hw_->S1,hw_->S2,hw_->S3,hw_->S4,hw_->S5,hw_->S6,hw_->S7,hw_->S8};
+  
   for (size_t i = 0; i < NUM_ARPS; i++)
   {
     
@@ -362,177 +372,165 @@ void Ui::ReadSwitches() {
     switch (mode_[i]) {
       case UI_MODE_NORMAL:
         {
+            if(i == 0) 
+            { 
+              if (hw_->SwitchRisingEdge(hw_->S2)) {
+                press_time_[1] = 0;
+                ignore_release_[1] = false;
+              }
+              if (!hw_->SwitchState(hw_->S2)) {
+                ++press_time_[1];
+              } else {
+                press_time_[1] = 0;
+              }
+              if (hw_->SwitchRisingEdge(hw_->S3)) {
+                press_time_[2] = 0;
+                ignore_release_[2] = false;
+              }
+              if (!hw_->SwitchState(hw_->S3)) {
+                ++press_time_[2];
+              } else {
+                press_time_[2] = 0;
+              }
+              if (hw_->SwitchRisingEdge(hw_->S1)) {
+                press_time_[0] = 0;
+                ignore_release_[0] = false;
+              }
+              if (!hw_->SwitchState(hw_->S1)) {
+                ++press_time_[0];
+              } else {
+                press_time_[0] = 0;
+              }
+              if (hw_->SwitchRisingEdge(hw_->S8)) {
+                press_time_[7] = 0;
+                ignore_release_[7] = false;
+              }
+              if (!hw_->SwitchState(hw_->S8)) {
+                ++press_time_[7];
+              } else {
+                press_time_[7] = 0;
+              }
+              if (hw_->SwitchRisingEdge(hw_->S1)) {
+                pots_[DaisyWhite::KNOB_9].Lock();          
+              }
+              if (pots_[DaisyWhite::KNOB_9].editing_hidden_parameter()) {
+                lock_mode_[1] = true;
+                mode_[i] = UI_MODE_HIDDEN; 
+              }
+
+              if(!lock_mode_[i]) {
+                if (hw_->SwitchRisingEdge(hw_->S4)) {
+                      
+                      if(engineCounter_[i] > kNumEngines -1 ) 
+                      { 
+                          engineCounter_[i] = 0;
+                      } else {
+                          engineCounter_[i] = (engineCounter_[i] + 1) % kNumEngines; 
+                      }  
+                      patch_[i]->engine = engineCounter_[i];  
+                      readyToSaveState = true;    
+                  }
+              }
+
+              if (press_time_[1] >= kLongPressTime && !press_time_[2]) {
+                press_time_[1] = 0;
+                ignore_release_[1] = true;
+                lock_mode_[1] = true;
+                mode_[i] = UI_MODE_SLOT_CHORD;
+              }
+
+              if (press_time_[2] >= kLongPressTime && !press_time_[1]) {
+                press_time_[2] = 0;
+                ignore_release_[2] = true;
+                lock_mode_[1] = true;
+                mode_[i] = UI_MODE_CONFIG;
+              }
+              if (press_time_[1] >= kLongPressTime && press_time_[2] >= kLongPressTime) {
+                  readyToRestore = true;
+              }
+              if (press_time_[0] >= kLongCalPressTime && press_time_[7] >= kLongCalPressTime) {
+                press_time_[0] = press_time_[7]  = 0;
+                lock_mode_[1] = true;
+                RealignPots();
+                StartCalibration();
+              }
+            } else {
+              if (hw_->SwitchRisingEdge(hw_->S6)) {
+                press_time_[5] = 0;
+                ignore_release_[5] = false;
+              }
+              if (!hw_->SwitchState(hw_->S6)) {
+                ++press_time_[5];
+              } else {
+                press_time_[5] = 0;
+              }
+              if (hw_->SwitchRisingEdge(hw_->S7)) {
+                press_time_[6] = 0;
+                ignore_release_[6] = false;
+              }
+              if (!hw_->SwitchState(hw_->S7)) {
+                ++press_time_[6];
+              } else {
+                press_time_[6] = 0;
+              }
+              if (hw_->SwitchRisingEdge(hw_->S8)) {
+                pots_[DaisyWhite::KNOB_10].Lock();         
+              }
+              if (pots_[DaisyWhite::KNOB_10].editing_hidden_parameter()) {
+                lock_mode_[0] = true;
+                mode_[1] = UI_MODE_HIDDEN; 
+              }
+              if(!lock_mode_[i]) {
             
-            if (hw_->SwitchRisingEdge(hw_->S2)) {
-              press_time_[1] = 0;
-              ignore_release_[1] = false;
-            }
-            if (!hw_->SwitchState(hw_->S2)) {
-              ++press_time_[1];
-            } else {
-              press_time_[1] = 0;
-            }
-            if (hw_->SwitchRisingEdge(hw_->S3)) {
-              press_time_[2] = 0;
-              ignore_release_[2] = false;
-            }
-            if (!hw_->SwitchState(hw_->S3)) {
-              ++press_time_[2];
-            } else {
-              press_time_[2] = 0;
-            }
-            if (hw_->SwitchRisingEdge(hw_->S1)) {
-              press_time_[0] = 0;
-              ignore_release_[0] = false;
-            }
-            if (!hw_->SwitchState(hw_->S1)) {
-              ++press_time_[0];
-            } else {
-              press_time_[0] = 0;
-            }
-            if (hw_->SwitchRisingEdge(hw_->S8)) {
-              press_time_[7] = 0;
-              ignore_release_[7] = false;
-            }
-            if (!hw_->SwitchState(hw_->S8)) {
-              ++press_time_[7];
-            } else {
-              press_time_[7] = 0;
-            }
-            if (hw_->SwitchRisingEdge(hw_->S6)) {
-            press_time_[5] = 0;
-            ignore_release_[5] = false;
-          }
-          if (!hw_->SwitchState(hw_->S6)) {
-            ++press_time_[5];
-          } else {
-            press_time_[5] = 0;
-          }
-          if (hw_->SwitchRisingEdge(hw_->S7)) {
-            press_time_[6] = 0;
-            ignore_release_[6] = false;
-          }
-          if (!hw_->SwitchState(hw_->S7)) {
-            ++press_time_[6];
-          } else {
-            press_time_[6] = 0;
-          }
-          
-          if (hw_->SwitchRisingEdge(hw_->S1)) {
-            pots_[DaisyWhite::KNOB_9].Lock();          
-          }
-          if (hw_->SwitchRisingEdge(hw_->S8)) {
-          pots_[DaisyWhite::KNOB_10].Lock();         
-        }
-          
-          if (pots_[DaisyWhite::KNOB_9].editing_hidden_parameter()) {
-            lock_mode_[1] = true;
-            mode_[i] = UI_MODE_HIDDEN; 
-          }
-          if (pots_[DaisyWhite::KNOB_10].editing_hidden_parameter()) {
-          lock_mode_[0] = true;
-          mode_[1] = UI_MODE_HIDDEN; 
-        }
-          if(!lock_mode_[i]) {
-            if (hw_->SwitchRisingEdge(hw_->S4)) {
-                  
+                if (hw_->SwitchRisingEdge(hw_->S5)) {
                   if(engineCounter_[i] > kNumEngines -1 ) 
                   { 
                       engineCounter_[i] = 0;
                   } else {
                       engineCounter_[i] = (engineCounter_[i] + 1) % kNumEngines; 
-                  }  
+                  }   
                   patch_[i]->engine = engineCounter_[i];  
-                  readyToSaveState = true;    
+                  readyToSaveState = true;     
+                }
               }
-            if (hw_->SwitchRisingEdge(hw_->S5)) {
-              if(engineCounter_[i] > kNumEngines -1 ) 
-              { 
-                  engineCounter_[i] = 0;
-              } else {
-                  engineCounter_[i] = (engineCounter_[i] + 1) % kNumEngines; 
-              }   
-              patch_[i]->engine = engineCounter_[i];  
-              readyToSaveState = true;     
-          }
-          }
-          
+              if (press_time_[5] >= kLongPressTime && !press_time_[6]) {
+                press_time_[5] = 0;
+                ignore_release_[5] = true;
+                lock_mode_[0] = true;
+                mode_[i] = UI_MODE_SLOT_CHORD;
+              }
 
-          if (press_time_[1] >= kLongPressTime && !press_time_[2]) {
-            press_time_[1] = 0;
-            ignore_release_[1] = true;
-            lock_mode_[1] = true;
-            mode_[i] = UI_MODE_SLOT_CHORD;
-          }
+              if (press_time_[6] >= kLongPressTime && !press_time_[5]) {
+                press_time_[6] = 0;
+                ignore_release_[6] = true;
+                lock_mode_[0] = true;
+                mode_[i] = UI_MODE_CONFIG;
+              }
 
-          if (press_time_[2] >= kLongPressTime && !press_time_[1]) {
-            press_time_[2] = 0;
-            ignore_release_[2] = true;
-            lock_mode_[1] = true;
-            mode_[i] = UI_MODE_CONFIG;
-          }
-          if (press_time_[5] >= kLongPressTime && !press_time_[6]) {
-          press_time_[5] = 0;
-          ignore_release_[5] = true;
-          lock_mode_[0] = true;
-          mode_[i] = UI_MODE_SLOT_CHORD;
-        }
-
-        if (press_time_[6] >= kLongPressTime && !press_time_[5]) {
-          press_time_[6] = 0;
-          ignore_release_[6] = true;
-          lock_mode_[0] = true;
-          mode_[i] = UI_MODE_CONFIG;
-        }
-
-        if (press_time_[5] >= kLongPressTime && press_time_[6] >= kLongPressTime) {
-            //tunerMode = true;
-            press_time_[5] = press_time_[6] = 0;
-            mode_[i] = UI_MODE_TUNER;
-        }
-
-          if (press_time_[1] >= kLongPressTime && press_time_[2] >= kLongPressTime) {
-              readyToRestore = true;
-          }
-
-                  
-
-          if (press_time_[0] >= kLongCalPressTime && press_time_[7] >= kLongCalPressTime) {
-            press_time_[0] = press_time_[7]  = 0;
-            lock_mode_[1] = true;
-            RealignPots();
-            StartCalibration();
-          }
-          
+              if (press_time_[5] >= kLongPressTime && press_time_[6] >= kLongPressTime) {
+                  //tunerMode = true;
+                  press_time_[5] = press_time_[6] = 0;
+                  mode_[i] = UI_MODE_TUNER;
+              }
+            }          
         }
         break;
         
       case UI_MODE_SLOT_CHORD:
+        if(i == 0)
+        {
           if (hw_->SwitchRisingEdge(hw_->S2)) {
               press_time_[1] = 0;
               ignore_release_[1] = false;
             }
-          if (hw_->SwitchRisingEdge(hw_->S6)) {
-            press_time_[5] = 0;
-            ignore_release_[5] = false;
-          }
-          
           if (hw_->SwitchFallingEdge(hw_->S2) && !ignore_release_[1]) {
             mode_slotchord_count_[i] = (mode_slotchord_count_[i] + 1) % arpSlots;
           }
-          if (hw_->SwitchFallingEdge(hw_->S6) && !ignore_release_[5]) {
-          mode_slotchord_count_[i] = (mode_slotchord_count_[i] + 1) % arpSlots;
-        }
           if (!hw_->SwitchState(hw_->S2)) {
               ++press_time_[1];
             } else {
               press_time_[1] = 0;
             }
-          if (!hw_->SwitchState(hw_->S6)) {
-            ++press_time_[5];
-          } else {
-            press_time_[5] = 0;
-          }
           if (press_time_[1] >= kLongPressTime) {
             press_time_[1] = 0;
             readyToSaveState = true;
@@ -540,75 +538,94 @@ void Ui::ReadSwitches() {
             lock_mode_[1] = false;
             mode_[i] = UI_MODE_NORMAL;
           }
+        } else {
+          if (hw_->SwitchRisingEdge(hw_->S6)) {
+            press_time_[5] = 0;
+            ignore_release_[5] = false;
+          }
+          if (hw_->SwitchFallingEdge(hw_->S6) && !ignore_release_[5]) {
+            mode_slotchord_count_[i] = (mode_slotchord_count_[i] + 1) % arpSlots;
+          }
+          if (!hw_->SwitchState(hw_->S6)) {
+            ++press_time_[5];
+          } else {
+            press_time_[5] = 0;
+          }
           if (press_time_[5] >= kLongPressTime) {
-          press_time_[5] = 0;
-          readyToSaveState = true;
-          mode_slotchord_count_[i] = 0;
-          lock_mode_[0] = false;
-          mode_[i] = UI_MODE_NORMAL;
+            press_time_[5] = 0;
+            readyToSaveState = true;
+            mode_slotchord_count_[i] = 0;
+            lock_mode_[0] = false;
+            mode_[i] = UI_MODE_NORMAL;
+          }
         }
-          if (hw_->SwitchRisingEdge(hw_->S4)) {
-            if(arp_[i]->arpsettings.slotChordIdx[mode_slotchord_count_[i]] > LAST_CHORD -1 ) 
-            { 
-                arp_[i]->arpsettings.slotChordIdx[mode_slotchord_count_[i]] = 0;
-            } else {
-                arp_[i]->arpsettings.slotChordIdx[mode_slotchord_count_[i]] = (arp_[i]->arpsettings.slotChordIdx[mode_slotchord_count_[i]] + 1) % numChords; 
-            }
+                
+        if (hw_->SwitchRisingEdge(hw_->S4)) {
+          if(arp_[i]->arpsettings.slotChordIdx[mode_slotchord_count_[i]] > LAST_CHORD -1 ) 
+          { 
+              arp_[i]->arpsettings.slotChordIdx[mode_slotchord_count_[i]] = 0;
+          } else {
+              arp_[i]->arpsettings.slotChordIdx[mode_slotchord_count_[i]] = (arp_[i]->arpsettings.slotChordIdx[mode_slotchord_count_[i]] + 1) % numChords; 
           }
-          if (hw_->SwitchRisingEdge(hw_->S5)) {
-            if(arp_[i]->arpsettings.slotChordIdx[mode_slotchord_count_[i]] == 0) 
-            {
-                arp_[i]->arpsettings.slotChordIdx[mode_slotchord_count_[i]] = LAST_CHORD -1;
-            } else {
-              arp_[i]->arpsettings.slotChordIdx[mode_slotchord_count_[i]] = (arp_[i]->arpsettings.slotChordIdx[mode_slotchord_count_[i]] - 1) % numChords;
-            }
-              
+        }
+        if (hw_->SwitchRisingEdge(hw_->S5)) {
+          if(arp_[i]->arpsettings.slotChordIdx[mode_slotchord_count_[i]] == 0) 
+          {
+              arp_[i]->arpsettings.slotChordIdx[mode_slotchord_count_[i]] = LAST_CHORD -1;
+          } else {
+            arp_[i]->arpsettings.slotChordIdx[mode_slotchord_count_[i]] = (arp_[i]->arpsettings.slotChordIdx[mode_slotchord_count_[i]] - 1) % numChords;
           }
+            
+        }
         
         break;
 
       
 
       case UI_MODE_CONFIG:
-          
-          if (hw_->SwitchRisingEdge(hw_->S3)) {
+          if(i == 0)
+          {
+            if (hw_->SwitchRisingEdge(hw_->S3)) {
               press_time_[2] = 0;
               ignore_release_[2] = false;
             }
-          if (hw_->SwitchRisingEdge(hw_->S7)) {
-            press_time_[6] = 0;
-            ignore_release_[6] = false;
-          }
-          if (hw_->SwitchFallingEdge(hw_->S3) && !ignore_release_[2]) {
-            mode_slotchord_count_[i] = (mode_slotchord_count_[i] + 1) % arpSlots;
-          }
-          if (hw_->SwitchFallingEdge(hw_->S7) && !ignore_release_[6]) {
-          mode_slotchord_count_[i] = (mode_slotchord_count_[i] + 1) % arpSlots;
-        }
-          if (!hw_->SwitchState(hw_->S3)) {
+            if (hw_->SwitchFallingEdge(hw_->S3) && !ignore_release_[2]) {
+              mode_slotchord_count_[i] = (mode_slotchord_count_[i] + 1) % arpSlots;
+            }
+            if (!hw_->SwitchState(hw_->S3)) {
               ++press_time_[2];
             } else {
               press_time_[2] = 0;
             }
-          if (!hw_->SwitchState(hw_->S7)) {
-            ++press_time_[6];
+            if (press_time_[2] >= kLongPressTime) {
+              press_time_[2] = 0;
+              readyToSaveState = true;
+              mode_slotchord_count_[i] = 0;
+              lock_mode_[1] = false;
+              mode_[i] = UI_MODE_NORMAL;
+            }
           } else {
-            press_time_[6] = 0;
+            if (hw_->SwitchRisingEdge(hw_->S7)) {
+              press_time_[6] = 0;
+              ignore_release_[6] = false;
+            }
+            if (hw_->SwitchFallingEdge(hw_->S7) && !ignore_release_[6]) {
+              mode_slotchord_count_[i] = (mode_slotchord_count_[i] + 1) % arpSlots;
+            }
+            if (!hw_->SwitchState(hw_->S7)) {
+              ++press_time_[6];
+            } else {
+              press_time_[6] = 0;
+            }
+            if (press_time_[6] >= kLongPressTime) {
+              press_time_[6] = 0;
+              readyToSaveState = true;
+              mode_slotchord_count_[i] = 0;
+              lock_mode_[0] = false;
+              mode_[i] = UI_MODE_NORMAL;
+            }
           }
-          if (press_time_[2] >= kLongPressTime) {
-            press_time_[2] = 0;
-            readyToSaveState = true;
-            mode_slotchord_count_[i] = 0;
-            lock_mode_[1] = false;
-            mode_[i] = UI_MODE_NORMAL;
-          }
-          if (press_time_[6] >= kLongPressTime) {
-          press_time_[6] = 0;
-          readyToSaveState = true;
-          mode_slotchord_count_[i] = 0;
-          lock_mode_[0] = false;
-          mode_[i] = UI_MODE_NORMAL;
-        }
+          
           if (hw_->SwitchRisingEdge(hw_->S4)) {
             switch (mode_slotchord_count_[i])
             {
@@ -684,24 +701,31 @@ void Ui::ReadSwitches() {
         break;
 
       case UI_MODE_HIDDEN:
-            if (hw_->SwitchFallingEdge(hw_->S1)) {
+        if(i == 0)
+        {
+          if (hw_->SwitchFallingEdge(hw_->S1)) {
             pots_[DaisyWhite::KNOB_9].Unlock();
             press_time_[0] = 0;
             readyToSaveState = true;
             lock_mode_[1] = false;
             mode_[i] = UI_MODE_NORMAL;
           }
+        } else {
           if (hw_->SwitchFallingEdge(hw_->S8)) {
-          pots_[DaisyWhite::KNOB_10].Unlock();
-          press_time_[7] = 0;
-          readyToSaveState = true;
-          lock_mode_[0] = false;
-          mode_[i] = UI_MODE_NORMAL;
+            pots_[DaisyWhite::KNOB_10].Unlock();
+            press_time_[7] = 0;
+            readyToSaveState = true;
+            lock_mode_[0] = false;
+            mode_[i] = UI_MODE_NORMAL;
+          }
         }
+            
+          
       break;
       
       case UI_MODE_CALIBRATION_C1_L:
-      
+        
+        
           if (hw_->SwitchRisingEdge(hw_->S1)) {
             press_time_[0] = 0;
             ignore_release_[0] = true;
@@ -719,17 +743,17 @@ void Ui::ReadSwitches() {
             CalibrateC3_L();
             break;
           }
-        
+       
         break;
         case UI_MODE_CALIBRATION_C1_R:
-      
-          if (hw_->SwitchRisingEdge(hw_->S8)) {
-            press_time_[7] = 0;
-            ignore_release_[7] = true;
-            CalibrateC1_R();
-            break;
-          }
-        
+          
+            if (hw_->SwitchRisingEdge(hw_->S8)) {
+              press_time_[7] = 0;
+              ignore_release_[7] = true;
+              CalibrateC1_R();
+              break;
+            }
+          
         break;
         
       case UI_MODE_CALIBRATION_C3_R:
@@ -745,23 +769,27 @@ void Ui::ReadSwitches() {
 
       case UI_MODE_CALIBRATION_FINISH:
         
-        if (hw_->SwitchRisingEdge(hw_->S8) || hw_->SwitchRisingEdge(hw_->S1)) {
-            press_time_[0] = press_time_[7] = 0;
-            ignore_release_[0] = ignore_release_[1] = true;
-            lock_mode_[1] = false;
-            mode_[i] = UI_MODE_NORMAL;
-            break;
-          }
+          if (hw_->SwitchRisingEdge(hw_->S8) || hw_->SwitchRisingEdge(hw_->S1)) {
+              press_time_[0] = press_time_[7] = 0;
+              ignore_release_[0] = ignore_release_[7] = true;
+              lock_mode_[1] = false;
+              mode_[i] = UI_MODE_NORMAL;
+              break;
+            }
+        
         
         break;
 
         case UI_MODE_TUNER:
-          if (hw_->SwitchRisingEdge(sw_pins[5]) || hw_->SwitchRisingEdge(sw_pins[6])) {
-          press_time_[5] = press_time_[6] = 0;
-          ignore_release_[5] = ignore_release_[6] = true;
-          //tunerMode = false;
-          mode_[i] = UI_MODE_NORMAL;
-        }
+          if(i == 1)
+          {
+              if (hw_->SwitchRisingEdge(sw_pins[5]) || hw_->SwitchRisingEdge(sw_pins[6])) {
+              press_time_[5] = press_time_[6] = 0;
+              ignore_release_[5] = ignore_release_[6] = true;
+              //tunerMode = false;
+              mode_[i] = UI_MODE_NORMAL;
+            }
+          }
         break;
 
       

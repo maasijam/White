@@ -80,8 +80,9 @@ plaits::Voice::Frame outputPlaits[NUM_ARPS][BLOCK_SIZE];
 
 void AudioCallback(AudioHandle::InputBuffer in, AudioHandle::OutputBuffer out, size_t size) {
 
-  float arpout[NUM_ARPS], arpaux[NUM_ARPS], arpmono[NUM_ARPS];
-  float sig_out[NUM_ARPS];
+  float arpLout, arpLaux, arpLmono;
+  float arpRout, arpRaux, arpRmono;
+  float outL, outR;
   float levelNull = 0.f;
 
   hw.ProcessAnalogControls();
@@ -123,42 +124,40 @@ void AudioCallback(AudioHandle::InputBuffer in, AudioHandle::OutputBuffer out, s
 
     for (size_t i = 0; i < size; i++) 
     {
-      for (size_t j = 0; j < NUM_ARPS; j++)
-      {
-        
       
-        arpout[j] = !ui.mute[j] ? (outputPlaits[j][i].out / 32768.f) * ui.level[j] : 0.f;
-        arpaux[j] = !ui.mute[j] ? (outputPlaits[j][i].aux / 32768.f) * ui.level[j] : 0.f;
-        
+      arpLout = !ui.mute[0] ? (outputPlaits[0][i].out / 32768.f) * ui.level[0] : 0.f;
+      arpLaux = !ui.mute[0] ? (outputPlaits[0][i].aux / 32768.f) * ui.level[0] : 0.f;
+      arpRout = !ui.mute[1] ? (outputPlaits[1][i].out / 32768.f) * ui.level[1] : 0.f;
+      arpRaux = !ui.mute[1] ? (outputPlaits[1][i].aux / 32768.f) * ui.level[1] : 0.f;
 
-        arpmono[j] = arpout[j] + arpaux[j];
-      }
+      arpLmono = arpLout + arpLaux;
+      arpRmono = arpRout + arpRaux;
 
       switch (ui.outputSwState)
       {
       case MONO_STEREO:
       case MONO_OFF:
-        sig_out[0] = pan[0].Process(arpmono[0],levelNull) + arpout[1];
-        sig_out[1] = pan[0].Process(levelNull,arpmono[0]) + arpaux[1];
+        outL = pan[0].Process(arpLmono,levelNull) + arpRout;
+        outR = pan[0].Process(levelNull,arpLmono) + arpRaux;
         break;
       case STEREO_MONO:
       case OFF_MONO:
-        sig_out[0] = arpout[0] + pan[1].Process(arpmono[1],levelNull);
-        sig_out[1] = arpaux[0] + pan[1].Process(levelNull,arpmono[1]);
+      outL = arpLout + pan[1].Process(arpRmono,levelNull);
+      outR = arpLaux + pan[1].Process(levelNull,arpRmono);
         break;
       case MONO_MONO:
-        sig_out[0] = pan[0].Process(arpmono[0],levelNull) + pan[1].Process(arpmono[1],levelNull);
-        sig_out[1] = pan[0].Process(levelNull,arpmono[0]) + pan[1].Process(levelNull,arpmono[1]);
+      outL = pan[0].Process(arpLmono,levelNull) + pan[1].Process(arpRmono,levelNull);
+      outR = pan[0].Process(levelNull,arpLmono) + pan[1].Process(levelNull,arpRmono);
         break;
       
       default:
-        sig_out[0] = arpout[0] + arpout[1];
-        sig_out[1] = arpaux[0] + arpaux[1];
+      outL = arpLout + arpRout;
+      outR = arpLaux + arpRaux;
         break;
       }
       
-      OUT_L[i] = sig_out[0];
-      OUT_R[i] = sig_out[1];
+      OUT_L[i] = outL;
+      OUT_R[i] = outR;
     }
   
 
@@ -211,8 +210,7 @@ int main(void) {
   uint32_t last_save_time = System::GetNow(); 
 
   while (1) {
-        //hw.SetGreenLeds(hw.GREEN_LED_1,hw.GateIn1() ? 0 : 1.f);
-        //hw.UpdateLeds();
+        
         
     
         if (System::GetNow() - last_save_time > 100 && ui.readyToSaveState)
