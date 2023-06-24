@@ -55,26 +55,30 @@ void Ui::Init(Patch** patch,
   ui_task_ = 0;
   cv_ctrl_ = VOCT;
 
-  
-
   for (size_t i = 0; i < NUM_ARPS; i++)
   {
-    
-    
-    
-    
     patch_[i] = patch[i];
     modulations_[i] = modulations[i];
     voice_[i] = voice[i];
     arp_[i] = arp[i];
     //arp_[i]->Init();
+    engineCounter_[i] = 0;
+
     
     mode_[i] = UI_MODE_NORMAL;
     lock_mode_[i] = false;
-    engineCounter_[i] = 0;
+  }
 
+
+  LoadState();
+  LoadCal();
+
+  PotsInit(engineCounter_[0],engineCounter_[1]);
+
+  for (size_t i = 0; i < NUM_ARPS; i++)
+  {
+      
     pwm_counter_[i] = 0;
-   
     active_engine_[i] = 0;
 
 
@@ -85,7 +89,7 @@ void Ui::Init(Patch** patch,
     octave_[i] = 1.0f;
 
     mute[i] = false;
-    PotsInit(engineCounter_[i]); 
+     
   }
 
   fill(&press_time_[0], &press_time_[kNumSWs], 0);
@@ -94,10 +98,11 @@ void Ui::Init(Patch** patch,
   
 
   cblind_ = 0;
- 
+  
   //readyToRestore = true;
-  LoadState();
-  LoadCal();
+  
+
+  
   
 }
 
@@ -202,7 +207,7 @@ void Ui::UpdateLEDs() {
 
             SetChordColor(arp_[i]->arpsettings.slotChordIdx[arp_[i]->arpsettings.chord_slot_idx],(i == 0 ? DaisyWhite::RGB_LED_1 : DaisyWhite::RGB_LED_4));
             SetEngineColor(engineCounter_[i],(i == 0 ? DaisyWhite::RGB_LED_2 : DaisyWhite::RGB_LED_3)); 
-            hw_->SetGreenLeds((i == 0 ? hw_->GREEN_LED_1 : hw_->GREEN_LED_2),hw_->gate_in[i].State() ? 0 : 1.f);
+            hw_->SetGreenLeds((i == 0 ? hw_->GREEN_LED_1 : hw_->GREEN_LED_2),hw_->gate_in[i].State() ? 1 : 0.f);
           }
           
         }
@@ -858,6 +863,8 @@ void Ui::Poll() {
     case 2:
       ProcessPotsHiddenParameters();
       break;
+
+   
     
   }
   
@@ -1090,7 +1097,7 @@ void Ui::SetPanLeds(float pan)
     }
 }
 
-void Ui::PotsInit(int e){
+void Ui::PotsInit(int e1, int e2){
   for (size_t i = 0; i < NUM_ARPS; i++)
   {
 
@@ -1107,7 +1114,7 @@ void Ui::PotsInit(int e){
     pots_[i == 0 ? DaisyWhite::KNOB_9 : DaisyWhite::KNOB_10].Init(
         &level[i], &pan[i], 1.0f, 0.0f);
 
-    patch_[i]->engine = e;
+    patch_[i]->engine = i == 0 ? e1 : e2;
     patch_[i]->lpg_colour = static_cast<float>(0.5f) / 256.0f;
 
   }

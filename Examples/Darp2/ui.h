@@ -50,7 +50,7 @@ const int kNumNormalizedChannels = 3;
 const int kProbeSequenceDuration = 32;
 const int kNumLEDs = 4;
 const int kNumSWs = 8;
-const int kNumEngines = 6;
+const int kNumEngines = 1;
 
 enum UiMode {
   UI_MODE_NORMAL,
@@ -148,7 +148,7 @@ class Ui {
   void SetEngineColor(int idx, DaisyWhite::LeddriverLeds rgb_idx);
   void SetPanLeds(float pan);
 
-  void PotsInit(int engine);
+  void PotsInit(int engine1, int engine2);
   //bool PotsCalCheck();
     
   UiMode mode_[NUM_ARPS];

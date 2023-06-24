@@ -197,7 +197,7 @@ class Voice {
     return value;
   }
   
-  AdditiveEngine additive_engine_;
+  //AdditiveEngine additive_engine_;
   //BassDrumEngine bass_drum_engine_;
   //ChordEngine chord_engine_;
   //FMEngine fm_engine_;
@@ -211,10 +211,10 @@ class Voice {
   //StringEngine string_engine_;
   //SwarmEngine swarm_engine_;
   VirtualAnalogEngine virtual_analog_engine_;
-  WaveshapingEngine waveshaping_engine_;
+  //WaveshapingEngine waveshaping_engine_;
   //WavetableEngine wavetable_engine_;
   //VirtualAnalogVCFEngine virtual_analog_vcf_engine_;
-  PhaseDistortionEngine phase_distortion_engine_;
+  //PhaseDistortionEngine phase_distortion_engine_;
 
   stmlib::HysteresisQuantizer2 engine_quantizer_;
   

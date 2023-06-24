@@ -43,8 +43,6 @@ using namespace stmlib;
 
 #define NUM_ARPS 2
 
-const bool test_adc_noise = false;
-
 Patch* patchArr_[NUM_ARPS];
 Modulations* modulationsArr_[NUM_ARPS];
 Voice* voiceArr_[NUM_ARPS];
@@ -52,7 +50,6 @@ Arp* arpeggiatorArr_[NUM_ARPS];
 Settings settings;
 Ui ui;
 
-CrossFade pan[NUM_ARPS];
 
 
 char shared_buffer1[16384] = {};
@@ -75,7 +72,8 @@ enum swStates {
 
 
 #define BLOCK_SIZE 16
-plaits::Voice::Frame outputPlaits[NUM_ARPS][BLOCK_SIZE];
+plaits::Voice::Frame outputPlaitsL[BLOCK_SIZE];
+plaits::Voice::Frame outputPlaitsR[BLOCK_SIZE];
 
 
 void AudioCallback(AudioHandle::InputBuffer in, AudioHandle::OutputBuffer out, size_t size) {
@@ -84,14 +82,17 @@ void AudioCallback(AudioHandle::InputBuffer in, AudioHandle::OutputBuffer out, s
   float arpRout, arpRaux, arpRmono;
   float outL, outR;
   float levelNull = 0.f;
+  float levelNullL1 = 0.f;
+  float levelNullL2 = 0.f;
+  float levelNullR1 = 0.f;
+  float levelNullR2 = 0.f;
 
   hw.ProcessAnalogControls();
   ui.Poll();
-
-
+  
   for(size_t i = 0; i < NUM_ARPS; i++) {
     
-    pan[i].SetPos(ui.pan[i]);
+    
     
     modulationsArr_[i]->level = 1;
 
@@ -116,7 +117,7 @@ void AudioCallback(AudioHandle::InputBuffer in, AudioHandle::OutputBuffer out, s
 
 
     if(!ui.mute[i]) {
-      voiceArr_[i]->Render(*patchArr_[i], *modulationsArr_[i], outputPlaits[i], BLOCK_SIZE);
+      voiceArr_[i]->Render(*patchArr_[i], *modulationsArr_[i], (i == 0 ? outputPlaitsL : outputPlaitsR), BLOCK_SIZE);
     }
 
   } 
@@ -125,10 +126,10 @@ void AudioCallback(AudioHandle::InputBuffer in, AudioHandle::OutputBuffer out, s
     for (size_t i = 0; i < size; i++) 
     {
       
-      arpLout = !ui.mute[0] ? (outputPlaits[0][i].out / 32768.f) * ui.level[0] : 0.f;
-      arpLaux = !ui.mute[0] ? (outputPlaits[0][i].aux / 32768.f) * ui.level[0] : 0.f;
-      arpRout = !ui.mute[1] ? (outputPlaits[1][i].out / 32768.f) * ui.level[1] : 0.f;
-      arpRaux = !ui.mute[1] ? (outputPlaits[1][i].aux / 32768.f) * ui.level[1] : 0.f;
+      arpLout = !ui.mute[0] ? (outputPlaitsL[i].out / 32768.f) * ui.level[0] : 0.f;
+      arpLaux = !ui.mute[0] ? (outputPlaitsL[i].aux / 32768.f) * ui.level[0] : 0.f;
+      arpRout = !ui.mute[1] ? (outputPlaitsR[i].out / 32768.f) * ui.level[1] : 0.f;
+      arpRaux = !ui.mute[1] ? (outputPlaitsR[i].aux / 32768.f) * ui.level[1] : 0.f;
 
       arpLmono = arpLout + arpLaux;
       arpRmono = arpRout + arpRaux;
@@ -137,17 +138,17 @@ void AudioCallback(AudioHandle::InputBuffer in, AudioHandle::OutputBuffer out, s
       {
       case MONO_STEREO:
       case MONO_OFF:
-        outL = pan[0].Process(arpLmono,levelNull) + arpRout;
-        outR = pan[0].Process(levelNull,arpLmono) + arpRaux;
+        outL = (arpLmono * (1.f - ui.pan[0])) + arpRout;
+        outR = (arpLmono * ui.pan[0]) + arpRaux;
         break;
       case STEREO_MONO:
       case OFF_MONO:
-      outL = arpLout + pan[1].Process(arpRmono,levelNull);
-      outR = arpLaux + pan[1].Process(levelNull,arpRmono);
+      outL = arpLout + (arpRmono * (1.f - ui.pan[1]));
+      outR = arpLaux + (arpRmono * ui.pan[1]);
         break;
       case MONO_MONO:
-      outL = pan[0].Process(arpLmono,levelNull) + pan[1].Process(arpRmono,levelNull);
-      outR = pan[0].Process(levelNull,arpLmono) + pan[1].Process(levelNull,arpRmono);
+      outL = (arpLmono * (1.f - ui.pan[0])) + (arpRmono * (1.f - ui.pan[1]));
+      outR = (arpLmono * ui.pan[0]) + (arpRmono * ui.pan[1]);
         break;
       
       default:
@@ -178,16 +179,15 @@ void Init() {
   stmlib::BufferAllocator allocator1(shared_buffer1, sizeof(shared_buffer1));
   stmlib::BufferAllocator allocator2(shared_buffer2, sizeof(shared_buffer2));
 
-  
   for(size_t i = 0; i < NUM_ARPS; i++) {
     patchArr_[i] = new Patch();
     modulationsArr_[i] = new Modulations();
     voiceArr_[i] = new Voice();
-    pan[i].Init();
     arpeggiatorArr_[i] = new Arp();
     
     voiceArr_[i]->Init(i == 0 ? &allocator1 : &allocator2);
     arpeggiatorArr_[i]->Init();
+    
   }
   
   settings.Init(&hw);
