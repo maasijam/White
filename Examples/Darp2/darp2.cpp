@@ -72,8 +72,8 @@ enum swStates {
 
 
 #define BLOCK_SIZE 16
-plaits::Voice::Frame outputPlaitsL[BLOCK_SIZE];
-plaits::Voice::Frame outputPlaitsR[BLOCK_SIZE];
+plaits::Voice::Frame outputPlaits[NUM_ARPS][BLOCK_SIZE];
+
 
 
 void AudioCallback(AudioHandle::InputBuffer in, AudioHandle::OutputBuffer out, size_t size) {
@@ -81,11 +81,7 @@ void AudioCallback(AudioHandle::InputBuffer in, AudioHandle::OutputBuffer out, s
   float arpLout, arpLaux, arpLmono;
   float arpRout, arpRaux, arpRmono;
   float outL, outR;
-  float levelNull = 0.f;
-  float levelNullL1 = 0.f;
-  float levelNullL2 = 0.f;
-  float levelNullR1 = 0.f;
-  float levelNullR2 = 0.f;
+  
 
   hw.ProcessAnalogControls();
   ui.Poll();
@@ -117,7 +113,7 @@ void AudioCallback(AudioHandle::InputBuffer in, AudioHandle::OutputBuffer out, s
 
 
     if(!ui.mute[i]) {
-      voiceArr_[i]->Render(*patchArr_[i], *modulationsArr_[i], (i == 0 ? outputPlaitsL : outputPlaitsR), BLOCK_SIZE);
+      voiceArr_[i]->Render(*patchArr_[i], *modulationsArr_[i], outputPlaits[i], BLOCK_SIZE);
     }
 
   } 
@@ -126,10 +122,10 @@ void AudioCallback(AudioHandle::InputBuffer in, AudioHandle::OutputBuffer out, s
     for (size_t i = 0; i < size; i++) 
     {
       
-      arpLout = !ui.mute[0] ? (outputPlaitsL[i].out / 32768.f) * ui.level[0] : 0.f;
-      arpLaux = !ui.mute[0] ? (outputPlaitsL[i].aux / 32768.f) * ui.level[0] : 0.f;
-      arpRout = !ui.mute[1] ? (outputPlaitsR[i].out / 32768.f) * ui.level[1] : 0.f;
-      arpRaux = !ui.mute[1] ? (outputPlaitsR[i].aux / 32768.f) * ui.level[1] : 0.f;
+      arpLout = !ui.mute[0] ? (outputPlaits[0][i].out / 32768.f) * ui.level[0] : 0.f;
+      arpLaux = !ui.mute[0] ? (outputPlaits[0][i].aux / 32768.f) * ui.level[0] : 0.f;
+      arpRout = !ui.mute[1] ? (outputPlaits[1][i].out / 32768.f) * ui.level[1] : 0.f;
+      arpRaux = !ui.mute[1] ? (outputPlaits[1][i].aux / 32768.f) * ui.level[1] : 0.f;
 
       arpLmono = arpLout + arpLaux;
       arpRmono = arpRout + arpRaux;

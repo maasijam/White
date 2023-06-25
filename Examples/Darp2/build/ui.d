@@ -93,27 +93,27 @@ build/ui.o: ui.cc \
  ../../libDaisy/Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_ll_usb.h \
  ../../libDaisy/Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_pcd_ex.h \
  ../../libDaisy/Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_hcd.h ui.h \
- ../../stmlib/stmlib.h ../../daisy_white.h \
- ../../libDaisy/src/daisy_seed.h ../../libDaisy/src/daisy.h \
- ../../libDaisy/src/daisy_core.h ../../libDaisy/src/version.h \
- ../../libDaisy/src/sys/system.h ../../libDaisy/src/per/tim.h \
- ../../libDaisy/src/per/qspi.h ../../libDaisy/src/per/dac.h \
- ../../libDaisy/src/per/gpio.h ../../libDaisy/src/dev/leddriver.h \
- ../../libDaisy/src/per/i2c.h ../../libDaisy/src/dev/mpr121.h \
- ../../libDaisy/src/dev/sdram.h ../../libDaisy/src/dev/sr_4021.h \
- ../../libDaisy/src/sys/system.h ../../libDaisy/src/hid/audio.h \
- ../../libDaisy/src/per/sai.h ../../libDaisy/src/util/unique_id.h \
- ../../libDaisy/src/per/adc.h ../../libDaisy/src/per/uart.h \
- ../../libDaisy/src/hid/midi.h ../../libDaisy/src/util/ringbuffer.h \
- ../../libDaisy/src/hid/MidiEvent.h ../../libDaisy/src/hid/usb_midi.h \
- ../../libDaisy/src/hid/usb.h ../../libDaisy/src/hid/encoder.h \
- ../../libDaisy/src/hid/switch.h ../../libDaisy/src/hid/switch3.h \
- ../../libDaisy/src/hid/ctrl.h ../../libDaisy/src/hid/gatein.h \
- ../../libDaisy/src/hid/parameter.h ../../libDaisy/src/hid/logger.h \
- ../../libDaisy/src/hid/logger_impl.h ../../libDaisy/src/hid/usb_host.h \
- ../../libDaisy/src/per/sdmmc.h ../../libDaisy/src/per/spi.h \
- ../../libDaisy/src/per/spiMultislave.h ../../libDaisy/src/per/rng.h \
- ../../libDaisy/src/hid/disp/display.h \
+ ../../stmlib/stmlib.h ../../stmlib/dsp/hysteresis_quantizer.h \
+ ../../daisy_white.h ../../libDaisy/src/daisy_seed.h \
+ ../../libDaisy/src/daisy.h ../../libDaisy/src/daisy_core.h \
+ ../../libDaisy/src/version.h ../../libDaisy/src/sys/system.h \
+ ../../libDaisy/src/per/tim.h ../../libDaisy/src/per/qspi.h \
+ ../../libDaisy/src/per/dac.h ../../libDaisy/src/per/gpio.h \
+ ../../libDaisy/src/dev/leddriver.h ../../libDaisy/src/per/i2c.h \
+ ../../libDaisy/src/dev/mpr121.h ../../libDaisy/src/dev/sdram.h \
+ ../../libDaisy/src/dev/sr_4021.h ../../libDaisy/src/sys/system.h \
+ ../../libDaisy/src/hid/audio.h ../../libDaisy/src/per/sai.h \
+ ../../libDaisy/src/util/unique_id.h ../../libDaisy/src/per/adc.h \
+ ../../libDaisy/src/per/uart.h ../../libDaisy/src/hid/midi.h \
+ ../../libDaisy/src/util/ringbuffer.h ../../libDaisy/src/hid/MidiEvent.h \
+ ../../libDaisy/src/hid/usb_midi.h ../../libDaisy/src/hid/usb.h \
+ ../../libDaisy/src/hid/encoder.h ../../libDaisy/src/hid/switch.h \
+ ../../libDaisy/src/hid/switch3.h ../../libDaisy/src/hid/ctrl.h \
+ ../../libDaisy/src/hid/gatein.h ../../libDaisy/src/hid/parameter.h \
+ ../../libDaisy/src/hid/logger.h ../../libDaisy/src/hid/logger_impl.h \
+ ../../libDaisy/src/hid/usb_host.h ../../libDaisy/src/per/sdmmc.h \
+ ../../libDaisy/src/per/spi.h ../../libDaisy/src/per/spiMultislave.h \
+ ../../libDaisy/src/per/rng.h ../../libDaisy/src/hid/disp/display.h \
  ../../libDaisy/src/util/oled_fonts.h \
  ../../libDaisy/src/hid/disp/graphics_common.h \
  ../../libDaisy/src/hid/disp/oled_display.h \
@@ -151,8 +151,9 @@ build/ui.o: ui.cc \
  dsp/engine/additive_engine.h dsp/engine/engine.h dsp/engine/../dsp.h \
  ../../stmlib/dsp/units.h dsp/engine/../oscillator/harmonic_oscillator.h \
  ../../stmlib/dsp/parameter_interpolator.h \
+ dsp/engine/../oscillator/sine_oscillator.h ../../stmlib/dsp/rsqrt.h \
  dsp/engine/../oscillator/../../resources.h dsp/engine/engine.h \
- dsp/engine/string_engine.h \
+ dsp/engine/fm_engine.h dsp/engine/string_engine.h \
  dsp/engine/../physical_modelling/string_voice.h \
  dsp/engine/../physical_modelling/string.h \
  dsp/engine/../physical_modelling/delay_line.h \
@@ -161,10 +162,17 @@ build/ui.o: ui.cc \
  ../../stmlib/dsp/polyblep.h dsp/engine/../oscillator/oscillator.h \
  dsp/engine/../oscillator/variable_shape_oscillator.h \
  dsp/engine/waveshaping_engine.h dsp/engine/../oscillator/oscillator.h \
- ../../stmlib/dsp/hysteresis_quantizer.h \
  dsp/engine2/phase_distortion_engine.h dsp/engine2/../engine/engine.h \
- dsp/engine2/../oscillator/variable_shape_oscillator.h dsp/envelope.h \
- dsp/fx/low_pass_gate.h pot_controller.h arp.h scales_chords.h settings.h \
+ dsp/engine2/../oscillator/variable_shape_oscillator.h \
+ dsp/engine2/six_op_engine.h dsp/engine2/../fm/algorithms.h \
+ dsp/engine2/../fm/operator.h \
+ dsp/engine2/../fm/../oscillator/sine_oscillator.h \
+ dsp/engine2/../fm/lfo.h ../../stmlib/utils/random.h \
+ dsp/engine2/../fm/dx_units.h dsp/engine2/../fm/patch.h \
+ dsp/engine2/../fm/voice.h dsp/engine2/../fm/algorithms.h \
+ dsp/engine2/../fm/envelope.h dsp/engine2/../fm/patch.h \
+ dsp/engine2/../../resources_fm.h dsp/envelope.h dsp/fx/low_pass_gate.h \
+ pot_controller.h arp.h scales_chords.h settings.h \
  ../../stmlib/system/system_clock.h
 ../../libDaisy/Drivers/CMSIS/Device/ST/STM32H7xx/Include/stm32h7xx.h:
 ../../libDaisy/Drivers/CMSIS/Device/ST/STM32H7xx/Include/stm32h750xx.h:
@@ -262,6 +270,7 @@ build/ui.o: ui.cc \
 ../../libDaisy/Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_hcd.h:
 ui.h:
 ../../stmlib/stmlib.h:
+../../stmlib/dsp/hysteresis_quantizer.h:
 ../../daisy_white.h:
 ../../libDaisy/src/daisy_seed.h:
 ../../libDaisy/src/daisy.h:
@@ -359,8 +368,11 @@ dsp/engine/../dsp.h:
 ../../stmlib/dsp/units.h:
 dsp/engine/../oscillator/harmonic_oscillator.h:
 ../../stmlib/dsp/parameter_interpolator.h:
+dsp/engine/../oscillator/sine_oscillator.h:
+../../stmlib/dsp/rsqrt.h:
 dsp/engine/../oscillator/../../resources.h:
 dsp/engine/engine.h:
+dsp/engine/fm_engine.h:
 dsp/engine/string_engine.h:
 dsp/engine/../physical_modelling/string_voice.h:
 dsp/engine/../physical_modelling/string.h:
@@ -372,10 +384,22 @@ dsp/engine/../oscillator/oscillator.h:
 dsp/engine/../oscillator/variable_shape_oscillator.h:
 dsp/engine/waveshaping_engine.h:
 dsp/engine/../oscillator/oscillator.h:
-../../stmlib/dsp/hysteresis_quantizer.h:
 dsp/engine2/phase_distortion_engine.h:
 dsp/engine2/../engine/engine.h:
 dsp/engine2/../oscillator/variable_shape_oscillator.h:
+dsp/engine2/six_op_engine.h:
+dsp/engine2/../fm/algorithms.h:
+dsp/engine2/../fm/operator.h:
+dsp/engine2/../fm/../oscillator/sine_oscillator.h:
+dsp/engine2/../fm/lfo.h:
+../../stmlib/utils/random.h:
+dsp/engine2/../fm/dx_units.h:
+dsp/engine2/../fm/patch.h:
+dsp/engine2/../fm/voice.h:
+dsp/engine2/../fm/algorithms.h:
+dsp/engine2/../fm/envelope.h:
+dsp/engine2/../fm/patch.h:
+dsp/engine2/../../resources_fm.h:
 dsp/envelope.h:
 dsp/fx/low_pass_gate.h:
 pot_controller.h:

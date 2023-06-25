@@ -96,7 +96,11 @@ build/fm_engine.o: dsp/engine/fm_engine.cc \
  dsp/engine/fm_engine.h dsp/engine/engine.h dsp/engine/../dsp.h \
  ../../stmlib/stmlib.h ../../stmlib/dsp/units.h ../../stmlib/dsp/dsp.h \
  ../../stmlib/utils/buffer_allocator.h \
- ../../stmlib/dsp/parameter_interpolator.h dsp/engine/../../resources.h
+ ../../stmlib/dsp/parameter_interpolator.h \
+ dsp/engine/../oscillator/sine_oscillator.h ../../stmlib/dsp/rsqrt.h \
+ dsp/engine/../oscillator/../../resources.h \
+ dsp/engine/../downsampler/4x_downsampler.h \
+ dsp/engine/../downsampler/../../resources.h
 ../../libDaisy/Drivers/CMSIS/Device/ST/STM32H7xx/Include/stm32h7xx.h:
 ../../libDaisy/Drivers/CMSIS/Device/ST/STM32H7xx/Include/stm32h750xx.h:
 ../../libDaisy/Drivers/CMSIS/Include/core_cm7.h:
@@ -199,4 +203,8 @@ dsp/engine/../dsp.h:
 ../../stmlib/dsp/dsp.h:
 ../../stmlib/utils/buffer_allocator.h:
 ../../stmlib/dsp/parameter_interpolator.h:
-dsp/engine/../../resources.h:
+dsp/engine/../oscillator/sine_oscillator.h:
+../../stmlib/dsp/rsqrt.h:
+dsp/engine/../oscillator/../../resources.h:
+dsp/engine/../downsampler/4x_downsampler.h:
+dsp/engine/../downsampler/../../resources.h:

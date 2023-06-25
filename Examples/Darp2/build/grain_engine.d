@@ -100,6 +100,7 @@ build/grain_engine.o: dsp/engine/grain_engine.cc \
  dsp/engine/../oscillator/grainlet_oscillator.h \
  ../../stmlib/dsp/parameter_interpolator.h ../../stmlib/dsp/polyblep.h \
  dsp/engine/../oscillator/oscillator.h \
+ dsp/engine/../oscillator/sine_oscillator.h ../../stmlib/dsp/rsqrt.h \
  dsp/engine/../oscillator/../../resources.h \
  dsp/engine/../oscillator/vosim_oscillator.h \
  dsp/engine/../oscillator/z_oscillator.h
@@ -209,6 +210,8 @@ dsp/engine/../oscillator/grainlet_oscillator.h:
 ../../stmlib/dsp/parameter_interpolator.h:
 ../../stmlib/dsp/polyblep.h:
 dsp/engine/../oscillator/oscillator.h:
+dsp/engine/../oscillator/sine_oscillator.h:
+../../stmlib/dsp/rsqrt.h:
 dsp/engine/../oscillator/../../resources.h:
 dsp/engine/../oscillator/vosim_oscillator.h:
 dsp/engine/../oscillator/z_oscillator.h:

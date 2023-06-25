@@ -39,7 +39,7 @@
 //#include "engine/bass_drum_engine.h"
 //#include "engine/chord_engine.h"
 #include "engine/engine.h"
-//#include "engine/fm_engine.h"
+#include "engine/fm_engine.h"
 //#include "engine/grain_engine.h"
 //#include "engine/hi_hat_engine.h"
 //#include "engine/modal_engine.h"
@@ -56,6 +56,7 @@
 
 //#include "engine2/virtual_analog_vcf_engine.h"
 #include "engine2/phase_distortion_engine.h"
+#include "engine2/six_op_engine.h"
 
 #include "envelope.h"
 
@@ -215,9 +216,12 @@ class Voice {
   //WavetableEngine wavetable_engine_;
   //VirtualAnalogVCFEngine virtual_analog_vcf_engine_;
   //PhaseDistortionEngine phase_distortion_engine_;
+  SixOpEngine six_op_engine_;
+  
 
   stmlib::HysteresisQuantizer2 engine_quantizer_;
   
+  bool reload_user_data_;
   int previous_engine_index_;
   float engine_cv_;
   

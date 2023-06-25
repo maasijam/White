@@ -27,6 +27,9 @@
 // Continuously variable waveform: triangle > saw > square. Both square and
 // triangle have variable slope / pulse-width. Additionally, the phase resets
 // can be locked to a master frequency.
+//
+// A template parameter allows the generation of a master + slave signal,
+// which can be used as the phase for phase distortion or modulation synthesis.
 
 #ifndef PLAITS_DSP_OSCILLATOR_VARIABLE_SHAPE_OSCILLATOR_H_
 #define PLAITS_DSP_OSCILLATOR_VARIABLE_SHAPE_OSCILLATOR_H_
@@ -106,7 +109,7 @@ class VariableShapeOscillator {
     } else {
       CONSTRAIN(pw, frequency * 2.0f, 1.0f - 2.0f * frequency);
     }
-
+    
     stmlib::ParameterInterpolator master_fm(
         &master_frequency_, master_frequency, size);
     stmlib::ParameterInterpolator fm(&slave_frequency_, frequency, size);
@@ -163,6 +166,11 @@ class VariableShapeOscillator {
           this_sample -= value * stmlib::ThisBlepSample(reset_time);
           next_sample -= value * stmlib::NextBlepSample(reset_time);
         }
+      } else if (output_phase) {
+        master_phase_ += master_frequency;
+        if (master_phase_ >= 1.0f) {
+          master_phase_ -= 1.0f;
+        }
       }
       
       slave_phase_ += slave_frequency;
@@ -212,7 +220,7 @@ class VariableShapeOscillator {
           triangle_amount,
           square_amount);
       previous_pw_ = pw;
-
+      
       if (output_phase) {
         float phasor = master_phase_;
         if (enable_sync) {
@@ -232,11 +240,11 @@ class VariableShapeOscillator {
     
     next_sample_ = next_sample;
   }
-
+  
   inline void set_master_phase(float master_phase) {
     master_phase_ = master_phase;
   }
-
+  
  private:
   inline float ComputeNaiveSample(
       float phase,

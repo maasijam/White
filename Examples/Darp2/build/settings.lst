@@ -1,4 +1,4 @@
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc0BnJ8T.s 			page 1
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAcSHXK.s 			page 1
 
 
    1              		.cpu cortex-m7
@@ -58,7 +58,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc0BnJ8T.s 			page 1
   28:settings.h    **** 
   29:settings.h    **** #ifndef PLAITS_SETTINGS_H_
   30:settings.h    **** #define PLAITS_SETTINGS_H_
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc0BnJ8T.s 			page 2
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAcSHXK.s 			page 2
 
 
   31:settings.h    **** 
@@ -118,7 +118,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc0BnJ8T.s 			page 1
   52              	.LVL1:
   53              		.loc 1 60 14 view .LVU5
   54 0010 FFF7FEFF 		bl	memset
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc0BnJ8T.s 			page 3
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAcSHXK.s 			page 3
 
 
   55              	.LVL2:
@@ -178,7 +178,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc0BnJ8T.s 			page 1
   83:settings.h    ****             if(arpscale[i] != rhs.arpscale[i])
   84:settings.h    ****             {
   85:settings.h    ****                 return false;
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc0BnJ8T.s 			page 4
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAcSHXK.s 			page 4
 
 
   86:settings.h    ****             } else if(repeats[i] != rhs.repeats[i])
@@ -238,7 +238,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc0BnJ8T.s 			page 1
  110 000e 1030     		adds	r0, r0, #16
  111              	.LVL5:
  112              		.loc 1 118 117 view .LVU13
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc0BnJ8T.s 			page 5
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAcSHXK.s 			page 5
 
 
  113 0010 40F8082C 		str	r2, [r0, #-8]	@ float
@@ -298,7 +298,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc0BnJ8T.s 			page 1
   25:../../libDaisy/src/util/PersistentStorage.h ****      *  When created, prior to initialiation, the state will be Unknown
   26:../../libDaisy/src/util/PersistentStorage.h ****      *  
   27:../../libDaisy/src/util/PersistentStorage.h ****      *  During initialization, the state will be changed to either FACTORY,
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc0BnJ8T.s 			page 6
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAcSHXK.s 			page 6
 
 
   28:../../libDaisy/src/util/PersistentStorage.h ****      *  or USER. 
@@ -358,7 +358,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc0BnJ8T.s 			page 1
  173 0016 FFF7FEFF 		bl	_ZN6plaits5StateC1Ev
  174              	.LVL11:
  175              	.LBE40:
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc0BnJ8T.s 			page 7
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAcSHXK.s 			page 7
 
 
   53:../../libDaisy/src/util/PersistentStorage.h ****     {
@@ -418,7 +418,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc0BnJ8T.s 			page 1
  223              		.loc 2 52 28 view .LVU32
  224 000a 40F8045C 		str	r5, [r0, #-4]
  225 000e FFF7FEFF 		bl	_ZN6plaits15CalibrationDataC1Ev
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc0BnJ8T.s 			page 8
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAcSHXK.s 			page 8
 
 
  226              	.LVL14:
@@ -478,7 +478,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc0BnJ8T.s 			page 1
   78:../../libDaisy/src/util/PersistentStorage.h ****             // Initialize the Data store State::FACTORY, and the DefaultSettings
   79:../../libDaisy/src/util/PersistentStorage.h ****             state_ = State::FACTORY;
   80:../../libDaisy/src/util/PersistentStorage.h ****             StoreSettingsIfChanged();
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc0BnJ8T.s 			page 9
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAcSHXK.s 			page 9
 
 
   81:../../libDaisy/src/util/PersistentStorage.h ****         }
@@ -538,7 +538,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc0BnJ8T.s 			page 1
  274              	.LBI58:
  111:../../libDaisy/src/util/PersistentStorage.h ****     {
  275              		.loc 2 111 12 is_stmt 1 view .LVU40
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc0BnJ8T.s 			page 10
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAcSHXK.s 			page 10
 
 
  276              	.LBE58:
@@ -598,7 +598,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc0BnJ8T.s 			page 1
  131:../../libDaisy/src/util/PersistentStorage.h ****         {
  132:../../libDaisy/src/util/PersistentStorage.h ****             dsy_dma_invalidate_cache_for_buffer((uint8_t *)data_ptr, sizeof(s));
  312              		.loc 2 132 48 view .LVU52
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc0BnJ8T.s 			page 11
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAcSHXK.s 			page 11
 
 
  313 0030 4C21     		movs	r1, #76
@@ -658,7 +658,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc0BnJ8T.s 			page 1
  356              	.LBE64:
  357              	.LBE80:
  358              	.LBE85:
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc0BnJ8T.s 			page 12
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAcSHXK.s 			page 12
 
 
  359              	.LBE91:
@@ -718,7 +718,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc0BnJ8T.s 			page 1
  410              	.LBE94:
   95:settings.h    ****             {
  411              		.loc 1 95 20 view .LVU67
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc0BnJ8T.s 			page 13
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAcSHXK.s 			page 13
 
 
  412              	.LBB95:
@@ -778,7 +778,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc0BnJ8T.s 			page 1
  457              	.LBE89:
  458              	.LBE95:
  133:../../libDaisy/src/util/PersistentStorage.h ****         }
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc0BnJ8T.s 			page 14
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAcSHXK.s 			page 14
 
 
  134:../../libDaisy/src/util/PersistentStorage.h **** #endif
@@ -838,7 +838,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc0BnJ8T.s 			page 1
  499              		.loc 2 66 10 is_stmt 0 view .LVU81
  500 0000 F8B5     		push	{r3, r4, r5, r6, r7, lr}
  501              		.cfi_def_cfa_offset 24
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc0BnJ8T.s 			page 15
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAcSHXK.s 			page 15
 
 
  502              		.cfi_offset 3, -24
@@ -898,7 +898,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc0BnJ8T.s 			page 1
  543              		.loc 2 76 9 view .LVU94
  544 002e 012A     		cmp	r2, #1
  545 0030 06D9     		bls	.L21
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc0BnJ8T.s 			page 16
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAcSHXK.s 			page 16
 
 
   79:../../libDaisy/src/util/PersistentStorage.h ****             StoreSettingsIfChanged();
@@ -958,7 +958,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc0BnJ8T.s 			page 1
    5:settings.cc   **** // Permission is hereby granted, free of charge, to any person obtaining a copy
    6:settings.cc   **** // of this software and associated documentation files (the "Software"), to deal
    7:settings.cc   **** // in the Software without restriction, including without limitation the rights
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc0BnJ8T.s 			page 17
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAcSHXK.s 			page 17
 
 
    8:settings.cc   **** // to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
@@ -1018,7 +1018,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc0BnJ8T.s 			page 1
   62:settings.cc   **** /** @brief Sets the cv offset from an externally array of data */
   63:settings.cc   **** inline void Settings::SetWarpCalData(CalibrationData cal_data)
   64:settings.cc   **** {
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc0BnJ8T.s 			page 18
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAcSHXK.s 			page 18
 
 
   65:settings.cc   ****     cal_ = cal_data;
@@ -1078,7 +1078,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc0BnJ8T.s 			page 1
  621 001c FFF7FEFF 		bl	_ZN5daisy17PersistentStorageIN6plaits5StateEE4InitERKS2_m
  622              	.LVL49:
   85:settings.cc   ****     State &state_data = state_storage.GetSettings();
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc0BnJ8T.s 			page 19
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAcSHXK.s 			page 19
 
 
  623              		.loc 3 85 5 is_stmt 1 view .LVU115
@@ -1138,7 +1138,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc0BnJ8T.s 			page 1
  667              		.loc 3 93 1 is_stmt 1 view -0
  668              		.cfi_startproc
  669              		@ args = 0, pretend = 0, frame = 232
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc0BnJ8T.s 			page 20
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAcSHXK.s 			page 20
 
 
  670              		@ frame_needed = 0, uses_anonymous_args = 0
@@ -1198,7 +1198,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc0BnJ8T.s 			page 1
   58:settings.cc   ****        
  713              		.loc 3 58 16 view .LVU141
  714 0026 FFF7FEFF 		bl	memcpy
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc0BnJ8T.s 			page 21
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAcSHXK.s 			page 21
 
 
  715              	.LVL59:
@@ -1258,7 +1258,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc0BnJ8T.s 			page 1
  757              		.loc 3 106 1 is_stmt 1 view -0
  758              		.cfi_startproc
  759              		@ args = 0, pretend = 0, frame = 304
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc0BnJ8T.s 			page 22
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAcSHXK.s 			page 22
 
 
  760              		@ frame_needed = 0, uses_anonymous_args = 0
@@ -1318,7 +1318,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc0BnJ8T.s 			page 1
  804              		.loc 2 107 31 view .LVU167
  805 002c 25A8     		add	r0, sp, #148
  806              	.LVL68:
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc0BnJ8T.s 			page 23
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAcSHXK.s 			page 23
 
 
  106:../../libDaisy/src/util/PersistentStorage.h ****         StoreSettingsIfChanged();
@@ -1378,7 +1378,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc0BnJ8T.s 			page 1
  851              		.syntax unified
  852              		.thumb
  853              		.thumb_func
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc0BnJ8T.s 			page 24
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAcSHXK.s 			page 24
 
 
  854              		.fpu fpv5-d16
@@ -1438,7 +1438,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc0BnJ8T.s 			page 1
  121:../../libDaisy/src/util/PersistentStorage.h **** 
  899              		.loc 2 121 9 view .LVU191
  900 0012 02AC     		add	r4, sp, #8
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc0BnJ8T.s 			page 25
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAcSHXK.s 			page 25
 
 
  120:../../libDaisy/src/util/PersistentStorage.h ****         s.user_data     = settings_;
@@ -1498,7 +1498,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc0BnJ8T.s 			page 1
  139:settings.h    ****         else if(warp_offset_R != rhs.warp_offset_R)
  140:settings.h    ****         {
  141:settings.h    ****             return false;
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc0BnJ8T.s 			page 26
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAcSHXK.s 			page 26
 
 
  142:settings.h    ****         }
@@ -1558,7 +1558,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc0BnJ8T.s 			page 1
  964              		.loc 1 135 14 view .LVU203
  965              	.LBB159:
  966              	.LBB154:
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc0BnJ8T.s 			page 27
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAcSHXK.s 			page 27
 
 
  967              	.LBB148:
@@ -1618,7 +1618,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc0BnJ8T.s 			page 1
  1014 00a0 03D1     		bne	.L28
  145:settings.h    ****             {
  1015              		.loc 1 145 13 is_stmt 1 view .LVU211
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc0BnJ8T.s 			page 28
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAcSHXK.s 			page 28
 
 
  145:settings.h    ****             {
@@ -1678,7 +1678,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc0BnJ8T.s 			page 1
   66:../../libDaisy/src/util/PersistentStorage.h ****     {
  1067              		.loc 2 66 10 is_stmt 0 view .LVU219
  1068 0000 F8B5     		push	{r3, r4, r5, r6, r7, lr}
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc0BnJ8T.s 			page 29
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAcSHXK.s 			page 29
 
 
  1069              		.cfi_def_cfa_offset 24
@@ -1738,7 +1738,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc0BnJ8T.s 			page 1
  1111              		.loc 2 70 27 view .LVU231
  1112 003c 7160     		str	r1, [r6, #4]
   72:../../libDaisy/src/util/PersistentStorage.h **** 
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc0BnJ8T.s 			page 30
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAcSHXK.s 			page 30
 
 
  1113              		.loc 2 72 59 view .LVU232
@@ -1798,7 +1798,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc0BnJ8T.s 			page 1
  1153              		.loc 2 85 13 view .LVU246
  1154 0062 0FC5     		stmia	r5!, {r0, r1, r2, r3}
  1155 0064 94E80F00 		ldm	r4, {r0, r1, r2, r3}
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc0BnJ8T.s 			page 31
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAcSHXK.s 			page 31
 
 
  1156 0068 85E80F00 		stm	r5, {r0, r1, r2, r3}
@@ -1858,7 +1858,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc0BnJ8T.s 			page 1
  1193              	.LVL100:
  1194              		.loc 3 130 73 view .LVU254
  1195 000a 27AE     		add	r6, sp, #156
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc0BnJ8T.s 			page 32
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAcSHXK.s 			page 32
 
 
  1196 000c FFF7FEFF 		bl	_ZN5daisy17PersistentStorageIN6plaits15CalibrationDataEEC1ERNS_10QSPIHandleE
@@ -1918,7 +1918,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc0BnJ8T.s 			page 1
  1239              	.LVL107:
   65:settings.cc   ****       
  1240              		.loc 3 65 10 view .LVU269
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc0BnJ8T.s 			page 33
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAcSHXK.s 			page 33
 
 
  1241 003c 0FCD     		ldmia	r5!, {r0, r1, r2, r3}
@@ -1978,7 +1978,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc0BnJ8T.s 			page 1
  1287 0006 FFF7FEFF 		bl	_ZN6plaits8Settings19LoadCalibrationDataEv
  1288              	.LVL111:
   43:settings.cc   **** }
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc0BnJ8T.s 			page 34
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAcSHXK.s 			page 34
 
 
  1289              		.loc 3 43 3 is_stmt 1 view .LVU281
@@ -2038,7 +2038,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc0BnJ8T.s 			page 1
  1335 0008 19A8     		add	r0, sp, #100
  1336              	.LVL115:
  1337              	.LBB168:
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc0BnJ8T.s 			page 35
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAcSHXK.s 			page 35
 
 
  1338              	.LBB169:
@@ -2098,7 +2098,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc0BnJ8T.s 			page 1
  1380 002a 0FCE     		ldmia	r6!, {r0, r1, r2, r3}
  1381 002c 0FC5     		stmia	r5!, {r0, r1, r2, r3}
  1382 002e 96E80F00 		ldm	r6, {r0, r1, r2, r3}
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc0BnJ8T.s 			page 36
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAcSHXK.s 			page 36
 
 
  1383 0032 27AE     		add	r6, sp, #156
@@ -2158,7 +2158,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc0BnJ8T.s 			page 1
  1423 005a 0FCD     		ldmia	r5!, {r0, r1, r2, r3}
  1424 005c 0FC4     		stmia	r4!, {r0, r1, r2, r3}
  1425              	.LVL125:
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc0BnJ8T.s 			page 37
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAcSHXK.s 			page 37
 
 
   65:settings.cc   ****       
@@ -2218,7 +2218,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc0BnJ8T.s 			page 1
  1472              	.LBB186:
   74:settings.cc   ****        
  1473              		.loc 3 74 14 view .LVU326
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc0BnJ8T.s 			page 38
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAcSHXK.s 			page 38
 
 
  1474 000a 06F14C05 		add	r5, r6, #76
@@ -2278,7 +2278,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc0BnJ8T.s 			page 1
  145:settings.cc   ****     cal_storage.Save();
  1517              		.loc 3 145 5 is_stmt 1 view .LVU341
  1518              	.LBB189:
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc0BnJ8T.s 			page 39
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAcSHXK.s 			page 39
 
 
  1519              	.LBI189:
@@ -2338,7 +2338,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc0BnJ8T.s 			page 1
  185:settings.h    ****   inline void GetWarpCalData(CalibrationData &caldata);
  186:settings.h    **** 
  187:settings.h    ****   /** @brief Checks to see if calibration has been completed and needs to be saved */
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc0BnJ8T.s 			page 40
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAcSHXK.s 			page 40
 
 
  188:settings.h    ****     inline bool ReadyToSaveCal() const { return cal_save_flag_; }
@@ -2398,7 +2398,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc0BnJ8T.s 			page 1
  1588              		.file 27 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
  1589              		.file 28 "../../stmlib/stmlib.h"
  1590              		.file 29 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc0BnJ8T.s 			page 41
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAcSHXK.s 			page 41
 
 
  1591              		.file 30 "../../libDaisy/src/daisy_core.h"
@@ -2428,48 +2428,48 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc0BnJ8T.s 			page 1
  1615              		.file 54 "../../libDaisy/src/dev/sr_595.h"
  1616              		.file 55 "<built-in>"
  1617              		.file 56 "../../libDaisy/src/sys/dma.h"
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc0BnJ8T.s 			page 42
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccAcSHXK.s 			page 42
 
 
 DEFINED SYMBOLS
                             *ABS*:00000000 settings.cc
-C:\Users\tomoff\AppData\Local\Temp\cc0BnJ8T.s:17     .text._ZN6plaits5StateC2Ev:00000000 $t
-C:\Users\tomoff\AppData\Local\Temp\cc0BnJ8T.s:25     .text._ZN6plaits5StateC2Ev:00000000 _ZN6plaits5StateC2Ev
-C:\Users\tomoff\AppData\Local\Temp\cc0BnJ8T.s:72     .text._ZN6plaits5StateC2Ev:00000034 $d
-C:\Users\tomoff\AppData\Local\Temp\cc0BnJ8T.s:25     .text._ZN6plaits5StateC2Ev:00000000 _ZN6plaits5StateC1Ev
-C:\Users\tomoff\AppData\Local\Temp\cc0BnJ8T.s:79     .text._ZN6plaits15CalibrationDataC2Ev:00000000 $t
-C:\Users\tomoff\AppData\Local\Temp\cc0BnJ8T.s:86     .text._ZN6plaits15CalibrationDataC2Ev:00000000 _ZN6plaits15CalibrationDataC2Ev
-C:\Users\tomoff\AppData\Local\Temp\cc0BnJ8T.s:127    .text._ZN6plaits15CalibrationDataC2Ev:00000024 $d
-C:\Users\tomoff\AppData\Local\Temp\cc0BnJ8T.s:86     .text._ZN6plaits15CalibrationDataC2Ev:00000000 _ZN6plaits15CalibrationDataC1Ev
-C:\Users\tomoff\AppData\Local\Temp\cc0BnJ8T.s:134    .text._ZN5daisy17PersistentStorageIN6plaits5StateEEC2ERNS_10QSPIHandleE:00000000 $t
-C:\Users\tomoff\AppData\Local\Temp\cc0BnJ8T.s:141    .text._ZN5daisy17PersistentStorageIN6plaits5StateEEC2ERNS_10QSPIHandleE:00000000 _ZN5daisy17PersistentStorageIN6plaits5StateEEC2ERNS_10QSPIHandleE
-C:\Users\tomoff\AppData\Local\Temp\cc0BnJ8T.s:141    .text._ZN5daisy17PersistentStorageIN6plaits5StateEEC2ERNS_10QSPIHandleE:00000000 _ZN5daisy17PersistentStorageIN6plaits5StateEEC1ERNS_10QSPIHandleE
-C:\Users\tomoff\AppData\Local\Temp\cc0BnJ8T.s:191    .text._ZN5daisy17PersistentStorageIN6plaits15CalibrationDataEEC2ERNS_10QSPIHandleE:00000000 $t
-C:\Users\tomoff\AppData\Local\Temp\cc0BnJ8T.s:198    .text._ZN5daisy17PersistentStorageIN6plaits15CalibrationDataEEC2ERNS_10QSPIHandleE:00000000 _ZN5daisy17PersistentStorageIN6plaits15CalibrationDataEEC2ERNS_10QSPIHandleE
-C:\Users\tomoff\AppData\Local\Temp\cc0BnJ8T.s:198    .text._ZN5daisy17PersistentStorageIN6plaits15CalibrationDataEEC2ERNS_10QSPIHandleE:00000000 _ZN5daisy17PersistentStorageIN6plaits15CalibrationDataEEC1ERNS_10QSPIHandleE
-C:\Users\tomoff\AppData\Local\Temp\cc0BnJ8T.s:247    .text._ZN5daisy17PersistentStorageIN6plaits5StateEE22StoreSettingsIfChangedEv:00000000 $t
-C:\Users\tomoff\AppData\Local\Temp\cc0BnJ8T.s:254    .text._ZN5daisy17PersistentStorageIN6plaits5StateEE22StoreSettingsIfChangedEv:00000000 _ZN5daisy17PersistentStorageIN6plaits5StateEE22StoreSettingsIfChangedEv
-C:\Users\tomoff\AppData\Local\Temp\cc0BnJ8T.s:485    .text._ZN5daisy17PersistentStorageIN6plaits5StateEE4InitERKS2_m:00000000 $t
-C:\Users\tomoff\AppData\Local\Temp\cc0BnJ8T.s:492    .text._ZN5daisy17PersistentStorageIN6plaits5StateEE4InitERKS2_m:00000000 _ZN5daisy17PersistentStorageIN6plaits5StateEE4InitERKS2_m
-C:\Users\tomoff\AppData\Local\Temp\cc0BnJ8T.s:578    .text._ZN6plaits8Settings9LoadStateEv:00000000 $t
-C:\Users\tomoff\AppData\Local\Temp\cc0BnJ8T.s:585    .text._ZN6plaits8Settings9LoadStateEv:00000000 _ZN6plaits8Settings9LoadStateEv
-C:\Users\tomoff\AppData\Local\Temp\cc0BnJ8T.s:657    .text._ZN6plaits8Settings9SaveStateEv:00000000 $t
-C:\Users\tomoff\AppData\Local\Temp\cc0BnJ8T.s:664    .text._ZN6plaits8Settings9SaveStateEv:00000000 _ZN6plaits8Settings9SaveStateEv
-C:\Users\tomoff\AppData\Local\Temp\cc0BnJ8T.s:747    .text._ZN6plaits8Settings12RestoreStateEv:00000000 $t
-C:\Users\tomoff\AppData\Local\Temp\cc0BnJ8T.s:754    .text._ZN6plaits8Settings12RestoreStateEv:00000000 _ZN6plaits8Settings12RestoreStateEv
-C:\Users\tomoff\AppData\Local\Temp\cc0BnJ8T.s:849    .text._ZN5daisy17PersistentStorageIN6plaits15CalibrationDataEE22StoreSettingsIfChangedEv:00000000 $t
-C:\Users\tomoff\AppData\Local\Temp\cc0BnJ8T.s:856    .text._ZN5daisy17PersistentStorageIN6plaits15CalibrationDataEE22StoreSettingsIfChangedEv:00000000 _ZN5daisy17PersistentStorageIN6plaits15CalibrationDataEE22StoreSettingsIfChangedEv
-C:\Users\tomoff\AppData\Local\Temp\cc0BnJ8T.s:1053   .text._ZN5daisy17PersistentStorageIN6plaits15CalibrationDataEE4InitERKS2_m:00000000 $t
-C:\Users\tomoff\AppData\Local\Temp\cc0BnJ8T.s:1060   .text._ZN5daisy17PersistentStorageIN6plaits15CalibrationDataEE4InitERKS2_m:00000000 _ZN5daisy17PersistentStorageIN6plaits15CalibrationDataEE4InitERKS2_m
-C:\Users\tomoff\AppData\Local\Temp\cc0BnJ8T.s:1163   .text._ZN6plaits8Settings19LoadCalibrationDataEv:00000000 $t
-C:\Users\tomoff\AppData\Local\Temp\cc0BnJ8T.s:1170   .text._ZN6plaits8Settings19LoadCalibrationDataEv:00000000 _ZN6plaits8Settings19LoadCalibrationDataEv
-C:\Users\tomoff\AppData\Local\Temp\cc0BnJ8T.s:1261   .text._ZN6plaits8Settings4InitEPN5white10DaisyWhiteE:00000000 $t
-C:\Users\tomoff\AppData\Local\Temp\cc0BnJ8T.s:1268   .text._ZN6plaits8Settings4InitEPN5white10DaisyWhiteE:00000000 _ZN6plaits8Settings4InitEPN5white10DaisyWhiteE
-C:\Users\tomoff\AppData\Local\Temp\cc0BnJ8T.s:1306   .text._ZN6plaits8Settings10RestoreCalEv:00000000 $t
-C:\Users\tomoff\AppData\Local\Temp\cc0BnJ8T.s:1313   .text._ZN6plaits8Settings10RestoreCalEv:00000000 _ZN6plaits8Settings10RestoreCalEv
-C:\Users\tomoff\AppData\Local\Temp\cc0BnJ8T.s:1441   .text._ZN6plaits8Settings19SaveCalibrationDataEv:00000000 $t
-C:\Users\tomoff\AppData\Local\Temp\cc0BnJ8T.s:1448   .text._ZN6plaits8Settings19SaveCalibrationDataEv:00000000 _ZN6plaits8Settings19SaveCalibrationDataEv
-C:\Users\tomoff\AppData\Local\Temp\cc0BnJ8T.s:1558   .rodata:00000000 $d
+C:\Users\tomoff\AppData\Local\Temp\ccAcSHXK.s:17     .text._ZN6plaits5StateC2Ev:00000000 $t
+C:\Users\tomoff\AppData\Local\Temp\ccAcSHXK.s:25     .text._ZN6plaits5StateC2Ev:00000000 _ZN6plaits5StateC2Ev
+C:\Users\tomoff\AppData\Local\Temp\ccAcSHXK.s:72     .text._ZN6plaits5StateC2Ev:00000034 $d
+C:\Users\tomoff\AppData\Local\Temp\ccAcSHXK.s:25     .text._ZN6plaits5StateC2Ev:00000000 _ZN6plaits5StateC1Ev
+C:\Users\tomoff\AppData\Local\Temp\ccAcSHXK.s:79     .text._ZN6plaits15CalibrationDataC2Ev:00000000 $t
+C:\Users\tomoff\AppData\Local\Temp\ccAcSHXK.s:86     .text._ZN6plaits15CalibrationDataC2Ev:00000000 _ZN6plaits15CalibrationDataC2Ev
+C:\Users\tomoff\AppData\Local\Temp\ccAcSHXK.s:127    .text._ZN6plaits15CalibrationDataC2Ev:00000024 $d
+C:\Users\tomoff\AppData\Local\Temp\ccAcSHXK.s:86     .text._ZN6plaits15CalibrationDataC2Ev:00000000 _ZN6plaits15CalibrationDataC1Ev
+C:\Users\tomoff\AppData\Local\Temp\ccAcSHXK.s:134    .text._ZN5daisy17PersistentStorageIN6plaits5StateEEC2ERNS_10QSPIHandleE:00000000 $t
+C:\Users\tomoff\AppData\Local\Temp\ccAcSHXK.s:141    .text._ZN5daisy17PersistentStorageIN6plaits5StateEEC2ERNS_10QSPIHandleE:00000000 _ZN5daisy17PersistentStorageIN6plaits5StateEEC2ERNS_10QSPIHandleE
+C:\Users\tomoff\AppData\Local\Temp\ccAcSHXK.s:141    .text._ZN5daisy17PersistentStorageIN6plaits5StateEEC2ERNS_10QSPIHandleE:00000000 _ZN5daisy17PersistentStorageIN6plaits5StateEEC1ERNS_10QSPIHandleE
+C:\Users\tomoff\AppData\Local\Temp\ccAcSHXK.s:191    .text._ZN5daisy17PersistentStorageIN6plaits15CalibrationDataEEC2ERNS_10QSPIHandleE:00000000 $t
+C:\Users\tomoff\AppData\Local\Temp\ccAcSHXK.s:198    .text._ZN5daisy17PersistentStorageIN6plaits15CalibrationDataEEC2ERNS_10QSPIHandleE:00000000 _ZN5daisy17PersistentStorageIN6plaits15CalibrationDataEEC2ERNS_10QSPIHandleE
+C:\Users\tomoff\AppData\Local\Temp\ccAcSHXK.s:198    .text._ZN5daisy17PersistentStorageIN6plaits15CalibrationDataEEC2ERNS_10QSPIHandleE:00000000 _ZN5daisy17PersistentStorageIN6plaits15CalibrationDataEEC1ERNS_10QSPIHandleE
+C:\Users\tomoff\AppData\Local\Temp\ccAcSHXK.s:247    .text._ZN5daisy17PersistentStorageIN6plaits5StateEE22StoreSettingsIfChangedEv:00000000 $t
+C:\Users\tomoff\AppData\Local\Temp\ccAcSHXK.s:254    .text._ZN5daisy17PersistentStorageIN6plaits5StateEE22StoreSettingsIfChangedEv:00000000 _ZN5daisy17PersistentStorageIN6plaits5StateEE22StoreSettingsIfChangedEv
+C:\Users\tomoff\AppData\Local\Temp\ccAcSHXK.s:485    .text._ZN5daisy17PersistentStorageIN6plaits5StateEE4InitERKS2_m:00000000 $t
+C:\Users\tomoff\AppData\Local\Temp\ccAcSHXK.s:492    .text._ZN5daisy17PersistentStorageIN6plaits5StateEE4InitERKS2_m:00000000 _ZN5daisy17PersistentStorageIN6plaits5StateEE4InitERKS2_m
+C:\Users\tomoff\AppData\Local\Temp\ccAcSHXK.s:578    .text._ZN6plaits8Settings9LoadStateEv:00000000 $t
+C:\Users\tomoff\AppData\Local\Temp\ccAcSHXK.s:585    .text._ZN6plaits8Settings9LoadStateEv:00000000 _ZN6plaits8Settings9LoadStateEv
+C:\Users\tomoff\AppData\Local\Temp\ccAcSHXK.s:657    .text._ZN6plaits8Settings9SaveStateEv:00000000 $t
+C:\Users\tomoff\AppData\Local\Temp\ccAcSHXK.s:664    .text._ZN6plaits8Settings9SaveStateEv:00000000 _ZN6plaits8Settings9SaveStateEv
+C:\Users\tomoff\AppData\Local\Temp\ccAcSHXK.s:747    .text._ZN6plaits8Settings12RestoreStateEv:00000000 $t
+C:\Users\tomoff\AppData\Local\Temp\ccAcSHXK.s:754    .text._ZN6plaits8Settings12RestoreStateEv:00000000 _ZN6plaits8Settings12RestoreStateEv
+C:\Users\tomoff\AppData\Local\Temp\ccAcSHXK.s:849    .text._ZN5daisy17PersistentStorageIN6plaits15CalibrationDataEE22StoreSettingsIfChangedEv:00000000 $t
+C:\Users\tomoff\AppData\Local\Temp\ccAcSHXK.s:856    .text._ZN5daisy17PersistentStorageIN6plaits15CalibrationDataEE22StoreSettingsIfChangedEv:00000000 _ZN5daisy17PersistentStorageIN6plaits15CalibrationDataEE22StoreSettingsIfChangedEv
+C:\Users\tomoff\AppData\Local\Temp\ccAcSHXK.s:1053   .text._ZN5daisy17PersistentStorageIN6plaits15CalibrationDataEE4InitERKS2_m:00000000 $t
+C:\Users\tomoff\AppData\Local\Temp\ccAcSHXK.s:1060   .text._ZN5daisy17PersistentStorageIN6plaits15CalibrationDataEE4InitERKS2_m:00000000 _ZN5daisy17PersistentStorageIN6plaits15CalibrationDataEE4InitERKS2_m
+C:\Users\tomoff\AppData\Local\Temp\ccAcSHXK.s:1163   .text._ZN6plaits8Settings19LoadCalibrationDataEv:00000000 $t
+C:\Users\tomoff\AppData\Local\Temp\ccAcSHXK.s:1170   .text._ZN6plaits8Settings19LoadCalibrationDataEv:00000000 _ZN6plaits8Settings19LoadCalibrationDataEv
+C:\Users\tomoff\AppData\Local\Temp\ccAcSHXK.s:1261   .text._ZN6plaits8Settings4InitEPN5white10DaisyWhiteE:00000000 $t
+C:\Users\tomoff\AppData\Local\Temp\ccAcSHXK.s:1268   .text._ZN6plaits8Settings4InitEPN5white10DaisyWhiteE:00000000 _ZN6plaits8Settings4InitEPN5white10DaisyWhiteE
+C:\Users\tomoff\AppData\Local\Temp\ccAcSHXK.s:1306   .text._ZN6plaits8Settings10RestoreCalEv:00000000 $t
+C:\Users\tomoff\AppData\Local\Temp\ccAcSHXK.s:1313   .text._ZN6plaits8Settings10RestoreCalEv:00000000 _ZN6plaits8Settings10RestoreCalEv
+C:\Users\tomoff\AppData\Local\Temp\ccAcSHXK.s:1441   .text._ZN6plaits8Settings19SaveCalibrationDataEv:00000000 $t
+C:\Users\tomoff\AppData\Local\Temp\ccAcSHXK.s:1448   .text._ZN6plaits8Settings19SaveCalibrationDataEv:00000000 _ZN6plaits8Settings19SaveCalibrationDataEv
+C:\Users\tomoff\AppData\Local\Temp\ccAcSHXK.s:1558   .rodata:00000000 $d
                            .group:00000000 _ZN6plaits5StateC5Ev
                            .group:00000000 _ZN6plaits15CalibrationDataC5Ev
                            .group:00000000 _ZN5daisy17PersistentStorageIN6plaits5StateEEC5ERNS_10QSPIHandleE

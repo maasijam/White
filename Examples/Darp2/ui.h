@@ -30,7 +30,7 @@
 #define PLAITS_UI_H_
 
 #include "stmlib/stmlib.h"
-
+#include "stmlib/dsp/hysteresis_quantizer.h"
 
 #include "daisy_white.h"
 #include "dsp/voice.h"
@@ -50,7 +50,7 @@ const int kNumNormalizedChannels = 3;
 const int kProbeSequenceDuration = 32;
 const int kNumLEDs = 4;
 const int kNumSWs = 8;
-const int kNumEngines = 1;
+const int kNumEngines = 2;
 
 enum UiMode {
   UI_MODE_NORMAL,
@@ -63,7 +63,8 @@ enum UiMode {
   UI_MODE_CALIBRATION_C3_R,
   UI_MODE_CALIBRATION_FINISH,
   UI_MODE_ERROR,
-  UI_MODE_TUNER
+  UI_MODE_TUNER,
+  UI_MODE_RANDOM
 };
 
 enum CvCtrlState {
@@ -92,6 +93,7 @@ class Ui {
             DaisyWhite* hw);
   
   void Poll();
+  
   
   
   void SaveCalibrationData();
@@ -128,6 +130,7 @@ class Ui {
   void ProcessPotsHiddenParameters();
   void LoadState();
   void LoadCal();
+  void RandomState();
    
   
   void DetectNormalization();
@@ -182,6 +185,8 @@ class Ui {
   
   int active_engine_[NUM_ARPS];
   int engineCounter_[NUM_ARPS];
+
+  stmlib::HysteresisQuantizer2 octave_quantizer_;
 
     /** @brief called during a customized calibration UI to record the 1V value */
     inline void CalibrateV1_L(float v1) { warp_v1_L_ = v1; }

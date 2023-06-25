@@ -99,8 +99,9 @@ build/voice.o: dsp/voice.cc \
  dsp/engine/engine.h dsp/engine/../dsp.h ../../stmlib/dsp/units.h \
  dsp/engine/../oscillator/harmonic_oscillator.h \
  ../../stmlib/dsp/parameter_interpolator.h \
+ dsp/engine/../oscillator/sine_oscillator.h ../../stmlib/dsp/rsqrt.h \
  dsp/engine/../oscillator/../../resources.h dsp/engine/engine.h \
- dsp/engine/string_engine.h \
+ dsp/engine/fm_engine.h dsp/engine/string_engine.h \
  dsp/engine/../physical_modelling/string_voice.h \
  dsp/engine/../physical_modelling/string.h \
  dsp/engine/../physical_modelling/delay_line.h \
@@ -111,10 +112,17 @@ build/voice.o: dsp/voice.cc \
  dsp/engine/waveshaping_engine.h dsp/engine/../oscillator/oscillator.h \
  ../../stmlib/dsp/hysteresis_quantizer.h \
  dsp/engine2/phase_distortion_engine.h dsp/engine2/../engine/engine.h \
- dsp/engine2/../oscillator/variable_shape_oscillator.h dsp/envelope.h \
- dsp/fx/low_pass_gate.h ../../DaisySP/Source/daisysp.h \
- ../../DaisySP/Source/Control/adenv.h ../../DaisySP/Source/Control/adsr.h \
- ../../DaisySP/Source/Control/line.h \
+ dsp/engine2/../oscillator/variable_shape_oscillator.h \
+ dsp/engine2/six_op_engine.h dsp/engine2/../fm/algorithms.h \
+ dsp/engine2/../fm/operator.h \
+ dsp/engine2/../fm/../oscillator/sine_oscillator.h \
+ dsp/engine2/../fm/lfo.h ../../stmlib/utils/random.h \
+ dsp/engine2/../fm/dx_units.h dsp/engine2/../fm/patch.h \
+ dsp/engine2/../fm/voice.h dsp/engine2/../fm/algorithms.h \
+ dsp/engine2/../fm/envelope.h dsp/engine2/../fm/patch.h \
+ dsp/engine2/../../resources_fm.h dsp/envelope.h dsp/fx/low_pass_gate.h \
+ ../../DaisySP/Source/daisysp.h ../../DaisySP/Source/Control/adenv.h \
+ ../../DaisySP/Source/Control/adsr.h ../../DaisySP/Source/Control/line.h \
  ../../DaisySP/Source/Control/phasor.h \
  ../../DaisySP/Source/Drums/analogbassdrum.h \
  ../../DaisySP/Source/Synthesis/oscillator.h \
@@ -283,8 +291,11 @@ dsp/engine/../dsp.h:
 ../../stmlib/dsp/units.h:
 dsp/engine/../oscillator/harmonic_oscillator.h:
 ../../stmlib/dsp/parameter_interpolator.h:
+dsp/engine/../oscillator/sine_oscillator.h:
+../../stmlib/dsp/rsqrt.h:
 dsp/engine/../oscillator/../../resources.h:
 dsp/engine/engine.h:
+dsp/engine/fm_engine.h:
 dsp/engine/string_engine.h:
 dsp/engine/../physical_modelling/string_voice.h:
 dsp/engine/../physical_modelling/string.h:
@@ -300,6 +311,19 @@ dsp/engine/../oscillator/oscillator.h:
 dsp/engine2/phase_distortion_engine.h:
 dsp/engine2/../engine/engine.h:
 dsp/engine2/../oscillator/variable_shape_oscillator.h:
+dsp/engine2/six_op_engine.h:
+dsp/engine2/../fm/algorithms.h:
+dsp/engine2/../fm/operator.h:
+dsp/engine2/../fm/../oscillator/sine_oscillator.h:
+dsp/engine2/../fm/lfo.h:
+../../stmlib/utils/random.h:
+dsp/engine2/../fm/dx_units.h:
+dsp/engine2/../fm/patch.h:
+dsp/engine2/../fm/voice.h:
+dsp/engine2/../fm/algorithms.h:
+dsp/engine2/../fm/envelope.h:
+dsp/engine2/../fm/patch.h:
+dsp/engine2/../../resources_fm.h:
 dsp/envelope.h:
 dsp/fx/low_pass_gate.h:
 ../../DaisySP/Source/daisysp.h:

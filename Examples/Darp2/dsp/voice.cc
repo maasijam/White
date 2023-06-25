@@ -38,6 +38,7 @@ using namespace daisysp;
 void Voice::Init(BufferAllocator* allocator) {
   engines_.Init();
   engines_.RegisterInstance(&virtual_analog_engine_, false, 0.8f, 0.8f);
+  engines_.RegisterInstance(&six_op_engine_, true, 1.0f, 1.0f);
   //engines_.RegisterInstance(&waveshaping_engine_, false, 0.7f, 0.6f);
   //engines_.RegisterInstance(&fm_engine_, false, 0.6f, 0.6f);
   //engines_.RegisterInstance(&grain_engine_, false, 0.7f, 0.6f);
@@ -63,6 +64,7 @@ void Voice::Init(BufferAllocator* allocator) {
   
   engine_quantizer_.Init(engines_.size(), 0.05f, true);
   previous_engine_index_ = -1;
+  reload_user_data_ = false;
   engine_cv_ = 0.0f;
   
   out_post_processor_.Init();
@@ -116,6 +118,12 @@ void Voice::Render(
   Engine* e = engines_.get(engine_index);
   
   if (engine_index != previous_engine_index_) {
+
+    const uint8_t* data = nullptr;
+    if (engine_index == 1) {
+      data = fm_patches_table[engine_index - 1];
+    }
+    e->LoadUserData(data);
     e->Reset();
     out_post_processor_.Reset();
     previous_engine_index_ = engine_index;

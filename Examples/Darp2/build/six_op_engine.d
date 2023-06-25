@@ -105,7 +105,7 @@ build/six_op_engine.o: dsp/engine2/six_op_engine.cc \
  dsp/engine2/../fm/dx_units.h dsp/engine2/../fm/patch.h \
  dsp/engine2/../fm/voice.h dsp/engine2/../fm/algorithms.h \
  dsp/engine2/../fm/envelope.h dsp/engine2/../fm/patch.h \
- dsp/engine2/../../resources.h
+ dsp/engine2/../../resources_fm.h dsp/engine2/../../resources.h
 ../../libDaisy/Drivers/CMSIS/Device/ST/STM32H7xx/Include/stm32h7xx.h:
 ../../libDaisy/Drivers/CMSIS/Device/ST/STM32H7xx/Include/stm32h750xx.h:
 ../../libDaisy/Drivers/CMSIS/Include/core_cm7.h:
@@ -222,4 +222,5 @@ dsp/engine2/../fm/voice.h:
 dsp/engine2/../fm/algorithms.h:
 dsp/engine2/../fm/envelope.h:
 dsp/engine2/../fm/patch.h:
+dsp/engine2/../../resources_fm.h:
 dsp/engine2/../../resources.h:

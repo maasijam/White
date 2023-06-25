@@ -1,4 +1,4 @@
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cce1bTJj.s 			page 1
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccWkrroz.s 			page 1
 
 
    1              		.cpu cortex-m7
@@ -58,7 +58,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cce1bTJj.s 			page 1
   28:dsp/speech/sam_speech_synth.cc **** 
   29:dsp/speech/sam_speech_synth.cc **** #include "sam_speech_synth.h"
   30:dsp/speech/sam_speech_synth.cc **** 
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cce1bTJj.s 			page 2
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccWkrroz.s 			page 2
 
 
   31:dsp/speech/sam_speech_synth.cc **** #include <algorithm>
@@ -118,7 +118,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cce1bTJj.s 			page 1
   27:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****  * Copyright (c) 1994
   28:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****  * Hewlett-Packard Company
   29:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****  *
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cce1bTJj.s 			page 3
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccWkrroz.s 			page 3
 
 
   30:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****  * Permission to use, copy, modify, distribute and sell this software
@@ -178,7 +178,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cce1bTJj.s 			page 1
   84:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****    * A constexpr wrapper for __builtin_memcmp.
   85:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****    * @param __num The number of elements of type _Tp (not bytes).
   86:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****    */
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cce1bTJj.s 			page 4
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccWkrroz.s 			page 4
 
 
   87:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****   template<typename _Tp, typename _Up>
@@ -238,7 +238,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cce1bTJj.s 			page 1
  141:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****    *  @ingroup mutating_algorithms
  142:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****    *  @param  __a  An iterator.
  143:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****    *  @param  __b  Another iterator.
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cce1bTJj.s 			page 5
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccWkrroz.s 			page 5
 
 
  144:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****    *  @return   Nothing.
@@ -298,7 +298,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cce1bTJj.s 			page 1
  198:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****   template<typename _ForwardIterator1, typename _ForwardIterator2>
  199:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****     _GLIBCXX20_CONSTEXPR
  200:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****     _ForwardIterator2
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cce1bTJj.s 			page 6
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccWkrroz.s 			page 6
 
 
  201:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****     swap_ranges(_ForwardIterator1 __first1, _ForwardIterator1 __last1,
@@ -358,7 +358,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cce1bTJj.s 			page 1
  255:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****     {
  256:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****       // concept requirements
  257:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****       __glibcxx_function_requires(_LessThanComparableConcept<_Tp>)
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cce1bTJj.s 			page 7
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccWkrroz.s 			page 7
 
 
  258:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****       //return  __a < __b ? __b : __a;
@@ -418,7 +418,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cce1bTJj.s 			page 1
  312:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****     inline _Iterator
  313:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****     __niter_base(_Iterator __it)
  314:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****     _GLIBCXX_NOEXCEPT_IF(std::is_nothrow_copy_constructible<_Iterator>::value)
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cce1bTJj.s 			page 8
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccWkrroz.s 			page 8
 
 
  315:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****     { return __it; }
@@ -478,7 +478,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cce1bTJj.s 			page 1
  369:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****   template<>
  370:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****     struct __copy_move<false, false, random_access_iterator_tag>
  371:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****     {
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cce1bTJj.s 			page 9
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccWkrroz.s 			page 9
 
 
  372:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****       template<typename _II, typename _OI>
@@ -538,7 +538,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cce1bTJj.s 			page 1
  426:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** 	    __builtin_memmove(__result, __first, sizeof(_Tp) * _Num);
  427:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** 	  return __result + _Num;
  428:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** 	}
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cce1bTJj.s 			page 10
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccWkrroz.s 			page 10
 
 
  429:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****     };
@@ -598,7 +598,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cce1bTJj.s 			page 1
  483:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** 	   typename _Tp, typename _Ref, typename _Ptr, typename _OI>
  484:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****     _OI
  485:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****     __copy_move_a1(_GLIBCXX_STD_C::_Deque_iterator<_Tp, _Ref, _Ptr>,
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cce1bTJj.s 			page 11
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccWkrroz.s 			page 11
 
 
  486:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** 		   _GLIBCXX_STD_C::_Deque_iterator<_Tp, _Ref, _Ptr>,
@@ -658,7 +658,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cce1bTJj.s 			page 1
  540:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****   /**
  541:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****    *  @brief Copies the range [first,last) into result.
  542:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****    *  @ingroup mutating_algorithms
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cce1bTJj.s 			page 12
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccWkrroz.s 			page 12
 
 
  543:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****    *  @param  __first  An input iterator.
@@ -718,7 +718,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cce1bTJj.s 			page 1
  597:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****       __glibcxx_function_requires(_OutputIteratorConcept<_OI,
  598:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** 	    typename iterator_traits<_II>::value_type>)
  599:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****       __glibcxx_requires_can_increment_range(__first, __last, __result);
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cce1bTJj.s 			page 13
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccWkrroz.s 			page 13
 
 
  600:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** 
@@ -778,7 +778,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cce1bTJj.s 			page 1
  654:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****     };
  655:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** 
  656:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** #if __cplusplus >= 201103L
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cce1bTJj.s 			page 14
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccWkrroz.s 			page 14
 
 
  657:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****   template<>
@@ -838,7 +838,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cce1bTJj.s 			page 1
  711:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** 								 __result);
  712:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****     }
  713:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** 
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cce1bTJj.s 			page 15
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccWkrroz.s 			page 15
 
 
  714:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****   template<bool _IsMove, typename _BI1, typename _BI2>
@@ -898,7 +898,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cce1bTJj.s 			page 1
  768:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** 	   typename _IIte, typename _ISeq, typename _ICat,
  769:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** 	   typename _OIte, typename _OSeq, typename _OCat>
  770:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****     ::__gnu_debug::_Safe_iterator<_OIte, _OSeq, _OCat>
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cce1bTJj.s 			page 16
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccWkrroz.s 			page 16
 
 
  771:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****     __copy_move_backward_a(
@@ -958,7 +958,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cce1bTJj.s 			page 1
  825:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****    *  optimizations such as unrolling).
  826:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****    *
  827:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****    *  Result may not be in the range (first,last].  Use move instead.  Note
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cce1bTJj.s 			page 17
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccWkrroz.s 			page 17
 
 
  828:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****    *  that the start of the output range may overlap [first,last).
@@ -1018,7 +1018,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cce1bTJj.s 			page 1
   46:dsp/speech/sam_speech_synth.cc ****   frequency_ = 0.0f;
   50              		.loc 1 46 3 is_stmt 1 view .LVU5
   51              		.loc 1 46 14 is_stmt 0 view .LVU6
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cce1bTJj.s 			page 18
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccWkrroz.s 			page 18
 
 
   52 0006 4360     		str	r3, [r0, #4]	@ float
@@ -1078,7 +1078,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cce1bTJj.s 			page 1
  913:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****     __fill_a(_FIte __first, _FIte __last, const _Tp& __value)
  914:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****     { std::__fill_a1(__first, __last, __value); }
  915:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** 
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cce1bTJj.s 			page 19
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccWkrroz.s 			page 19
 
 
  916:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****   template<typename _Ite, typename _Seq, typename _Cat, typename _Tp>
@@ -1138,7 +1138,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cce1bTJj.s 			page 1
   87              	.LBE39:
   88              	.LBE41:
   89              	.LBE43:
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cce1bTJj.s 			page 20
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccWkrroz.s 			page 20
 
 
   90              	.LBE45:
@@ -1198,7 +1198,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cce1bTJj.s 			page 1
   88:dsp/speech/sam_speech_synth.cc ****   float formant_shift,
   89:dsp/speech/sam_speech_synth.cc ****   uint32_t* formant_frequency,
   90:dsp/speech/sam_speech_synth.cc ****   float* formant_amplitude) {
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cce1bTJj.s 			page 21
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccWkrroz.s 			page 21
 
 
  110              		.loc 1 90 29 is_stmt 1 view -0
@@ -1258,7 +1258,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cce1bTJj.s 			page 1
  152 0034 E0EE877A 		vfma.f32	s15, s1, s14
  153              	.LVL9:
   97:dsp/speech/sam_speech_synth.cc ****   for (int i = 0; i < kSAMNumFormants; ++i) {
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cce1bTJj.s 			page 22
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccWkrroz.s 			page 22
 
 
  154              		.loc 1 97 3 is_stmt 1 view .LVU34
@@ -1318,7 +1318,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cce1bTJj.s 			page 1
  100:dsp/speech/sam_speech_synth.cc ****     f *= 8.0f * formant_shift * 4294967296.0f / kSampleRate;
  192              		.loc 1 100 26 discriminator 2 view .LVU49
  193 006e 37EE677A 		vsub.f32	s14, s14, s15
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cce1bTJj.s 			page 23
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccWkrroz.s 			page 23
 
 
  100:dsp/speech/sam_speech_synth.cc ****     f *= 8.0f * formant_shift * 4294967296.0f / kSampleRate;
@@ -1378,7 +1378,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cce1bTJj.s 			page 1
  236 00aa D1D1     		bne	.L3
  237              	.LBE46:
  107:dsp/speech/sam_speech_synth.cc ****   }
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cce1bTJj.s 			page 24
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccWkrroz.s 			page 24
 
 
  108:dsp/speech/sam_speech_synth.cc **** }
@@ -1438,7 +1438,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cce1bTJj.s 			page 1
  279              		.cfi_def_cfa_offset 20
  280              		.cfi_offset 4, -20
  281              		.cfi_offset 5, -16
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cce1bTJj.s 			page 25
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccWkrroz.s 			page 25
 
 
  282              		.cfi_offset 6, -12
@@ -1498,7 +1498,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cce1bTJj.s 			page 1
  325              		.loc 1 125 27 view .LVU93
  326 004c 4B42     		rsbs	r3, r1, #0
  327 004e 01F00701 		and	r1, r1, #7
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cce1bTJj.s 			page 26
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccWkrroz.s 			page 26
 
 
  328 0052 03F00703 		and	r3, r3, #7
@@ -1558,7 +1558,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cce1bTJj.s 			page 1
  132:dsp/speech/sam_speech_synth.cc **** 
  133:dsp/speech/sam_speech_synth.cc ****   uint32_t formant_frequency[kSAMNumFormants];
  373              		.loc 1 133 3 is_stmt 1 view .LVU107
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cce1bTJj.s 			page 27
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccWkrroz.s 			page 27
 
 
  134:dsp/speech/sam_speech_synth.cc ****   float formant_amplitude[kSAMNumFormants];
@@ -1618,7 +1618,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cce1bTJj.s 			page 1
   29:../../stmlib/dsp/parameter_interpolator.h **** #ifndef STMLIB_DSP_PARAMETER_INTERPOLATOR_H_
   30:../../stmlib/dsp/parameter_interpolator.h **** #define STMLIB_DSP_PARAMETER_INTERPOLATOR_H_
   31:../../stmlib/dsp/parameter_interpolator.h **** 
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cce1bTJj.s 			page 28
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccWkrroz.s 			page 28
 
 
   32:../../stmlib/dsp/parameter_interpolator.h **** #include "stmlib/stmlib.h"
@@ -1678,7 +1678,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cce1bTJj.s 			page 1
  151:dsp/speech/sam_speech_synth.cc ****     if (phase_ >= 1.0f) {
  152:dsp/speech/sam_speech_synth.cc ****       phase_ -= 1.0f;
  153:dsp/speech/sam_speech_synth.cc ****       float t = phase_ / frequency;
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cce1bTJj.s 			page 29
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccWkrroz.s 			page 29
 
 
  154:dsp/speech/sam_speech_synth.cc ****       formant_phase_[0] = static_cast<uint32_t>(
@@ -1738,7 +1738,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cce1bTJj.s 			page 1
  443              	.LBE112:
  444              	.LBB113:
  445              	.LBB83:
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cce1bTJj.s 			page 30
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccWkrroz.s 			page 30
 
 
  446              	.LBB80:
@@ -1798,7 +1798,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cce1bTJj.s 			page 1
   61:../../stmlib/dsp/parameter_interpolator.h ****     return value_;
  486              		.loc 3 61 5 is_stmt 1 view .LVU144
  487              		.loc 3 61 5 is_stmt 0 view .LVU145
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cce1bTJj.s 			page 31
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccWkrroz.s 			page 31
 
 
  488              	.LBE94:
@@ -1858,7 +1858,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cce1bTJj.s 			page 1
  155:dsp/speech/sam_speech_synth.cc ****       formant_phase_[1] = static_cast<uint32_t>(
  527              		.loc 1 155 13 view .LVU161
  528 0102 65EE865A 		vmul.f32	s11, s11, s12
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cce1bTJj.s 			page 32
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccWkrroz.s 			page 32
 
 
  154:dsp/speech/sam_speech_synth.cc ****           t * static_cast<float>(formant_frequency[0]));
@@ -1918,7 +1918,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cce1bTJj.s 			page 1
   19:../../stmlib/dsp/polyblep.h **** // LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
   20:../../stmlib/dsp/polyblep.h **** // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
   21:../../stmlib/dsp/polyblep.h **** // THE SOFTWARE.
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cce1bTJj.s 			page 33
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccWkrroz.s 			page 33
 
 
   22:../../stmlib/dsp/polyblep.h **** // 
@@ -1978,7 +1978,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cce1bTJj.s 			page 1
  161:dsp/speech/sam_speech_synth.cc ****     } else {
  584              		.loc 1 161 25 view .LVU183
  585              	.LBE87:
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cce1bTJj.s 			page 34
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccWkrroz.s 			page 34
 
 
  586              	.LBE97:
@@ -2038,7 +2038,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cce1bTJj.s 			page 1
  624              	.LBB104:
  625              	.LBB100:
  236:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****       return __a;
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cce1bTJj.s 			page 35
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccWkrroz.s 			page 35
 
 
  626              		.loc 2 236 9 view .LVU200
@@ -2098,7 +2098,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cce1bTJj.s 			page 1
  175:dsp/speech/sam_speech_synth.cc ****     s += lut_sine[formant_phase_[2] >> 22] * formant_amplitude[2];
  667              		.loc 1 175 7 is_stmt 0 view .LVU215
  668 019e D0ED007A 		vldr.32	s15, [r0]
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cce1bTJj.s 			page 36
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccWkrroz.s 			page 36
 
 
  669              		.loc 1 176 37 view .LVU216
@@ -2158,7 +2158,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cce1bTJj.s 			page 1
  712 01d4 2369     		ldr	r3, [r4, #16]
  713              	.LBE107:
  147:dsp/speech/sam_speech_synth.cc ****     const float frequency = fm.Next();
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cce1bTJj.s 			page 37
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccWkrroz.s 			page 37
 
 
  714              		.loc 1 147 23 view .LVU233
@@ -2218,7 +2218,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cce1bTJj.s 			page 1
  755 01f6 F0BD     		pop	{r4, r5, r6, r7, pc}
  756              	.LVL66:
  757              	.L28:
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cce1bTJj.s 			page 38
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccWkrroz.s 			page 38
 
 
  758              		.loc 1 181 1 view .LVU247
@@ -2278,7 +2278,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cce1bTJj.s 			page 1
  817 0014 BD       		.byte	-67
  818 0015 0A       		.byte	10
  819 0016 F7       		.byte	-9
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cce1bTJj.s 			page 39
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccWkrroz.s 			page 39
 
 
  820 0017 08       		.byte	8
@@ -2338,7 +2338,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cce1bTJj.s 			page 1
  874 004d 07       		.byte	7
  875 004e 24       		.byte	36
  876 004f 0E       		.byte	14
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cce1bTJj.s 			page 40
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccWkrroz.s 			page 40
 
 
  877 0050 53       		.byte	83
@@ -2387,22 +2387,22 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cce1bTJj.s 			page 1
  920              		.file 24 "dsp/speech/../oscillator/oscillator.h"
  921              		.file 25 "dsp/speech/../../resources.h"
  922              		.file 26 "<built-in>"
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cce1bTJj.s 			page 41
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccWkrroz.s 			page 41
 
 
 DEFINED SYMBOLS
                             *ABS*:00000000 sam_speech_synth.cc
-C:\Users\tomoff\AppData\Local\Temp\cce1bTJj.s:17     .text._ZN6plaits14SAMSpeechSynth4InitEv:00000000 $t
-C:\Users\tomoff\AppData\Local\Temp\cce1bTJj.s:25     .text._ZN6plaits14SAMSpeechSynth4InitEv:00000000 _ZN6plaits14SAMSpeechSynth4InitEv
-C:\Users\tomoff\AppData\Local\Temp\cce1bTJj.s:100    .text._ZN6plaits14SAMSpeechSynth22InterpolatePhonemeDataEffPmPf:00000000 $t
-C:\Users\tomoff\AppData\Local\Temp\cce1bTJj.s:107    .text._ZN6plaits14SAMSpeechSynth22InterpolatePhonemeDataEffPmPf:00000000 _ZN6plaits14SAMSpeechSynth22InterpolatePhonemeDataEffPmPf
-C:\Users\tomoff\AppData\Local\Temp\cce1bTJj.s:245    .text._ZN6plaits14SAMSpeechSynth22InterpolatePhonemeDataEffPmPf:000000b0 $d
-C:\Users\tomoff\AppData\Local\Temp\cce1bTJj.s:253    .text._ZN6plaits14SAMSpeechSynth6RenderEbfffPfS1_j:00000000 $t
-C:\Users\tomoff\AppData\Local\Temp\cce1bTJj.s:260    .text._ZN6plaits14SAMSpeechSynth6RenderEbfffPfS1_j:00000000 _ZN6plaits14SAMSpeechSynth6RenderEbfffPfS1_j
-C:\Users\tomoff\AppData\Local\Temp\cce1bTJj.s:761    .text._ZN6plaits14SAMSpeechSynth6RenderEbfffPfS1_j:000001f8 $d
-C:\Users\tomoff\AppData\Local\Temp\cce1bTJj.s:775    .data._ZN6plaits14SAMSpeechSynth21formant_amplitude_lutE:00000000 _ZN6plaits14SAMSpeechSynth21formant_amplitude_lutE
-C:\Users\tomoff\AppData\Local\Temp\cce1bTJj.s:796    .data._ZN6plaits14SAMSpeechSynth9phonemes_E:00000000 _ZN6plaits14SAMSpeechSynth9phonemes_E
-C:\Users\tomoff\AppData\Local\Temp\cce1bTJj.s:771    .data._ZN6plaits14SAMSpeechSynth21formant_amplitude_lutE:00000000 $d
+C:\Users\tomoff\AppData\Local\Temp\ccWkrroz.s:17     .text._ZN6plaits14SAMSpeechSynth4InitEv:00000000 $t
+C:\Users\tomoff\AppData\Local\Temp\ccWkrroz.s:25     .text._ZN6plaits14SAMSpeechSynth4InitEv:00000000 _ZN6plaits14SAMSpeechSynth4InitEv
+C:\Users\tomoff\AppData\Local\Temp\ccWkrroz.s:100    .text._ZN6plaits14SAMSpeechSynth22InterpolatePhonemeDataEffPmPf:00000000 $t
+C:\Users\tomoff\AppData\Local\Temp\ccWkrroz.s:107    .text._ZN6plaits14SAMSpeechSynth22InterpolatePhonemeDataEffPmPf:00000000 _ZN6plaits14SAMSpeechSynth22InterpolatePhonemeDataEffPmPf
+C:\Users\tomoff\AppData\Local\Temp\ccWkrroz.s:245    .text._ZN6plaits14SAMSpeechSynth22InterpolatePhonemeDataEffPmPf:000000b0 $d
+C:\Users\tomoff\AppData\Local\Temp\ccWkrroz.s:253    .text._ZN6plaits14SAMSpeechSynth6RenderEbfffPfS1_j:00000000 $t
+C:\Users\tomoff\AppData\Local\Temp\ccWkrroz.s:260    .text._ZN6plaits14SAMSpeechSynth6RenderEbfffPfS1_j:00000000 _ZN6plaits14SAMSpeechSynth6RenderEbfffPfS1_j
+C:\Users\tomoff\AppData\Local\Temp\ccWkrroz.s:761    .text._ZN6plaits14SAMSpeechSynth6RenderEbfffPfS1_j:000001f8 $d
+C:\Users\tomoff\AppData\Local\Temp\ccWkrroz.s:775    .data._ZN6plaits14SAMSpeechSynth21formant_amplitude_lutE:00000000 _ZN6plaits14SAMSpeechSynth21formant_amplitude_lutE
+C:\Users\tomoff\AppData\Local\Temp\ccWkrroz.s:796    .data._ZN6plaits14SAMSpeechSynth9phonemes_E:00000000 _ZN6plaits14SAMSpeechSynth9phonemes_E
+C:\Users\tomoff\AppData\Local\Temp\ccWkrroz.s:771    .data._ZN6plaits14SAMSpeechSynth21formant_amplitude_lutE:00000000 $d
 
 UNDEFINED SYMBOLS
 _ZN6plaits8lut_sineE

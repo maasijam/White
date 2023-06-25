@@ -1,4 +1,4 @@
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccmXWzad.s 			page 1
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccFnuyVk.s 			page 1
 
 
    1              		.cpu cortex-m7
@@ -58,7 +58,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccmXWzad.s 			page 1
   28:dsp/engine/noise_engine.cc **** 
   29:dsp/engine/noise_engine.cc **** #include "noise_engine.h"
   30:dsp/engine/noise_engine.cc **** 
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccmXWzad.s 			page 2
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccFnuyVk.s 			page 2
 
 
   31:dsp/engine/noise_engine.cc **** #include "stmlib/dsp/parameter_interpolator.h"
@@ -118,7 +118,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccmXWzad.s 			page 1
   10:../../stmlib/dsp/filter.h **** // furnished to do so, subject to the following conditions:
   11:../../stmlib/dsp/filter.h **** // 
   12:../../stmlib/dsp/filter.h **** // The above copyright notice and this permission notice shall be included in
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccmXWzad.s 			page 3
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccFnuyVk.s 			page 3
 
 
   13:../../stmlib/dsp/filter.h **** // all copies or substantial portions of the Software.
@@ -178,7 +178,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccmXWzad.s 			page 1
   67:../../stmlib/dsp/filter.h ****   void Init(float pole) {
   68:../../stmlib/dsp/filter.h ****     x_ = 0.0f;
   69:../../stmlib/dsp/filter.h ****     y_ = 0.0f;
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccmXWzad.s 			page 4
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccFnuyVk.s 			page 4
 
 
   70:../../stmlib/dsp/filter.h ****     pole_ = pole;
@@ -238,7 +238,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccmXWzad.s 			page 1
  124:../../stmlib/dsp/filter.h ****     } else if (approximation == FREQUENCY_ACCURATE) {
  125:../../stmlib/dsp/filter.h ****       // These coefficients don't need to be tweaked for the audio range.
  126:../../stmlib/dsp/filter.h ****       const float a = 3.333314036e-01f * M_PI_POW_3;
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccmXWzad.s 			page 5
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccFnuyVk.s 			page 5
 
 
  127:../../stmlib/dsp/filter.h ****       const float b = 1.333923995e-01f * M_PI_POW_5;
@@ -298,7 +298,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccmXWzad.s 			page 1
  181:../../stmlib/dsp/filter.h ****   
  182:../../stmlib/dsp/filter.h ****   void Init() {
   51              		.loc 2 182 8 is_stmt 1 view -0
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccmXWzad.s 			page 6
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccFnuyVk.s 			page 6
 
 
   52              		.cfi_startproc
@@ -358,7 +358,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccmXWzad.s 			page 1
  225:../../stmlib/dsp/filter.h ****     r_ = 1.0f / resonance;
   64              		.loc 2 225 8 view .LVU6
   65 0004 044B     		ldr	r3, .L3+4
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccmXWzad.s 			page 7
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccFnuyVk.s 			page 7
 
 
   66 0006 4360     		str	r3, [r0, #4]	@ float
@@ -418,7 +418,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccmXWzad.s 			page 1
  113              		@ args = 0, pretend = 0, frame = 0
  114              		@ frame_needed = 0, uses_anonymous_args = 0
   39:dsp/engine/noise_engine.cc ****   clocked_noise_[1].Init();
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccmXWzad.s 			page 8
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccFnuyVk.s 			page 8
 
 
  115              		.loc 1 39 3 view .LVU17
@@ -478,7 +478,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccmXWzad.s 			page 1
   38:dsp/engine/noise_engine.cc ****   clocked_noise_[0].Init();
  124              		.loc 1 38 52 is_stmt 0 view .LVU20
  125 0000 70B5     		push	{r4, r5, r6, lr}
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccmXWzad.s 			page 9
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccFnuyVk.s 			page 9
 
 
  126              		.cfi_def_cfa_offset 16
@@ -538,7 +538,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccmXWzad.s 			page 1
  168              		.loc 3 48 5 is_stmt 1 view .LVU33
  169              	.LVL6:
  170              		.loc 3 48 5 is_stmt 0 view .LVU34
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccmXWzad.s 			page 10
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccFnuyVk.s 			page 10
 
 
  171              	.LBE87:
@@ -598,7 +598,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccmXWzad.s 			page 1
    1:../../stmlib/utils/buffer_allocator.h **** // Copyright 2014 Emilie Gillet.
    2:../../stmlib/utils/buffer_allocator.h **** //
    3:../../stmlib/utils/buffer_allocator.h **** // Author: Emilie Gillet (emilie.o.gillet@gmail.com)
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccmXWzad.s 			page 11
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccFnuyVk.s 			page 11
 
 
    4:../../stmlib/utils/buffer_allocator.h **** //
@@ -658,7 +658,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccmXWzad.s 			page 1
   58:../../stmlib/utils/buffer_allocator.h ****     size_t size_bytes = sizeof(T) * size;
   59:../../stmlib/utils/buffer_allocator.h ****     if (size_bytes <= free_) {
  210              		.loc 4 59 23 is_stmt 0 view .LVU52
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccmXWzad.s 			page 12
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccFnuyVk.s 			page 12
 
 
  211 0040 B368     		ldr	r3, [r6, #8]
@@ -718,7 +718,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccmXWzad.s 			page 1
  251              	.LBB108:
  252              	.LBI95:
   57:../../stmlib/utils/buffer_allocator.h ****     size_t size_bytes = sizeof(T) * size;
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccmXWzad.s 			page 13
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccFnuyVk.s 			page 13
 
 
  253              		.loc 4 57 13 view .LVU65
@@ -778,7 +778,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccmXWzad.s 			page 1
   11:../../stmlib/dsp/units.h **** // 
   12:../../stmlib/dsp/units.h **** // The above copyright notice and this permission notice shall be included in
   13:../../stmlib/dsp/units.h **** // all copies or substantial portions of the Software.
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccmXWzad.s 			page 14
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccFnuyVk.s 			page 14
 
 
   14:../../stmlib/dsp/units.h **** // 
@@ -838,7 +838,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccmXWzad.s 			page 1
   42:../../stmlib/dsp/units.h ****   MAKE_INTEGRAL_FRACTIONAL(pitch)
  311              		.loc 5 42 3 is_stmt 0 view .LVU80
  312 000e B8EEE77A 		vcvt.f32.s32	s14, s15
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccmXWzad.s 			page 15
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccFnuyVk.s 			page 15
 
 
   44:../../stmlib/dsp/units.h ****       lut_pitch_ratio_low[static_cast<int32_t>(pitch_fractional * 256.0f)];
@@ -898,7 +898,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccmXWzad.s 			page 1
   11:dsp/engine/engine.h **** // 
   12:dsp/engine/engine.h **** // The above copyright notice and this permission notice shall be included in
   13:dsp/engine/engine.h **** // all copies or substantial portions of the Software.
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccmXWzad.s 			page 16
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccFnuyVk.s 			page 16
 
 
   14:dsp/engine/engine.h **** // 
@@ -958,7 +958,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccmXWzad.s 			page 1
  380              	.LVL20:
  381              	.L14:
  382              		.loc 6 41 40 discriminator 6 view .LVU95
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccmXWzad.s 			page 17
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccFnuyVk.s 			page 17
 
 
   42:dsp/engine/engine.h ****   return a0 * 0.25f * stmlib::SemitonesToRatio(midi_note);
@@ -1018,7 +1018,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccmXWzad.s 			page 1
  430              		.cfi_offset 6, -8
  431              		.cfi_offset 14, -4
  432              		.loc 3 52 5 view .LVU104
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccmXWzad.s 			page 18
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccFnuyVk.s 			page 18
 
 
  433 000a F1EE10FA 		vmrs	APSR_nzcv, FPSCR
@@ -1078,7 +1078,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccmXWzad.s 			page 1
   39:../../stmlib/dsp/parameter_interpolator.h ****   ParameterInterpolator(float* state, float new_value, size_t size) {
  447              		.loc 7 39 3 discriminator 6 view .LVU108
  448              	.LBE129:
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccmXWzad.s 			page 19
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccFnuyVk.s 			page 19
 
 
   40:../../stmlib/dsp/parameter_interpolator.h ****     Init(state, new_value, size);
@@ -1138,7 +1138,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccmXWzad.s 			page 1
  483              		.loc 7 56 41 discriminator 6 view .LVU120
  484 0034 F8EE677A 		vcvt.f32.u32	s15, s15
  485              		.loc 7 56 39 discriminator 6 view .LVU121
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccmXWzad.s 			page 20
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccFnuyVk.s 			page 20
 
 
  486 0038 80EE273A 		vdiv.f32	s6, s0, s15
@@ -1198,7 +1198,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccmXWzad.s 			page 1
  524              		.loc 7 60 5 view .LVU137
  525              	.LBE141:
  526              	.LBE140:
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccmXWzad.s 			page 21
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccFnuyVk.s 			page 21
 
 
  527              	.LBB143:
@@ -1258,7 +1258,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccmXWzad.s 			page 1
  536              	.LBE144:
  537              	.LBE143:
   68:dsp/engine/../noise/clocked_noise.h ****       const float raw_sample = stmlib::Random::GetFloat() * 2.0f - 1.0f;
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccmXWzad.s 			page 22
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccFnuyVk.s 			page 22
 
 
  538              		.loc 3 68 68 view .LVU139
@@ -1318,7 +1318,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccmXWzad.s 			page 1
  578              		.loc 8 46 5 is_stmt 1 view .LVU151
  579              	.LBE149:
  580              	.LBE152:
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccmXWzad.s 			page 23
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccFnuyVk.s 			page 23
 
 
  581              	.LBE154:
@@ -1378,7 +1378,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccmXWzad.s 			page 1
  628 00ac F1EE10FA 		vmrs	APSR_nzcv, FPSCR
  629 00b0 13DA     		bge	.L27
  630              	.LBE160:
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccmXWzad.s 			page 24
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccFnuyVk.s 			page 24
 
 
   72:dsp/engine/../noise/clocked_noise.h ****       
@@ -1438,7 +1438,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccmXWzad.s 			page 1
  667              	.LVL44:
  668              	.L32:
  669              	.LBB173:
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccmXWzad.s 			page 25
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccFnuyVk.s 			page 25
 
 
   70:dsp/engine/../noise/clocked_noise.h ****       
@@ -1498,7 +1498,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccmXWzad.s 			page 1
   17:../../stmlib/dsp/polyblep.h **** // FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
   18:../../stmlib/dsp/polyblep.h **** // AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
   19:../../stmlib/dsp/polyblep.h **** // LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccmXWzad.s 			page 26
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccFnuyVk.s 			page 26
 
 
   20:../../stmlib/dsp/polyblep.h **** // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
@@ -1558,7 +1558,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccmXWzad.s 			page 1
  724              	.LBB167:
  725              		.loc 9 42 3 view .LVU200
   43:../../stmlib/dsp/polyblep.h ****   return -0.5f * t * t;
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccmXWzad.s 			page 27
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccFnuyVk.s 			page 27
 
 
  726              		.loc 9 43 3 view .LVU201
@@ -1618,7 +1618,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccmXWzad.s 			page 1
  768              		.loc 7 50 13 view .LVU216
  769              	.LBE175:
  770              	.LBE174:
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccmXWzad.s 			page 28
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccFnuyVk.s 			page 28
 
 
   88:dsp/engine/../noise/clocked_noise.h ****   }
@@ -1678,7 +1678,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccmXWzad.s 			page 1
  819 0024 E7EE876A 		vfma.f32	s13, s15, s14
  132:../../stmlib/dsp/filter.h ****     }
  820              		.loc 2 132 26 view .LVU225
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccmXWzad.s 			page 29
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccFnuyVk.s 			page 29
 
 
  821 0028 9FED117A 		vldr.32	s14, .L45+20
@@ -1738,7 +1738,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccmXWzad.s 			page 1
  870              	.LFB1551:
  228:../../stmlib/dsp/filter.h ****   
  229:../../stmlib/dsp/filter.h ****   template<FilterMode mode>
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccmXWzad.s 			page 30
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccFnuyVk.s 			page 30
 
 
  230:../../stmlib/dsp/filter.h ****   inline float Process(float in) {
@@ -1798,7 +1798,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccmXWzad.s 			page 1
  241:../../stmlib/dsp/filter.h ****       return bp;
  242:../../stmlib/dsp/filter.h ****     } else if (mode == FILTER_MODE_BAND_PASS_NORMALIZED) {
  243:../../stmlib/dsp/filter.h ****       return bp * r_;
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccmXWzad.s 			page 31
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccFnuyVk.s 			page 31
 
 
  244:../../stmlib/dsp/filter.h ****     } else if (mode == FILTER_MODE_HIGH_PASS) {
@@ -1858,7 +1858,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccmXWzad.s 			page 1
   63:dsp/engine/noise_engine.cc ****   const float f0 = NoteToFrequency(parameters.note);
  958              		.loc 1 63 47 view .LVU256
  959 0008 91ED018A 		vldr.32	s16, [r1, #4]
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccmXWzad.s 			page 32
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccFnuyVk.s 			page 32
 
 
   62:dsp/engine/noise_engine.cc ****   const float f0 = NoteToFrequency(parameters.note);
@@ -1916,9 +1916,9 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccmXWzad.s 			page 1
  1001              	.LVL69:
   66:dsp/engine/noise_engine.cc ****   const float clock_lowest_note = parameters.trigger & TRIGGER_UNPATCHED
  1002              		.loc 1 66 46 view .LVU272
- 1003 0040 95F80080 		ldrb	r8, [r5]	@ zero_extendqisi2
+ 1003 0040 D5F80080 		ldr	r8, [r5]
   67:dsp/engine/noise_engine.cc ****       ? 0.0f
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccmXWzad.s 			page 33
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccFnuyVk.s 			page 33
 
 
  1004              		.loc 1 67 7 view .LVU273
@@ -1978,7 +1978,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccmXWzad.s 			page 1
   71:dsp/engine/noise_engine.cc ****   const float q = 0.5f * SemitonesToRatio(parameters.morph * 120.0f);
  1045              		.loc 1 71 42 view .LVU290
  1046 0084 F0EE409A 		vmov.f32	s19, s0
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccmXWzad.s 			page 34
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccFnuyVk.s 			page 34
 
 
  1047              	.LVL78:
@@ -2038,7 +2038,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccmXWzad.s 			page 1
  1092              	.LBB234:
  1093              	.LBB229:
   55:../../stmlib/dsp/parameter_interpolator.h ****     increment_ = (new_value - *state) / static_cast<float>(size);
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccmXWzad.s 			page 35
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccFnuyVk.s 			page 35
 
 
  1094              		.loc 7 55 14 is_stmt 0 view .LVU305
@@ -2098,7 +2098,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccmXWzad.s 			page 1
  1136              	.LBB268:
  1137              	.LBB246:
  1138              	.LBB243:
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccmXWzad.s 			page 36
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccFnuyVk.s 			page 36
 
 
   56:../../stmlib/dsp/parameter_interpolator.h ****   }
@@ -2158,7 +2158,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccmXWzad.s 			page 1
  1183              		.loc 7 53 15 view .LVU321
  1184              	.LBB255:
   54:../../stmlib/dsp/parameter_interpolator.h ****     value_ = *state;
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccmXWzad.s 			page 37
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccFnuyVk.s 			page 37
 
 
  1185              		.loc 7 54 5 view .LVU322
@@ -2218,7 +2218,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccmXWzad.s 			page 1
  1228              		.loc 7 40 5 view .LVU333
  1229              	.LBB278:
  1230              	.LBB238:
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccmXWzad.s 			page 38
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccFnuyVk.s 			page 38
 
 
  1231              	.LBI227:
@@ -2278,7 +2278,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccmXWzad.s 			page 1
  1269 00fa 00F09480 		beq	.L50
  1270              	.LBB281:
   85:dsp/engine/noise_engine.cc ****     const float f0 = f0_modulation.Next();
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccmXWzad.s 			page 39
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccFnuyVk.s 			page 39
 
 
  1271              		.loc 1 85 5 is_stmt 1 view .LVU353
@@ -2338,7 +2338,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccmXWzad.s 			page 1
  1311              	.LBI289:
   59:../../stmlib/dsp/parameter_interpolator.h ****     value_ += increment_;
  1312              		.loc 7 59 16 view .LVU367
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccmXWzad.s 			page 40
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccFnuyVk.s 			page 40
 
 
  1313              	.LBB290:
@@ -2398,7 +2398,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccmXWzad.s 			page 1
   19:../../stmlib/dsp/dsp.h **** // LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
   20:../../stmlib/dsp/dsp.h **** // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
   21:../../stmlib/dsp/dsp.h **** // THE SOFTWARE.
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccmXWzad.s 			page 41
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccFnuyVk.s 			page 41
 
 
   22:../../stmlib/dsp/dsp.h **** // 
@@ -2458,7 +2458,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccmXWzad.s 			page 1
   76:../../stmlib/dsp/dsp.h **** 
   77:../../stmlib/dsp/dsp.h **** inline float SmoothStep(float value) {
   78:../../stmlib/dsp/dsp.h ****   return value * value * (3.0f - 2.0f * value);
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccmXWzad.s 			page 42
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccFnuyVk.s 			page 42
 
 
   79:../../stmlib/dsp/dsp.h **** }
@@ -2518,7 +2518,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccmXWzad.s 			page 1
  133:../../stmlib/dsp/dsp.h ****   }
  134:../../stmlib/dsp/dsp.h **** #else
  135:../../stmlib/dsp/dsp.h ****   inline int32_t Clip16(int32_t x) {
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccmXWzad.s 			page 43
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccFnuyVk.s 			page 43
 
 
  136:../../stmlib/dsp/dsp.h ****     int32_t result;
@@ -2578,7 +2578,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccmXWzad.s 			page 1
  1371 0138 88EEA7DA 		vdiv.f32	s26, s17, s15
  1372              	.LVL98:
   89:dsp/engine/noise_engine.cc ****     bp_filter_[0].set_f_q<FREQUENCY_ACCURATE>(f0, q);
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccmXWzad.s 			page 44
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccFnuyVk.s 			page 44
 
 
  1373              		.loc 1 89 5 is_stmt 1 view .LVU390
@@ -2638,7 +2638,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccmXWzad.s 			page 1
  264:../../stmlib/dsp/filter.h ****     } else if (mode_1 == FILTER_MODE_HIGH_PASS) {
  265:../../stmlib/dsp/filter.h ****       *out_1 = hp;
  266:../../stmlib/dsp/filter.h ****     }
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccmXWzad.s 			page 45
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccFnuyVk.s 			page 45
 
 
  267:../../stmlib/dsp/filter.h **** 
@@ -2698,7 +2698,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccmXWzad.s 			page 1
  321:../../stmlib/dsp/filter.h ****       lp = g_ * bp + state_2;
  322:../../stmlib/dsp/filter.h ****       state_2 = g_ * bp + lp;
  323:../../stmlib/dsp/filter.h ****     
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccmXWzad.s 			page 46
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccFnuyVk.s 			page 46
 
 
  324:../../stmlib/dsp/filter.h ****       float value;
@@ -2758,7 +2758,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccmXWzad.s 			page 1
  378:../../stmlib/dsp/filter.h ****       size_t size,
  379:../../stmlib/dsp/filter.h ****       float mode) {
  380:../../stmlib/dsp/filter.h ****     float hp, bp, lp;
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccmXWzad.s 			page 47
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccFnuyVk.s 			page 47
 
 
  381:../../stmlib/dsp/filter.h ****     float state_1 = state_1_;
@@ -2818,7 +2818,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccmXWzad.s 			page 1
   95:dsp/engine/noise_engine.cc ****     lp_hp_filter_.ProcessMultimodeLPtoHP(
   96:dsp/engine/noise_engine.cc ****         &input_1, out++, 1, mode_modulation.Next());
   97:dsp/engine/noise_engine.cc ****     *aux++ = bp_filter_[0].Process<FILTER_MODE_BAND_PASS>(input_1) + \
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccmXWzad.s 			page 48
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccFnuyVk.s 			page 48
 
 
  1425              		.loc 1 97 58 view .LVU407
@@ -2878,7 +2878,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccmXWzad.s 			page 1
    3:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** // Copyright (C) 2001-2020 Free Software Foundation, Inc.
    4:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** //
    5:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** // This file is part of the GNU ISO C++ Library.  This library is free
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccmXWzad.s 			page 49
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccFnuyVk.s 			page 49
 
 
    6:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** // software; you can redistribute it and/or modify it under the
@@ -2938,7 +2938,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccmXWzad.s 			page 1
   60:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** #include <bits/functexcept.h>
   61:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** #include <bits/cpp_type_traits.h>
   62:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** #include <ext/type_traits.h>
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccmXWzad.s 			page 50
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccFnuyVk.s 			page 50
 
 
   63:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** #include <ext/numeric_traits.h>
@@ -2998,7 +2998,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccmXWzad.s 			page 1
  117:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** 	iter_swap(_ForwardIterator1 __a, _ForwardIterator2 __b)
  118:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** 	{
  119:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** 	  typedef typename iterator_traits<_ForwardIterator1>::value_type
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccmXWzad.s 			page 51
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccFnuyVk.s 			page 51
 
 
  120:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** 	    _ValueType1;
@@ -3058,7 +3058,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccmXWzad.s 			page 1
  174:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** 	_ReferenceType2;
  175:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****       std::__iter_swap<__are_same<_ValueType1, _ValueType2>::__value
  176:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** 	&& __are_same<_ValueType1&, _ReferenceType1>::__value
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccmXWzad.s 			page 52
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccFnuyVk.s 			page 52
 
 
  177:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** 	&& __are_same<_ValueType2&, _ReferenceType2>::__value>::
@@ -3118,7 +3118,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccmXWzad.s 			page 1
  1465              		.loc 11 230 5 is_stmt 1 view .LVU423
  1466              	.LBE303:
  410:../../stmlib/dsp/filter.h ****     float lp_gain = std::max(1.0f - mode * 2.0f, 0.0f);
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccmXWzad.s 			page 53
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccFnuyVk.s 			page 53
 
 
  1467              		.loc 2 410 35 is_stmt 0 view .LVU424
@@ -3178,7 +3178,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccmXWzad.s 			page 1
  1489 01ba F5EEC08A 		vcmpe.f32	s17, #0
  1490              	.LBE308:
  1491              	.LBE307:
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccmXWzad.s 			page 54
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccFnuyVk.s 			page 54
 
 
  1492              		.loc 2 412 32 view .LVU431
@@ -3238,7 +3238,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccmXWzad.s 			page 1
  1534              		.loc 2 414 15 view .LVU449
  1535 01e2 B0EE474A 		vmov.f32	s8, s14
  1536 01e6 A5EEA74A 		vfma.f32	s8, s11, s15
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccmXWzad.s 			page 55
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccFnuyVk.s 			page 55
 
 
  1537              	.LVL112:
@@ -3298,7 +3298,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccmXWzad.s 			page 1
  1580              		.loc 1 97 68 view .LVU471
  1581 021c 38EE800A 		vadd.f32	s0, s17, s0
   97:dsp/engine/noise_engine.cc ****         bp_filter_[1].Process<FILTER_MODE_BAND_PASS>(input_2);
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccmXWzad.s 			page 56
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccFnuyVk.s 			page 56
 
 
  1582              		.loc 1 97 12 view .LVU472
@@ -3358,7 +3358,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccmXWzad.s 			page 1
  1622              	.LBE323:
  1623              	.LBB325:
  1624              	.LBI325:
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccmXWzad.s 			page 57
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccFnuyVk.s 			page 57
 
 
   49:../../stmlib/dsp/parameter_interpolator.h ****     *state_ = value_;
@@ -3417,66 +3417,68 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccmXWzad.s 			page 1
  1675 0004 00000000 		.word	0
  1676 0008 00000000 		.word	_ZN6plaits11NoiseEngine4InitEPN6stmlib15BufferAllocatorE
  1677 000c 00000000 		.word	_ZN6plaits11NoiseEngine5ResetEv
- 1678 0010 00000000 		.word	_ZN6plaits11NoiseEngine6RenderERKNS_16EngineParametersEPfS4_jPb
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccmXWzad.s 			page 58
+ 1678 0010 00000000 		.word	__cxa_pure_virtual
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccFnuyVk.s 			page 58
 
 
- 1679              		.text
- 1680              	.Letext0:
- 1681              		.file 12 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
- 1682              		.file 13 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
- 1683              		.file 14 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\lib\\gcc\\arm-non
- 1684              		.file 15 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
- 1685              		.file 16 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
- 1686              		.file 17 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
- 1687              		.file 18 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
- 1688              		.file 19 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
- 1689              		.file 20 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
- 1690              		.file 21 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
- 1691              		.file 22 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
- 1692              		.file 23 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
- 1693              		.file 24 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
- 1694              		.file 25 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
- 1695              		.file 26 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
- 1696              		.file 27 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
- 1697              		.file 28 "../../stmlib/stmlib.h"
- 1698              		.file 29 "dsp/engine/../dsp.h"
- 1699              		.file 30 "dsp/engine/noise_engine.h"
- 1700              		.file 31 "<built-in>"
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccmXWzad.s 			page 59
+ 1679 0014 00000000 		.word	_ZN6plaits11NoiseEngine6RenderERKNS_16EngineParametersEPfS4_jPb
+ 1680              		.text
+ 1681              	.Letext0:
+ 1682              		.file 12 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
+ 1683              		.file 13 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
+ 1684              		.file 14 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\lib\\gcc\\arm-non
+ 1685              		.file 15 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
+ 1686              		.file 16 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
+ 1687              		.file 17 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
+ 1688              		.file 18 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
+ 1689              		.file 19 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
+ 1690              		.file 20 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
+ 1691              		.file 21 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
+ 1692              		.file 22 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
+ 1693              		.file 23 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
+ 1694              		.file 24 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
+ 1695              		.file 25 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
+ 1696              		.file 26 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
+ 1697              		.file 27 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
+ 1698              		.file 28 "../../stmlib/stmlib.h"
+ 1699              		.file 29 "dsp/engine/../dsp.h"
+ 1700              		.file 30 "dsp/engine/noise_engine.h"
+ 1701              		.file 31 "<built-in>"
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccFnuyVk.s 			page 59
 
 
 DEFINED SYMBOLS
                             *ABS*:00000000 noise_engine.cc
-C:\Users\tomoff\AppData\Local\Temp\ccmXWzad.s:17     .text._ZN6plaits11NoiseEngine5ResetEv:00000000 $t
-C:\Users\tomoff\AppData\Local\Temp\ccmXWzad.s:25     .text._ZN6plaits11NoiseEngine5ResetEv:00000000 _ZN6plaits11NoiseEngine5ResetEv
-C:\Users\tomoff\AppData\Local\Temp\ccmXWzad.s:40     .text._ZN6stmlib3Svf4InitEv:00000000 $t
-C:\Users\tomoff\AppData\Local\Temp\ccmXWzad.s:47     .text._ZN6stmlib3Svf4InitEv:00000000 _ZN6stmlib3Svf4InitEv
-C:\Users\tomoff\AppData\Local\Temp\ccmXWzad.s:94     .text._ZN6stmlib3Svf4InitEv:00000014 $d
-C:\Users\tomoff\AppData\Local\Temp\ccmXWzad.s:101    .text._ZN6plaits11NoiseEngine4InitEPN6stmlib15BufferAllocatorE:00000000 $t
-C:\Users\tomoff\AppData\Local\Temp\ccmXWzad.s:108    .text._ZN6plaits11NoiseEngine4InitEPN6stmlib15BufferAllocatorE:00000000 _ZN6plaits11NoiseEngine4InitEPN6stmlib15BufferAllocatorE
-C:\Users\tomoff\AppData\Local\Temp\ccmXWzad.s:277    .text._ZN6plaits11NoiseEngine4InitEPN6stmlib15BufferAllocatorE:00000064 $d
-C:\Users\tomoff\AppData\Local\Temp\ccmXWzad.s:282    .text._ZN6stmlib16SemitonesToRatioEf:00000000 $t
-C:\Users\tomoff\AppData\Local\Temp\ccmXWzad.s:289    .text._ZN6stmlib16SemitonesToRatioEf:00000000 _ZN6stmlib16SemitonesToRatioEf
-C:\Users\tomoff\AppData\Local\Temp\ccmXWzad.s:337    .text._ZN6stmlib16SemitonesToRatioEf:0000003c $d
-C:\Users\tomoff\AppData\Local\Temp\ccmXWzad.s:344    .text._ZN6plaits15NoteToFrequencyEf:00000000 $t
-C:\Users\tomoff\AppData\Local\Temp\ccmXWzad.s:351    .text._ZN6plaits15NoteToFrequencyEf:00000000 _ZN6plaits15NoteToFrequencyEf
-C:\Users\tomoff\AppData\Local\Temp\ccmXWzad.s:401    .text._ZN6plaits15NoteToFrequencyEf:0000003c $d
-C:\Users\tomoff\AppData\Local\Temp\ccmXWzad.s:408    .text._ZN6plaits12ClockedNoise6RenderEbfPfj:00000000 $t
-C:\Users\tomoff\AppData\Local\Temp\ccmXWzad.s:415    .text._ZN6plaits12ClockedNoise6RenderEbfPfj:00000000 _ZN6plaits12ClockedNoise6RenderEbfPfj
-C:\Users\tomoff\AppData\Local\Temp\ccmXWzad.s:776    .text._ZN6plaits12ClockedNoise6RenderEbfPfj:0000012c $d
-C:\Users\tomoff\AppData\Local\Temp\ccmXWzad.s:785    .text._ZN6stmlib3Svf7set_f_qILNS_22FrequencyApproximationE1EEEvff:00000000 $t
-C:\Users\tomoff\AppData\Local\Temp\ccmXWzad.s:792    .text._ZN6stmlib3Svf7set_f_qILNS_22FrequencyApproximationE1EEEvff:00000000 _ZN6stmlib3Svf7set_f_qILNS_22FrequencyApproximationE1EEEvff
-C:\Users\tomoff\AppData\Local\Temp\ccmXWzad.s:851    .text._ZN6stmlib3Svf7set_f_qILNS_22FrequencyApproximationE1EEEvff:0000005c $d
-C:\Users\tomoff\AppData\Local\Temp\ccmXWzad.s:861    .text._ZN6stmlib3Svf7ProcessILNS_10FilterModeE1EEEff:00000000 $t
-C:\Users\tomoff\AppData\Local\Temp\ccmXWzad.s:868    .text._ZN6stmlib3Svf7ProcessILNS_10FilterModeE1EEEff:00000000 _ZN6stmlib3Svf7ProcessILNS_10FilterModeE1EEEff
-C:\Users\tomoff\AppData\Local\Temp\ccmXWzad.s:919    .text._ZN6plaits11NoiseEngine6RenderERKNS_16EngineParametersEPfS4_jPb:00000000 $t
-C:\Users\tomoff\AppData\Local\Temp\ccmXWzad.s:926    .text._ZN6plaits11NoiseEngine6RenderERKNS_16EngineParametersEPfS4_jPb:00000000 _ZN6plaits11NoiseEngine6RenderERKNS_16EngineParametersEPfS4_jPb
-C:\Users\tomoff\AppData\Local\Temp\ccmXWzad.s:1660   .text._ZN6plaits11NoiseEngine6RenderERKNS_16EngineParametersEPfS4_jPb:00000240 $d
-C:\Users\tomoff\AppData\Local\Temp\ccmXWzad.s:1673   .rodata._ZTVN6plaits11NoiseEngineE:00000000 _ZTVN6plaits11NoiseEngineE
-C:\Users\tomoff\AppData\Local\Temp\ccmXWzad.s:1670   .rodata._ZTVN6plaits11NoiseEngineE:00000000 $d
+C:\Users\tomoff\AppData\Local\Temp\ccFnuyVk.s:17     .text._ZN6plaits11NoiseEngine5ResetEv:00000000 $t
+C:\Users\tomoff\AppData\Local\Temp\ccFnuyVk.s:25     .text._ZN6plaits11NoiseEngine5ResetEv:00000000 _ZN6plaits11NoiseEngine5ResetEv
+C:\Users\tomoff\AppData\Local\Temp\ccFnuyVk.s:40     .text._ZN6stmlib3Svf4InitEv:00000000 $t
+C:\Users\tomoff\AppData\Local\Temp\ccFnuyVk.s:47     .text._ZN6stmlib3Svf4InitEv:00000000 _ZN6stmlib3Svf4InitEv
+C:\Users\tomoff\AppData\Local\Temp\ccFnuyVk.s:94     .text._ZN6stmlib3Svf4InitEv:00000014 $d
+C:\Users\tomoff\AppData\Local\Temp\ccFnuyVk.s:101    .text._ZN6plaits11NoiseEngine4InitEPN6stmlib15BufferAllocatorE:00000000 $t
+C:\Users\tomoff\AppData\Local\Temp\ccFnuyVk.s:108    .text._ZN6plaits11NoiseEngine4InitEPN6stmlib15BufferAllocatorE:00000000 _ZN6plaits11NoiseEngine4InitEPN6stmlib15BufferAllocatorE
+C:\Users\tomoff\AppData\Local\Temp\ccFnuyVk.s:277    .text._ZN6plaits11NoiseEngine4InitEPN6stmlib15BufferAllocatorE:00000064 $d
+C:\Users\tomoff\AppData\Local\Temp\ccFnuyVk.s:282    .text._ZN6stmlib16SemitonesToRatioEf:00000000 $t
+C:\Users\tomoff\AppData\Local\Temp\ccFnuyVk.s:289    .text._ZN6stmlib16SemitonesToRatioEf:00000000 _ZN6stmlib16SemitonesToRatioEf
+C:\Users\tomoff\AppData\Local\Temp\ccFnuyVk.s:337    .text._ZN6stmlib16SemitonesToRatioEf:0000003c $d
+C:\Users\tomoff\AppData\Local\Temp\ccFnuyVk.s:344    .text._ZN6plaits15NoteToFrequencyEf:00000000 $t
+C:\Users\tomoff\AppData\Local\Temp\ccFnuyVk.s:351    .text._ZN6plaits15NoteToFrequencyEf:00000000 _ZN6plaits15NoteToFrequencyEf
+C:\Users\tomoff\AppData\Local\Temp\ccFnuyVk.s:401    .text._ZN6plaits15NoteToFrequencyEf:0000003c $d
+C:\Users\tomoff\AppData\Local\Temp\ccFnuyVk.s:408    .text._ZN6plaits12ClockedNoise6RenderEbfPfj:00000000 $t
+C:\Users\tomoff\AppData\Local\Temp\ccFnuyVk.s:415    .text._ZN6plaits12ClockedNoise6RenderEbfPfj:00000000 _ZN6plaits12ClockedNoise6RenderEbfPfj
+C:\Users\tomoff\AppData\Local\Temp\ccFnuyVk.s:776    .text._ZN6plaits12ClockedNoise6RenderEbfPfj:0000012c $d
+C:\Users\tomoff\AppData\Local\Temp\ccFnuyVk.s:785    .text._ZN6stmlib3Svf7set_f_qILNS_22FrequencyApproximationE1EEEvff:00000000 $t
+C:\Users\tomoff\AppData\Local\Temp\ccFnuyVk.s:792    .text._ZN6stmlib3Svf7set_f_qILNS_22FrequencyApproximationE1EEEvff:00000000 _ZN6stmlib3Svf7set_f_qILNS_22FrequencyApproximationE1EEEvff
+C:\Users\tomoff\AppData\Local\Temp\ccFnuyVk.s:851    .text._ZN6stmlib3Svf7set_f_qILNS_22FrequencyApproximationE1EEEvff:0000005c $d
+C:\Users\tomoff\AppData\Local\Temp\ccFnuyVk.s:861    .text._ZN6stmlib3Svf7ProcessILNS_10FilterModeE1EEEff:00000000 $t
+C:\Users\tomoff\AppData\Local\Temp\ccFnuyVk.s:868    .text._ZN6stmlib3Svf7ProcessILNS_10FilterModeE1EEEff:00000000 _ZN6stmlib3Svf7ProcessILNS_10FilterModeE1EEEff
+C:\Users\tomoff\AppData\Local\Temp\ccFnuyVk.s:919    .text._ZN6plaits11NoiseEngine6RenderERKNS_16EngineParametersEPfS4_jPb:00000000 $t
+C:\Users\tomoff\AppData\Local\Temp\ccFnuyVk.s:926    .text._ZN6plaits11NoiseEngine6RenderERKNS_16EngineParametersEPfS4_jPb:00000000 _ZN6plaits11NoiseEngine6RenderERKNS_16EngineParametersEPfS4_jPb
+C:\Users\tomoff\AppData\Local\Temp\ccFnuyVk.s:1660   .text._ZN6plaits11NoiseEngine6RenderERKNS_16EngineParametersEPfS4_jPb:00000240 $d
+C:\Users\tomoff\AppData\Local\Temp\ccFnuyVk.s:1673   .rodata._ZTVN6plaits11NoiseEngineE:00000000 _ZTVN6plaits11NoiseEngineE
+C:\Users\tomoff\AppData\Local\Temp\ccFnuyVk.s:1670   .rodata._ZTVN6plaits11NoiseEngineE:00000000 $d
 
 UNDEFINED SYMBOLS
 _ZN6stmlib19lut_pitch_ratio_lowE
 _ZN6stmlib20lut_pitch_ratio_highE
 _ZN6stmlib6Random10rng_state_E
+__cxa_pure_virtual

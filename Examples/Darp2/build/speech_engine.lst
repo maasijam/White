@@ -1,4 +1,4 @@
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccIBEHnb.s 			page 1
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccVmsgAd.s 			page 1
 
 
    1              		.cpu cortex-m7
@@ -58,7 +58,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccIBEHnb.s 			page 1
   28:dsp/engine/speech_engine.cc **** 
   29:dsp/engine/speech_engine.cc **** #include "speech_engine.h"
   30:dsp/engine/speech_engine.cc **** 
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccIBEHnb.s 			page 2
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccVmsgAd.s 			page 2
 
 
   31:dsp/engine/speech_engine.cc **** #include "../speech/lpc_speech_synth_words.h"
@@ -118,7 +118,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccIBEHnb.s 			page 1
   60:dsp/engine/speech_engine.cc ****     const EngineParameters& parameters,
   61:dsp/engine/speech_engine.cc ****     float* out,
   62:dsp/engine/speech_engine.cc ****     float* aux,
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccIBEHnb.s 			page 3
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccVmsgAd.s 			page 3
 
 
   63:dsp/engine/speech_engine.cc ****     size_t size,
@@ -178,7 +178,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccIBEHnb.s 			page 1
   67              		.loc 2 40 13 is_stmt 0 view .LVU9
   68 0000 B2EE027A 		vmov.f32	s14, #9.0e+0
   69 0004 D1ED017A 		vldr.32	s15, [r1, #4]
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccIBEHnb.s 			page 4
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccVmsgAd.s 			page 4
 
 
   70              	.LBE19:
@@ -238,7 +238,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccIBEHnb.s 			page 1
  118              	.LVL5:
  119              	.LBB39:
  120              	.LBB31:
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccIBEHnb.s 			page 5
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccVmsgAd.s 			page 5
 
 
  121              		.loc 2 41 3 view .LVU19
@@ -298,7 +298,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccIBEHnb.s 			page 1
   40:../../stmlib/dsp/units.h **** inline float SemitonesToRatio(float semitones) {
  135              		.loc 3 40 14 view .LVU23
  136              	.LBB21:
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccIBEHnb.s 			page 6
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccVmsgAd.s 			page 6
 
 
   41:../../stmlib/dsp/units.h ****   float pitch = semitones + 128.0f;
@@ -318,7 +318,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccIBEHnb.s 			page 1
  145              		.loc 1 70 3 view .LVU26
  146 0046 F0EE008A 		vmov.f32	s17, #2.0e+0
  147              	.LBE40:
- 148              	.LBB69:
+ 148              	.LBB75:
  149              	.LBB32:
  150              	.LBB25:
  151              	.LBB22:
@@ -338,11 +338,11 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccIBEHnb.s 			page 1
  159              	.LBE22:
  160              	.LBE25:
  161              	.LBE32:
- 162              	.LBE69:
+ 162              	.LBE75:
   67:dsp/engine/speech_engine.cc ****   
  163              		.loc 1 67 15 is_stmt 0 view .LVU30
  164 0050 96ED048A 		vldr.32	s16, [r6, #16]
- 165              	.LBB70:
+ 165              	.LBB76:
  166              	.LBB41:
   71:dsp/engine/speech_engine.cc ****     *already_enveloped = false;
   72:dsp/engine/speech_engine.cc ****     
@@ -351,17 +351,17 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccIBEHnb.s 			page 1
   75:dsp/engine/speech_engine.cc ****       naive_speech_synth_.Render(
   76:dsp/engine/speech_engine.cc ****           parameters.trigger == TRIGGER_RISING_EDGE,
  167              		.loc 1 76 22 view .LVU31
- 168 0054 96F800C0 		ldrb	ip, [r6]	@ zero_extendqisi2
+ 168 0054 D6F800C0 		ldr	ip, [r6]
   77:dsp/engine/speech_engine.cc ****           f0,
   78:dsp/engine/speech_engine.cc ****           parameters.morph,
  169              		.loc 1 78 22 view .LVU32
  170 0058 D6ED031A 		vldr.32	s3, [r6, #12]
  171              	.LBE41:
- 172              	.LBE70:
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccIBEHnb.s 			page 7
+ 172              	.LBE76:
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccVmsgAd.s 			page 7
 
 
- 173              	.LBB71:
+ 173              	.LBB77:
  174              	.LBB33:
  175              	.LBB26:
  176              	.LBB23:
@@ -378,15 +378,15 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccIBEHnb.s 			page 1
  183              	.LBE23:
  184              	.LBE26:
  185              	.LBE33:
- 186              	.LBE71:
- 187              	.LBB72:
+ 186              	.LBE77:
+ 187              	.LBB78:
  188              	.LBB43:
   79:dsp/engine/speech_engine.cc ****           parameters.timbre,
  189              		.loc 1 79 22 view .LVU37
  190 0060 96ED022A 		vldr.32	s4, [r6, #8]
  191              	.LBE43:
- 192              	.LBE72:
- 193              	.LBB73:
+ 192              	.LBE78:
+ 193              	.LBB79:
  194              	.LBB34:
  195              	.LBB27:
  196              	.LBB24:
@@ -418,7 +418,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccIBEHnb.s 			page 1
  218              	.LBE24:
  219              	.LBE27:
  220              		.loc 2 42 57 view .LVU46
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccIBEHnb.s 			page 8
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccVmsgAd.s 			page 8
 
 
  221 008e DFED6F7A 		vldr.32	s15, .L28+20
@@ -426,7 +426,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccIBEHnb.s 			page 1
  223              	.LVL12:
  224              		.loc 2 42 57 view .LVU47
  225              	.LBE34:
- 226              	.LBE73:
+ 226              	.LBE79:
   67:dsp/engine/speech_engine.cc ****   
  227              		.loc 1 67 3 is_stmt 1 view .LVU48
   67:dsp/engine/speech_engine.cc ****   
@@ -436,7 +436,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccIBEHnb.s 			page 1
  231              	.LVL13:
   70:dsp/engine/speech_engine.cc ****     *already_enveloped = false;
  232              		.loc 1 70 3 is_stmt 1 view .LVU50
- 233              	.LBB74:
+ 233              	.LBB80:
  234 009e B4EEE88A 		vcmpe.f32	s16, s17
  235 00a2 F1EE10FA 		vmrs	APSR_nzcv, FPSCR
  236 00a6 78D8     		bhi	.L25
@@ -478,7 +478,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccIBEHnb.s 			page 1
   80:dsp/engine/speech_engine.cc ****           temp_buffer_[0],
   81:dsp/engine/speech_engine.cc ****           aux,
   82:dsp/engine/speech_engine.cc ****           out,
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccIBEHnb.s 			page 9
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccVmsgAd.s 			page 9
 
 
   83:dsp/engine/speech_engine.cc ****           size);
@@ -501,7 +501,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccIBEHnb.s 			page 1
  100:dsp/engine/speech_engine.cc ****   
  101:dsp/engine/speech_engine.cc ****     sam_speech_synth_.Render(
  265              		.loc 1 101 29 view .LVU58
- 266 00e0 3178     		ldrb	r1, [r6]	@ zero_extendqisi2
+ 266 00e0 3168     		ldr	r1, [r6]
  267 00e2 CDF80090 		str	r9, [sp]
  268 00e6 08EB8909 		add	r9, r8, r9, lsl #2
  269 00ea 481E     		subs	r0, r1, #1
@@ -538,7 +538,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccIBEHnb.s 			page 1
  288              		.loc 1 110 28 view .LVU65
  289 010e B0EE677A 		vmov.f32	s14, s15
  290 0112 A8EE687A 		vfms.f32	s14, s16, s17
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccIBEHnb.s 			page 10
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccVmsgAd.s 			page 10
 
 
  110:dsp/engine/speech_engine.cc ****     blend *= blend * (3.0f - 2.0f * blend);
@@ -598,7 +598,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccIBEHnb.s 			page 1
  337 0162 E2EC017A 		vstmia.32	r2!, {s15}
  112:dsp/engine/speech_engine.cc ****     for (size_t i = 0; i < size; ++i) {
  338              		.loc 1 112 5 is_stmt 1 discriminator 2 view .LVU87
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccIBEHnb.s 			page 11
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccVmsgAd.s 			page 11
 
 
  339 0166 E0E7     		b	.L11
@@ -608,8 +608,8 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccIBEHnb.s 			page 1
  342              		.loc 1 112 5 is_stmt 0 discriminator 2 view .LVU88
  343              	.LBE42:
  344              	.LBE44:
- 345              	.LBE74:
- 346              	.LBB75:
+ 345              	.LBE80:
+ 346              	.LBB81:
  347              	.LBB35:
   41:dsp/engine/engine.h ****   return a0 * 0.25f * stmlib::SemitonesToRatio(midi_note);
  348              		.loc 2 41 3 view .LVU89
@@ -623,8 +623,8 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccIBEHnb.s 			page 1
   41:dsp/engine/engine.h ****   return a0 * 0.25f * stmlib::SemitonesToRatio(midi_note);
  355              		.loc 2 41 3 view .LVU91
  356              	.LBE35:
- 357              	.LBE75:
- 358              	.LBB76:
+ 357              	.LBE81:
+ 358              	.LBB82:
  359              	.LBB45:
   85:dsp/engine/speech_engine.cc ****           parameters.trigger & TRIGGER_UNPATCHED,
  360              		.loc 1 85 7 is_stmt 1 view .LVU92
@@ -658,7 +658,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccIBEHnb.s 			page 1
  383              	.LBB46:
  115:dsp/engine/speech_engine.cc ****     }
  116:dsp/engine/speech_engine.cc ****   } else {
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccIBEHnb.s 			page 12
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccVmsgAd.s 			page 12
 
 
  117:dsp/engine/speech_engine.cc ****     // Change phonemes/words for LPC.
@@ -716,15 +716,15 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccIBEHnb.s 			page 1
  388              		.loc 4 46 14 view .LVU99
  389              	.LBE47:
  390              	.LBE46:
- 391              	.LBE76:
+ 391              	.LBE82:
   47:../../stmlib/dsp/hysteresis_quantizer.h ****     return Process(value, num_steps, 0.25f);
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccIBEHnb.s 			page 13
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccVmsgAd.s 			page 13
 
 
  392              		.loc 4 47 5 view .LVU100
- 393              	.LBB77:
- 394              	.LBB66:
- 395              	.LBB61:
+ 393              	.LBB83:
+ 394              	.LBB70:
+ 395              	.LBB64:
  396              	.LBB48:
  397              	.LBI48:
   48:../../stmlib/dsp/hysteresis_quantizer.h ****   }
@@ -732,15 +732,15 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccIBEHnb.s 			page 1
   50:../../stmlib/dsp/hysteresis_quantizer.h ****   inline int Process(float value, int num_steps, float hysteresis) {
  398              		.loc 4 50 14 view .LVU101
  399              	.LBE48:
- 400              	.LBE61:
- 401              	.LBE66:
- 402              	.LBE77:
+ 400              	.LBE64:
+ 401              	.LBE70:
+ 402              	.LBE83:
   51:../../stmlib/dsp/hysteresis_quantizer.h ****     return Process(0, value, num_steps, hysteresis);
  403              		.loc 4 51 5 view .LVU102
- 404              	.LBB78:
- 405              	.LBB67:
- 406              	.LBB62:
- 407              	.LBB57:
+ 404              	.LBB84:
+ 405              	.LBB71:
+ 406              	.LBB65:
+ 407              	.LBB59:
  408              	.LBB49:
  409              	.LBI49:
   52:../../stmlib/dsp/hysteresis_quantizer.h ****   }
@@ -754,8 +754,8 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccIBEHnb.s 			page 1
  413              		.loc 4 56 5 view .LVU105
  414              	.LBE50:
  415              	.LBE49:
- 416              	.LBE57:
- 417              	.LBE62:
+ 416              	.LBE59:
+ 417              	.LBE65:
  119:dsp/engine/speech_engine.cc ****         (group - 2.0f) * 0.275f,
  418              		.loc 1 119 16 is_stmt 0 view .LVU106
  419 019a 38EE688A 		vsub.f32	s16, s16, s17
@@ -764,152 +764,166 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccIBEHnb.s 			page 1
  421              		.loc 1 118 55 view .LVU107
  422 019e DFED2D7A 		vldr.32	s15, .L28+28
  423              	.LVL27:
- 424              	.LBB63:
- 425              	.LBB58:
- 426              	.LBB54:
+ 424              	.LBB66:
+ 425              	.LBB60:
+ 426              	.LBB55:
  427              	.LBB51:
  428              		.loc 4 56 11 view .LVU108
  429 01a2 B1EE047A 		vmov.f32	s14, #5.0e+0
- 430 01a6 0CF00201 		and	r1, ip, #2
+ 430              	.LBE51:
+ 431              	.LBE55:
+ 432              	.LBE60:
+ 433              	.LBE66:
+ 434              	.LBE71:
+ 435              	.LBB72:
+  86:dsp/engine/speech_engine.cc ****           parameters.trigger & TRIGGER_RISING_EDGE,
+ 436              		.loc 1 86 30 view .LVU109
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccVmsgAd.s 			page 14
+
+
+ 437 01a6 0CF00201 		and	r1, ip, #2
+ 438              	.LBE72:
+ 439              	.LBB73:
+ 440              	.LBB67:
+ 441              	.LBB61:
+ 442              	.LBB56:
+ 443              	.LBB52:
   57:../../stmlib/dsp/hysteresis_quantizer.h ****     float hysteresis_feedback = value > static_cast<float>(quantized_value_)
   58:../../stmlib/dsp/hysteresis_quantizer.h ****         ? -hysteresis
- 431              		.loc 4 58 9 view .LVU109
- 432 01aa F5EE006A 		vmov.f32	s13, #2.5e-1
- 433              	.LBE51:
- 434              	.LBE54:
- 435              	.LBE58:
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccIBEHnb.s 			page 14
-
-
- 436              	.LBE63:
+ 444              		.loc 4 58 9 view .LVU110
+ 445 01aa F5EE006A 		vmov.f32	s13, #2.5e-1
+ 446              	.LBE52:
+ 447              	.LBE56:
+ 448              	.LBE61:
+ 449              	.LBE67:
  118:dsp/engine/speech_engine.cc ****         (group - 2.0f) * 0.275f,
- 437              		.loc 1 118 55 view .LVU110
- 438 01ae 28EE278A 		vmul.f32	s16, s16, s15
- 439              	.LBB64:
- 440              	.LBB59:
- 441              	.LBB55:
- 442              	.LBB52:
+ 450              		.loc 1 118 55 view .LVU111
+ 451 01ae 28EE278A 		vmul.f32	s16, s16, s15
+ 452              	.LBB68:
+ 453              	.LBB62:
+ 454              	.LBB57:
+ 455              	.LBB53:
   56:../../stmlib/dsp/hysteresis_quantizer.h ****     float hysteresis_feedback = value > static_cast<float>(quantized_value_)
- 443              		.loc 4 56 11 view .LVU111
- 444 01b2 DFED277A 		vldr.32	s15, .L28+24
- 445 01b6 E8EE077A 		vfma.f32	s15, s16, s14
- 446              	.LVL28:
+ 456              		.loc 4 56 11 view .LVU112
+ 457 01b2 DFED277A 		vldr.32	s15, .L28+24
+ 458 01b6 E8EE077A 		vfma.f32	s15, s16, s14
+ 459              	.LVL28:
   57:../../stmlib/dsp/hysteresis_quantizer.h ****     float hysteresis_feedback = value > static_cast<float>(quantized_value_)
- 447              		.loc 4 57 5 is_stmt 1 view .LVU112
+ 460              		.loc 4 57 5 is_stmt 1 view .LVU113
   57:../../stmlib/dsp/hysteresis_quantizer.h ****     float hysteresis_feedback = value > static_cast<float>(quantized_value_)
- 448              		.loc 4 57 41 is_stmt 0 view .LVU113
- 449 01ba 95ED047A 		vldr.32	s14, [r5, #16]	@ int
- 450 01be B8EEC77A 		vcvt.f32.s32	s14, s14
- 451              		.loc 4 58 9 view .LVU114
- 452 01c2 F4EEC77A 		vcmpe.f32	s15, s14
- 453 01c6 BDEE007A 		vmov.f32	s14, #-2.5e-1
- 454 01ca F1EE10FA 		vmrs	APSR_nzcv, FPSCR
- 455 01ce 37FE267A 		vselgt.f32	s14, s14, s13
- 456              	.LVL29:
+ 461              		.loc 4 57 41 is_stmt 0 view .LVU114
+ 462 01ba 95ED047A 		vldr.32	s14, [r5, #16]	@ int
+ 463 01be B8EEC77A 		vcvt.f32.s32	s14, s14
+ 464              		.loc 4 58 9 view .LVU115
+ 465 01c2 F4EEC77A 		vcmpe.f32	s15, s14
+ 466 01c6 BDEE007A 		vmov.f32	s14, #-2.5e-1
+ 467 01ca F1EE10FA 		vmrs	APSR_nzcv, FPSCR
+ 468 01ce 37FE267A 		vselgt.f32	s14, s14, s13
+ 469              	.LVL29:
   59:../../stmlib/dsp/hysteresis_quantizer.h ****         : hysteresis;
   60:../../stmlib/dsp/hysteresis_quantizer.h ****     int q = static_cast<int>(value + hysteresis_feedback + 0.5f);
- 457              		.loc 4 60 5 is_stmt 1 view .LVU115
+ 470              		.loc 4 60 5 is_stmt 1 view .LVU116
   61:../../stmlib/dsp/hysteresis_quantizer.h ****     CONSTRAIN(q, 0, num_steps - 1);
- 458              		.loc 4 61 5 view .LVU116
+ 471              		.loc 4 61 5 view .LVU117
   60:../../stmlib/dsp/hysteresis_quantizer.h ****     CONSTRAIN(q, 0, num_steps - 1);
- 459              		.loc 4 60 36 is_stmt 0 view .LVU117
- 460 01d2 77EE877A 		vadd.f32	s15, s15, s14
- 461              	.LVL30:
+ 472              		.loc 4 60 36 is_stmt 0 view .LVU118
+ 473 01d2 77EE877A 		vadd.f32	s15, s15, s14
+ 474              	.LVL30:
   60:../../stmlib/dsp/hysteresis_quantizer.h ****     CONSTRAIN(q, 0, num_steps - 1);
- 462              		.loc 4 60 58 view .LVU118
- 463 01d6 B6EE007A 		vmov.f32	s14, #5.0e-1
- 464              	.LVL31:
+ 475              		.loc 4 60 58 view .LVU119
+ 476 01d6 B6EE007A 		vmov.f32	s14, #5.0e-1
+ 477              	.LVL31:
   60:../../stmlib/dsp/hysteresis_quantizer.h ****     CONSTRAIN(q, 0, num_steps - 1);
- 465              		.loc 4 60 58 view .LVU119
- 466 01da 77EE877A 		vadd.f32	s15, s15, s14
+ 478              		.loc 4 60 58 view .LVU120
+ 479 01da 77EE877A 		vadd.f32	s15, s15, s14
   60:../../stmlib/dsp/hysteresis_quantizer.h ****     CONSTRAIN(q, 0, num_steps - 1);
- 467              		.loc 4 60 9 view .LVU120
- 468 01de FDEEE77A 		vcvt.s32.f32	s15, s15
- 469 01e2 17EE904A 		vmov	r4, s15	@ int
- 470 01e6 052C     		cmp	r4, #5
- 471              	.LVL32:
+ 480              		.loc 4 60 9 view .LVU121
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccVmsgAd.s 			page 15
+
+
+ 481 01de FDEEE77A 		vcvt.s32.f32	s15, s15
+ 482 01e2 17EE904A 		vmov	r4, s15	@ int
+ 483 01e6 052C     		cmp	r4, #5
+ 484              	.LVL32:
   60:../../stmlib/dsp/hysteresis_quantizer.h ****     CONSTRAIN(q, 0, num_steps - 1);
- 472              		.loc 4 60 9 view .LVU121
- 473 01e8 A8BF     		it	ge
- 474 01ea 0524     		movge	r4, #5
- 475 01ec 24EAE474 		bic	r4, r4, r4, asr #31
- 476              	.LVL33:
- 477              		.loc 4 61 35 is_stmt 1 view .LVU122
+ 485              		.loc 4 60 9 view .LVU122
+ 486 01e8 A8BF     		it	ge
+ 487 01ea 0524     		movge	r4, #5
+ 488 01ec 24EAE474 		bic	r4, r4, r4, asr #31
+ 489              	.LVL33:
+ 490              		.loc 4 61 35 is_stmt 1 view .LVU123
   62:../../stmlib/dsp/hysteresis_quantizer.h ****     quantized_value_ = q;
- 478              		.loc 4 62 5 view .LVU123
- 479              	.LBE52:
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccIBEHnb.s 			page 15
-
-
- 480              	.LBE55:
- 481              	.LBE59:
- 482              	.LBE64:
+ 491              		.loc 4 62 5 view .LVU124
+ 492              	.LBE53:
+ 493              	.LBE57:
+ 494              	.LBE62:
+ 495              	.LBE68:
  120:dsp/engine/speech_engine.cc ****         LPC_SPEECH_SYNTH_NUM_WORD_BANKS + 1) - 1;
- 483              		.loc 1 120 48 is_stmt 0 view .LVU124
- 484 01f0 631E     		subs	r3, r4, #1
- 485              	.LBB65:
- 486              	.LBB60:
- 487              	.LBB56:
- 488              	.LBB53:
- 489              		.loc 4 62 22 view .LVU125
- 490 01f2 2C61     		str	r4, [r5, #16]
+ 496              		.loc 1 120 48 is_stmt 0 view .LVU125
+ 497 01f0 631E     		subs	r3, r4, #1
+ 498              	.LBB69:
+ 499              	.LBB63:
+ 500              	.LBB58:
+ 501              	.LBB54:
+ 502              		.loc 4 62 22 view .LVU126
+ 503 01f2 2C61     		str	r4, [r5, #16]
   63:../../stmlib/dsp/hysteresis_quantizer.h ****     return q;
- 491              		.loc 4 63 5 is_stmt 1 view .LVU126
- 492              	.LVL34:
- 493              		.loc 4 63 5 is_stmt 0 view .LVU127
- 494              	.LBE53:
- 495              	.LBE56:
- 496              	.LBE60:
- 497              	.LBE65:
+ 504              		.loc 4 63 5 is_stmt 1 view .LVU127
+ 505              	.LVL34:
+ 506              		.loc 4 63 5 is_stmt 0 view .LVU128
+ 507              	.LBE54:
+ 508              	.LBE58:
+ 509              	.LBE63:
+ 510              	.LBE69:
  121:dsp/engine/speech_engine.cc ****     
  122:dsp/engine/speech_engine.cc ****     const bool replay_prosody = word_bank >= 0 && \
- 498              		.loc 1 122 5 is_stmt 1 view .LVU128
- 499              		.loc 1 122 48 is_stmt 0 view .LVU129
- 500 01f4 DCB1     		cbz	r4, .L18
- 501              		.loc 1 122 48 discriminator 1 view .LVU130
- 502 01f6 B1FA81F4 		clz	r4, r1
- 503 01fa 6409     		lsrs	r4, r4, #5
- 504              	.L14:
- 505              	.LVL35:
+ 511              		.loc 1 122 5 is_stmt 1 view .LVU129
+ 512              		.loc 1 122 48 is_stmt 0 view .LVU130
+ 513 01f4 DCB1     		cbz	r4, .L18
+ 514              		.loc 1 122 48 discriminator 1 view .LVU131
+ 515 01f6 B1FA81F4 		clz	r4, r1
+ 516 01fa 6409     		lsrs	r4, r4, #5
+ 517              	.L14:
+ 518              	.LVL35:
  123:dsp/engine/speech_engine.cc ****         !(parameters.trigger & TRIGGER_UNPATCHED);
  124:dsp/engine/speech_engine.cc ****     
  125:dsp/engine/speech_engine.cc ****     *already_enveloped = replay_prosody;
- 506              		.loc 1 125 5 is_stmt 1 discriminator 6 view .LVU131
+ 519              		.loc 1 125 5 is_stmt 1 discriminator 6 view .LVU132
  126:dsp/engine/speech_engine.cc ****     
  127:dsp/engine/speech_engine.cc ****     lpc_speech_synth_controller_.Render(
- 507              		.loc 1 127 40 is_stmt 0 discriminator 6 view .LVU132
- 508 01fc 0039     		subs	r1, r1, #0
+ 520              		.loc 1 127 40 is_stmt 0 discriminator 6 view .LVU133
+ 521 01fc 0039     		subs	r1, r1, #0
  125:dsp/engine/speech_engine.cc ****     
- 509              		.loc 1 125 24 discriminator 6 view .LVU133
- 510 01fe 1470     		strb	r4, [r2]
- 511              		.loc 1 127 5 is_stmt 1 discriminator 6 view .LVU134
- 512              		.loc 1 127 40 is_stmt 0 discriminator 6 view .LVU135
- 513 0200 05F1D400 		add	r0, r5, #212
- 514 0204 0CF00102 		and	r2, ip, #1
- 515 0208 18BF     		it	ne
- 516 020a 0121     		movne	r1, #1
- 517 020c D5ED820A 		vldr.32	s1, [r5, #520]
- 518 0210 95ED831A 		vldr.32	s2, [r5, #524]
- 519 0214 6CB1     		cbz	r4, .L19
- 520              	.LVL36:
- 521              		.loc 1 127 40 discriminator 1 view .LVU136
- 522 0216 D6ED052A 		vldr.32	s5, [r6, #20]
- 523              	.LVL37:
- 524              	.L15:
- 525              		.loc 1 127 40 discriminator 4 view .LVU137
- 526 021a 0097     		str	r7, [sp]
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccIBEHnb.s 			page 16
+ 522              		.loc 1 125 24 discriminator 6 view .LVU134
+ 523 01fe 1470     		strb	r4, [r2]
+ 524              		.loc 1 127 5 is_stmt 1 discriminator 6 view .LVU135
+ 525              		.loc 1 127 40 is_stmt 0 discriminator 6 view .LVU136
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccVmsgAd.s 			page 16
 
 
- 527              	.LVL38:
- 528              		.loc 1 127 40 discriminator 4 view .LVU138
- 529 021c CDE90189 		strd	r8, r9, [sp, #4]
- 530 0220 FFF7FEFF 		bl	_ZN6plaits24LPCSpeechSynthController6RenderEbbiffffffPfS1_j
- 531              	.LVL39:
- 532              	.L2:
- 533              		.loc 1 127 40 discriminator 4 view .LVU139
- 534              	.LBE67:
- 535              	.LBE78:
+ 526 0200 05F1D400 		add	r0, r5, #212
+ 527 0204 0CF00102 		and	r2, ip, #1
+ 528 0208 18BF     		it	ne
+ 529 020a 0121     		movne	r1, #1
+ 530 020c D5ED820A 		vldr.32	s1, [r5, #520]
+ 531 0210 95ED831A 		vldr.32	s2, [r5, #524]
+ 532 0214 6CB1     		cbz	r4, .L19
+ 533              	.LVL36:
+ 534              		.loc 1 127 40 discriminator 1 view .LVU137
+ 535 0216 D6ED052A 		vldr.32	s5, [r6, #20]
+ 536              	.LVL37:
+ 537              	.L15:
+ 538              		.loc 1 127 40 discriminator 4 view .LVU138
+ 539 021a 0097     		str	r7, [sp]
+ 540              	.LVL38:
+ 541              		.loc 1 127 40 discriminator 4 view .LVU139
+ 542 021c CDE90189 		strd	r8, r9, [sp, #4]
+ 543 0220 FFF7FEFF 		bl	_ZN6plaits24LPCSpeechSynthController6RenderEbbiffffffPfS1_j
+ 544              	.LVL39:
+ 545              	.L2:
+ 546              		.loc 1 127 40 discriminator 4 view .LVU140
+ 547              	.LBE73:
+ 548              	.LBE84:
  128:dsp/engine/speech_engine.cc ****         parameters.trigger & TRIGGER_UNPATCHED,
  129:dsp/engine/speech_engine.cc ****         parameters.trigger & TRIGGER_RISING_EDGE,
  130:dsp/engine/speech_engine.cc ****         word_bank,
@@ -924,132 +938,132 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccIBEHnb.s 			page 1
  139:dsp/engine/speech_engine.cc ****         size);
  140:dsp/engine/speech_engine.cc ****   }
  141:dsp/engine/speech_engine.cc **** }
- 536              		.loc 1 141 1 view .LVU140
- 537 0224 07B0     		add	sp, sp, #28
- 538              		.cfi_remember_state
- 539              		.cfi_def_cfa_offset 36
- 540              		@ sp needed
- 541 0226 BDEC028B 		vldm	sp!, {d8}
- 542              		.cfi_restore 80
- 543              		.cfi_restore 81
- 544              		.cfi_def_cfa_offset 28
- 545 022a BDE8F083 		pop	{r4, r5, r6, r7, r8, r9, pc}
- 546              	.LVL40:
- 547              	.L18:
- 548              		.cfi_restore_state
- 549              	.LBB79:
- 550              	.LBB68:
+ 549              		.loc 1 141 1 view .LVU141
+ 550 0224 07B0     		add	sp, sp, #28
+ 551              		.cfi_remember_state
+ 552              		.cfi_def_cfa_offset 36
+ 553              		@ sp needed
+ 554 0226 BDEC028B 		vldm	sp!, {d8}
+ 555              		.cfi_restore 80
+ 556              		.cfi_restore 81
+ 557              		.cfi_def_cfa_offset 28
+ 558 022a BDE8F083 		pop	{r4, r5, r6, r7, r8, r9, pc}
+ 559              	.LVL40:
+ 560              	.L18:
+ 561              		.cfi_restore_state
+ 562              	.LBB85:
+ 563              	.LBB74:
  122:dsp/engine/speech_engine.cc ****         !(parameters.trigger & TRIGGER_UNPATCHED);
- 551              		.loc 1 122 48 view .LVU141
- 552 022e 0024     		movs	r4, #0
- 553 0230 E4E7     		b	.L14
- 554              	.LVL41:
- 555              	.L19:
+ 564              		.loc 1 122 48 view .LVU142
+ 565 022e 0024     		movs	r4, #0
+ 566 0230 E4E7     		b	.L14
+ 567              	.LVL41:
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccVmsgAd.s 			page 17
+
+
+ 568              	.L19:
  127:dsp/engine/speech_engine.cc ****         parameters.trigger & TRIGGER_UNPATCHED,
- 556              		.loc 1 127 40 view .LVU142
- 557 0232 F7EE002A 		vmov.f32	s5, #1.0e+0
- 558 0236 F0E7     		b	.L15
- 559              	.L29:
- 560              		.align	2
- 561              	.L28:
- 562 0238 000000C3 		.word	-1023410176
- 563 023c 0000FE42 		.word	1123942400
- 564 0240 00000043 		.word	1124073472
- 565 0244 00000000 		.word	_ZN6stmlib19lut_pitch_ratio_lowE
- 566 0248 00000000 		.word	_ZN6stmlib20lut_pitch_ratio_highE
- 567 024c 51969639 		.word	966170193
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccIBEHnb.s 			page 17
-
-
- 568 0250 00000000 		.word	0
- 569 0254 CDCC8C3E 		.word	1049414861
- 570              	.LBE68:
- 571              	.LBE79:
- 572              		.cfi_endproc
- 573              	.LFE1613:
- 575              		.section	.text._ZN6plaits12SpeechEngine4InitEPN6stmlib15BufferAllocatorE,"ax",%progbits
- 576              		.align	1
- 577              		.global	_ZN6plaits12SpeechEngine4InitEPN6stmlib15BufferAllocatorE
- 578              		.syntax unified
- 579              		.thumb
- 580              		.thumb_func
- 581              		.fpu fpv5-d16
- 583              	_ZN6plaits12SpeechEngine4InitEPN6stmlib15BufferAllocatorE:
- 584              	.LVL42:
- 585              	.LFB1611:
+ 569              		.loc 1 127 40 view .LVU143
+ 570 0232 F7EE002A 		vmov.f32	s5, #1.0e+0
+ 571 0236 F0E7     		b	.L15
+ 572              	.L29:
+ 573              		.align	2
+ 574              	.L28:
+ 575 0238 000000C3 		.word	-1023410176
+ 576 023c 0000FE42 		.word	1123942400
+ 577 0240 00000043 		.word	1124073472
+ 578 0244 00000000 		.word	_ZN6stmlib19lut_pitch_ratio_lowE
+ 579 0248 00000000 		.word	_ZN6stmlib20lut_pitch_ratio_highE
+ 580 024c 51969639 		.word	966170193
+ 581 0250 00000000 		.word	0
+ 582 0254 CDCC8C3E 		.word	1049414861
+ 583              	.LBE74:
+ 584              	.LBE85:
+ 585              		.cfi_endproc
+ 586              	.LFE1613:
+ 588              		.section	.text._ZN6plaits12SpeechEngine4InitEPN6stmlib15BufferAllocatorE,"ax",%progbits
+ 589              		.align	1
+ 590              		.global	_ZN6plaits12SpeechEngine4InitEPN6stmlib15BufferAllocatorE
+ 591              		.syntax unified
+ 592              		.thumb
+ 593              		.thumb_func
+ 594              		.fpu fpv5-d16
+ 596              	_ZN6plaits12SpeechEngine4InitEPN6stmlib15BufferAllocatorE:
+ 597              	.LVL42:
+ 598              	.LFB1611:
   38:dsp/engine/speech_engine.cc ****   sam_speech_synth_.Init();
- 586              		.loc 1 38 53 is_stmt 1 view -0
- 587              		.cfi_startproc
- 588              		@ args = 0, pretend = 0, frame = 0
- 589              		@ frame_needed = 0, uses_anonymous_args = 0
+ 599              		.loc 1 38 53 is_stmt 1 view -0
+ 600              		.cfi_startproc
+ 601              		@ args = 0, pretend = 0, frame = 0
+ 602              		@ frame_needed = 0, uses_anonymous_args = 0
   39:dsp/engine/speech_engine.cc ****   naive_speech_synth_.Init();
- 590              		.loc 1 39 3 view .LVU144
+ 603              		.loc 1 39 3 view .LVU145
   38:dsp/engine/speech_engine.cc ****   sam_speech_synth_.Init();
- 591              		.loc 1 38 53 is_stmt 0 view .LVU145
- 592 0000 70B5     		push	{r4, r5, r6, lr}
- 593              		.cfi_def_cfa_offset 16
- 594              		.cfi_offset 4, -16
- 595              		.cfi_offset 5, -12
- 596              		.cfi_offset 6, -8
- 597              		.cfi_offset 14, -4
+ 604              		.loc 1 38 53 is_stmt 0 view .LVU146
+ 605 0000 70B5     		push	{r4, r5, r6, lr}
+ 606              		.cfi_def_cfa_offset 16
+ 607              		.cfi_offset 4, -16
+ 608              		.cfi_offset 5, -12
+ 609              		.cfi_offset 6, -8
+ 610              		.cfi_offset 14, -4
   38:dsp/engine/speech_engine.cc ****   sam_speech_synth_.Init();
- 598              		.loc 1 38 53 view .LVU146
- 599 0002 0446     		mov	r4, r0
- 600 0004 0D46     		mov	r5, r1
+ 611              		.loc 1 38 53 view .LVU147
+ 612 0002 0446     		mov	r4, r0
+ 613 0004 0D46     		mov	r5, r1
   39:dsp/engine/speech_engine.cc ****   naive_speech_synth_.Init();
- 601              		.loc 1 39 25 view .LVU147
- 602 0006 B030     		adds	r0, r0, #176
- 603              	.LVL43:
+ 614              		.loc 1 39 25 view .LVU148
+ 615 0006 B030     		adds	r0, r0, #176
+ 616              	.LVL43:
   41:dsp/engine/speech_engine.cc ****       word_banks_,
- 604              		.loc 1 41 35 view .LVU148
- 605 0008 04F5B476 		add	r6, r4, #360
+ 617              		.loc 1 41 35 view .LVU149
+ 618 0008 04F5B476 		add	r6, r4, #360
   39:dsp/engine/speech_engine.cc ****   naive_speech_synth_.Init();
- 606              		.loc 1 39 25 view .LVU149
- 607 000c FFF7FEFF 		bl	_ZN6plaits14SAMSpeechSynth4InitEv
- 608              	.LVL44:
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccVmsgAd.s 			page 18
+
+
+ 619              		.loc 1 39 25 view .LVU150
+ 620 000c FFF7FEFF 		bl	_ZN6plaits14SAMSpeechSynth4InitEv
+ 621              	.LVL44:
   40:dsp/engine/speech_engine.cc ****   lpc_speech_synth_word_bank_.Init(
- 609              		.loc 1 40 3 is_stmt 1 view .LVU150
+ 622              		.loc 1 40 3 is_stmt 1 view .LVU151
   40:dsp/engine/speech_engine.cc ****   lpc_speech_synth_word_bank_.Init(
- 610              		.loc 1 40 27 is_stmt 0 view .LVU151
- 611 0010 04F11400 		add	r0, r4, #20
- 612 0014 FFF7FEFF 		bl	_ZN6plaits16NaiveSpeechSynth4InitEv
- 613              	.LVL45:
+ 623              		.loc 1 40 27 is_stmt 0 view .LVU152
+ 624 0010 04F11400 		add	r0, r4, #20
+ 625 0014 FFF7FEFF 		bl	_ZN6plaits16NaiveSpeechSynth4InitEv
+ 626              	.LVL45:
   41:dsp/engine/speech_engine.cc ****       word_banks_,
- 614              		.loc 1 41 3 is_stmt 1 view .LVU152
+ 627              		.loc 1 41 3 is_stmt 1 view .LVU153
   41:dsp/engine/speech_engine.cc ****       word_banks_,
- 615              		.loc 1 41 35 is_stmt 0 view .LVU153
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccIBEHnb.s 			page 18
-
-
- 616 0018 2B46     		mov	r3, r5
- 617 001a 0522     		movs	r2, #5
- 618 001c 1649     		ldr	r1, .L35
- 619 001e 3046     		mov	r0, r6
- 620 0020 FFF7FEFF 		bl	_ZN6plaits22LPCSpeechSynthWordBank4InitEPKNS_26LPCSpeechSynthWordBankDataEiPN6stmlib15BufferAll
- 621              	.LVL46:
+ 628              		.loc 1 41 35 is_stmt 0 view .LVU154
+ 629 0018 2B46     		mov	r3, r5
+ 630 001a 0522     		movs	r2, #5
+ 631 001c 1649     		ldr	r1, .L35
+ 632 001e 3046     		mov	r0, r6
+ 633 0020 FFF7FEFF 		bl	_ZN6plaits22LPCSpeechSynthWordBank4InitEPKNS_26LPCSpeechSynthWordBankDataEiPN6stmlib15BufferAll
+ 634              	.LVL46:
   45:dsp/engine/speech_engine.cc ****   word_bank_quantizer_.Init();
- 622              		.loc 1 45 3 is_stmt 1 view .LVU154
+ 635              		.loc 1 45 3 is_stmt 1 view .LVU155
   45:dsp/engine/speech_engine.cc ****   word_bank_quantizer_.Init();
- 623              		.loc 1 45 36 is_stmt 0 view .LVU155
- 624 0024 3146     		mov	r1, r6
- 625 0026 04F1D400 		add	r0, r4, #212
- 626 002a FFF7FEFF 		bl	_ZN6plaits24LPCSpeechSynthController4InitEPNS_22LPCSpeechSynthWordBankE
- 627              	.LVL47:
+ 636              		.loc 1 45 36 is_stmt 0 view .LVU156
+ 637 0024 3146     		mov	r1, r6
+ 638 0026 04F1D400 		add	r0, r4, #212
+ 639 002a FFF7FEFF 		bl	_ZN6plaits24LPCSpeechSynthController4InitEPNS_22LPCSpeechSynthWordBankE
+ 640              	.LVL47:
   46:dsp/engine/speech_engine.cc ****   
- 628              		.loc 1 46 3 is_stmt 1 view .LVU156
- 629              	.LBB90:
- 630              	.LBI90:
+ 641              		.loc 1 46 3 is_stmt 1 view .LVU157
+ 642              	.LBB96:
+ 643              	.LBI96:
   42:../../stmlib/dsp/hysteresis_quantizer.h ****     quantized_value_ = 0;
- 631              		.loc 4 42 8 view .LVU157
- 632              	.LBB91:
+ 644              		.loc 4 42 8 view .LVU158
+ 645              	.LBB97:
   43:../../stmlib/dsp/hysteresis_quantizer.h ****   }
- 633              		.loc 4 43 5 view .LVU158
- 634              	.LBE91:
- 635              	.LBE90:
- 636              	.LBB94:
- 637              	.LBB95:
- 638              	.LBB96:
- 639              		.file 5 "../../stmlib/utils/buffer_allocator.h"
+ 646              		.loc 4 43 5 view .LVU159
+ 647              	.LBE97:
+ 648              	.LBE96:
+ 649              	.LBB100:
+ 650              	.LBB101:
+ 651              	.LBB102:
+ 652              		.file 5 "../../stmlib/utils/buffer_allocator.h"
    1:../../stmlib/utils/buffer_allocator.h **** // Copyright 2014 Emilie Gillet.
    2:../../stmlib/utils/buffer_allocator.h **** //
    3:../../stmlib/utils/buffer_allocator.h **** // Author: Emilie Gillet (emilie.o.gillet@gmail.com)
@@ -1064,6 +1078,9 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccIBEHnb.s 			page 1
   12:../../stmlib/utils/buffer_allocator.h **** // The above copyright notice and this permission notice shall be included in
   13:../../stmlib/utils/buffer_allocator.h **** // all copies or substantial portions of the Software.
   14:../../stmlib/utils/buffer_allocator.h **** // 
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccVmsgAd.s 			page 19
+
+
   15:../../stmlib/utils/buffer_allocator.h **** // THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
   16:../../stmlib/utils/buffer_allocator.h **** // IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
   17:../../stmlib/utils/buffer_allocator.h **** // FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
@@ -1078,9 +1095,6 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccIBEHnb.s 			page 1
   26:../../stmlib/utils/buffer_allocator.h **** //
   27:../../stmlib/utils/buffer_allocator.h **** // Stream buffer for serialization.
   28:../../stmlib/utils/buffer_allocator.h **** 
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccIBEHnb.s 			page 19
-
-
   29:../../stmlib/utils/buffer_allocator.h **** #ifndef STMLIB_UTILS_BUFFER_ALLOCATOR_H_
   30:../../stmlib/utils/buffer_allocator.h **** #define STMLIB_UTILS_BUFFER_ALLOCATOR_H_
   31:../../stmlib/utils/buffer_allocator.h **** 
@@ -1112,221 +1126,225 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccIBEHnb.s 			page 1
   57:../../stmlib/utils/buffer_allocator.h ****   inline T* Allocate(size_t size) {
   58:../../stmlib/utils/buffer_allocator.h ****     size_t size_bytes = sizeof(T) * size;
   59:../../stmlib/utils/buffer_allocator.h ****     if (size_bytes <= free_) {
- 640              		.loc 5 59 23 is_stmt 0 view .LVU159
- 641 002e AA68     		ldr	r2, [r5, #8]
- 642              	.LBE96:
- 643              	.LBE95:
- 644              	.LBE94:
- 645              	.LBB102:
- 646              	.LBB92:
-  43:../../stmlib/dsp/hysteresis_quantizer.h ****   }
- 647              		.loc 4 43 22 view .LVU160
- 648 0030 0023     		movs	r3, #0
- 649              	.LBE92:
- 650              	.LBE102:
- 651              	.LBB103:
- 652              	.LBB100:
- 653              	.LBB98:
- 654              		.loc 5 59 5 view .LVU161
- 655 0032 5F2A     		cmp	r2, #95
- 656              	.LBE98:
+ 653              		.loc 5 59 23 is_stmt 0 view .LVU160
+ 654 002e AA68     		ldr	r2, [r5, #8]
+ 655              	.LBE102:
+ 656              	.LBE101:
  657              	.LBE100:
- 658              	.LBE103:
- 659              	.LBB104:
- 660              	.LBB93:
+ 658              	.LBB108:
+ 659              	.LBB98:
   43:../../stmlib/dsp/hysteresis_quantizer.h ****   }
- 661              		.loc 4 43 22 view .LVU162
- 662 0034 2361     		str	r3, [r4, #16]
- 663              	.LVL48:
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccIBEHnb.s 			page 20
+ 660              		.loc 4 43 22 view .LVU161
+ 661 0030 0023     		movs	r3, #0
+ 662              	.LBE98:
+ 663              	.LBE108:
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccVmsgAd.s 			page 20
 
 
+ 664              	.LBB109:
+ 665              	.LBB106:
+ 666              	.LBB104:
+ 667              		.loc 5 59 5 view .LVU162
+ 668 0032 5F2A     		cmp	r2, #95
+ 669              	.LBE104:
+ 670              	.LBE106:
+ 671              	.LBE109:
+ 672              	.LBB110:
+ 673              	.LBB99:
   43:../../stmlib/dsp/hysteresis_quantizer.h ****   }
- 664              		.loc 4 43 22 view .LVU163
- 665              	.LBE93:
- 666              	.LBE104:
+ 674              		.loc 4 43 22 view .LVU163
+ 675 0034 2361     		str	r3, [r4, #16]
+ 676              	.LVL48:
+  43:../../stmlib/dsp/hysteresis_quantizer.h ****   }
+ 677              		.loc 4 43 22 view .LVU164
+ 678              	.LBE99:
+ 679              	.LBE110:
   48:dsp/engine/speech_engine.cc ****   temp_buffer_[1] = allocator->Allocate<float>(kMaxBlockSize);
- 667              		.loc 1 48 3 is_stmt 1 view .LVU164
- 668              	.LBB105:
- 669              	.LBI94:
+ 680              		.loc 1 48 3 is_stmt 1 view .LVU165
+ 681              	.LBB111:
+ 682              	.LBI100:
   57:../../stmlib/utils/buffer_allocator.h ****     size_t size_bytes = sizeof(T) * size;
- 670              		.loc 5 57 13 view .LVU165
- 671              	.LBB101:
- 672              	.LBB99:
- 673              		.loc 5 59 5 is_stmt 0 view .LVU166
- 674 0036 05D9     		bls	.L31
- 675              	.LBB97:
+ 683              		.loc 5 57 13 view .LVU166
+ 684              	.LBB107:
+ 685              	.LBB105:
+ 686              		.loc 5 59 5 is_stmt 0 view .LVU167
+ 687 0036 05D9     		bls	.L31
+ 688              	.LBB103:
   60:../../stmlib/utils/buffer_allocator.h ****       T* start = static_cast<T*>(static_cast<void*>(next_));
- 676              		.loc 5 60 10 view .LVU167
- 677 0038 2B68     		ldr	r3, [r5]
- 678              	.LVL49:
+ 689              		.loc 5 60 10 view .LVU168
+ 690 0038 2B68     		ldr	r3, [r5]
+ 691              	.LVL49:
   61:../../stmlib/utils/buffer_allocator.h ****       next_ += size_bytes;
   62:../../stmlib/utils/buffer_allocator.h ****       free_ -= size_bytes;
- 679              		.loc 5 62 13 view .LVU168
- 680 003a 603A     		subs	r2, r2, #96
+ 692              		.loc 5 62 13 view .LVU169
+ 693 003a 603A     		subs	r2, r2, #96
   61:../../stmlib/utils/buffer_allocator.h ****       next_ += size_bytes;
- 681              		.loc 5 61 13 view .LVU169
- 682 003c 03F16001 		add	r1, r3, #96
- 683              		.loc 5 62 13 view .LVU170
- 684 0040 AA60     		str	r2, [r5, #8]
+ 694              		.loc 5 61 13 view .LVU170
+ 695 003c 03F16001 		add	r1, r3, #96
+ 696              		.loc 5 62 13 view .LVU171
+ 697 0040 AA60     		str	r2, [r5, #8]
   61:../../stmlib/utils/buffer_allocator.h ****       next_ += size_bytes;
- 685              		.loc 5 61 13 view .LVU171
- 686 0042 2960     		str	r1, [r5]
- 687              	.LVL50:
- 688              	.L31:
+ 698              		.loc 5 61 13 view .LVU172
+ 699 0042 2960     		str	r1, [r5]
+ 700              	.LVL50:
+ 701              	.L31:
   61:../../stmlib/utils/buffer_allocator.h ****       next_ += size_bytes;
- 689              		.loc 5 61 13 view .LVU172
- 690              	.LBE97:
- 691              	.LBE99:
- 692              	.LBE101:
- 693              	.LBE105:
+ 702              		.loc 5 61 13 view .LVU173
+ 703              	.LBE103:
+ 704              	.LBE105:
+ 705              	.LBE107:
+ 706              	.LBE111:
   48:dsp/engine/speech_engine.cc ****   temp_buffer_[1] = allocator->Allocate<float>(kMaxBlockSize);
- 694              		.loc 1 48 19 view .LVU173
- 695 0044 C4F80032 		str	r3, [r4, #512]
+ 707              		.loc 1 48 19 view .LVU174
+ 708 0044 C4F80032 		str	r3, [r4, #512]
   49:dsp/engine/speech_engine.cc ****   
- 696              		.loc 1 49 3 is_stmt 1 view .LVU174
- 697              	.LVL51:
- 698              	.LBB106:
- 699              	.LBI106:
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccVmsgAd.s 			page 21
+
+
+ 709              		.loc 1 49 3 is_stmt 1 view .LVU175
+ 710              	.LVL51:
+ 711              	.LBB112:
+ 712              	.LBI112:
   57:../../stmlib/utils/buffer_allocator.h ****     size_t size_bytes = sizeof(T) * size;
- 700              		.loc 5 57 13 view .LVU175
- 701              	.LBB107:
- 702              	.LBB108:
+ 713              		.loc 5 57 13 view .LVU176
+ 714              	.LBB113:
+ 715              	.LBB114:
   59:../../stmlib/utils/buffer_allocator.h ****       T* start = static_cast<T*>(static_cast<void*>(next_));
- 703              		.loc 5 59 23 is_stmt 0 view .LVU176
- 704 0048 AB68     		ldr	r3, [r5, #8]
+ 716              		.loc 5 59 23 is_stmt 0 view .LVU177
+ 717 0048 AB68     		ldr	r3, [r5, #8]
   59:../../stmlib/utils/buffer_allocator.h ****       T* start = static_cast<T*>(static_cast<void*>(next_));
- 705              		.loc 5 59 5 view .LVU177
- 706 004a 5F2B     		cmp	r3, #95
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccIBEHnb.s 			page 21
-
-
- 707              	.LBB109:
+ 718              		.loc 5 59 5 view .LVU178
+ 719 004a 5F2B     		cmp	r3, #95
+ 720              	.LBB115:
   60:../../stmlib/utils/buffer_allocator.h ****       next_ += size_bytes;
- 708              		.loc 5 60 10 view .LVU178
- 709 004c 85BF     		ittet	hi
- 710 004e 2A68     		ldrhi	r2, [r5]
- 711              	.LVL52:
- 712              		.loc 5 62 13 view .LVU179
- 713 0050 603B     		subhi	r3, r3, #96
- 714              	.LBE109:
+ 721              		.loc 5 60 10 view .LVU179
+ 722 004c 85BF     		ittet	hi
+ 723 004e 2A68     		ldrhi	r2, [r5]
+ 724              	.LVL52:
+ 725              		.loc 5 62 13 view .LVU180
+ 726 0050 603B     		subhi	r3, r3, #96
+ 727              	.LBE115:
   63:../../stmlib/utils/buffer_allocator.h ****       return start;
   64:../../stmlib/utils/buffer_allocator.h ****     } else {
   65:../../stmlib/utils/buffer_allocator.h ****       return NULL;
- 715              		.loc 5 65 14 view .LVU180
- 716 0052 0022     		movls	r2, #0
- 717              	.LVL53:
- 718              	.LBB110:
+ 728              		.loc 5 65 14 view .LVU181
+ 729 0052 0022     		movls	r2, #0
+ 730              	.LVL53:
+ 731              	.LBB116:
   62:../../stmlib/utils/buffer_allocator.h ****       return start;
- 719              		.loc 5 62 13 view .LVU181
- 720 0054 AB60     		strhi	r3, [r5, #8]
+ 732              		.loc 5 62 13 view .LVU182
+ 733 0054 AB60     		strhi	r3, [r5, #8]
   61:../../stmlib/utils/buffer_allocator.h ****       free_ -= size_bytes;
- 721              		.loc 5 61 13 view .LVU182
- 722 0056 88BF     		it	hi
- 723 0058 02F16001 		addhi	r1, r2, #96
- 724              	.LBE110:
- 725              	.LBE108:
- 726              	.LBE107:
- 727              	.LBE106:
-  51:dsp/engine/speech_engine.cc ****   speed_ = 1.0f;
- 728              		.loc 1 51 19 view .LVU183
- 729 005c 4FF00003 		mov	r3, #0
- 730              	.LBB114:
- 731              	.LBB113:
- 732              	.LBB112:
- 733              	.LBB111:
-  61:../../stmlib/utils/buffer_allocator.h ****       free_ -= size_bytes;
- 734              		.loc 5 61 13 view .LVU184
- 735 0060 88BF     		it	hi
- 736 0062 2960     		strhi	r1, [r5]
- 737              	.LBE111:
- 738              	.LBE112:
+ 734              		.loc 5 61 13 view .LVU183
+ 735 0056 88BF     		it	hi
+ 736 0058 02F16001 		addhi	r1, r2, #96
+ 737              	.LBE116:
+ 738              	.LBE114:
  739              	.LBE113:
- 740              	.LBE114:
+ 740              	.LBE112:
   51:dsp/engine/speech_engine.cc ****   speed_ = 1.0f;
- 741              		.loc 1 51 19 view .LVU185
- 742 0064 C4F80832 		str	r3, [r4, #520]	@ float
+ 741              		.loc 1 51 19 view .LVU184
+ 742 005c 4FF00003 		mov	r3, #0
+ 743              	.LBB120:
+ 744              	.LBB119:
+ 745              	.LBB118:
+ 746              	.LBB117:
+  61:../../stmlib/utils/buffer_allocator.h ****       free_ -= size_bytes;
+ 747              		.loc 5 61 13 view .LVU185
+ 748 0060 88BF     		it	hi
+ 749 0062 2960     		strhi	r1, [r5]
+ 750              	.LBE117:
+ 751              	.LBE118:
+ 752              	.LBE119:
+ 753              	.LBE120:
+  51:dsp/engine/speech_engine.cc ****   speed_ = 1.0f;
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccVmsgAd.s 			page 22
+
+
+ 754              		.loc 1 51 19 view .LVU186
+ 755 0064 C4F80832 		str	r3, [r4, #520]	@ float
   52:dsp/engine/speech_engine.cc **** }
- 743              		.loc 1 52 10 view .LVU186
- 744 0068 4FF07E53 		mov	r3, #1065353216
+ 756              		.loc 1 52 10 view .LVU187
+ 757 0068 4FF07E53 		mov	r3, #1065353216
   49:dsp/engine/speech_engine.cc ****   
- 745              		.loc 1 49 19 view .LVU187
- 746 006c C4F80422 		str	r2, [r4, #516]
+ 758              		.loc 1 49 19 view .LVU188
+ 759 006c C4F80422 		str	r2, [r4, #516]
   51:dsp/engine/speech_engine.cc ****   speed_ = 1.0f;
- 747              		.loc 1 51 3 is_stmt 1 view .LVU188
+ 760              		.loc 1 51 3 is_stmt 1 view .LVU189
   52:dsp/engine/speech_engine.cc **** }
- 748              		.loc 1 52 3 view .LVU189
+ 761              		.loc 1 52 3 view .LVU190
   52:dsp/engine/speech_engine.cc **** }
- 749              		.loc 1 52 10 is_stmt 0 view .LVU190
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccIBEHnb.s 			page 22
+ 762              		.loc 1 52 10 is_stmt 0 view .LVU191
+ 763 0070 C4F80C32 		str	r3, [r4, #524]	@ float
+  53:dsp/engine/speech_engine.cc **** 
+ 764              		.loc 1 53 1 view .LVU192
+ 765 0074 70BD     		pop	{r4, r5, r6, pc}
+ 766              	.LVL54:
+ 767              	.L36:
+  53:dsp/engine/speech_engine.cc **** 
+ 768              		.loc 1 53 1 view .LVU193
+ 769 0076 00BF     		.align	2
+ 770              	.L35:
+ 771 0078 00000000 		.word	_ZN6plaits11word_banks_E
+ 772              		.cfi_endproc
+ 773              	.LFE1611:
+ 775              		.global	_ZTVN6plaits12SpeechEngineE
+ 776              		.section	.rodata._ZTVN6plaits12SpeechEngineE,"a"
+ 777              		.align	2
+ 780              	_ZTVN6plaits12SpeechEngineE:
+ 781 0000 00000000 		.word	0
+ 782 0004 00000000 		.word	0
+ 783 0008 00000000 		.word	_ZN6plaits12SpeechEngine4InitEPN6stmlib15BufferAllocatorE
+ 784 000c 00000000 		.word	_ZN6plaits12SpeechEngine5ResetEv
+ 785 0010 00000000 		.word	__cxa_pure_virtual
+ 786 0014 00000000 		.word	_ZN6plaits12SpeechEngine6RenderERKNS_16EngineParametersEPfS4_jPb
+ 787              		.text
+ 788              	.Letext0:
+ 789              		.file 6 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\inc
+ 790              		.file 7 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\inc
+ 791              		.file 8 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\lib\\gcc\\arm-none
+ 792              		.file 9 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\inc
+ 793              		.file 10 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
+ 794              		.file 11 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
+ 795              		.file 12 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
+ 796              		.file 13 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
+ 797              		.file 14 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
+ 798              		.file 15 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
+ 799              		.file 16 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
+ 800              		.file 17 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
+ 801              		.file 18 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
+ 802              		.file 19 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
+ 803              		.file 20 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
+ 804              		.file 21 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
+ 805              		.file 22 "../../stmlib/stmlib.h"
+ 806              		.file 23 "../../stmlib/dsp/filter.h"
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccVmsgAd.s 			page 23
 
 
- 750 0070 C4F80C32 		str	r3, [r4, #524]	@ float
-  53:dsp/engine/speech_engine.cc **** 
- 751              		.loc 1 53 1 view .LVU191
- 752 0074 70BD     		pop	{r4, r5, r6, pc}
- 753              	.LVL54:
- 754              	.L36:
-  53:dsp/engine/speech_engine.cc **** 
- 755              		.loc 1 53 1 view .LVU192
- 756 0076 00BF     		.align	2
- 757              	.L35:
- 758 0078 00000000 		.word	_ZN6plaits11word_banks_E
- 759              		.cfi_endproc
- 760              	.LFE1611:
- 762              		.global	_ZTVN6plaits12SpeechEngineE
- 763              		.section	.rodata._ZTVN6plaits12SpeechEngineE,"a"
- 764              		.align	2
- 767              	_ZTVN6plaits12SpeechEngineE:
- 768 0000 00000000 		.word	0
- 769 0004 00000000 		.word	0
- 770 0008 00000000 		.word	_ZN6plaits12SpeechEngine4InitEPN6stmlib15BufferAllocatorE
- 771 000c 00000000 		.word	_ZN6plaits12SpeechEngine5ResetEv
- 772 0010 00000000 		.word	_ZN6plaits12SpeechEngine6RenderERKNS_16EngineParametersEPfS4_jPb
- 773              		.text
- 774              	.Letext0:
- 775              		.file 6 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\inc
- 776              		.file 7 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\inc
- 777              		.file 8 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\lib\\gcc\\arm-none
- 778              		.file 9 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\inc
- 779              		.file 10 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
- 780              		.file 11 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
- 781              		.file 12 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
- 782              		.file 13 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
- 783              		.file 14 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
- 784              		.file 15 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
- 785              		.file 16 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
- 786              		.file 17 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
- 787              		.file 18 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
- 788              		.file 19 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
- 789              		.file 20 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
- 790              		.file 21 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
- 791              		.file 22 "../../stmlib/stmlib.h"
- 792              		.file 23 "../../stmlib/dsp/filter.h"
- 793              		.file 24 "dsp/engine/../dsp.h"
- 794              		.file 25 "dsp/engine/../speech/lpc_speech_synth.h"
- 795              		.file 26 "dsp/engine/../speech/lpc_speech_synth_controller.h"
- 796              		.file 27 "dsp/engine/../speech/../oscillator/oscillator.h"
- 797              		.file 28 "dsp/engine/../speech/naive_speech_synth.h"
- 798              		.file 29 "dsp/engine/../speech/sam_speech_synth.h"
- 799              		.file 30 "dsp/engine/../speech/lpc_speech_synth_words.h"
- 800              		.file 31 "dsp/engine/speech_engine.h"
- 801              		.file 32 "<built-in>"
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccIBEHnb.s 			page 23
+ 807              		.file 24 "dsp/engine/../dsp.h"
+ 808              		.file 25 "dsp/engine/../speech/lpc_speech_synth.h"
+ 809              		.file 26 "dsp/engine/../speech/lpc_speech_synth_controller.h"
+ 810              		.file 27 "dsp/engine/../speech/../oscillator/oscillator.h"
+ 811              		.file 28 "dsp/engine/../speech/naive_speech_synth.h"
+ 812              		.file 29 "dsp/engine/../speech/sam_speech_synth.h"
+ 813              		.file 30 "dsp/engine/../speech/lpc_speech_synth_words.h"
+ 814              		.file 31 "dsp/engine/speech_engine.h"
+ 815              		.file 32 "<built-in>"
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccVmsgAd.s 			page 24
 
 
 DEFINED SYMBOLS
                             *ABS*:00000000 speech_engine.cc
-C:\Users\tomoff\AppData\Local\Temp\ccIBEHnb.s:17     .text._ZN6plaits12SpeechEngine5ResetEv:00000000 $t
-C:\Users\tomoff\AppData\Local\Temp\ccIBEHnb.s:25     .text._ZN6plaits12SpeechEngine5ResetEv:00000000 _ZN6plaits12SpeechEngine5ResetEv
-C:\Users\tomoff\AppData\Local\Temp\ccIBEHnb.s:46     .text._ZN6plaits12SpeechEngine6RenderERKNS_16EngineParametersEPfS4_jPb:00000000 $t
-C:\Users\tomoff\AppData\Local\Temp\ccIBEHnb.s:53     .text._ZN6plaits12SpeechEngine6RenderERKNS_16EngineParametersEPfS4_jPb:00000000 _ZN6plaits12SpeechEngine6RenderERKNS_16EngineParametersEPfS4_jPb
-C:\Users\tomoff\AppData\Local\Temp\ccIBEHnb.s:562    .text._ZN6plaits12SpeechEngine6RenderERKNS_16EngineParametersEPfS4_jPb:00000238 $d
-C:\Users\tomoff\AppData\Local\Temp\ccIBEHnb.s:576    .text._ZN6plaits12SpeechEngine4InitEPN6stmlib15BufferAllocatorE:00000000 $t
-C:\Users\tomoff\AppData\Local\Temp\ccIBEHnb.s:583    .text._ZN6plaits12SpeechEngine4InitEPN6stmlib15BufferAllocatorE:00000000 _ZN6plaits12SpeechEngine4InitEPN6stmlib15BufferAllocatorE
-C:\Users\tomoff\AppData\Local\Temp\ccIBEHnb.s:758    .text._ZN6plaits12SpeechEngine4InitEPN6stmlib15BufferAllocatorE:00000078 $d
-C:\Users\tomoff\AppData\Local\Temp\ccIBEHnb.s:767    .rodata._ZTVN6plaits12SpeechEngineE:00000000 _ZTVN6plaits12SpeechEngineE
-C:\Users\tomoff\AppData\Local\Temp\ccIBEHnb.s:764    .rodata._ZTVN6plaits12SpeechEngineE:00000000 $d
+C:\Users\tomoff\AppData\Local\Temp\ccVmsgAd.s:17     .text._ZN6plaits12SpeechEngine5ResetEv:00000000 $t
+C:\Users\tomoff\AppData\Local\Temp\ccVmsgAd.s:25     .text._ZN6plaits12SpeechEngine5ResetEv:00000000 _ZN6plaits12SpeechEngine5ResetEv
+C:\Users\tomoff\AppData\Local\Temp\ccVmsgAd.s:46     .text._ZN6plaits12SpeechEngine6RenderERKNS_16EngineParametersEPfS4_jPb:00000000 $t
+C:\Users\tomoff\AppData\Local\Temp\ccVmsgAd.s:53     .text._ZN6plaits12SpeechEngine6RenderERKNS_16EngineParametersEPfS4_jPb:00000000 _ZN6plaits12SpeechEngine6RenderERKNS_16EngineParametersEPfS4_jPb
+C:\Users\tomoff\AppData\Local\Temp\ccVmsgAd.s:575    .text._ZN6plaits12SpeechEngine6RenderERKNS_16EngineParametersEPfS4_jPb:00000238 $d
+C:\Users\tomoff\AppData\Local\Temp\ccVmsgAd.s:589    .text._ZN6plaits12SpeechEngine4InitEPN6stmlib15BufferAllocatorE:00000000 $t
+C:\Users\tomoff\AppData\Local\Temp\ccVmsgAd.s:596    .text._ZN6plaits12SpeechEngine4InitEPN6stmlib15BufferAllocatorE:00000000 _ZN6plaits12SpeechEngine4InitEPN6stmlib15BufferAllocatorE
+C:\Users\tomoff\AppData\Local\Temp\ccVmsgAd.s:771    .text._ZN6plaits12SpeechEngine4InitEPN6stmlib15BufferAllocatorE:00000078 $d
+C:\Users\tomoff\AppData\Local\Temp\ccVmsgAd.s:780    .rodata._ZTVN6plaits12SpeechEngineE:00000000 _ZTVN6plaits12SpeechEngineE
+C:\Users\tomoff\AppData\Local\Temp\ccVmsgAd.s:777    .rodata._ZTVN6plaits12SpeechEngineE:00000000 $d
 
 UNDEFINED SYMBOLS
 _ZN6plaits22LPCSpeechSynthWordBank5ResetEv
@@ -1340,3 +1358,4 @@ _ZN6plaits16NaiveSpeechSynth4InitEv
 _ZN6plaits22LPCSpeechSynthWordBank4InitEPKNS_26LPCSpeechSynthWordBankDataEiPN6stmlib15BufferAllocatorE
 _ZN6plaits24LPCSpeechSynthController4InitEPNS_22LPCSpeechSynthWordBankE
 _ZN6plaits11word_banks_E
+__cxa_pure_virtual

@@ -1,4 +1,4 @@
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccNx2UYb.s 			page 1
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccUJOypg.s 			page 1
 
 
    1              		.cpu cortex-m7
@@ -58,7 +58,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccNx2UYb.s 			page 1
   28:dsp/engine/swarm_engine.cc **** 
   29:dsp/engine/swarm_engine.cc **** #include "swarm_engine.h"
   30:dsp/engine/swarm_engine.cc **** 
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccNx2UYb.s 			page 2
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccUJOypg.s 			page 2
 
 
   31:dsp/engine/swarm_engine.cc **** #include <algorithm>
@@ -118,7 +118,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccNx2UYb.s 			page 1
   17:dsp/engine/swarm_engine.h **** // FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
   18:dsp/engine/swarm_engine.h **** // AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
   19:dsp/engine/swarm_engine.h **** // LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccNx2UYb.s 			page 3
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccUJOypg.s 			page 3
 
 
   20:dsp/engine/swarm_engine.h **** // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
@@ -178,7 +178,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccNx2UYb.s 			page 1
   74:dsp/engine/swarm_engine.h ****     if (randomize) {
   75:dsp/engine/swarm_engine.h ****       from_ += interval_;
   76:dsp/engine/swarm_engine.h ****       interval_ = stmlib::Random::GetFloat() - from_;
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccNx2UYb.s 			page 4
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccUJOypg.s 			page 4
 
 
   77:dsp/engine/swarm_engine.h ****       // Randomize the duration of the grain.
@@ -238,7 +238,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccNx2UYb.s 			page 1
  131:dsp/engine/swarm_engine.h ****   AdditiveSawOscillator() { }
  132:dsp/engine/swarm_engine.h ****   ~AdditiveSawOscillator() { }
  133:dsp/engine/swarm_engine.h **** 
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccNx2UYb.s 			page 5
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccUJOypg.s 			page 5
 
 
  134:dsp/engine/swarm_engine.h ****   inline void Init() {
@@ -298,7 +298,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccNx2UYb.s 			page 1
  188:dsp/engine/swarm_engine.h **** 
  189:dsp/engine/swarm_engine.h **** class SwarmVoice {
  190:dsp/engine/swarm_engine.h ****  public:
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccNx2UYb.s 			page 6
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccUJOypg.s 			page 6
 
 
  191:dsp/engine/swarm_engine.h ****   SwarmVoice() { }
@@ -358,7 +358,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccNx2UYb.s 			page 1
   95              	.LBE132:
   40:dsp/engine/swarm_engine.cc ****     float rank = (static_cast<float>(i) - n) / n;
   96              		.loc 1 40 21 discriminator 2 view .LVU18
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccNx2UYb.s 			page 7
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccUJOypg.s 			page 7
 
 
   97 001e 082A     		cmp	r2, #8
@@ -418,7 +418,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccNx2UYb.s 			page 1
  144              	.LBB103:
   55:dsp/engine/swarm_engine.h ****     amplitude_ = 0.5f;
  145              		.loc 2 55 9 discriminator 2 view .LVU26
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccNx2UYb.s 			page 8
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccUJOypg.s 			page 8
 
 
  146 0036 40F8203C 		str	r3, [r0, #-32]	@ float
@@ -478,7 +478,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccNx2UYb.s 			page 1
   30:dsp/engine/../oscillator/sine_oscillator.h **** // frequency.
   31:dsp/engine/../oscillator/sine_oscillator.h **** 
   32:dsp/engine/../oscillator/sine_oscillator.h **** #ifndef PLAITS_DSP_OSCILLATOR_SINE_OSCILLATOR_H_
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccNx2UYb.s 			page 9
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccUJOypg.s 			page 9
 
 
   33:dsp/engine/../oscillator/sine_oscillator.h **** #define PLAITS_DSP_OSCILLATOR_SINE_OSCILLATOR_H_
@@ -490,8 +490,8 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccNx2UYb.s 			page 1
   39:dsp/engine/../oscillator/sine_oscillator.h **** #include "../../resources.h"
   40:dsp/engine/../oscillator/sine_oscillator.h **** 
   41:dsp/engine/../oscillator/sine_oscillator.h **** namespace plaits {
-  42:dsp/engine/../oscillator/sine_oscillator.h **** 
-  43:dsp/engine/../oscillator/sine_oscillator.h ****   const float kSineLUTSize = 512.0f;
+  42:dsp/engine/../oscillator/sine_oscillator.h ****   
+  43:dsp/engine/../oscillator/sine_oscillator.h **** const float kSineLUTSize = 512.0f;
   44:dsp/engine/../oscillator/sine_oscillator.h **** const size_t kSineLUTQuadrature = 128;
   45:dsp/engine/../oscillator/sine_oscillator.h **** const size_t kSineLUTBits = 9;
   46:dsp/engine/../oscillator/sine_oscillator.h **** 
@@ -538,7 +538,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccNx2UYb.s 			page 1
   87:dsp/engine/../oscillator/sine_oscillator.h ****   }
   88:dsp/engine/../oscillator/sine_oscillator.h ****   
   89:dsp/engine/../oscillator/sine_oscillator.h ****   inline float Next(float frequency) {
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccNx2UYb.s 			page 10
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccUJOypg.s 			page 10
 
 
   90:dsp/engine/../oscillator/sine_oscillator.h ****     if (frequency >= 0.5f) {
@@ -550,7 +550,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccNx2UYb.s 			page 1
   96:dsp/engine/../oscillator/sine_oscillator.h ****       phase_ -= 1.0f;
   97:dsp/engine/../oscillator/sine_oscillator.h ****     }
   98:dsp/engine/../oscillator/sine_oscillator.h ****     
-  99:dsp/engine/../oscillator/sine_oscillator.h ****     return stmlib::Interpolate(lut_sine, phase_, 1024.0f);
+  99:dsp/engine/../oscillator/sine_oscillator.h ****     return SineNoWrap(phase_);
  100:dsp/engine/../oscillator/sine_oscillator.h ****   }
  101:dsp/engine/../oscillator/sine_oscillator.h ****   
  102:dsp/engine/../oscillator/sine_oscillator.h ****   inline void Next(float frequency, float amplitude, float* sin, float* cos) {
@@ -563,8 +563,8 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccNx2UYb.s 			page 1
  109:dsp/engine/../oscillator/sine_oscillator.h ****       phase_ -= 1.0f;
  110:dsp/engine/../oscillator/sine_oscillator.h ****     }
  111:dsp/engine/../oscillator/sine_oscillator.h ****     
- 112:dsp/engine/../oscillator/sine_oscillator.h ****     *sin = amplitude * stmlib::Interpolate(lut_sine, phase_, 1024.0f);
- 113:dsp/engine/../oscillator/sine_oscillator.h ****     *cos = amplitude * stmlib::Interpolate(lut_sine + 256, phase_, 1024.0f);
+ 112:dsp/engine/../oscillator/sine_oscillator.h ****     *sin = amplitude * SineNoWrap(phase_);
+ 113:dsp/engine/../oscillator/sine_oscillator.h ****     *cos = amplitude * SineNoWrap(phase_ + 0.25f);
  114:dsp/engine/../oscillator/sine_oscillator.h ****   }
  115:dsp/engine/../oscillator/sine_oscillator.h ****   
  116:dsp/engine/../oscillator/sine_oscillator.h ****   void Render(float frequency, float amplitude, float* out, size_t size) {
@@ -590,7 +590,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccNx2UYb.s 			page 1
  136:dsp/engine/../oscillator/sine_oscillator.h ****       if (phase_ >= 1.0f) {
  137:dsp/engine/../oscillator/sine_oscillator.h ****         phase_ -= 1.0f;
  138:dsp/engine/../oscillator/sine_oscillator.h ****       }
- 139:dsp/engine/../oscillator/sine_oscillator.h ****       float s = stmlib::Interpolate(lut_sine, phase_, 1024.0f);
+ 139:dsp/engine/../oscillator/sine_oscillator.h ****       float s = SineNoWrap(phase_);
  140:dsp/engine/../oscillator/sine_oscillator.h ****       if (additive) {
  141:dsp/engine/../oscillator/sine_oscillator.h ****         *out++ += am.Next() * s;
  142:dsp/engine/../oscillator/sine_oscillator.h ****       } else {
@@ -598,7 +598,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccNx2UYb.s 			page 1
  144:dsp/engine/../oscillator/sine_oscillator.h ****       }
  145:dsp/engine/../oscillator/sine_oscillator.h ****     }
  146:dsp/engine/../oscillator/sine_oscillator.h ****   }
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccNx2UYb.s 			page 11
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccUJOypg.s 			page 11
 
 
  147:dsp/engine/../oscillator/sine_oscillator.h ****   
@@ -658,7 +658,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccNx2UYb.s 			page 1
  190              		.loc 2 57 5 is_stmt 0 discriminator 2 view .LVU45
  191              	.LBE104:
  192              	.LBE117:
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccNx2UYb.s 			page 12
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccUJOypg.s 			page 12
 
 
  197:dsp/engine/swarm_engine.h ****     saw_.Init();
@@ -718,7 +718,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccNx2UYb.s 			page 1
  231              	.LFE1529:
  233              		.section	.text._ZN6plaits11SwarmEngine5ResetEv,"ax",%progbits
  234              		.align	1
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccNx2UYb.s 			page 13
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccUJOypg.s 			page 13
 
 
  235              		.global	_ZN6plaits11SwarmEngine5ResetEv
@@ -778,7 +778,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccNx2UYb.s 			page 1
   25:../../stmlib/dsp/units.h **** // -----------------------------------------------------------------------------
   26:../../stmlib/dsp/units.h **** //
   27:../../stmlib/dsp/units.h **** // Conversion from semitones to frequency ratio.
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccNx2UYb.s 			page 14
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccUJOypg.s 			page 14
 
 
   28:../../stmlib/dsp/units.h **** 
@@ -838,7 +838,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccNx2UYb.s 			page 1
  295 001e 10EE103A 		vmov	r3, s0	@ int
  296 0022 02EB8302 		add	r2, r2, r3, lsl #2
   44:../../stmlib/dsp/units.h ****       lut_pitch_ratio_low[static_cast<int32_t>(pitch_fractional * 256.0f)];
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccNx2UYb.s 			page 15
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccUJOypg.s 			page 15
 
 
  297              		.loc 4 44 45 view .LVU78
@@ -898,7 +898,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccNx2UYb.s 			page 1
   26:../../stmlib/utils/random.h **** //
   27:../../stmlib/utils/random.h **** // Fast 16-bit pseudo random number generator.
   28:../../stmlib/utils/random.h **** 
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccNx2UYb.s 			page 16
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccUJOypg.s 			page 16
 
 
   29:../../stmlib/utils/random.h **** #ifndef STMLIB_UTILS_RANDOM_H_
@@ -958,7 +958,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccNx2UYb.s 			page 1
  349              		.loc 5 54 12 view .LVU89
  350 000c 07EE903A 		vmov	s15, r3	@ int
  351              	.LBB141:
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccNx2UYb.s 			page 17
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccUJOypg.s 			page 17
 
 
  352              	.LBB140:
@@ -1018,7 +1018,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccNx2UYb.s 			page 1
   18:dsp/engine/engine.h **** // AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
   19:dsp/engine/engine.h **** // LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
   20:dsp/engine/engine.h **** // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccNx2UYb.s 			page 18
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccUJOypg.s 			page 18
 
 
   21:dsp/engine/engine.h **** // THE SOFTWARE.
@@ -1078,7 +1078,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccNx2UYb.s 			page 1
  418              	.LVL17:
   43:dsp/engine/engine.h **** }
  419              		.loc 6 43 1 discriminator 6 view .LVU105
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccNx2UYb.s 			page 19
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccUJOypg.s 			page 19
 
 
  420 002c DFED057A 		vldr.32	s15, .L18+8
@@ -1138,7 +1138,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccNx2UYb.s 			page 1
  465 0004 2DED0C8B 		vpush.64	{d8, d9, d10, d11, d12, d13}
  466              		.cfi_def_cfa_offset 76
  467              		.cfi_offset 80, -76
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccNx2UYb.s 			page 20
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccUJOypg.s 			page 20
 
 
  468              		.cfi_offset 81, -72
@@ -1198,7 +1198,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccNx2UYb.s 			page 1
  511 0036 20EE270A 		vmul.f32	s0, s0, s15
  512 003a 04F50078 		add	r8, r4, #512
  513 003e FFF7FEFF 		bl	_ZN6plaits15NoteToFrequencyEf
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccNx2UYb.s 			page 21
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccUJOypg.s 			page 21
 
 
  514              	.LVL25:
@@ -1245,7 +1245,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccNx2UYb.s 			page 1
  541 006e 169B     		ldr	r3, [sp, #88]
   63:dsp/engine/swarm_engine.cc ****   const bool start_burst = parameters.trigger & TRIGGER_RISING_EDGE;
  542              		.loc 1 63 40 view .LVU136
- 543 0070 2D78     		ldrb	r5, [r5]	@ zero_extendqisi2
+ 543 0070 2D68     		ldr	r5, [r5]
  544              	.LVL29:
  545              	.LBB230:
  546              	.LBB231:
@@ -1258,7 +1258,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccNx2UYb.s 			page 1
    4:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** //
    5:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** // This file is part of the GNU ISO C++ Library.  This library is free
    6:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** // software; you can redistribute it and/or modify it under the
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccNx2UYb.s 			page 22
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccUJOypg.s 			page 22
 
 
    7:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** // terms of the GNU General Public License as published by the
@@ -1318,7 +1318,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccNx2UYb.s 			page 1
   61:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** #include <bits/cpp_type_traits.h>
   62:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** #include <ext/type_traits.h>
   63:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** #include <ext/numeric_traits.h>
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccNx2UYb.s 			page 23
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccUJOypg.s 			page 23
 
 
   64:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** #include <bits/stl_pair.h>
@@ -1378,7 +1378,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccNx2UYb.s 			page 1
  118:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** 	{
  119:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** 	  typedef typename iterator_traits<_ForwardIterator1>::value_type
  120:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** 	    _ValueType1;
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccNx2UYb.s 			page 24
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccUJOypg.s 			page 24
 
 
  121:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** 	  _ValueType1 __tmp = *__a;
@@ -1438,7 +1438,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccNx2UYb.s 			page 1
  175:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****       std::__iter_swap<__are_same<_ValueType1, _ValueType2>::__value
  176:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** 	&& __are_same<_ValueType1&, _ReferenceType1>::__value
  177:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** 	&& __are_same<_ValueType2&, _ReferenceType2>::__value>::
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccNx2UYb.s 			page 25
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccUJOypg.s 			page 25
 
 
  178:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** 	iter_swap(__a, __b);
@@ -1498,7 +1498,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccNx2UYb.s 			page 1
  232:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****       // concept requirements
  233:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****       __glibcxx_function_requires(_LessThanComparableConcept<_Tp>)
  234:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****       //return __b < __a ? __b : __a;
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccNx2UYb.s 			page 26
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccUJOypg.s 			page 26
 
 
  235:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****       if (__b < __a)
@@ -1558,7 +1558,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccNx2UYb.s 			page 1
  289:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****    *  @param  __a  A thing of arbitrary type.
  290:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****    *  @param  __b  Another thing of arbitrary type.
  291:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****    *  @param  __comp  A @link comparison_functors comparison functor@endlink.
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccNx2UYb.s 			page 27
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccUJOypg.s 			page 27
 
 
  292:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****    *  @return   The greater of the parameters.
@@ -1618,7 +1618,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccNx2UYb.s 			page 1
  346:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** 	{
  347:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** 	  for (; __first != __last; ++__result, (void)++__first)
  348:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** 	    *__result = *__first;
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccNx2UYb.s 			page 28
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccUJOypg.s 			page 28
 
 
  349:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** 	  return __result;
@@ -1678,7 +1678,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccNx2UYb.s 			page 1
  403:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** 	    }
  404:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** 	  return __result;
  405:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** 	}
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccNx2UYb.s 			page 29
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccUJOypg.s 			page 29
 
 
  406:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****     };
@@ -1738,7 +1738,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccNx2UYb.s 			page 1
  460:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****   template<bool _IsMove, typename _II, typename _OI>
  461:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****     _GLIBCXX20_CONSTEXPR
  462:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****     inline _OI
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccNx2UYb.s 			page 30
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccUJOypg.s 			page 30
 
 
  463:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****     __copy_move_a2(_II __first, _II __last, _OI __result)
@@ -1798,7 +1798,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccNx2UYb.s 			page 1
  517:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****     }
  518:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** 
  519:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****   template<bool _IsMove,
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccNx2UYb.s 			page 31
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccUJOypg.s 			page 31
 
 
  520:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** 	   typename _Ite, typename _Seq, typename _Cat, typename _OI>
@@ -1858,7 +1858,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccNx2UYb.s 			page 1
  574:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****    *  @brief Moves the range [first,last) into result.
  575:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****    *  @ingroup mutating_algorithms
  576:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****    *  @param  __first  An input iterator.
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccNx2UYb.s 			page 32
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccUJOypg.s 			page 32
 
 
  577:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****    *  @param  __last   An input iterator.
@@ -1918,7 +1918,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccNx2UYb.s 			page 1
  631:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** 	__copy_move_b(_BI1 __first, _BI1 __last, _BI2 __result)
  632:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** 	{
  633:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** 	  while (__first != __last)
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccNx2UYb.s 			page 33
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccUJOypg.s 			page 33
 
 
  634:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** 	    *--__result = std::move(*--__last);
@@ -1978,7 +1978,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccNx2UYb.s 			page 1
  688:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** #endif
  689:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** 	  const ptrdiff_t _Num = __last - __first;
  690:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** 	  if (_Num)
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccNx2UYb.s 			page 34
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccUJOypg.s 			page 34
 
 
  691:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** 	    __builtin_memmove(__result - _Num, __first, sizeof(_Tp) * _Num);
@@ -2038,7 +2038,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccNx2UYb.s 			page 1
  745:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****     __copy_move_backward_a(_II __first, _II __last, _OI __result)
  746:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****     {
  747:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****       return std::__niter_wrap(__result,
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccNx2UYb.s 			page 35
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccUJOypg.s 			page 35
 
 
  748:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** 		std::__copy_move_backward_a1<_IsMove>
@@ -2098,7 +2098,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccNx2UYb.s 			page 1
  802:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****       __glibcxx_function_requires(_ConvertibleConcept<
  803:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** 	    typename iterator_traits<_BI1>::value_type,
  804:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** 	    typename iterator_traits<_BI2>::value_type>)
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccNx2UYb.s 			page 36
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccUJOypg.s 			page 36
 
 
  805:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****       __glibcxx_requires_can_decrement_range(__first, __last, __result);
@@ -2158,7 +2158,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccNx2UYb.s 			page 1
  859:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****     {
  860:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****       for (; __first != __last; ++__first)
  861:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** 	*__first = __value;
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccNx2UYb.s 			page 37
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccUJOypg.s 			page 37
 
 
  862:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****     }
@@ -2187,25 +2187,27 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccNx2UYb.s 			page 1
  561              	.LBB234:
  562              		.loc 7 873 11 view .LVU139
  563 0076 3046     		mov	r0, r6
- 564 0078 05F00209 		and	r9, r5, #2
- 565              	.LBE234:
- 566              	.LBE236:
- 567              	.LBE238:
- 568              	.LBE240:
-  64:dsp/engine/swarm_engine.cc **** 
- 569              		.loc 1 64 14 view .LVU140
- 570 007c 05F00105 		and	r5, r5, #1
-  61:dsp/engine/swarm_engine.cc ****   
- 571              		.loc 1 61 40 view .LVU141
- 572 0080 20EE0A8A 		vmul.f32	s16, s0, s20
- 573              	.LVL30:
+ 564              	.LBE234:
+ 565              	.LBE236:
+ 566              	.LBE238:
+ 567              	.LBE240:
   63:dsp/engine/swarm_engine.cc ****   const bool start_burst = parameters.trigger & TRIGGER_RISING_EDGE;
- 574              		.loc 1 63 3 is_stmt 1 view .LVU142
+ 568              		.loc 1 63 48 view .LVU140
+ 569 0078 05F00209 		and	r9, r5, #2
   64:dsp/engine/swarm_engine.cc **** 
- 575              		.loc 1 64 3 view .LVU143
- 576              		.loc 1 66 3 view .LVU144
- 577              	.LBB241:
- 578              	.LBI230:
+ 570              		.loc 1 64 14 view .LVU141
+ 571 007c 05F00105 		and	r5, r5, #1
+  61:dsp/engine/swarm_engine.cc ****   
+ 572              		.loc 1 61 40 view .LVU142
+ 573 0080 20EE0A8A 		vmul.f32	s16, s0, s20
+ 574              	.LVL30:
+  63:dsp/engine/swarm_engine.cc ****   const bool start_burst = parameters.trigger & TRIGGER_RISING_EDGE;
+ 575              		.loc 1 63 3 is_stmt 1 view .LVU143
+  64:dsp/engine/swarm_engine.cc **** 
+ 576              		.loc 1 64 3 view .LVU144
+ 577              		.loc 1 66 3 view .LVU145
+ 578              	.LBB241:
+ 579              	.LBI230:
  874:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****     }
  875:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** 
  876:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****   // Specialization: for char types we can use memset.
@@ -2216,11 +2218,11 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccNx2UYb.s 			page 1
  881:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****     __fill_a1(_Tp* __first, _Tp* __last, const _Tp& __c)
  882:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****     {
  883:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****       const _Tp __tmp = __c;
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccUJOypg.s 			page 38
+
+
  884:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** #if __cpp_lib_is_constant_evaluated
  885:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****       if (std::is_constant_evaluated())
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccNx2UYb.s 			page 38
-
-
  886:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** 	{
  887:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** 	  for (; __first != __last; ++__first)
  888:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** 	    *__first = __tmp;
@@ -2273,74 +2275,74 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccNx2UYb.s 			page 1
  935:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****     _GLIBCXX20_CONSTEXPR
  936:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****     inline void
  937:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****     fill(_ForwardIterator __first, _ForwardIterator __last, const _Tp& __value)
- 579              		.loc 7 937 5 view .LVU145
- 580              	.LBB239:
- 581              	.LBI231:
+ 580              		.loc 7 937 5 view .LVU146
+ 581              	.LBB239:
+ 582              	.LBI231:
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccUJOypg.s 			page 39
+
+
  913:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****     { std::__fill_a1(__first, __last, __value); }
- 582              		.loc 7 913 5 view .LVU146
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccNx2UYb.s 			page 39
-
-
- 583              	.LBB237:
- 584              	.LBI232:
+ 583              		.loc 7 913 5 view .LVU147
+ 584              	.LBB237:
+ 585              	.LBI232:
  868:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** 	      const _Tp& __value)
- 585              		.loc 7 868 5 view .LVU147
- 586              	.LBB235:
+ 586              		.loc 7 868 5 view .LVU148
+ 587              	.LBB235:
  873:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****     }
- 587              		.loc 7 873 11 is_stmt 0 view .LVU148
- 588 0084 0192     		str	r2, [sp, #4]
- 589 0086 FFF7FEFF 		bl	memset
- 590              	.LVL31:
+ 588              		.loc 7 873 11 is_stmt 0 view .LVU149
+ 589 0084 0192     		str	r2, [sp, #4]
+ 590 0086 FFF7FEFF 		bl	memset
+ 591              	.LVL31:
  873:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****     }
- 591              		.loc 7 873 11 view .LVU149
- 592              	.LBE235:
- 593              	.LBE237:
- 594              	.LBE239:
- 595              	.LBE241:
+ 592              		.loc 7 873 11 view .LVU150
+ 593              	.LBE235:
+ 594              	.LBE237:
+ 595              	.LBE239:
+ 596              	.LBE241:
   67:dsp/engine/swarm_engine.cc ****   fill(&aux[0], &aux[size], 0.0f);
- 596              		.loc 1 67 3 is_stmt 1 view .LVU150
- 597              	.LBB242:
- 598              	.LBI242:
- 599              		.loc 7 937 5 view .LVU151
- 600              	.LBB243:
- 601              	.LBI243:
+ 597              		.loc 1 67 3 is_stmt 1 view .LVU151
+ 598              	.LBB242:
+ 599              	.LBI242:
+ 600              		.loc 7 937 5 view .LVU152
+ 601              	.LBB243:
+ 602              	.LBI243:
  913:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****     { std::__fill_a1(__first, __last, __value); }
- 602              		.loc 7 913 5 view .LVU152
- 603              	.LBB244:
- 604              	.LBI244:
+ 603              		.loc 7 913 5 view .LVU153
+ 604              	.LBB244:
+ 605              	.LBI244:
  868:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** 	      const _Tp& __value)
- 605              		.loc 7 868 5 view .LVU153
- 606              	.LBB245:
+ 606              		.loc 7 868 5 view .LVU154
+ 607              	.LBB245:
  873:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****     }
- 607              		.loc 7 873 11 is_stmt 0 view .LVU154
- 608 008a 019A     		ldr	r2, [sp, #4]
- 609 008c 0021     		movs	r1, #0
- 610 008e 3846     		mov	r0, r7
- 611 0090 FFF7FEFF 		bl	memset
- 612              	.LVL32:
- 613              	.L46:
+ 608              		.loc 7 873 11 is_stmt 0 view .LVU155
+ 609 008a 019A     		ldr	r2, [sp, #4]
+ 610 008c 0021     		movs	r1, #0
+ 611 008e 3846     		mov	r0, r7
+ 612 0090 FFF7FEFF 		bl	memset
+ 613              	.LVL32:
+ 614              	.L46:
  873:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****     }
- 614              		.loc 7 873 11 view .LVU155
- 615              	.LBE245:
- 616              	.LBE244:
- 617              	.LBE243:
- 618              	.LBE242:
- 619              	.LBB246:
+ 615              		.loc 7 873 11 view .LVU156
+ 616              	.LBE245:
+ 617              	.LBE244:
+ 618              	.LBE243:
+ 619              	.LBE242:
+ 620              	.LBB246:
   68:dsp/engine/swarm_engine.cc ****   
   69:dsp/engine/swarm_engine.cc ****   for (int i = 0; i < kNumSwarmVoices; ++i) {
   70:dsp/engine/swarm_engine.cc ****     swarm_voice_[i].Render(
- 620              		.loc 1 70 5 is_stmt 1 discriminator 2 view .LVU156
- 621              	.LBB247:
- 622              	.LBI247:
+ 621              		.loc 1 70 5 is_stmt 1 discriminator 2 view .LVU157
+ 622              	.LBB247:
+ 623              	.LBI247:
  199:dsp/engine/swarm_engine.h ****   }
  200:dsp/engine/swarm_engine.h ****   
  201:dsp/engine/swarm_engine.h ****   void Render(
- 623              		.loc 2 201 8 discriminator 2 view .LVU157
- 624              	.LBB248:
+ 624              		.loc 2 201 8 discriminator 2 view .LVU158
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccUJOypg.s 			page 40
+
+
+ 625              	.LBB248:
  202:dsp/engine/swarm_engine.h ****       float f0,
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccNx2UYb.s 			page 40
-
-
  203:dsp/engine/swarm_engine.h ****       float density,
  204:dsp/engine/swarm_engine.h ****       bool burst_mode,
  205:dsp/engine/swarm_engine.h ****       bool start_burst,
@@ -2350,183 +2352,183 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccNx2UYb.s 			page 1
  209:dsp/engine/swarm_engine.h ****       float* sine,
  210:dsp/engine/swarm_engine.h ****       size_t size) {
  211:dsp/engine/swarm_engine.h ****     envelope_.Step(density, burst_mode, start_burst);
- 625              		.loc 2 211 5 discriminator 2 view .LVU158
- 626              	.LBB249:
- 627              	.LBI249:
+ 626              		.loc 2 211 5 discriminator 2 view .LVU159
+ 627              	.LBB249:
+ 628              	.LBI249:
   60:dsp/engine/swarm_engine.h ****     bool randomize = false;
- 628              		.loc 2 60 15 discriminator 2 view .LVU159
- 629              	.LBB250:
+ 629              		.loc 2 60 15 discriminator 2 view .LVU160
+ 630              	.LBB250:
   61:dsp/engine/swarm_engine.h ****     if (start_burst) {
- 630              		.loc 2 61 5 discriminator 2 view .LVU160
+ 631              		.loc 2 61 5 discriminator 2 view .LVU161
   62:dsp/engine/swarm_engine.h ****       phase_ = 0.5f;
- 631              		.loc 2 62 5 discriminator 2 view .LVU161
- 632 0094 B6EE00CA 		vmov.f32	s24, #5.0e-1
- 633 0098 4DB3     		cbz	r5, .L21
+ 632              		.loc 2 62 5 discriminator 2 view .LVU162
+ 633 0094 B6EE00CA 		vmov.f32	s24, #5.0e-1
+ 634 0098 4DB3     		cbz	r5, .L21
   63:dsp/engine/swarm_engine.h ****       fm_ = 16.0f;
- 634              		.loc 2 63 7 view .LVU162
+ 635              		.loc 2 63 7 view .LVU163
   64:dsp/engine/swarm_engine.h ****       randomize = true;
- 635              		.loc 2 64 11 is_stmt 0 view .LVU163
- 636 009a 4FF08343 		mov	r3, #1098907648
+ 636              		.loc 2 64 11 is_stmt 0 view .LVU164
+ 637 009a 4FF08343 		mov	r3, #1098907648
   63:dsp/engine/swarm_engine.h ****       fm_ = 16.0f;
- 637              		.loc 2 63 14 view .LVU164
- 638 009e 84ED07CA 		vstr.32	s24, [r4, #28]
+ 638              		.loc 2 63 14 view .LVU165
+ 639 009e 84ED07CA 		vstr.32	s24, [r4, #28]
   64:dsp/engine/swarm_engine.h ****       randomize = true;
- 639              		.loc 2 64 7 is_stmt 1 view .LVU165
+ 640              		.loc 2 64 7 is_stmt 1 view .LVU166
   64:dsp/engine/swarm_engine.h ****       randomize = true;
- 640              		.loc 2 64 11 is_stmt 0 view .LVU166
- 641 00a2 2362     		str	r3, [r4, #32]	@ float
+ 641              		.loc 2 64 11 is_stmt 0 view .LVU167
+ 642 00a2 2362     		str	r3, [r4, #32]	@ float
   65:dsp/engine/swarm_engine.h ****     } else {
- 642              		.loc 2 65 7 is_stmt 1 view .LVU167
- 643              	.LVL33:
+ 643              		.loc 2 65 7 is_stmt 1 view .LVU168
+ 644              	.LVL33:
   74:dsp/engine/swarm_engine.h ****       from_ += interval_;
- 644              		.loc 2 74 5 view .LVU168
- 645              	.L22:
+ 645              		.loc 2 74 5 view .LVU169
+ 646              	.L22:
   75:dsp/engine/swarm_engine.h ****       interval_ = stmlib::Random::GetFloat() - from_;
- 646              		.loc 2 75 7 view .LVU169
+ 647              		.loc 2 75 7 view .LVU170
   75:dsp/engine/swarm_engine.h ****       interval_ = stmlib::Random::GetFloat() - from_;
- 647              		.loc 2 75 13 is_stmt 0 view .LVU170
- 648 00a4 D4ED057A 		vldr.32	s15, [r4, #20]
- 649 00a8 94ED067A 		vldr.32	s14, [r4, #24]
- 650 00ac 77EE877A 		vadd.f32	s15, s15, s14
- 651 00b0 C4ED057A 		vstr.32	s15, [r4, #20]
+ 648              		.loc 2 75 13 is_stmt 0 view .LVU171
+ 649 00a4 D4ED057A 		vldr.32	s15, [r4, #20]
+ 650 00a8 94ED067A 		vldr.32	s14, [r4, #24]
+ 651 00ac 77EE877A 		vadd.f32	s15, s15, s14
+ 652 00b0 C4ED057A 		vstr.32	s15, [r4, #20]
   76:dsp/engine/swarm_engine.h ****       // Randomize the duration of the grain.
- 652              		.loc 2 76 7 is_stmt 1 view .LVU171
+ 653              		.loc 2 76 7 is_stmt 1 view .LVU172
   76:dsp/engine/swarm_engine.h ****       // Randomize the duration of the grain.
- 653              		.loc 2 76 43 is_stmt 0 view .LVU172
- 654 00b4 FFF7FEFF 		bl	_ZN6stmlib6Random8GetFloatEv
- 655              	.LVL34:
+ 654              		.loc 2 76 43 is_stmt 0 view .LVU173
+ 655 00b4 FFF7FEFF 		bl	_ZN6stmlib6Random8GetFloatEv
+ 656              	.LVL34:
   76:dsp/engine/swarm_engine.h ****       // Randomize the duration of the grain.
- 656              		.loc 2 76 46 view .LVU173
- 657 00b8 D4ED057A 		vldr.32	s15, [r4, #20]
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccNx2UYb.s 			page 41
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccUJOypg.s 			page 41
 
 
- 658 00bc 30EE670A 		vsub.f32	s0, s0, s15
+ 657              		.loc 2 76 46 view .LVU174
+ 658 00b8 D4ED057A 		vldr.32	s15, [r4, #20]
+ 659 00bc 30EE670A 		vsub.f32	s0, s0, s15
   76:dsp/engine/swarm_engine.h ****       // Randomize the duration of the grain.
- 659              		.loc 2 76 17 view .LVU174
- 660 00c0 84ED060A 		vstr.32	s0, [r4, #24]
+ 660              		.loc 2 76 17 view .LVU175
+ 661 00c0 84ED060A 		vstr.32	s0, [r4, #24]
   78:dsp/engine/swarm_engine.h ****         fm_ *= 0.8f + 0.2f * stmlib::Random::GetFloat();
- 661              		.loc 2 78 7 is_stmt 1 view .LVU175
- 662 00c4 B9F1000F 		cmp	r9, #0
- 663 00c8 40F00F81 		bne	.L25
- 664              	.LVL35:
- 665              	.LBB251:
- 666              	.LBI251:
+ 662              		.loc 2 78 7 is_stmt 1 view .LVU176
+ 663 00c4 B9F1000F 		cmp	r9, #0
+ 664 00c8 40F00F81 		bne	.L25
+ 665              	.LVL35:
+ 666              	.LBB251:
+ 667              	.LBI251:
   60:dsp/engine/swarm_engine.h ****     bool randomize = false;
- 667              		.loc 2 60 15 view .LVU176
- 668              	.LBB252:
+ 668              		.loc 2 60 15 view .LVU177
+ 669              	.LBB252:
   79:dsp/engine/swarm_engine.h ****       } else {
- 669              		.loc 2 79 9 view .LVU177
+ 670              		.loc 2 79 9 view .LVU178
   79:dsp/engine/swarm_engine.h ****       } else {
- 670              		.loc 2 79 54 is_stmt 0 view .LVU178
- 671 00cc FFF7FEFF 		bl	_ZN6stmlib6Random8GetFloatEv
- 672              	.LVL36:
+ 671              		.loc 2 79 54 is_stmt 0 view .LVU179
+ 672 00cc FFF7FEFF 		bl	_ZN6stmlib6Random8GetFloatEv
+ 673              	.LVL36:
   79:dsp/engine/swarm_engine.h ****       } else {
- 673              		.loc 2 79 21 view .LVU179
- 674 00d0 DFED906A 		vldr.32	s13, .L64+12
- 675 00d4 DFED907A 		vldr.32	s15, .L64+16
- 676 00d8 E0EE267A 		vfma.f32	s15, s0, s13
- 677 00dc B0EE677A 		vmov.f32	s14, s15
+ 674              		.loc 2 79 21 view .LVU180
+ 675 00d0 DFED906A 		vldr.32	s13, .L64+12
+ 676 00d4 DFED907A 		vldr.32	s15, .L64+16
+ 677 00d8 E0EE267A 		vfma.f32	s15, s0, s13
+ 678 00dc B0EE677A 		vmov.f32	s14, s15
   79:dsp/engine/swarm_engine.h ****       } else {
- 678              		.loc 2 79 13 view .LVU180
- 679 00e0 D4ED087A 		vldr.32	s15, [r4, #32]
- 680 00e4 67EE877A 		vmul.f32	s15, s15, s14
- 681              	.LVL37:
- 682              	.L63:
+ 679              		.loc 2 79 13 view .LVU181
+ 680 00e0 D4ED087A 		vldr.32	s15, [r4, #32]
+ 681 00e4 67EE877A 		vmul.f32	s15, s15, s14
+ 682              	.LVL37:
+ 683              	.L63:
   79:dsp/engine/swarm_engine.h ****       } else {
- 683              		.loc 2 79 13 view .LVU181
- 684              	.LBE252:
- 685              	.LBE251:
+ 684              		.loc 2 79 13 view .LVU182
+ 685              	.LBE252:
+ 686              	.LBE251:
   81:dsp/engine/swarm_engine.h ****       }
- 686              		.loc 2 81 13 view .LVU182
- 687 00e8 C4ED087A 		vstr.32	s15, [r4, #32]
- 688 00ec 0DE0     		b	.L24
- 689              	.LVL38:
- 690              	.L21:
+ 687              		.loc 2 81 13 view .LVU183
+ 688 00e8 C4ED087A 		vstr.32	s15, [r4, #32]
+ 689 00ec 0DE0     		b	.L24
+ 690              	.LVL38:
+ 691              	.L21:
   67:dsp/engine/swarm_engine.h ****       if (phase_ >= 1.0f) {
- 691              		.loc 2 67 7 is_stmt 1 view .LVU183
+ 692              		.loc 2 67 7 is_stmt 1 view .LVU184
   67:dsp/engine/swarm_engine.h ****       if (phase_ >= 1.0f) {
- 692              		.loc 2 67 14 is_stmt 0 view .LVU184
- 693 00ee 94ED087A 		vldr.32	s14, [r4, #32]
- 694 00f2 D4ED077A 		vldr.32	s15, [r4, #28]
- 695 00f6 E9EE077A 		vfma.f32	s15, s18, s14
+ 693              		.loc 2 67 14 is_stmt 0 view .LVU185
+ 694 00ee 94ED087A 		vldr.32	s14, [r4, #32]
+ 695 00f2 D4ED077A 		vldr.32	s15, [r4, #28]
+ 696 00f6 E9EE077A 		vfma.f32	s15, s18, s14
   68:dsp/engine/swarm_engine.h ****         phase_ -= static_cast<float>(static_cast<int>(phase_));
- 696              		.loc 2 68 7 is_stmt 1 view .LVU185
- 697 00fa F4EECB7A 		vcmpe.f32	s15, s22
- 698 00fe F1EE10FA 		vmrs	APSR_nzcv, FPSCR
- 699 0102 80F2E980 		bge	.L23
+ 697              		.loc 2 68 7 is_stmt 1 view .LVU186
+ 698 00fa F4EECB7A 		vcmpe.f32	s15, s22
+ 699 00fe F1EE10FA 		vmrs	APSR_nzcv, FPSCR
+ 700 0102 80F2E980 		bge	.L23
   67:dsp/engine/swarm_engine.h ****       if (phase_ >= 1.0f) {
- 700              		.loc 2 67 14 is_stmt 0 view .LVU186
- 701 0106 C4ED077A 		vstr.32	s15, [r4, #28]
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccNx2UYb.s 			page 42
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccUJOypg.s 			page 42
 
 
- 702              	.LVL39:
- 703              	.L24:
+ 701              		.loc 2 67 14 is_stmt 0 view .LVU187
+ 702 0106 C4ED077A 		vstr.32	s15, [r4, #28]
+ 703              	.LVL39:
+ 704              	.L24:
   67:dsp/engine/swarm_engine.h ****       if (phase_ >= 1.0f) {
- 704              		.loc 2 67 14 view .LVU187
- 705              	.LBE250:
- 706              	.LBE249:
+ 705              		.loc 2 67 14 view .LVU188
+ 706              	.LBE250:
+ 707              	.LBE249:
  212:dsp/engine/swarm_engine.h ****     
  213:dsp/engine/swarm_engine.h ****     const float scale = 1.0f / kNumSwarmVoices;
- 707              		.loc 2 213 5 is_stmt 1 view .LVU188
+ 708              		.loc 2 213 5 is_stmt 1 view .LVU189
  214:dsp/engine/swarm_engine.h ****     const float amplitude = envelope_.amplitude(size_ratio) * scale;
- 708              		.loc 2 214 5 view .LVU189
- 709              	.LBB254:
- 710              	.LBI254:
+ 709              		.loc 2 214 5 view .LVU190
+ 710              	.LBB254:
+ 711              	.LBI254:
   97:dsp/engine/swarm_engine.h ****     float target_amplitude = 1.0f;
- 711              		.loc 2 97 16 view .LVU190
- 712              	.LBB255:
+ 712              		.loc 2 97 16 view .LVU191
+ 713              	.LBB255:
   98:dsp/engine/swarm_engine.h ****     if (size_ratio >= 1.0f) {
- 713              		.loc 2 98 5 view .LVU191
+ 714              		.loc 2 98 5 view .LVU192
   99:dsp/engine/swarm_engine.h ****       float phase = (phase_ - 0.5f) * size_ratio;
- 714              		.loc 2 99 5 view .LVU192
- 715              	.LBB256:
- 716 010a B4EECB8A 		vcmpe.f32	s16, s22
- 717 010e F1EE10FA 		vmrs	APSR_nzcv, FPSCR
- 718 0112 C0F2F680 		blt	.L60
- 719              	.LBB257:
+ 715              		.loc 2 99 5 view .LVU193
+ 716              	.LBB256:
+ 717 010a B4EECB8A 		vcmpe.f32	s16, s22
+ 718 010e F1EE10FA 		vmrs	APSR_nzcv, FPSCR
+ 719 0112 C0F2F680 		blt	.L60
+ 720              	.LBB257:
  100:dsp/engine/swarm_engine.h ****       CONSTRAIN(phase, -1.0f, 1.0f);
- 720              		.loc 2 100 7 view .LVU193
+ 721              		.loc 2 100 7 view .LVU194
  100:dsp/engine/swarm_engine.h ****       CONSTRAIN(phase, -1.0f, 1.0f);
- 721              		.loc 2 100 29 is_stmt 0 view .LVU194
- 722 0116 D4ED077A 		vldr.32	s15, [r4, #28]
+ 722              		.loc 2 100 29 is_stmt 0 view .LVU195
+ 723 0116 D4ED077A 		vldr.32	s15, [r4, #28]
  101:dsp/engine/swarm_engine.h ****       float e = stmlib::InterpolateWrap(
- 723              		.loc 2 101 7 view .LVU195
- 724 011a BFEE007A 		vmov.f32	s14, #-1.0e+0
+ 724              		.loc 2 101 7 view .LVU196
+ 725 011a BFEE007A 		vmov.f32	s14, #-1.0e+0
  100:dsp/engine/swarm_engine.h ****       CONSTRAIN(phase, -1.0f, 1.0f);
- 725              		.loc 2 100 29 view .LVU196
- 726 011e 77EECC7A 		vsub.f32	s15, s15, s24
+ 726              		.loc 2 100 29 view .LVU197
+ 727 011e 77EECC7A 		vsub.f32	s15, s15, s24
  100:dsp/engine/swarm_engine.h ****       CONSTRAIN(phase, -1.0f, 1.0f);
- 727              		.loc 2 100 13 view .LVU197
- 728 0122 67EE887A 		vmul.f32	s15, s15, s16
- 729              	.LVL40:
+ 728              		.loc 2 100 13 view .LVU198
+ 729 0122 67EE887A 		vmul.f32	s15, s15, s16
+ 730              	.LVL40:
  101:dsp/engine/swarm_engine.h ****       float e = stmlib::InterpolateWrap(
- 730              		.loc 2 101 7 is_stmt 1 view .LVU198
- 731 0126 F4EEC77A 		vcmpe.f32	s15, s14
- 732 012a F1EE10FA 		vmrs	APSR_nzcv, FPSCR
- 733 012e 00F1E580 		bmi	.L48
+ 731              		.loc 2 101 7 is_stmt 1 view .LVU199
+ 732 0126 F4EEC77A 		vcmpe.f32	s15, s14
+ 733 012a F1EE10FA 		vmrs	APSR_nzcv, FPSCR
+ 734 012e 00F1E580 		bmi	.L48
  101:dsp/engine/swarm_engine.h ****       float e = stmlib::InterpolateWrap(
- 734              		.loc 2 101 7 view .LVU199
- 735 0132 F4EE4B7A 		vcmp.f32	s15, s22
- 736 0136 B7EE007A 		vmov.f32	s14, #1.0e+0
- 737 013a F1EE10FA 		vmrs	APSR_nzcv, FPSCR
- 738 013e 77FE277A 		vselgt.f32	s15, s14, s15
- 739              	.LVL41:
- 740              	.L28:
+ 735              		.loc 2 101 7 view .LVU200
+ 736 0132 F4EE4B7A 		vcmp.f32	s15, s22
+ 737 0136 B7EE007A 		vmov.f32	s14, #1.0e+0
+ 738 013a F1EE10FA 		vmrs	APSR_nzcv, FPSCR
+ 739 013e 77FE277A 		vselgt.f32	s15, s14, s15
+ 740              	.LVL41:
+ 741              	.L28:
  101:dsp/engine/swarm_engine.h ****       float e = stmlib::InterpolateWrap(
- 741              		.loc 2 101 36 view .LVU200
- 102:dsp/engine/swarm_engine.h ****           lut_sine, 0.5f * phase + 1.25f, 1024.0f);
- 742              		.loc 2 102 7 view .LVU201
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccNx2UYb.s 			page 43
+ 742              		.loc 2 101 36 view .LVU201
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccUJOypg.s 			page 43
 
 
  102:dsp/engine/swarm_engine.h ****           lut_sine, 0.5f * phase + 1.25f, 1024.0f);
- 743              		.loc 2 102 40 is_stmt 0 view .LVU202
- 744 0142 B7EE047A 		vmov.f32	s14, #1.25e+0
- 745              	.LBB258:
- 746              	.LBB259:
- 747              		.file 8 "../../stmlib/dsp/dsp.h"
+ 743              		.loc 2 102 7 view .LVU202
+ 102:dsp/engine/swarm_engine.h ****           lut_sine, 0.5f * phase + 1.25f, 1024.0f);
+ 744              		.loc 2 102 40 is_stmt 0 view .LVU203
+ 745 0142 B7EE047A 		vmov.f32	s14, #1.25e+0
+ 746              	.LBB258:
+ 747              	.LBB259:
+ 748              		.file 8 "../../stmlib/dsp/dsp.h"
    1:../../stmlib/dsp/dsp.h **** // Copyright 2012 Emilie Gillet.
    2:../../stmlib/dsp/dsp.h **** //
    3:../../stmlib/dsp/dsp.h **** // Author: Emilie Gillet (emilie.o.gillet@gmail.com)
@@ -2576,11 +2578,11 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccNx2UYb.s 			page 1
   47:../../stmlib/dsp/dsp.h ****   float b = table[index_integral + 1];
   48:../../stmlib/dsp/dsp.h ****   return a + (b - a) * index_fractional;
   49:../../stmlib/dsp/dsp.h **** }
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccUJOypg.s 			page 44
+
+
   50:../../stmlib/dsp/dsp.h **** 
   51:../../stmlib/dsp/dsp.h **** 
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccNx2UYb.s 			page 44
-
-
   52:../../stmlib/dsp/dsp.h **** inline float InterpolateHermite(const float* table, float index, float size) {
   53:../../stmlib/dsp/dsp.h ****   index *= size;
   54:../../stmlib/dsp/dsp.h ****   MAKE_INTEGRAL_FRACTIONAL(index)
@@ -2602,285 +2604,285 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccNx2UYb.s 			page 1
   70:../../stmlib/dsp/dsp.h ****   index *= size;
   71:../../stmlib/dsp/dsp.h ****   MAKE_INTEGRAL_FRACTIONAL(index)
   72:../../stmlib/dsp/dsp.h ****   float a = table[index_integral];
- 748              		.loc 8 72 9 view .LVU203
- 749 0146 754B     		ldr	r3, .L64+20
- 750              	.LBE259:
- 751              	.LBE258:
+ 749              		.loc 8 72 9 view .LVU204
+ 750 0146 754B     		ldr	r3, .L64+20
+ 751              	.LBE259:
+ 752              	.LBE258:
  102:dsp/engine/swarm_engine.h ****           lut_sine, 0.5f * phase + 1.25f, 1024.0f);
- 752              		.loc 2 102 40 view .LVU204
- 753 0148 A7EE8C7A 		vfma.f32	s14, s15, s24
- 754              	.LVL42:
- 755              	.LBB261:
- 756              	.LBI258:
+ 753              		.loc 2 102 40 view .LVU205
+ 754 0148 A7EE8C7A 		vfma.f32	s14, s15, s24
+ 755              	.LVL42:
+ 756              	.LBB261:
+ 757              	.LBI258:
   68:../../stmlib/dsp/dsp.h ****   index -= static_cast<float>(static_cast<int32_t>(index));
- 757              		.loc 8 68 14 is_stmt 1 view .LVU205
- 758              	.LBB260:
+ 758              		.loc 8 68 14 is_stmt 1 view .LVU206
+ 759              	.LBB260:
   69:../../stmlib/dsp/dsp.h ****   index *= size;
- 759              		.loc 8 69 3 view .LVU206
+ 760              		.loc 8 69 3 view .LVU207
   69:../../stmlib/dsp/dsp.h ****   index *= size;
- 760              		.loc 8 69 31 is_stmt 0 view .LVU207
- 761 014c FDEEC77A 		vcvt.s32.f32	s15, s14
- 762              	.LVL43:
+ 761              		.loc 8 69 31 is_stmt 0 view .LVU208
+ 762 014c FDEEC77A 		vcvt.s32.f32	s15, s14
+ 763              	.LVL43:
   69:../../stmlib/dsp/dsp.h ****   index *= size;
- 763              		.loc 8 69 12 view .LVU208
- 764 0150 F8EEE77A 		vcvt.f32.s32	s15, s15
+ 764              		.loc 8 69 12 view .LVU209
+ 765 0150 F8EEE77A 		vcvt.f32.s32	s15, s15
   69:../../stmlib/dsp/dsp.h ****   index *= size;
- 765              		.loc 8 69 9 view .LVU209
- 766 0154 37EE677A 		vsub.f32	s14, s14, s15
- 767              	.LVL44:
+ 766              		.loc 8 69 9 view .LVU210
+ 767 0154 37EE677A 		vsub.f32	s14, s14, s15
+ 768              	.LVL44:
   70:../../stmlib/dsp/dsp.h ****   MAKE_INTEGRAL_FRACTIONAL(index)
- 768              		.loc 8 70 3 is_stmt 1 view .LVU210
+ 769              		.loc 8 70 3 is_stmt 1 view .LVU211
   70:../../stmlib/dsp/dsp.h ****   MAKE_INTEGRAL_FRACTIONAL(index)
- 769              		.loc 8 70 9 is_stmt 0 view .LVU211
- 770 0158 DFED717A 		vldr.32	s15, .L64+24
- 771 015c 27EE277A 		vmul.f32	s14, s14, s15
- 772              	.LVL45:
+ 770              		.loc 8 70 9 is_stmt 0 view .LVU212
+ 771 0158 DFED717A 		vldr.32	s15, .L64+24
+ 772 015c 27EE277A 		vmul.f32	s14, s14, s15
+ 773              	.LVL45:
   71:../../stmlib/dsp/dsp.h ****   float a = table[index_integral];
- 773              		.loc 8 71 3 is_stmt 1 view .LVU212
- 774 0160 FDEEC77A 		vcvt.s32.f32	s15, s14
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccNx2UYb.s 			page 45
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccUJOypg.s 			page 45
 
 
- 775 0164 17EE902A 		vmov	r2, s15	@ int
- 776              	.LVL46:
+ 774              		.loc 8 71 3 is_stmt 1 view .LVU213
+ 775 0160 FDEEC77A 		vcvt.s32.f32	s15, s14
+ 776 0164 17EE902A 		vmov	r2, s15	@ int
+ 777              	.LVL46:
   71:../../stmlib/dsp/dsp.h ****   float a = table[index_integral];
- 777              		.loc 8 71 3 view .LVU213
- 778              		.loc 8 72 3 view .LVU214
+ 778              		.loc 8 71 3 view .LVU214
+ 779              		.loc 8 72 3 view .LVU215
   71:../../stmlib/dsp/dsp.h ****   float a = table[index_integral];
- 779              		.loc 8 71 3 is_stmt 0 view .LVU215
- 780 0168 06EE902A 		vmov	s13, r2	@ int
- 781              		.loc 8 72 9 view .LVU216
- 782 016c 03EB8201 		add	r1, r3, r2, lsl #2
+ 780              		.loc 8 71 3 is_stmt 0 view .LVU216
+ 781 0168 06EE902A 		vmov	s13, r2	@ int
+ 782              		.loc 8 72 9 view .LVU217
+ 783 016c 03EB8201 		add	r1, r3, r2, lsl #2
   71:../../stmlib/dsp/dsp.h ****   float a = table[index_integral];
- 783              		.loc 8 71 3 view .LVU217
- 784 0170 F8EEE66A 		vcvt.f32.s32	s13, s13
- 785              		.loc 8 72 9 view .LVU218
- 786 0174 D1ED007A 		vldr.32	s15, [r1]
- 787              	.LVL47:
+ 784              		.loc 8 71 3 view .LVU218
+ 785 0170 F8EEE66A 		vcvt.f32.s32	s13, s13
+ 786              		.loc 8 72 9 view .LVU219
+ 787 0174 D1ED007A 		vldr.32	s15, [r1]
+ 788              	.LVL47:
   73:../../stmlib/dsp/dsp.h ****   float b = table[index_integral + 1];
- 788              		.loc 8 73 3 is_stmt 1 view .LVU219
+ 789              		.loc 8 73 3 is_stmt 1 view .LVU220
   74:../../stmlib/dsp/dsp.h ****   return a + (b - a) * index_fractional;
- 789              		.loc 8 74 3 view .LVU220
+ 790              		.loc 8 74 3 view .LVU221
   73:../../stmlib/dsp/dsp.h ****   float b = table[index_integral + 1];
- 790              		.loc 8 73 9 is_stmt 0 view .LVU221
- 791 0178 0B46     		mov	r3, r1
+ 791              		.loc 8 73 9 is_stmt 0 view .LVU222
+ 792 0178 0B46     		mov	r3, r1
   71:../../stmlib/dsp/dsp.h ****   float a = table[index_integral];
- 792              		.loc 8 71 3 view .LVU222
- 793 017a 37EE667A 		vsub.f32	s14, s14, s13
- 794              	.LVL48:
- 795              		.loc 8 74 17 view .LVU223
- 796 017e D1ED016A 		vldr.32	s13, [r1, #4]
- 797 0182 76EEE76A 		vsub.f32	s13, s13, s15
- 798              		.loc 8 74 24 view .LVU224
- 799 0186 E7EE267A 		vfma.f32	s15, s14, s13
- 800              	.LVL49:
- 801              		.loc 8 74 24 view .LVU225
- 802              	.LBE260:
- 803              	.LBE261:
+ 793              		.loc 8 71 3 view .LVU223
+ 794 017a 37EE667A 		vsub.f32	s14, s14, s13
+ 795              	.LVL48:
+ 796              		.loc 8 74 17 view .LVU224
+ 797 017e D1ED016A 		vldr.32	s13, [r1, #4]
+ 798 0182 76EEE76A 		vsub.f32	s13, s13, s15
+ 799              		.loc 8 74 24 view .LVU225
+ 800 0186 E7EE267A 		vfma.f32	s15, s14, s13
+ 801              	.LVL49:
+ 802              		.loc 8 74 24 view .LVU226
+ 803              	.LBE260:
+ 804              	.LBE261:
  104:dsp/engine/swarm_engine.h ****     }
- 804              		.loc 2 104 7 is_stmt 1 view .LVU226
+ 805              		.loc 2 104 7 is_stmt 1 view .LVU227
  104:dsp/engine/swarm_engine.h ****     }
- 805              		.loc 2 104 36 is_stmt 0 view .LVU227
- 806 018a 77EE8B7A 		vadd.f32	s15, s15, s22
- 807              	.LVL50:
+ 806              		.loc 2 104 36 is_stmt 0 view .LVU228
+ 807 018a 77EE8B7A 		vadd.f32	s15, s15, s22
+ 808              	.LVL50:
  104:dsp/engine/swarm_engine.h ****     }
- 808              		.loc 2 104 24 view .LVU228
- 809 018e 67EE8C7A 		vmul.f32	s15, s15, s24
- 810              	.LVL51:
- 811              	.L26:
+ 809              		.loc 2 104 24 view .LVU229
+ 810 018e 67EE8C7A 		vmul.f32	s15, s15, s24
+ 811              	.LVL51:
+ 812              	.L26:
  104:dsp/engine/swarm_engine.h ****     }
- 812              		.loc 2 104 24 view .LVU229
- 813              	.LBE257:
- 814              	.LBE256:
+ 813              		.loc 2 104 24 view .LVU230
+ 814              	.LBE257:
+ 815              	.LBE256:
  107:dsp/engine/swarm_engine.h ****       filter_coefficient_ = 0.5f;
- 815              		.loc 2 107 5 is_stmt 1 view .LVU230
+ 816              		.loc 2 107 5 is_stmt 1 view .LVU231
  107:dsp/engine/swarm_engine.h ****       filter_coefficient_ = 0.5f;
- 816              		.loc 2 107 21 is_stmt 0 view .LVU231
- 817 0192 B4EECB8A 		vcmpe.f32	s16, s22
- 107:dsp/engine/swarm_engine.h ****       filter_coefficient_ = 0.5f;
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccNx2UYb.s 			page 46
+ 817              		.loc 2 107 21 is_stmt 0 view .LVU232
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccUJOypg.s 			page 46
 
 
- 818              		.loc 2 107 54 view .LVU232
- 819 0196 94ED0A7A 		vldr.32	s14, [r4, #40]
+ 818 0192 B4EECB8A 		vcmpe.f32	s16, s22
+ 107:dsp/engine/swarm_engine.h ****       filter_coefficient_ = 0.5f;
+ 819              		.loc 2 107 54 view .LVU233
+ 820 0196 94ED0A7A 		vldr.32	s14, [r4, #40]
  110:dsp/engine/swarm_engine.h ****     
- 820              		.loc 2 110 25 view .LVU233
- 821 019a DFED626A 		vldr.32	s13, .L64+28
- 822 019e F0EE00CA 		vmov.f32	s25, #2.0e+0
+ 821              		.loc 2 110 25 view .LVU234
+ 822 019a DFED626A 		vldr.32	s13, .L64+28
+ 823 019e F0EE00CA 		vmov.f32	s25, #2.0e+0
  113:dsp/engine/swarm_engine.h ****     return amplitude_;
- 823              		.loc 2 113 5 view .LVU234
- 824 01a2 D4ED09BA 		vldr.32	s23, [r4, #36]
+ 824              		.loc 2 113 5 view .LVU235
+ 825 01a2 D4ED09BA 		vldr.32	s23, [r4, #36]
  107:dsp/engine/swarm_engine.h ****       filter_coefficient_ = 0.5f;
- 825              		.loc 2 107 21 view .LVU235
- 826 01a6 F1EE10FA 		vmrs	APSR_nzcv, FPSCR
+ 826              		.loc 2 107 21 view .LVU236
+ 827 01a6 F1EE10FA 		vmrs	APSR_nzcv, FPSCR
  112:dsp/engine/swarm_engine.h ****     ONE_POLE(amplitude_, target_amplitude, 0.5f - filter_coefficient_);
- 827              		.loc 2 112 26 view .LVU236
- 828 01aa 84ED0A8A 		vstr.32	s16, [r4, #40]
+ 828              		.loc 2 112 26 view .LVU237
+ 829 01aa 84ED0A8A 		vstr.32	s16, [r4, #40]
  107:dsp/engine/swarm_engine.h ****       filter_coefficient_ = 0.5f;
- 829              		.loc 2 107 54 view .LVU237
- 830 01ae B4EECB7A 		vcmpe.f32	s14, s22
+ 830              		.loc 2 107 54 view .LVU238
+ 831 01ae B4EECB7A 		vcmpe.f32	s14, s22
  113:dsp/engine/swarm_engine.h ****     return amplitude_;
- 831              		.loc 2 113 5 view .LVU238
- 832 01b2 77EEEB7A 		vsub.f32	s15, s15, s23
- 833              	.LVL52:
+ 832              		.loc 2 113 5 view .LVU239
+ 833 01b2 77EEEB7A 		vsub.f32	s15, s15, s23
+ 834              	.LVL52:
  107:dsp/engine/swarm_engine.h ****       filter_coefficient_ = 0.5f;
- 834              		.loc 2 107 21 view .LVU239
- 835 01b6 ACBF     		ite	ge
- 836 01b8 0122     		movge	r2, #1
- 837 01ba 0022     		movlt	r2, #0
+ 835              		.loc 2 107 21 view .LVU240
+ 836 01b6 ACBF     		ite	ge
+ 837 01b8 0122     		movge	r2, #1
+ 838 01ba 0022     		movlt	r2, #0
  107:dsp/engine/swarm_engine.h ****       filter_coefficient_ = 0.5f;
- 838              		.loc 2 107 54 view .LVU240
- 839 01bc F1EE10FA 		vmrs	APSR_nzcv, FPSCR
- 840              	.LBE255:
- 841              	.LBE254:
- 842              	.LBB268:
- 843              	.LBB269:
+ 839              		.loc 2 107 54 view .LVU241
+ 840 01bc F1EE10FA 		vmrs	APSR_nzcv, FPSCR
+ 841              	.LBE255:
+ 842              	.LBE254:
+ 843              	.LBB268:
+ 844              	.LBB269:
   90:dsp/engine/swarm_engine.h ****       return 2.0f * (from_ + interval_ * phase_) - 1.0f;
- 844              		.loc 2 90 5 view .LVU241
- 845 01c0 B4EECB8A 		vcmpe.f32	s16, s22
- 846              	.LBE269:
- 847              	.LBE268:
- 848              	.LBB274:
- 849              	.LBB264:
+ 845              		.loc 2 90 5 view .LVU242
+ 846 01c0 B4EECB8A 		vcmpe.f32	s16, s22
+ 847              	.LBE269:
+ 848              	.LBE268:
+ 849              	.LBB274:
+ 850              	.LBB264:
  107:dsp/engine/swarm_engine.h ****       filter_coefficient_ = 0.5f;
- 850              		.loc 2 107 5 view .LVU242
- 851 01c4 ACBF     		ite	ge
- 852 01c6 0123     		movge	r3, #1
- 853 01c8 0023     		movlt	r3, #0
- 854 01ca 9A42     		cmp	r2, r3
+ 851              		.loc 2 107 5 view .LVU243
+ 852 01c4 ACBF     		ite	ge
+ 853 01c6 0123     		movge	r3, #1
+ 854 01c8 0023     		movlt	r3, #0
+ 855 01ca 9A42     		cmp	r2, r3
  108:dsp/engine/swarm_engine.h ****     }
- 855              		.loc 2 108 7 is_stmt 1 view .LVU243
+ 856              		.loc 2 108 7 is_stmt 1 view .LVU244
  108:dsp/engine/swarm_engine.h ****     }
- 856              		.loc 2 108 27 is_stmt 0 view .LVU244
- 857 01cc 18BF     		it	ne
- 858 01ce 84ED0BCA 		vstrne.32	s24, [r4, #44]
+ 857              		.loc 2 108 27 is_stmt 0 view .LVU245
+ 858 01cc 18BF     		it	ne
+ 859 01ce 84ED0BCA 		vstrne.32	s24, [r4, #44]
  110:dsp/engine/swarm_engine.h ****     
- 859              		.loc 2 110 5 is_stmt 1 view .LVU245
- 860              	.LBE264:
- 861              	.LBE274:
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccNx2UYb.s 			page 47
+ 860              		.loc 2 110 5 is_stmt 1 view .LVU246
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccUJOypg.s 			page 47
 
 
- 862              	.LBB275:
- 863              	.LBB272:
+ 861              	.LBE264:
+ 862              	.LBE274:
+ 863              	.LBB275:
+ 864              	.LBB272:
   90:dsp/engine/swarm_engine.h ****       return 2.0f * (from_ + interval_ * phase_) - 1.0f;
- 864              		.loc 2 90 5 is_stmt 0 view .LVU246
- 865 01d2 F1EE10FA 		vmrs	APSR_nzcv, FPSCR
- 866              	.LBE272:
- 867              	.LBE275:
- 868              	.LBB276:
- 869              	.LBB265:
+ 865              		.loc 2 90 5 is_stmt 0 view .LVU247
+ 866 01d2 F1EE10FA 		vmrs	APSR_nzcv, FPSCR
+ 867              	.LBE272:
+ 868              	.LBE275:
+ 869              	.LBB276:
+ 870              	.LBB265:
  110:dsp/engine/swarm_engine.h ****     
- 870              		.loc 2 110 25 view .LVU247
- 871 01d6 94ED0B7A 		vldr.32	s14, [r4, #44]
- 872 01da 27EE267A 		vmul.f32	s14, s14, s13
- 873 01de 84ED0B7A 		vstr.32	s14, [r4, #44]
+ 871              		.loc 2 110 25 view .LVU248
+ 872 01d6 94ED0B7A 		vldr.32	s14, [r4, #44]
+ 873 01da 27EE267A 		vmul.f32	s14, s14, s13
+ 874 01de 84ED0B7A 		vstr.32	s14, [r4, #44]
  112:dsp/engine/swarm_engine.h ****     ONE_POLE(amplitude_, target_amplitude, 0.5f - filter_coefficient_);
- 874              		.loc 2 112 5 is_stmt 1 view .LVU248
+ 875              		.loc 2 112 5 is_stmt 1 view .LVU249
  113:dsp/engine/swarm_engine.h ****     return amplitude_;
- 875              		.loc 2 113 5 view .LVU249
- 876 01e2 3CEE477A 		vsub.f32	s14, s24, s14
- 877 01e6 E7EE27BA 		vfma.f32	s23, s14, s15
- 878              	.LBE265:
- 879              	.LBE276:
- 880              		.loc 2 214 63 is_stmt 0 view .LVU250
- 881 01ea F4EE007A 		vmov.f32	s15, #1.25e-1
- 882              	.LBB277:
- 883              	.LBB266:
+ 876              		.loc 2 113 5 view .LVU250
+ 877 01e2 3CEE477A 		vsub.f32	s14, s24, s14
+ 878 01e6 E7EE27BA 		vfma.f32	s23, s14, s15
+ 879              	.LBE265:
+ 880              	.LBE276:
+ 881              		.loc 2 214 63 is_stmt 0 view .LVU251
+ 882 01ea F4EE007A 		vmov.f32	s15, #1.25e-1
+ 883              	.LBB277:
+ 884              	.LBB266:
  113:dsp/engine/swarm_engine.h ****     return amplitude_;
- 884              		.loc 2 113 5 view .LVU251
- 885 01ee C4ED09BA 		vstr.32	s23, [r4, #36]
+ 885              		.loc 2 113 5 view .LVU252
+ 886 01ee C4ED09BA 		vstr.32	s23, [r4, #36]
  113:dsp/engine/swarm_engine.h ****     return amplitude_;
- 886              		.loc 2 113 71 is_stmt 1 view .LVU252
+ 887              		.loc 2 113 71 is_stmt 1 view .LVU253
  114:dsp/engine/swarm_engine.h ****   }
- 887              		.loc 2 114 5 view .LVU253
- 888              	.LVL53:
+ 888              		.loc 2 114 5 view .LVU254
+ 889              	.LVL53:
  114:dsp/engine/swarm_engine.h ****   }
- 889              		.loc 2 114 5 is_stmt 0 view .LVU254
- 890              	.LBE266:
- 891              	.LBE277:
- 892              		.loc 2 214 63 view .LVU255
- 893 01f2 6BEEA7BA 		vmul.f32	s23, s23, s15
- 894              	.LVL54:
+ 890              		.loc 2 114 5 is_stmt 0 view .LVU255
+ 891              	.LBE266:
+ 892              	.LBE277:
+ 893              		.loc 2 214 63 view .LVU256
+ 894 01f2 6BEEA7BA 		vmul.f32	s23, s23, s15
+ 895              	.LVL54:
  215:dsp/engine/swarm_engine.h **** 
  216:dsp/engine/swarm_engine.h ****     const float expo_amount = envelope_.frequency(size_ratio);
- 895              		.loc 2 216 5 is_stmt 1 view .LVU256
- 896              	.LBB278:
- 897              	.LBI268:
+ 896              		.loc 2 216 5 is_stmt 1 view .LVU257
+ 897              	.LBB278:
+ 898              	.LBI268:
   86:dsp/engine/swarm_engine.h ****     // We approximate two overlapping grains of frequencies f1 and f2
- 898              		.loc 2 86 16 view .LVU257
- 899              	.LBB273:
+ 899              		.loc 2 86 16 view .LVU258
+ 900              	.LBB273:
   90:dsp/engine/swarm_engine.h ****       return 2.0f * (from_ + interval_ * phase_) - 1.0f;
- 900              		.loc 2 90 5 view .LVU258
- 901 01f6 D4ED057A 		vldr.32	s15, [r4, #20]
- 902 01fa 0BD5     		bpl	.L33
- 903              	.LVL55:
- 904              	.LBB270:
- 905              	.LBI270:
+ 901              		.loc 2 90 5 view .LVU259
+ 902 01f6 D4ED057A 		vldr.32	s15, [r4, #20]
+ 903 01fa 0BD5     		bpl	.L33
+ 904              	.LVL55:
+ 905              	.LBB270:
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccUJOypg.s 			page 48
+
+
+ 906              	.LBI270:
   86:dsp/engine/swarm_engine.h ****     // We approximate two overlapping grains of frequencies f1 and f2
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccNx2UYb.s 			page 48
-
-
- 906              		.loc 2 86 16 view .LVU259
- 907              	.LBB271:
+ 907              		.loc 2 86 16 view .LVU260
+ 908              	.LBB271:
   91:dsp/engine/swarm_engine.h ****     } else {
- 908              		.loc 2 91 7 view .LVU260
+ 909              		.loc 2 91 7 view .LVU261
   91:dsp/engine/swarm_engine.h ****     } else {
- 909              		.loc 2 91 28 is_stmt 0 view .LVU261
- 910 01fc D4ED066A 		vldr.32	s13, [r4, #24]
- 911 0200 94ED077A 		vldr.32	s14, [r4, #28]
- 912 0204 E6EE877A 		vfma.f32	s15, s13, s14
- 913 0208 B0EE670A 		vmov.f32	s0, s15
+ 910              		.loc 2 91 28 is_stmt 0 view .LVU262
+ 911 01fc D4ED066A 		vldr.32	s13, [r4, #24]
+ 912 0200 94ED077A 		vldr.32	s14, [r4, #28]
+ 913 0204 E6EE877A 		vfma.f32	s15, s13, s14
+ 914 0208 B0EE670A 		vmov.f32	s0, s15
   91:dsp/engine/swarm_engine.h ****     } else {
- 914              		.loc 2 91 52 view .LVU262
- 915 020c FFEE007A 		vmov.f32	s15, #-1.0e+0
- 916 0210 E0EE2C7A 		vfma.f32	s15, s0, s25
- 917              	.LVL56:
- 918              	.L33:
+ 915              		.loc 2 91 52 view .LVU263
+ 916 020c FFEE007A 		vmov.f32	s15, #-1.0e+0
+ 917 0210 E0EE2C7A 		vfma.f32	s15, s0, s25
+ 918              	.LVL56:
+ 919              	.L33:
   91:dsp/engine/swarm_engine.h ****     } else {
- 919              		.loc 2 91 52 view .LVU263
- 920              	.LBE271:
- 921              	.LBE270:
- 922              	.LBE273:
- 923              	.LBE278:
+ 920              		.loc 2 91 52 view .LVU264
+ 921              	.LBE271:
+ 922              	.LBE270:
+ 923              	.LBE273:
+ 924              	.LBE278:
  217:dsp/engine/swarm_engine.h ****     f0 *= stmlib::SemitonesToRatio(48.0f * expo_amount * spread * rank_);
- 924              		.loc 2 217 5 is_stmt 1 view .LVU264
- 925              		.loc 2 217 42 is_stmt 0 view .LVU265
- 926 0214 9FED440A 		vldr.32	s0, .L64+32
- 927              		.loc 2 217 67 view .LVU266
- 928 0218 94ED04DA 		vldr.32	s26, [r4, #16]
- 929              		.loc 2 217 42 view .LVU267
- 930 021c 67EE807A 		vmul.f32	s15, s15, s0
- 931              	.LVL57:
- 932              		.loc 2 217 56 view .LVU268
- 933 0220 67EEA97A 		vmul.f32	s15, s15, s19
- 934              		.loc 2 217 35 view .LVU269
- 935 0224 27EE8D0A 		vmul.f32	s0, s15, s26
- 936 0228 FFF7FEFF 		bl	_ZN6stmlib16SemitonesToRatioEf
- 937              	.LVL58:
+ 925              		.loc 2 217 5 is_stmt 1 view .LVU265
+ 926              		.loc 2 217 42 is_stmt 0 view .LVU266
+ 927 0214 9FED440A 		vldr.32	s0, .L64+32
+ 928              		.loc 2 217 67 view .LVU267
+ 929 0218 94ED04DA 		vldr.32	s26, [r4, #16]
+ 930              		.loc 2 217 42 view .LVU268
+ 931 021c 67EE807A 		vmul.f32	s15, s15, s0
+ 932              	.LVL57:
+ 933              		.loc 2 217 56 view .LVU269
+ 934 0220 67EEA97A 		vmul.f32	s15, s15, s19
+ 935              		.loc 2 217 35 view .LVU270
+ 936 0224 27EE8D0A 		vmul.f32	s0, s15, s26
+ 937 0228 FFF7FEFF 		bl	_ZN6stmlib16SemitonesToRatioEf
+ 938              	.LVL58:
  218:dsp/engine/swarm_engine.h ****     
  219:dsp/engine/swarm_engine.h ****     const float linear_amount = rank_ * (rank_ + 0.01f) * spread * 0.25f;
- 938              		.loc 2 219 48 view .LVU270
- 939 022c 9FED3F7A 		vldr.32	s14, .L64+36
+ 939              		.loc 2 219 48 view .LVU271
+ 940 022c 9FED3F7A 		vldr.32	s14, .L64+36
  220:dsp/engine/swarm_engine.h ****     f0 *= 1.0f + linear_amount;
- 940              		.loc 2 220 16 view .LVU271
- 941 0230 F0EE4B7A 		vmov.f32	s15, s22
- 942              	.LBB279:
- 943              	.LBB280:
- 944              	.LBB281:
- 945              	.LBB282:
- 946              	.LBB283:
- 947              		.file 9 "../../stmlib/dsp/parameter_interpolator.h"
+ 941              		.loc 2 220 16 view .LVU272
+ 942 0230 F0EE4B7A 		vmov.f32	s15, s22
+ 943              	.LBB279:
+ 944              	.LBB280:
+ 945              	.LBB281:
+ 946              	.LBB282:
+ 947              	.LBB283:
+ 948              		.file 9 "../../stmlib/dsp/parameter_interpolator.h"
    1:../../stmlib/dsp/parameter_interpolator.h **** // Copyright 2015 Emilie Gillet.
    2:../../stmlib/dsp/parameter_interpolator.h **** //
    3:../../stmlib/dsp/parameter_interpolator.h **** // Author: Emilie Gillet (emilie.o.gillet@gmail.com)
    4:../../stmlib/dsp/parameter_interpolator.h **** //
    5:../../stmlib/dsp/parameter_interpolator.h **** // Permission is hereby granted, free of charge, to any person obtaining a copy
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccUJOypg.s 			page 49
+
+
    6:../../stmlib/dsp/parameter_interpolator.h **** // of this software and associated documentation files (the "Software"), to deal
    7:../../stmlib/dsp/parameter_interpolator.h **** // in the Software without restriction, including without limitation the rights
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccNx2UYb.s 			page 49
-
-
    8:../../stmlib/dsp/parameter_interpolator.h **** // to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
    9:../../stmlib/dsp/parameter_interpolator.h **** // copies of the Software, and to permit persons to whom the Software is
   10:../../stmlib/dsp/parameter_interpolator.h **** // furnished to do so, subject to the following conditions:
@@ -2929,241 +2931,241 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccNx2UYb.s 			page 1
   53:../../stmlib/dsp/parameter_interpolator.h ****   inline void Init(float* state, float new_value, size_t size) {
   54:../../stmlib/dsp/parameter_interpolator.h ****     state_ = state;
   55:../../stmlib/dsp/parameter_interpolator.h ****     value_ = *state;
- 948              		.loc 9 55 14 view .LVU272
- 949 0234 D4ED0E6A 		vldr.32	s13, [r4, #56]
- 950              	.LBE283:
- 951              	.LBE282:
- 952              	.LBE281:
- 953              	.LBE280:
- 954              	.LBE279:
+ 949              		.loc 9 55 14 view .LVU273
+ 950 0234 D4ED0E6A 		vldr.32	s13, [r4, #56]
+ 951              	.LBE283:
+ 952              	.LBE282:
+ 953              	.LBE281:
+ 954              	.LBE280:
+ 955              	.LBE279:
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccUJOypg.s 			page 50
+
+
  219:dsp/engine/swarm_engine.h ****     f0 *= 1.0f + linear_amount;
- 955              		.loc 2 219 48 view .LVU273
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccNx2UYb.s 			page 50
-
-
- 956 0238 3DEE077A 		vadd.f32	s14, s26, s14
- 957              	.LBB326:
- 958              	.LBB316:
- 959              	.LBB286:
- 960              	.LBB287:
- 961              	.LBB288:
- 962              		.loc 9 55 14 view .LVU274
- 963 023c D4ED0F5A 		vldr.32	s11, [r4, #60]
- 964              	.LBE288:
- 965              	.LBE287:
- 966              	.LBE286:
- 967              	.LBE316:
- 968              	.LBE326:
+ 956              		.loc 2 219 48 view .LVU274
+ 957 0238 3DEE077A 		vadd.f32	s14, s26, s14
+ 958              	.LBB326:
+ 959              	.LBB316:
+ 960              	.LBB286:
+ 961              	.LBB287:
+ 962              	.LBB288:
+ 963              		.loc 9 55 14 view .LVU275
+ 964 023c D4ED0F5A 		vldr.32	s11, [r4, #60]
+ 965              	.LBE288:
+ 966              	.LBE287:
+ 967              	.LBE286:
+ 968              	.LBE316:
+ 969              	.LBE326:
  217:dsp/engine/swarm_engine.h ****     
- 969              		.loc 2 217 8 view .LVU275
- 970 0240 2AEE800A 		vmul.f32	s0, s21, s0
- 971              	.LVL59:
+ 970              		.loc 2 217 8 view .LVU276
+ 971 0240 2AEE800A 		vmul.f32	s0, s21, s0
+ 972              	.LVL59:
  219:dsp/engine/swarm_engine.h ****     f0 *= 1.0f + linear_amount;
- 972              		.loc 2 219 5 is_stmt 1 view .LVU276
- 973              		.loc 2 220 5 view .LVU277
- 974              	.LBB327:
- 975              	.LBB317:
+ 973              		.loc 2 219 5 is_stmt 1 view .LVU277
+ 974              		.loc 2 220 5 view .LVU278
+ 975              	.LBB327:
+ 976              	.LBB317:
  152:dsp/engine/swarm_engine.h ****     float phase = phase_;
- 976              		.loc 2 152 11 is_stmt 0 view .LVU278
- 977 0244 94ED0D5A 		vldr.32	s10, [r4, #52]
+ 977              		.loc 2 152 11 is_stmt 0 view .LVU279
+ 978 0244 94ED0D5A 		vldr.32	s10, [r4, #52]
  153:dsp/engine/swarm_engine.h **** 
- 978              		.loc 2 153 11 view .LVU279
- 979 0248 169A     		ldr	r2, [sp, #88]
- 980 024a 3346     		mov	r3, r6
- 981              	.LBE317:
- 982              	.LBE327:
+ 979              		.loc 2 153 11 view .LVU280
+ 980 0248 169A     		ldr	r2, [sp, #88]
+ 981 024a 3346     		mov	r3, r6
+ 982              	.LBE317:
+ 983              	.LBE327:
  219:dsp/engine/swarm_engine.h ****     f0 *= 1.0f + linear_amount;
- 983              		.loc 2 219 39 view .LVU280
- 984 024c 27EE0D7A 		vmul.f32	s14, s14, s26
+ 984              		.loc 2 219 39 view .LVU281
+ 985 024c 27EE0D7A 		vmul.f32	s14, s14, s26
  219:dsp/engine/swarm_engine.h ****     f0 *= 1.0f + linear_amount;
- 985              		.loc 2 219 57 view .LVU281
- 986 0250 27EE297A 		vmul.f32	s14, s14, s19
- 987              		.loc 2 220 16 view .LVU282
- 988 0254 E7EE0A7A 		vfma.f32	s15, s14, s20
- 989              	.LBB328:
- 990              	.LBB318:
- 991 0258 B5EE007A 		vmov.f32	s14, #2.5e-1
- 992              	.LBE318:
- 993              	.LBE328:
- 994              		.loc 2 220 8 view .LVU283
- 995 025c 60EE277A 		vmul.f32	s15, s0, s15
- 996              	.LVL60:
+ 986              		.loc 2 219 57 view .LVU282
+ 987 0250 27EE297A 		vmul.f32	s14, s14, s19
+ 988              		.loc 2 220 16 view .LVU283
+ 989 0254 E7EE0A7A 		vfma.f32	s15, s14, s20
+ 990              	.LBB328:
+ 991              	.LBB318:
+ 992 0258 B5EE007A 		vmov.f32	s14, #2.5e-1
+ 993              	.LBE318:
+ 994              	.LBE328:
+ 995              		.loc 2 220 8 view .LVU284
+ 996 025c 60EE277A 		vmul.f32	s15, s0, s15
+ 997              	.LVL60:
  221:dsp/engine/swarm_engine.h **** 
  222:dsp/engine/swarm_engine.h ****     saw_.Render(f0, amplitude, saw, size);
- 997              		.loc 2 222 5 is_stmt 1 view .LVU284
- 998              	.LBB329:
- 999              	.LBI279:
+ 998              		.loc 2 222 5 is_stmt 1 view .LVU285
+ 999              	.LBB329:
+ 1000              	.LBI279:
  141:dsp/engine/swarm_engine.h ****       float frequency,
- 1000              		.loc 2 141 15 view .LVU285
- 1001              	.LBB319:
+ 1001              		.loc 2 141 15 view .LVU286
+ 1002              	.LBB319:
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccUJOypg.s 			page 51
+
+
  146:dsp/engine/swarm_engine.h ****       frequency = kMaxFrequency;
- 1002              		.loc 2 146 5 view .LVU286
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccNx2UYb.s 			page 51
-
-
- 1003 0260 F4EECA7A 		vcmpe.f32	s15, s20
- 1004 0264 F1EE10FA 		vmrs	APSR_nzcv, FPSCR
- 1005 0268 27FE277A 		vselge.f32	s14, s14, s15
- 1006              	.LVL61:
+ 1003              		.loc 2 146 5 view .LVU287
+ 1004 0260 F4EECA7A 		vcmpe.f32	s15, s20
+ 1005 0264 F1EE10FA 		vmrs	APSR_nzcv, FPSCR
+ 1006 0268 27FE277A 		vselge.f32	s14, s14, s15
+ 1007              	.LVL61:
  149:dsp/engine/swarm_engine.h ****     stmlib::ParameterInterpolator gain(&gain_, level, size);
- 1007              		.loc 2 149 5 view .LVU287
- 1008              	.LBB291:
- 1009              	.LBI281:
+ 1008              		.loc 2 149 5 view .LVU288
+ 1009              	.LBB291:
+ 1010              	.LBI281:
   39:../../stmlib/dsp/parameter_interpolator.h ****     Init(state, new_value, size);
- 1010              		.loc 9 39 3 view .LVU288
- 1011              	.LBE291:
- 1012              	.LBE319:
- 1013              	.LBE329:
- 1014              	.LBE248:
- 1015              	.LBE247:
- 1016              	.LBE246:
+ 1011              		.loc 9 39 3 view .LVU289
+ 1012              	.LBE291:
+ 1013              	.LBE319:
+ 1014              	.LBE329:
+ 1015              	.LBE248:
+ 1016              	.LBE247:
+ 1017              	.LBE246:
   40:../../stmlib/dsp/parameter_interpolator.h ****   }
- 1017              		.loc 9 40 5 view .LVU289
- 1018              	.LBB431:
- 1019              	.LBB425:
- 1020              	.LBB419:
- 1021              	.LBB330:
- 1022              	.LBB320:
- 1023              	.LBB292:
- 1024              	.LBB285:
- 1025              	.LBI282:
+ 1018              		.loc 9 40 5 view .LVU290
+ 1019              	.LBB431:
+ 1020              	.LBB425:
+ 1021              	.LBB419:
+ 1022              	.LBB330:
+ 1023              	.LBB320:
+ 1024              	.LBB292:
+ 1025              	.LBB285:
+ 1026              	.LBI282:
   53:../../stmlib/dsp/parameter_interpolator.h ****     state_ = state;
- 1026              		.loc 9 53 15 view .LVU290
- 1027              	.LBB284:
+ 1027              		.loc 9 53 15 view .LVU291
+ 1028              	.LBB284:
   54:../../stmlib/dsp/parameter_interpolator.h ****     value_ = *state;
- 1028              		.loc 9 54 5 view .LVU291
- 1029              		.loc 9 55 5 view .LVU292
+ 1029              		.loc 9 54 5 view .LVU292
+ 1030              		.loc 9 55 5 view .LVU293
   56:../../stmlib/dsp/parameter_interpolator.h ****     increment_ = (new_value - *state) / static_cast<float>(size);
- 1030              		.loc 9 56 5 view .LVU293
- 1031              		.loc 9 56 29 is_stmt 0 view .LVU294
- 1032 026c 37EE667A 		vsub.f32	s14, s14, s13
- 1033              	.LVL62:
- 1034              		.loc 9 56 39 view .LVU295
- 1035 0270 87EE283A 		vdiv.f32	s6, s14, s17
- 1036              	.LVL63:
- 1037              		.loc 9 56 39 view .LVU296
- 1038              	.LBE284:
- 1039              	.LBE285:
- 1040              	.LBE292:
+ 1031              		.loc 9 56 5 view .LVU294
+ 1032              		.loc 9 56 29 is_stmt 0 view .LVU295
+ 1033 026c 37EE667A 		vsub.f32	s14, s14, s13
+ 1034              	.LVL62:
+ 1035              		.loc 9 56 39 view .LVU296
+ 1036 0270 87EE283A 		vdiv.f32	s6, s14, s17
+ 1037              	.LVL63:
+ 1038              		.loc 9 56 39 view .LVU297
+ 1039              	.LBE284:
+ 1040              	.LBE285:
+ 1041              	.LBE292:
  150:dsp/engine/swarm_engine.h **** 
- 1041              		.loc 2 150 5 is_stmt 1 view .LVU297
- 1042              	.LBB293:
- 1043              	.LBI286:
+ 1042              		.loc 2 150 5 is_stmt 1 view .LVU298
+ 1043              	.LBB293:
+ 1044              	.LBI286:
   39:../../stmlib/dsp/parameter_interpolator.h ****     Init(state, new_value, size);
- 1044              		.loc 9 39 3 view .LVU298
- 1045              	.LBE293:
- 1046              	.LBE320:
- 1047              	.LBE330:
- 1048              	.LBE419:
- 1049              	.LBE425:
- 1050              	.LBE431:
+ 1045              		.loc 9 39 3 view .LVU299
+ 1046              	.LBE293:
+ 1047              	.LBE320:
+ 1048              	.LBE330:
+ 1049              	.LBE419:
+ 1050              	.LBE425:
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccUJOypg.s 			page 52
+
+
+ 1051              	.LBE431:
   40:../../stmlib/dsp/parameter_interpolator.h ****   }
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccNx2UYb.s 			page 52
-
-
- 1051              		.loc 9 40 5 view .LVU299
- 1052              	.LBB432:
- 1053              	.LBB426:
- 1054              	.LBB420:
- 1055              	.LBB331:
- 1056              	.LBB321:
- 1057              	.LBB294:
- 1058              	.LBB290:
- 1059              	.LBI287:
+ 1052              		.loc 9 40 5 view .LVU300
+ 1053              	.LBB432:
+ 1054              	.LBB426:
+ 1055              	.LBB420:
+ 1056              	.LBB331:
+ 1057              	.LBB321:
+ 1058              	.LBB294:
+ 1059              	.LBB290:
+ 1060              	.LBI287:
   53:../../stmlib/dsp/parameter_interpolator.h ****     state_ = state;
- 1060              		.loc 9 53 15 view .LVU300
- 1061              	.LBB289:
+ 1061              		.loc 9 53 15 view .LVU301
+ 1062              	.LBB289:
   54:../../stmlib/dsp/parameter_interpolator.h ****     value_ = *state;
- 1062              		.loc 9 54 5 view .LVU301
+ 1063              		.loc 9 54 5 view .LVU302
   55:../../stmlib/dsp/parameter_interpolator.h ****     increment_ = (new_value - *state) / static_cast<float>(size);
- 1063              		.loc 9 55 5 view .LVU302
- 1064              		.loc 9 56 5 view .LVU303
- 1065              		.loc 9 56 29 is_stmt 0 view .LVU304
- 1066 0274 3BEEE57A 		vsub.f32	s14, s23, s11
- 1067              		.loc 9 56 39 view .LVU305
- 1068 0278 C7EE283A 		vdiv.f32	s7, s14, s17
- 1069              	.LVL64:
- 1070              		.loc 9 56 39 view .LVU306
- 1071              	.LBE289:
- 1072              	.LBE290:
- 1073              	.LBE294:
+ 1064              		.loc 9 55 5 view .LVU303
+ 1065              		.loc 9 56 5 view .LVU304
+ 1066              		.loc 9 56 29 is_stmt 0 view .LVU305
+ 1067 0274 3BEEE57A 		vsub.f32	s14, s23, s11
+ 1068              		.loc 9 56 39 view .LVU306
+ 1069 0278 C7EE283A 		vdiv.f32	s7, s14, s17
+ 1070              	.LVL64:
+ 1071              		.loc 9 56 39 view .LVU307
+ 1072              	.LBE289:
+ 1073              	.LBE290:
+ 1074              	.LBE294:
  152:dsp/engine/swarm_engine.h ****     float phase = phase_;
- 1074              		.loc 2 152 5 is_stmt 1 view .LVU307
+ 1075              		.loc 2 152 5 is_stmt 1 view .LVU308
  153:dsp/engine/swarm_engine.h **** 
- 1075              		.loc 2 153 5 view .LVU308
+ 1076              		.loc 2 153 5 view .LVU309
  153:dsp/engine/swarm_engine.h **** 
- 1076              		.loc 2 153 11 is_stmt 0 view .LVU309
- 1077 027c 94ED0C7A 		vldr.32	s14, [r4, #48]
- 1078              	.LVL65:
- 1079              	.L39:
+ 1077              		.loc 2 153 11 is_stmt 0 view .LVU310
+ 1078 027c 94ED0C7A 		vldr.32	s14, [r4, #48]
+ 1079              	.LVL65:
+ 1080              	.L39:
  155:dsp/engine/swarm_engine.h ****       float this_sample = next_sample;
- 1080              		.loc 2 155 5 is_stmt 1 view .LVU310
+ 1081              		.loc 2 155 5 is_stmt 1 view .LVU311
  155:dsp/engine/swarm_engine.h ****       float this_sample = next_sample;
- 1081              		.loc 2 155 16 view .LVU311
- 1082 0280 013A     		subs	r2, r2, #1
- 1083              	.LVL66:
+ 1082              		.loc 2 155 16 view .LVU312
+ 1083 0280 013A     		subs	r2, r2, #1
+ 1084              	.LVL66:
  155:dsp/engine/swarm_engine.h ****       float this_sample = next_sample;
- 1084              		.loc 2 155 16 is_stmt 0 view .LVU312
- 1085 0282 5BD3     		bcc	.L36
- 1086              	.LBB295:
+ 1085              		.loc 2 155 16 is_stmt 0 view .LVU313
+ 1086 0282 5BD3     		bcc	.L36
+ 1087              	.LBB295:
  156:dsp/engine/swarm_engine.h ****       next_sample = 0.0f;
- 1087              		.loc 2 156 7 is_stmt 1 view .LVU313
- 1088              	.LVL67:
+ 1088              		.loc 2 156 7 is_stmt 1 view .LVU314
+ 1089              	.LVL67:
  157:dsp/engine/swarm_engine.h **** 
- 1089              		.loc 2 157 7 view .LVU314
+ 1090              		.loc 2 157 7 view .LVU315
  159:dsp/engine/swarm_engine.h **** 
- 1090              		.loc 2 159 7 view .LVU315
- 1091              	.LBB296:
- 1092              	.LBI296:
+ 1091              		.loc 2 159 7 view .LVU316
+ 1092              	.LBB296:
+ 1093              	.LBI296:
   57:../../stmlib/dsp/parameter_interpolator.h ****   }
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccUJOypg.s 			page 53
+
+
   58:../../stmlib/dsp/parameter_interpolator.h **** 
   59:../../stmlib/dsp/parameter_interpolator.h ****   inline float Next() {
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccNx2UYb.s 			page 53
-
-
- 1093              		.loc 9 59 16 view .LVU316
- 1094              	.LBB297:
+ 1094              		.loc 9 59 16 view .LVU317
+ 1095              	.LBB297:
   60:../../stmlib/dsp/parameter_interpolator.h ****     value_ += increment_;
- 1095              		.loc 9 60 5 view .LVU317
- 1096 0284 DFED2B4A 		vldr.32	s9, .L64+44
- 1097              		.loc 9 60 12 is_stmt 0 view .LVU318
- 1098 0288 76EE836A 		vadd.f32	s13, s13, s6
- 1099              	.LVL68:
+ 1096              		.loc 9 60 5 view .LVU318
+ 1097 0284 DFED2B4A 		vldr.32	s9, .L64+44
+ 1098              		.loc 9 60 12 is_stmt 0 view .LVU319
+ 1099 0288 76EE836A 		vadd.f32	s13, s13, s6
+ 1100              	.LVL68:
   61:../../stmlib/dsp/parameter_interpolator.h ****     return value_;
- 1100              		.loc 9 61 5 is_stmt 1 view .LVU319
- 1101              		.loc 9 61 5 is_stmt 0 view .LVU320
- 1102              	.LBE297:
- 1103              	.LBE296:
+ 1101              		.loc 9 61 5 is_stmt 1 view .LVU320
+ 1102              		.loc 9 61 5 is_stmt 0 view .LVU321
+ 1103              	.LBE297:
+ 1104              	.LBE296:
  161:dsp/engine/swarm_engine.h ****   
- 1104              		.loc 2 161 7 is_stmt 1 view .LVU321
+ 1105              		.loc 2 161 7 is_stmt 1 view .LVU322
  161:dsp/engine/swarm_engine.h ****   
- 1105              		.loc 2 161 13 is_stmt 0 view .LVU322
- 1106 028c 37EE267A 		vadd.f32	s14, s14, s13
- 1107              	.LVL69:
+ 1106              		.loc 2 161 13 is_stmt 0 view .LVU323
+ 1107 028c 37EE267A 		vadd.f32	s14, s14, s13
+ 1108              	.LVL69:
  163:dsp/engine/swarm_engine.h ****         phase -= 1.0f;
- 1108              		.loc 2 163 7 is_stmt 1 view .LVU323
- 1109              	.LBB298:
- 1110 0290 B4EECB7A 		vcmpe.f32	s14, s22
- 1111 0294 F1EE10FA 		vmrs	APSR_nzcv, FPSCR
- 1112 0298 0FDB     		blt	.L37
- 1113              	.LBB299:
+ 1109              		.loc 2 163 7 is_stmt 1 view .LVU324
+ 1110              	.LBB298:
+ 1111 0290 B4EECB7A 		vcmpe.f32	s14, s22
+ 1112 0294 F1EE10FA 		vmrs	APSR_nzcv, FPSCR
+ 1113 0298 0FDB     		blt	.L37
+ 1114              	.LBB299:
  164:dsp/engine/swarm_engine.h ****         float t = phase / frequency;
- 1114              		.loc 2 164 9 view .LVU324
+ 1115              		.loc 2 164 9 view .LVU325
  164:dsp/engine/swarm_engine.h ****         float t = phase / frequency;
- 1115              		.loc 2 164 15 is_stmt 0 view .LVU325
- 1116 029a 37EE4B7A 		vsub.f32	s14, s14, s22
- 1117              	.LVL70:
+ 1116              		.loc 2 164 15 is_stmt 0 view .LVU326
+ 1117 029a 37EE4B7A 		vsub.f32	s14, s14, s22
+ 1118              	.LVL70:
  165:dsp/engine/swarm_engine.h ****         this_sample -= stmlib::ThisBlepSample(t);
- 1118              		.loc 2 165 9 is_stmt 1 view .LVU326
+ 1119              		.loc 2 165 9 is_stmt 1 view .LVU327
  165:dsp/engine/swarm_engine.h ****         this_sample -= stmlib::ThisBlepSample(t);
- 1119              		.loc 2 165 15 is_stmt 0 view .LVU327
- 1120 029e 87EE266A 		vdiv.f32	s12, s14, s13
- 1121              	.LVL71:
+ 1120              		.loc 2 165 15 is_stmt 0 view .LVU328
+ 1121 029e 87EE266A 		vdiv.f32	s12, s14, s13
+ 1122              	.LVL71:
  166:dsp/engine/swarm_engine.h ****         next_sample -= stmlib::NextBlepSample(t);
- 1122              		.loc 2 166 9 is_stmt 1 view .LVU328
- 1123              	.LBB300:
- 1124              	.LBI300:
- 1125              		.file 10 "../../stmlib/dsp/polyblep.h"
+ 1123              		.loc 2 166 9 is_stmt 1 view .LVU329
+ 1124              	.LBB300:
+ 1125              	.LBI300:
+ 1126              		.file 10 "../../stmlib/dsp/polyblep.h"
    1:../../stmlib/dsp/polyblep.h **** // Copyright 2017 Emilie Gillet.
    2:../../stmlib/dsp/polyblep.h **** //
    3:../../stmlib/dsp/polyblep.h **** // Author: Emilie Gillet (emilie.o.gillet@gmail.com)
@@ -3176,11 +3178,11 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccNx2UYb.s 			page 1
   10:../../stmlib/dsp/polyblep.h **** // furnished to do so, subject to the following conditions:
   11:../../stmlib/dsp/polyblep.h **** // 
   12:../../stmlib/dsp/polyblep.h **** // The above copyright notice and this permission notice shall be included in
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccUJOypg.s 			page 54
+
+
   13:../../stmlib/dsp/polyblep.h **** // all copies or substantial portions of the Software.
   14:../../stmlib/dsp/polyblep.h **** // 
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccNx2UYb.s 			page 54
-
-
   15:../../stmlib/dsp/polyblep.h **** // THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
   16:../../stmlib/dsp/polyblep.h **** // IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
   17:../../stmlib/dsp/polyblep.h **** // FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
@@ -3204,204 +3206,204 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccNx2UYb.s 			page 1
   35:../../stmlib/dsp/polyblep.h **** namespace stmlib {
   36:../../stmlib/dsp/polyblep.h **** 
   37:../../stmlib/dsp/polyblep.h **** inline float ThisBlepSample(float t) {
- 1126              		.loc 10 37 14 view .LVU329
- 1127              	.LBB301:
+ 1127              		.loc 10 37 14 view .LVU330
+ 1128              	.LBB301:
   38:../../stmlib/dsp/polyblep.h ****   return 0.5f * t * t;
- 1128              		.loc 10 38 3 view .LVU330
- 1129              		.loc 10 38 15 is_stmt 0 view .LVU331
- 1130 02a2 26EE0C4A 		vmul.f32	s8, s12, s24
- 1131              	.LBE301:
- 1132              	.LBE300:
+ 1129              		.loc 10 38 3 view .LVU331
+ 1130              		.loc 10 38 15 is_stmt 0 view .LVU332
+ 1131 02a2 26EE0C4A 		vmul.f32	s8, s12, s24
+ 1132              	.LBE301:
+ 1133              	.LBE300:
  166:dsp/engine/swarm_engine.h ****         next_sample -= stmlib::NextBlepSample(t);
- 1133              		.loc 2 166 21 view .LVU332
- 1134 02a6 A6EE445A 		vfms.f32	s10, s12, s8
- 1135              	.LVL72:
+ 1134              		.loc 2 166 21 view .LVU333
+ 1135 02a6 A6EE445A 		vfms.f32	s10, s12, s8
+ 1136              	.LVL72:
  167:dsp/engine/swarm_engine.h ****       }
- 1136              		.loc 2 167 9 is_stmt 1 view .LVU333
- 1137              	.LBB302:
- 1138              	.LBI302:
+ 1137              		.loc 2 167 9 is_stmt 1 view .LVU334
+ 1138              	.LBB302:
+ 1139              	.LBI302:
   39:../../stmlib/dsp/polyblep.h **** }
   40:../../stmlib/dsp/polyblep.h **** 
   41:../../stmlib/dsp/polyblep.h **** inline float NextBlepSample(float t) {
- 1139              		.loc 10 41 14 view .LVU334
- 1140              	.LBB303:
+ 1140              		.loc 10 41 14 view .LVU335
+ 1141              	.LBB303:
   42:../../stmlib/dsp/polyblep.h ****   t = 1.0f - t;
- 1141              		.loc 10 42 3 view .LVU335
- 1142              		.loc 10 42 5 is_stmt 0 view .LVU336
- 1143 02aa 3BEE466A 		vsub.f32	s12, s22, s12
- 1144              	.LVL73:
+ 1142              		.loc 10 42 3 view .LVU336
+ 1143              		.loc 10 42 5 is_stmt 0 view .LVU337
+ 1144 02aa 3BEE466A 		vsub.f32	s12, s22, s12
+ 1145              	.LVL73:
   43:../../stmlib/dsp/polyblep.h ****   return -0.5f * t * t;
- 1145              		.loc 10 43 3 is_stmt 1 view .LVU337
- 1146              		.loc 10 43 16 is_stmt 0 view .LVU338
- 1147 02ae BEEE004A 		vmov.f32	s8, #-5.0e-1
- 1148 02b2 26EE044A 		vmul.f32	s8, s12, s8
- 1149              	.LBE303:
- 1150              	.LBE302:
- 167:dsp/engine/swarm_engine.h ****       }
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccNx2UYb.s 			page 55
+ 1146              		.loc 10 43 3 is_stmt 1 view .LVU338
+ 1147              		.loc 10 43 16 is_stmt 0 view .LVU339
+ 1148 02ae BEEE004A 		vmov.f32	s8, #-5.0e-1
+ 1149 02b2 26EE044A 		vmul.f32	s8, s12, s8
+ 1150              	.LBE303:
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccUJOypg.s 			page 55
 
 
- 1151              		.loc 2 167 21 view .LVU339
- 1152 02b6 E6EE444A 		vfms.f32	s9, s12, s8
- 1153              	.LVL74:
- 1154              	.L37:
+ 1151              	.LBE302:
  167:dsp/engine/swarm_engine.h ****       }
- 1155              		.loc 2 167 21 view .LVU340
- 1156              	.LBE299:
- 1157              	.LBE298:
+ 1152              		.loc 2 167 21 view .LVU340
+ 1153 02b6 E6EE444A 		vfms.f32	s9, s12, s8
+ 1154              	.LVL74:
+ 1155              	.L37:
+ 167:dsp/engine/swarm_engine.h ****       }
+ 1156              		.loc 2 167 21 view .LVU341
+ 1157              	.LBE299:
+ 1158              	.LBE298:
  170:dsp/engine/swarm_engine.h ****       *out++ += (2.0f * this_sample - 1.0f) * gain.Next();
- 1158              		.loc 2 170 7 is_stmt 1 view .LVU341
+ 1159              		.loc 2 170 7 is_stmt 1 view .LVU342
  171:dsp/engine/swarm_engine.h ****     }
- 1159              		.loc 2 171 7 view .LVU342
+ 1160              		.loc 2 171 7 view .LVU343
  171:dsp/engine/swarm_engine.h ****     }
- 1160              		.loc 2 171 37 is_stmt 0 view .LVU343
- 1161 02ba BFEE004A 		vmov.f32	s8, #-1.0e+0
+ 1161              		.loc 2 171 37 is_stmt 0 view .LVU344
+ 1162 02ba BFEE004A 		vmov.f32	s8, #-1.0e+0
  171:dsp/engine/swarm_engine.h ****     }
- 1162              		.loc 2 171 14 view .LVU344
- 1163 02be B3EC016A 		vldmia.32	r3!, {s12}
- 1164              	.LVL75:
- 1165              	.LBB304:
- 1166              	.LBB305:
+ 1163              		.loc 2 171 14 view .LVU345
+ 1164 02be B3EC016A 		vldmia.32	r3!, {s12}
+ 1165              	.LVL75:
+ 1166              	.LBB304:
+ 1167              	.LBB305:
   60:../../stmlib/dsp/parameter_interpolator.h ****     return value_;
- 1167              		.loc 9 60 12 view .LVU345
- 1168 02c2 75EEA35A 		vadd.f32	s11, s11, s7
- 1169              	.LVL76:
+ 1168              		.loc 9 60 12 view .LVU346
+ 1169 02c2 75EEA35A 		vadd.f32	s11, s11, s7
+ 1170              	.LVL76:
   60:../../stmlib/dsp/parameter_interpolator.h ****     return value_;
- 1170              		.loc 9 60 12 view .LVU346
- 1171              	.LBE305:
- 1172              	.LBE304:
+ 1171              		.loc 9 60 12 view .LVU347
+ 1172              	.LBE305:
+ 1173              	.LBE304:
  171:dsp/engine/swarm_engine.h ****     }
- 1173              		.loc 2 171 37 view .LVU347
- 1174 02c6 A5EE2C4A 		vfma.f32	s8, s10, s25
- 1175              	.LVL77:
- 1176              	.LBB307:
- 1177              	.LBI304:
+ 1174              		.loc 2 171 37 view .LVU348
+ 1175 02c6 A5EE2C4A 		vfma.f32	s8, s10, s25
+ 1176              	.LVL77:
+ 1177              	.LBB307:
+ 1178              	.LBI304:
   59:../../stmlib/dsp/parameter_interpolator.h ****     value_ += increment_;
- 1178              		.loc 9 59 16 is_stmt 1 view .LVU348
- 1179              	.LBB306:
+ 1179              		.loc 9 59 16 is_stmt 1 view .LVU349
+ 1180              	.LBB306:
   60:../../stmlib/dsp/parameter_interpolator.h ****     return value_;
- 1180              		.loc 9 60 5 view .LVU349
- 1181              		.loc 9 61 5 view .LVU350
- 1182              		.loc 9 61 5 is_stmt 0 view .LVU351
- 1183              	.LBE306:
- 1184              	.LBE307:
+ 1181              		.loc 9 60 5 view .LVU350
+ 1182              		.loc 9 61 5 view .LVU351
+ 1183              		.loc 9 61 5 is_stmt 0 view .LVU352
+ 1184              	.LBE306:
+ 1185              	.LBE307:
  170:dsp/engine/swarm_engine.h ****       *out++ += (2.0f * this_sample - 1.0f) * gain.Next();
- 1185              		.loc 2 170 19 view .LVU352
- 1186 02ca 34EE875A 		vadd.f32	s10, s9, s14
- 1187              	.LVL78:
+ 1186              		.loc 2 170 19 view .LVU353
+ 1187 02ca 34EE875A 		vadd.f32	s10, s9, s14
+ 1188              	.LVL78:
  171:dsp/engine/swarm_engine.h ****     }
- 1188              		.loc 2 171 14 view .LVU353
- 1189 02ce A4EE256A 		vfma.f32	s12, s8, s11
- 1190 02d2 03ED016A 		vstr.32	s12, [r3, #-4]
- 1191              	.LBE295:
+ 1189              		.loc 2 171 14 view .LVU354
+ 1190 02ce A4EE256A 		vfma.f32	s12, s8, s11
+ 1191 02d2 03ED016A 		vstr.32	s12, [r3, #-4]
+ 1192              	.LBE295:
  155:dsp/engine/swarm_engine.h ****       float this_sample = next_sample;
- 1192              		.loc 2 155 5 view .LVU354
- 1193 02d6 D3E7     		b	.L39
- 1194              	.LVL79:
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccNx2UYb.s 			page 56
+ 1193              		.loc 2 155 5 view .LVU355
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccUJOypg.s 			page 56
 
 
- 1195              	.L23:
+ 1194 02d6 D3E7     		b	.L39
+ 1195              	.LVL79:
+ 1196              	.L23:
  155:dsp/engine/swarm_engine.h ****       float this_sample = next_sample;
- 1196              		.loc 2 155 5 view .LVU355
- 1197              	.LBE321:
- 1198              	.LBE331:
- 1199              	.LBB332:
- 1200              	.LBB253:
+ 1197              		.loc 2 155 5 view .LVU356
+ 1198              	.LBE321:
+ 1199              	.LBE331:
+ 1200              	.LBB332:
+ 1201              	.LBB253:
   69:dsp/engine/swarm_engine.h ****         randomize = true;
- 1201              		.loc 2 69 9 is_stmt 1 view .LVU356
+ 1202              		.loc 2 69 9 is_stmt 1 view .LVU357
   69:dsp/engine/swarm_engine.h ****         randomize = true;
- 1202              		.loc 2 69 38 is_stmt 0 view .LVU357
- 1203 02d8 BDEEE77A 		vcvt.s32.f32	s14, s15
+ 1203              		.loc 2 69 38 is_stmt 0 view .LVU358
+ 1204 02d8 BDEEE77A 		vcvt.s32.f32	s14, s15
   69:dsp/engine/swarm_engine.h ****         randomize = true;
- 1204              		.loc 2 69 19 view .LVU358
- 1205 02dc B8EEC77A 		vcvt.f32.s32	s14, s14
+ 1205              		.loc 2 69 19 view .LVU359
+ 1206 02dc B8EEC77A 		vcvt.f32.s32	s14, s14
   69:dsp/engine/swarm_engine.h ****         randomize = true;
- 1206              		.loc 2 69 16 view .LVU359
- 1207 02e0 77EEC77A 		vsub.f32	s15, s15, s14
- 1208 02e4 C4ED077A 		vstr.32	s15, [r4, #28]
+ 1207              		.loc 2 69 16 view .LVU360
+ 1208 02e0 77EEC77A 		vsub.f32	s15, s15, s14
+ 1209 02e4 C4ED077A 		vstr.32	s15, [r4, #28]
   70:dsp/engine/swarm_engine.h ****       }
- 1209              		.loc 2 70 9 is_stmt 1 view .LVU360
- 1210              	.LVL80:
+ 1210              		.loc 2 70 9 is_stmt 1 view .LVU361
+ 1211              	.LVL80:
   74:dsp/engine/swarm_engine.h ****       from_ += interval_;
- 1211              		.loc 2 74 5 view .LVU361
- 1212 02e8 DCE6     		b	.L22
- 1213              	.L25:
+ 1212              		.loc 2 74 5 view .LVU362
+ 1213 02e8 DCE6     		b	.L22
+ 1214              	.L25:
   81:dsp/engine/swarm_engine.h ****       }
- 1214              		.loc 2 81 9 view .LVU362
+ 1215              		.loc 2 81 9 view .LVU363
   81:dsp/engine/swarm_engine.h ****       }
- 1215              		.loc 2 81 53 is_stmt 0 view .LVU363
- 1216 02ea FFF7FEFF 		bl	_ZN6stmlib6Random8GetFloatEv
- 1217              	.LVL81:
+ 1216              		.loc 2 81 53 is_stmt 0 view .LVU364
+ 1217 02ea FFF7FEFF 		bl	_ZN6stmlib6Random8GetFloatEv
+ 1218              	.LVL81:
   81:dsp/engine/swarm_engine.h ****       }
- 1218              		.loc 2 81 20 view .LVU364
- 1219 02ee B7EE087A 		vmov.f32	s14, #1.5e+0
- 1220 02f2 F0EE4C7A 		vmov.f32	s15, s24
- 1221 02f6 E0EE077A 		vfma.f32	s15, s0, s14
- 1222 02fa F5E6     		b	.L63
- 1223              	.LVL82:
- 1224              	.L48:
+ 1219              		.loc 2 81 20 view .LVU365
+ 1220 02ee B7EE087A 		vmov.f32	s14, #1.5e+0
+ 1221 02f2 F0EE4C7A 		vmov.f32	s15, s24
+ 1222 02f6 E0EE077A 		vfma.f32	s15, s0, s14
+ 1223 02fa F5E6     		b	.L63
+ 1224              	.LVL82:
+ 1225              	.L48:
   81:dsp/engine/swarm_engine.h ****       }
- 1225              		.loc 2 81 20 view .LVU365
- 1226              	.LBE253:
- 1227              	.LBE332:
- 1228              	.LBB333:
- 1229              	.LBB267:
- 1230              	.LBB263:
- 1231              	.LBB262:
+ 1226              		.loc 2 81 20 view .LVU366
+ 1227              	.LBE253:
+ 1228              	.LBE332:
+ 1229              	.LBB333:
+ 1230              	.LBB267:
+ 1231              	.LBB263:
+ 1232              	.LBB262:
  101:dsp/engine/swarm_engine.h ****       float e = stmlib::InterpolateWrap(
- 1232              		.loc 2 101 7 view .LVU366
- 1233 02fc F0EE477A 		vmov.f32	s15, s14
- 1234              	.LVL83:
+ 1233              		.loc 2 101 7 view .LVU367
+ 1234 02fc F0EE477A 		vmov.f32	s15, s14
+ 1235              	.LVL83:
  101:dsp/engine/swarm_engine.h ****       float e = stmlib::InterpolateWrap(
- 1235              		.loc 2 101 7 view .LVU367
- 1236 0300 1FE7     		b	.L28
- 1237              	.LVL84:
- 1238              	.L60:
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccNx2UYb.s 			page 57
+ 1236              		.loc 2 101 7 view .LVU368
+ 1237 0300 1FE7     		b	.L28
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccUJOypg.s 			page 57
 
 
+ 1238              	.LVL84:
+ 1239              	.L60:
  101:dsp/engine/swarm_engine.h ****       float e = stmlib::InterpolateWrap(
- 1239              		.loc 2 101 7 view .LVU368
- 1240              	.LBE262:
- 1241              	.LBE263:
+ 1240              		.loc 2 101 7 view .LVU369
+ 1241              	.LBE262:
+ 1242              	.LBE263:
   98:dsp/engine/swarm_engine.h ****     if (size_ratio >= 1.0f) {
- 1242              		.loc 2 98 11 view .LVU369
- 1243 0302 F7EE007A 		vmov.f32	s15, #1.0e+0
- 1244 0306 44E7     		b	.L26
- 1245              	.L65:
- 1246              		.align	2
- 1247              	.L64:
- 1248 0308 0000F042 		.word	1123024896
- 1249 030c CDCCCC3C 		.word	1020054733
- 1250 0310 0000A842 		.word	1118306304
- 1251 0314 CDCC4C3E 		.word	1045220557
- 1252 0318 CDCC4C3F 		.word	1061997773
- 1253 031c 00000000 		.word	_ZN6plaits8lut_sineE
- 1254 0320 00008044 		.word	1149239296
- 1255 0324 3333733F 		.word	1064514355
- 1256 0328 00004042 		.word	1111490560
- 1257 032c 0AD7233C 		.word	1008981770
- 1258 0330 DB0F4940 		.word	1078530011
- 1259 0334 00000000 		.word	0
- 1260 0338 0AD7A33E 		.word	1050924810
- 1261              	.LVL85:
- 1262              	.L36:
+ 1243              		.loc 2 98 11 view .LVU370
+ 1244 0302 F7EE007A 		vmov.f32	s15, #1.0e+0
+ 1245 0306 44E7     		b	.L26
+ 1246              	.L65:
+ 1247              		.align	2
+ 1248              	.L64:
+ 1249 0308 0000F042 		.word	1123024896
+ 1250 030c CDCCCC3C 		.word	1020054733
+ 1251 0310 0000A842 		.word	1118306304
+ 1252 0314 CDCC4C3E 		.word	1045220557
+ 1253 0318 CDCC4C3F 		.word	1061997773
+ 1254 031c 00000000 		.word	_ZN6plaits8lut_sineE
+ 1255 0320 00008044 		.word	1149239296
+ 1256 0324 3333733F 		.word	1064514355
+ 1257 0328 00004042 		.word	1111490560
+ 1258 032c 0AD7233C 		.word	1008981770
+ 1259 0330 DB0F4940 		.word	1078530011
+ 1260 0334 00000000 		.word	0
+ 1261 0338 0AD7A33E 		.word	1050924810
+ 1262              	.LVL85:
+ 1263              	.L36:
   98:dsp/engine/swarm_engine.h ****     if (size_ratio >= 1.0f) {
- 1263              		.loc 2 98 11 view .LVU370
- 1264              	.LBE267:
- 1265              	.LBE333:
- 1266              	.LBB334:
- 1267              	.LBB322:
+ 1264              		.loc 2 98 11 view .LVU371
+ 1265              	.LBE267:
+ 1266              	.LBE333:
+ 1267              	.LBB334:
+ 1268              	.LBB322:
  173:dsp/engine/swarm_engine.h ****     next_sample_ = next_sample;
- 1268              		.loc 2 173 5 is_stmt 1 view .LVU371
- 1269              	.LBE322:
- 1270              	.LBE334:
- 1271              	.LBB335:
- 1272              	.LBB336:
- 1273              	.LBB337:
+ 1269              		.loc 2 173 5 is_stmt 1 view .LVU372
+ 1270              	.LBE322:
+ 1271              	.LBE334:
+ 1272              	.LBB335:
+ 1273              	.LBB336:
+ 1274              	.LBB337:
  168:dsp/engine/../oscillator/sine_oscillator.h ****   }
- 169:dsp/engine/../oscillator/sine_oscillator.h **** 
+ 169:dsp/engine/../oscillator/sine_oscillator.h ****   
  170:dsp/engine/../oscillator/sine_oscillator.h ****   enum Mode {
  171:dsp/engine/../oscillator/sine_oscillator.h ****     NORMAL,
  172:dsp/engine/../oscillator/sine_oscillator.h ****     ADDITIVE,
@@ -3416,11 +3418,11 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccNx2UYb.s 			page 1
  181:dsp/engine/../oscillator/sine_oscillator.h ****     // (1.13 cents) and maximum error (7.33 cents) when generating sinewaves
  182:dsp/engine/../oscillator/sine_oscillator.h ****     // in the 16 Hz to 16kHz range (with sr = 48kHz).
  183:dsp/engine/../oscillator/sine_oscillator.h ****     const float f_pi = f * float(M_PI);
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccUJOypg.s 			page 58
+
+
  184:dsp/engine/../oscillator/sine_oscillator.h ****     return f_pi * (2.0f - (2.0f * 0.96f / 6.0f) * f_pi * f_pi);
  185:dsp/engine/../oscillator/sine_oscillator.h ****   }
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccNx2UYb.s 			page 58
-
-
  186:dsp/engine/../oscillator/sine_oscillator.h ****   
  187:dsp/engine/../oscillator/sine_oscillator.h ****   void Render(float frequency, float* out, size_t size) {
  188:dsp/engine/../oscillator/sine_oscillator.h ****     RenderInternal<NORMAL>(frequency, 1.0f, out, NULL, size);
@@ -3440,362 +3442,362 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccNx2UYb.s 			page 1
  202:dsp/engine/../oscillator/sine_oscillator.h ****   void RenderInternal(
  203:dsp/engine/../oscillator/sine_oscillator.h ****       float frequency, float amplitude, float* out, float* out_2, size_t size) {
  204:dsp/engine/../oscillator/sine_oscillator.h ****     if (frequency >= 0.25f) {
- 1274              		.loc 3 204 5 is_stmt 0 view .LVU372
- 1275 033c F4EECA7A 		vcmpe.f32	s15, s20
- 1276              	.LBE337:
- 1277              	.LBE336:
- 1278              	.LBE335:
- 1279              	.LBB409:
- 1280              	.LBB323:
+ 1275              		.loc 3 204 5 is_stmt 0 view .LVU373
+ 1276 033c F4EECA7A 		vcmpe.f32	s15, s20
+ 1277              	.LBE337:
+ 1278              	.LBE336:
+ 1279              	.LBE335:
+ 1280              	.LBB409:
+ 1281              	.LBB323:
  173:dsp/engine/swarm_engine.h ****     next_sample_ = next_sample;
- 1281              		.loc 2 173 12 view .LVU373
- 1282 0340 84ED0C7A 		vstr.32	s14, [r4, #48]
+ 1282              		.loc 2 173 12 view .LVU374
+ 1283 0340 84ED0C7A 		vstr.32	s14, [r4, #48]
  174:dsp/engine/swarm_engine.h ****   }
- 1283              		.loc 2 174 5 is_stmt 1 view .LVU374
- 1284              	.LBB308:
- 1285              	.LBB309:
+ 1284              		.loc 2 174 5 is_stmt 1 view .LVU375
+ 1285              	.LBB308:
+ 1286              	.LBB309:
   50:../../stmlib/dsp/parameter_interpolator.h ****   }
- 1286              		.loc 9 50 13 is_stmt 0 view .LVU375
- 1287 0344 C4ED0E6A 		vstr.32	s13, [r4, #56]
- 1288              	.LBE309:
- 1289              	.LBE308:
- 1290              	.LBE323:
- 1291              	.LBE409:
- 1292              	.LBB410:
- 1293              	.LBB403:
- 1294              	.LBB397:
- 1295              	.LBB338:
- 1296              	.LBB339:
+ 1287              		.loc 9 50 13 is_stmt 0 view .LVU376
+ 1288 0344 C4ED0E6A 		vstr.32	s13, [r4, #56]
+ 1289              	.LBE309:
+ 1290              	.LBE308:
+ 1291              	.LBE323:
+ 1292              	.LBE409:
+ 1293              	.LBB410:
+ 1294              	.LBB403:
+ 1295              	.LBB397:
+ 1296              	.LBB338:
+ 1297              	.LBB339:
  183:dsp/engine/../oscillator/sine_oscillator.h ****     return f_pi * (2.0f - (2.0f * 0.96f / 6.0f) * f_pi * f_pi);
- 1297              		.loc 3 183 17 view .LVU376
- 1298 0348 1FED070A 		vldr.32	s0, .L64+40
- 1299              	.LBE339:
- 1300              	.LBE338:
- 1301              		.loc 3 204 5 view .LVU377
- 1302 034c F1EE10FA 		vmrs	APSR_nzcv, FPSCR
- 1303              	.LBE397:
- 1304              	.LBE403:
- 1305              	.LBE410:
- 1306              	.LBB411:
- 1307              	.LBB324:
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccNx2UYb.s 			page 59
+ 1298              		.loc 3 183 17 view .LVU377
+ 1299 0348 1FED070A 		vldr.32	s0, .L64+40
+ 1300              	.LBE339:
+ 1301              	.LBE338:
+ 1302              		.loc 3 204 5 view .LVU378
+ 1303 034c F1EE10FA 		vmrs	APSR_nzcv, FPSCR
+ 1304              	.LBE397:
+ 1305              	.LBE403:
+ 1306              	.LBE410:
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccUJOypg.s 			page 59
 
 
- 1308              	.LBB311:
- 1309              	.LBB312:
+ 1307              	.LBB411:
+ 1308              	.LBB324:
+ 1309              	.LBB311:
+ 1310              	.LBB312:
   50:../../stmlib/dsp/parameter_interpolator.h ****   }
- 1310              		.loc 9 50 13 view .LVU378
- 1311 0350 C4ED0F5A 		vstr.32	s11, [r4, #60]
- 1312              	.LBE312:
- 1313              	.LBE311:
- 1314              	.LBE324:
- 1315              	.LBE411:
- 1316              	.LBB412:
- 1317              	.LBB404:
- 1318              	.LBB398:
- 1319              	.LBB343:
- 1320              	.LBB344:
- 1321              	.LBB345:
+ 1311              		.loc 9 50 13 view .LVU379
+ 1312 0350 C4ED0F5A 		vstr.32	s11, [r4, #60]
+ 1313              	.LBE312:
+ 1314              	.LBE311:
+ 1315              	.LBE324:
+ 1316              	.LBE411:
+ 1317              	.LBB412:
+ 1318              	.LBB404:
+ 1319              	.LBB398:
+ 1320              	.LBB343:
+ 1321              	.LBB344:
+ 1322              	.LBB345:
   55:../../stmlib/dsp/parameter_interpolator.h ****     increment_ = (new_value - *state) / static_cast<float>(size);
- 1322              		.loc 9 55 14 view .LVU379
- 1323 0354 D4ED125A 		vldr.32	s11, [r4, #72]
- 1324              	.LVL86:
+ 1323              		.loc 9 55 14 view .LVU380
+ 1324 0354 D4ED125A 		vldr.32	s11, [r4, #72]
+ 1325              	.LVL86:
   55:../../stmlib/dsp/parameter_interpolator.h ****     increment_ = (new_value - *state) / static_cast<float>(size);
- 1325              		.loc 9 55 14 view .LVU380
- 1326              	.LBE345:
- 1327              	.LBE344:
- 1328              	.LBE343:
- 1329              	.LBE398:
- 1330              	.LBE404:
- 1331              	.LBE412:
- 1332              	.LBB413:
- 1333              	.LBB325:
+ 1326              		.loc 9 55 14 view .LVU381
+ 1327              	.LBE345:
+ 1328              	.LBE344:
+ 1329              	.LBE343:
+ 1330              	.LBE398:
+ 1331              	.LBE404:
+ 1332              	.LBE412:
+ 1333              	.LBB413:
+ 1334              	.LBB325:
  174:dsp/engine/swarm_engine.h ****   }
- 1334              		.loc 2 174 18 view .LVU381
- 1335 0358 84ED0D5A 		vstr.32	s10, [r4, #52]
- 1336              	.LVL87:
- 1337              	.LBB314:
- 1338              	.LBI311:
+ 1335              		.loc 2 174 18 view .LVU382
+ 1336 0358 84ED0D5A 		vstr.32	s10, [r4, #52]
+ 1337              	.LVL87:
+ 1338              	.LBB314:
+ 1339              	.LBI311:
   49:../../stmlib/dsp/parameter_interpolator.h ****     *state_ = value_;
- 1339              		.loc 9 49 3 is_stmt 1 view .LVU382
- 1340              	.LBB313:
+ 1340              		.loc 9 49 3 is_stmt 1 view .LVU383
+ 1341              	.LBB313:
   50:../../stmlib/dsp/parameter_interpolator.h ****   }
- 1341              		.loc 9 50 5 view .LVU383
+ 1342              		.loc 9 50 5 view .LVU384
   50:../../stmlib/dsp/parameter_interpolator.h ****   }
- 1342              		.loc 9 50 5 is_stmt 0 view .LVU384
- 1343              	.LBE313:
- 1344              	.LBE314:
- 1345              	.LBB315:
- 1346              	.LBI308:
+ 1343              		.loc 9 50 5 is_stmt 0 view .LVU385
+ 1344              	.LBE313:
+ 1345              	.LBE314:
+ 1346              	.LBB315:
+ 1347              	.LBI308:
   49:../../stmlib/dsp/parameter_interpolator.h ****     *state_ = value_;
- 1347              		.loc 9 49 3 is_stmt 1 view .LVU385
- 1348              	.LBB310:
+ 1348              		.loc 9 49 3 is_stmt 1 view .LVU386
+ 1349              	.LBB310:
   50:../../stmlib/dsp/parameter_interpolator.h ****   }
- 1349              		.loc 9 50 5 view .LVU386
+ 1350              		.loc 9 50 5 view .LVU387
   50:../../stmlib/dsp/parameter_interpolator.h ****   }
- 1350              		.loc 9 50 5 is_stmt 0 view .LVU387
- 1351              	.LBE310:
- 1352              	.LBE315:
- 1353              	.LBE325:
- 1354              	.LBE413:
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccNx2UYb.s 			page 60
+ 1351              		.loc 9 50 5 is_stmt 0 view .LVU388
+ 1352              	.LBE310:
+ 1353              	.LBE315:
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccUJOypg.s 			page 60
 
 
+ 1354              	.LBE325:
+ 1355              	.LBE413:
  223:dsp/engine/swarm_engine.h ****     sine_.Render(f0, amplitude, sine, size);
- 1355              		.loc 2 223 5 is_stmt 1 view .LVU388
- 1356              	.LBB414:
- 1357              	.LBI335:
+ 1356              		.loc 2 223 5 is_stmt 1 view .LVU389
+ 1357              	.LBB414:
+ 1358              	.LBI335:
  191:dsp/engine/../oscillator/sine_oscillator.h ****     RenderInternal<ADDITIVE>(frequency, amplitude, out, NULL, size);
- 1358              		.loc 3 191 8 view .LVU389
- 1359              	.LBE414:
- 1360              	.LBE420:
- 1361              	.LBE426:
- 1362              	.LBE432:
+ 1359              		.loc 3 191 8 view .LVU390
+ 1360              	.LBE414:
+ 1361              	.LBE420:
+ 1362              	.LBE426:
+ 1363              	.LBE432:
  192:dsp/engine/../oscillator/sine_oscillator.h ****   }
- 1363              		.loc 3 192 5 view .LVU390
- 1364              	.LBB433:
- 1365              	.LBB427:
- 1366              	.LBB421:
- 1367              	.LBB415:
- 1368              	.LBB405:
- 1369              	.LBI336:
+ 1364              		.loc 3 192 5 view .LVU391
+ 1365              	.LBB433:
+ 1366              	.LBB427:
+ 1367              	.LBB421:
+ 1368              	.LBB415:
+ 1369              	.LBB405:
+ 1370              	.LBI336:
  202:dsp/engine/../oscillator/sine_oscillator.h ****       float frequency, float amplitude, float* out, float* out_2, size_t size) {
- 1370              		.loc 3 202 8 view .LVU391
- 1371              	.LBB399:
+ 1371              		.loc 3 202 8 view .LVU392
+ 1372              	.LBB399:
  205:dsp/engine/../oscillator/sine_oscillator.h ****       frequency = 0.25f;
  206:dsp/engine/../oscillator/sine_oscillator.h ****       amplitude = 0.0f;
  207:dsp/engine/../oscillator/sine_oscillator.h ****     } else {
  208:dsp/engine/../oscillator/sine_oscillator.h ****       amplitude *= 1.0f - frequency * 4.0f;
- 1372              		.loc 3 208 25 is_stmt 0 view .LVU392
- 1373 035c B6BF     		itet	lt
- 1374 035e B0EE4B7A 		vmovlt.f32	s14, s22
+ 1373              		.loc 3 208 25 is_stmt 0 view .LVU393
+ 1374 035c B6BF     		itet	lt
+ 1375 035e B0EE4B7A 		vmovlt.f32	s14, s22
  206:dsp/engine/../oscillator/sine_oscillator.h ****     } else {
- 1375              		.loc 3 206 17 view .LVU393
- 1376 0362 5FED0CBA 		vldrge.32	s23, .L64+44
- 1377              	.LVL88:
- 1378              		.loc 3 208 25 view .LVU394
- 1379 0366 F1EE006A 		vmovlt.f32	s13, #4.0e+0
- 1380              	.LVL89:
- 1381              	.LBB352:
- 1382              	.LBB353:
- 1383              	.LBB354:
+ 1376              		.loc 3 206 17 view .LVU394
+ 1377 0362 5FED0CBA 		vldrge.32	s23, .L64+44
+ 1378              	.LVL88:
+ 1379              		.loc 3 208 25 view .LVU395
+ 1380 0366 F1EE006A 		vmovlt.f32	s13, #4.0e+0
+ 1381              	.LVL89:
+ 1382              	.LBB352:
+ 1383              	.LBB353:
+ 1384              	.LBB354:
   55:../../stmlib/dsp/parameter_interpolator.h ****     increment_ = (new_value - *state) / static_cast<float>(size);
- 1384              		.loc 9 55 14 view .LVU395
- 1385 036a 94ED135A 		vldr.32	s10, [r4, #76]
- 1386              	.LBE354:
- 1387              	.LBE353:
- 1388              	.LBE352:
+ 1385              		.loc 9 55 14 view .LVU396
+ 1386 036a 94ED135A 		vldr.32	s10, [r4, #76]
+ 1387              	.LBE354:
+ 1388              	.LBE353:
+ 1389              	.LBE352:
  205:dsp/engine/../oscillator/sine_oscillator.h ****       frequency = 0.25f;
- 1389              		.loc 3 205 17 view .LVU396
- 1390 036e ACBF     		ite	ge
- 1391 0370 F5EE007A 		vmovge.f32	s15, #2.5e-1
- 1392              	.LVL90:
- 1393              		.loc 3 208 25 view .LVU397
- 1394 0374 A7EEE67A 		vfmslt.f32	s14, s15, s13
- 1395              	.LBB361:
- 1396              	.LBB340:
+ 1390              		.loc 3 205 17 view .LVU397
+ 1391 036e ACBF     		ite	ge
+ 1392 0370 F5EE007A 		vmovge.f32	s15, #2.5e-1
+ 1393              	.LVL90:
+ 1394              		.loc 3 208 25 view .LVU398
+ 1395 0374 A7EEE67A 		vfmslt.f32	s14, s15, s13
+ 1396              	.LBB361:
+ 1397              	.LBB340:
  183:dsp/engine/../oscillator/sine_oscillator.h ****     return f_pi * (2.0f - (2.0f * 0.96f / 6.0f) * f_pi * f_pi);
- 1397              		.loc 3 183 17 view .LVU398
- 1398 0378 67EE807A 		vmul.f32	s15, s15, s0
+ 1398              		.loc 3 183 17 view .LVU399
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccUJOypg.s 			page 61
+
+
+ 1399 0378 67EE807A 		vmul.f32	s15, s15, s0
  184:dsp/engine/../oscillator/sine_oscillator.h ****   }
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccNx2UYb.s 			page 61
-
-
- 1399              		.loc 3 184 25 view .LVU399
- 1400 037c F0EE6C6A 		vmov.f32	s13, s25
- 1401              	.LBE340:
- 1402              	.LBE361:
- 1403              		.loc 3 208 17 view .LVU400
- 1404 0380 B8BF     		it	lt
- 1405 0382 6BEE87BA 		vmullt.f32	s23, s23, s14
- 1406              	.LVL91:
- 1407              	.LBB362:
- 1408              	.LBI338:
+ 1400              		.loc 3 184 25 view .LVU400
+ 1401 037c F0EE6C6A 		vmov.f32	s13, s25
+ 1402              	.LBE340:
+ 1403              	.LBE361:
+ 1404              		.loc 3 208 17 view .LVU401
+ 1405 0380 B8BF     		it	lt
+ 1406 0382 6BEE87BA 		vmullt.f32	s23, s23, s14
+ 1407              	.LVL91:
+ 1408              	.LBB362:
+ 1409              	.LBI338:
  176:dsp/engine/../oscillator/sine_oscillator.h ****     // In theory, epsilon = 2 sin(pi f)
- 1409              		.loc 3 176 23 is_stmt 1 view .LVU401
- 1410              	.LBB341:
+ 1410              		.loc 3 176 23 is_stmt 1 view .LVU402
+ 1411              	.LBB341:
  183:dsp/engine/../oscillator/sine_oscillator.h ****     return f_pi * (2.0f - (2.0f * 0.96f / 6.0f) * f_pi * f_pi);
- 1411              		.loc 3 183 5 view .LVU402
+ 1412              		.loc 3 183 5 view .LVU403
  184:dsp/engine/../oscillator/sine_oscillator.h ****   }
- 1412              		.loc 3 184 5 view .LVU403
+ 1413              		.loc 3 184 5 view .LVU404
  184:dsp/engine/../oscillator/sine_oscillator.h ****   }
- 1413              		.loc 3 184 49 is_stmt 0 view .LVU404
- 1414 0386 1FED147A 		vldr.32	s14, .L64+48
- 1415 038a 27EE877A 		vmul.f32	s14, s15, s14
- 1416              	.LBE341:
- 1417              	.LBE362:
- 1418              	.LBB363:
- 1419              	.LBB358:
- 1420              	.LBB355:
+ 1414              		.loc 3 184 49 is_stmt 0 view .LVU405
+ 1415 0386 1FED147A 		vldr.32	s14, .L64+48
+ 1416 038a 27EE877A 		vmul.f32	s14, s15, s14
+ 1417              	.LBE341:
+ 1418              	.LBE362:
+ 1419              	.LBB363:
+ 1420              	.LBB358:
+ 1421              	.LBB355:
   56:../../stmlib/dsp/parameter_interpolator.h ****   }
- 1421              		.loc 9 56 29 view .LVU405
- 1422 038e 7BEEC5BA 		vsub.f32	s23, s23, s10
- 1423              	.LVL92:
+ 1422              		.loc 9 56 29 view .LVU406
+ 1423 038e 7BEEC5BA 		vsub.f32	s23, s23, s10
+ 1424              	.LVL92:
   56:../../stmlib/dsp/parameter_interpolator.h ****   }
- 1424              		.loc 9 56 29 view .LVU406
- 1425              	.LBE355:
- 1426              	.LBE358:
- 1427              	.LBE363:
- 1428              	.LBB364:
- 1429              	.LBB342:
+ 1425              		.loc 9 56 29 view .LVU407
+ 1426              	.LBE355:
+ 1427              	.LBE358:
+ 1428              	.LBE363:
+ 1429              	.LBB364:
+ 1430              	.LBB342:
  184:dsp/engine/../oscillator/sine_oscillator.h ****   }
- 1430              		.loc 3 184 25 view .LVU407
- 1431 0392 E7EEC76A 		vfms.f32	s13, s15, s14
- 1432              	.LVL93:
+ 1431              		.loc 3 184 25 view .LVU408
+ 1432 0392 E7EEC76A 		vfms.f32	s13, s15, s14
+ 1433              	.LVL93:
  184:dsp/engine/../oscillator/sine_oscillator.h ****   }
- 1433              		.loc 3 184 25 view .LVU408
- 1434              	.LBE342:
- 1435              	.LBE364:
- 1436              	.LBB365:
- 1437              	.LBI343:
+ 1434              		.loc 3 184 25 view .LVU409
+ 1435              	.LBE342:
+ 1436              	.LBE364:
+ 1437              	.LBB365:
+ 1438              	.LBI343:
   39:../../stmlib/dsp/parameter_interpolator.h ****     Init(state, new_value, size);
- 1438              		.loc 9 39 3 is_stmt 1 view .LVU409
- 1439              	.LBE365:
- 1440              	.LBE399:
- 1441              	.LBE405:
- 1442              	.LBE415:
- 1443              	.LBE421:
- 1444              	.LBE427:
- 1445              	.LBE433:
+ 1439              		.loc 9 39 3 is_stmt 1 view .LVU410
+ 1440              	.LBE365:
+ 1441              	.LBE399:
+ 1442              	.LBE405:
+ 1443              	.LBE415:
+ 1444              	.LBE421:
+ 1445              	.LBE427:
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccUJOypg.s 			page 62
+
+
+ 1446              	.LBE433:
   40:../../stmlib/dsp/parameter_interpolator.h ****   }
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccNx2UYb.s 			page 62
-
-
- 1446              		.loc 9 40 5 view .LVU410
- 1447              	.LBB434:
- 1448              	.LBB428:
- 1449              	.LBB422:
- 1450              	.LBB416:
- 1451              	.LBB406:
- 1452              	.LBB400:
- 1453              	.LBB366:
- 1454              	.LBB349:
- 1455              	.LBI344:
+ 1447              		.loc 9 40 5 view .LVU411
+ 1448              	.LBB434:
+ 1449              	.LBB428:
+ 1450              	.LBB422:
+ 1451              	.LBB416:
+ 1452              	.LBB406:
+ 1453              	.LBB400:
+ 1454              	.LBB366:
+ 1455              	.LBB349:
+ 1456              	.LBI344:
   53:../../stmlib/dsp/parameter_interpolator.h ****     state_ = state;
- 1456              		.loc 9 53 15 view .LVU411
- 1457              	.LBB346:
+ 1457              		.loc 9 53 15 view .LVU412
+ 1458              	.LBB346:
   54:../../stmlib/dsp/parameter_interpolator.h ****     value_ = *state;
- 1458              		.loc 9 54 5 view .LVU412
+ 1459              		.loc 9 54 5 view .LVU413
   55:../../stmlib/dsp/parameter_interpolator.h ****     increment_ = (new_value - *state) / static_cast<float>(size);
- 1459              		.loc 9 55 5 view .LVU413
+ 1460              		.loc 9 55 5 view .LVU414
   56:../../stmlib/dsp/parameter_interpolator.h ****   }
- 1460              		.loc 9 56 5 view .LVU414
+ 1461              		.loc 9 56 5 view .LVU415
   56:../../stmlib/dsp/parameter_interpolator.h ****   }
- 1461              		.loc 9 56 29 is_stmt 0 view .LVU415
- 1462 0396 B0EE657A 		vmov.f32	s14, s11
- 1463              	.LBE346:
- 1464              	.LBE349:
- 1465              	.LBE366:
- 1466              	.LBB367:
- 1467              	.LBB359:
- 1468              	.LBB356:
+ 1462              		.loc 9 56 29 is_stmt 0 view .LVU416
+ 1463 0396 B0EE657A 		vmov.f32	s14, s11
+ 1464              	.LBE346:
+ 1465              	.LBE349:
+ 1466              	.LBE366:
+ 1467              	.LBB367:
+ 1468              	.LBB359:
+ 1469              	.LBB356:
   56:../../stmlib/dsp/parameter_interpolator.h ****   }
- 1469              		.loc 9 56 39 view .LVU416
- 1470 039a 8BEEA84A 		vdiv.f32	s8, s23, s17
- 1471              	.LBE356:
- 1472              	.LBE359:
- 1473              	.LBE367:
- 1474              	.LBB368:
- 1475              	.LBB350:
- 1476              	.LBB347:
+ 1470              		.loc 9 56 39 view .LVU417
+ 1471 039a 8BEEA84A 		vdiv.f32	s8, s23, s17
+ 1472              	.LBE356:
+ 1473              	.LBE359:
+ 1474              	.LBE367:
+ 1475              	.LBB368:
+ 1476              	.LBB350:
+ 1477              	.LBB347:
   56:../../stmlib/dsp/parameter_interpolator.h ****   }
- 1477              		.loc 9 56 29 view .LVU417
- 1478 039e 97EEA67A 		vfnms.f32	s14, s15, s13
- 1479              	.LBE347:
- 1480              	.LBE350:
- 1481              	.LBE368:
+ 1478              		.loc 9 56 29 view .LVU418
+ 1479 039e 97EEA67A 		vfnms.f32	s14, s15, s13
+ 1480              	.LBE347:
+ 1481              	.LBE350:
+ 1482              	.LBE368:
  209:dsp/engine/../oscillator/sine_oscillator.h ****     }
  210:dsp/engine/../oscillator/sine_oscillator.h ****     
  211:dsp/engine/../oscillator/sine_oscillator.h ****     stmlib::ParameterInterpolator epsilon(&epsilon_, Fast2Sin(frequency), size);
  212:dsp/engine/../oscillator/sine_oscillator.h ****     stmlib::ParameterInterpolator am(&amplitude_, amplitude, size);
  213:dsp/engine/../oscillator/sine_oscillator.h ****     float x = x_;
  214:dsp/engine/../oscillator/sine_oscillator.h ****     float y = y_;
- 1482              		.loc 3 214 11 view .LVU418
- 1483 03a2 D4ED116A 		vldr.32	s13, [r4, #68]
- 1484              	.LVL94:
+ 1483              		.loc 3 214 11 view .LVU419
+ 1484 03a2 D4ED116A 		vldr.32	s13, [r4, #68]
+ 1485              	.LVL94:
  215:dsp/engine/../oscillator/sine_oscillator.h ****     
  216:dsp/engine/../oscillator/sine_oscillator.h ****     const float norm = x * x + y * y;
- 1485              		.loc 3 216 34 view .LVU419
- 1486 03a6 66EEA67A 		vmul.f32	s15, s13, s13
- 1487              	.LVL95:
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccNx2UYb.s 			page 63
+ 1486              		.loc 3 216 34 view .LVU420
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccUJOypg.s 			page 63
 
 
- 1488              	.LBB369:
- 1489              	.LBB351:
- 1490              	.LBB348:
+ 1487 03a6 66EEA67A 		vmul.f32	s15, s13, s13
+ 1488              	.LVL95:
+ 1489              	.LBB369:
+ 1490              	.LBB351:
+ 1491              	.LBB348:
   56:../../stmlib/dsp/parameter_interpolator.h ****   }
- 1491              		.loc 9 56 39 view .LVU420
- 1492 03aa C7EE283A 		vdiv.f32	s7, s14, s17
- 1493              	.LVL96:
+ 1492              		.loc 9 56 39 view .LVU421
+ 1493 03aa C7EE283A 		vdiv.f32	s7, s14, s17
+ 1494              	.LVL96:
   56:../../stmlib/dsp/parameter_interpolator.h ****   }
- 1494              		.loc 9 56 39 view .LVU421
- 1495              	.LBE348:
- 1496              	.LBE351:
- 1497              	.LBE369:
- 1498              	.LBB370:
- 1499              	.LBI352:
+ 1495              		.loc 9 56 39 view .LVU422
+ 1496              	.LBE348:
+ 1497              	.LBE351:
+ 1498              	.LBE369:
+ 1499              	.LBB370:
+ 1500              	.LBI352:
   39:../../stmlib/dsp/parameter_interpolator.h ****     Init(state, new_value, size);
- 1500              		.loc 9 39 3 is_stmt 1 view .LVU422
- 1501              	.LBE370:
- 1502              	.LBE400:
- 1503              	.LBE406:
- 1504              	.LBE416:
- 1505              	.LBE422:
- 1506              	.LBE428:
- 1507              	.LBE434:
+ 1501              		.loc 9 39 3 is_stmt 1 view .LVU423
+ 1502              	.LBE370:
+ 1503              	.LBE400:
+ 1504              	.LBE406:
+ 1505              	.LBE416:
+ 1506              	.LBE422:
+ 1507              	.LBE428:
+ 1508              	.LBE434:
   40:../../stmlib/dsp/parameter_interpolator.h ****   }
- 1508              		.loc 9 40 5 view .LVU423
- 1509              	.LBB435:
- 1510              	.LBB429:
- 1511              	.LBB423:
- 1512              	.LBB417:
- 1513              	.LBB407:
- 1514              	.LBB401:
- 1515              	.LBB371:
- 1516              	.LBB360:
- 1517              	.LBI353:
+ 1509              		.loc 9 40 5 view .LVU424
+ 1510              	.LBB435:
+ 1511              	.LBB429:
+ 1512              	.LBB423:
+ 1513              	.LBB417:
+ 1514              	.LBB407:
+ 1515              	.LBB401:
+ 1516              	.LBB371:
+ 1517              	.LBB360:
+ 1518              	.LBI353:
   53:../../stmlib/dsp/parameter_interpolator.h ****     state_ = state;
- 1518              		.loc 9 53 15 view .LVU424
- 1519              	.LBB357:
+ 1519              		.loc 9 53 15 view .LVU425
+ 1520              	.LBB357:
   54:../../stmlib/dsp/parameter_interpolator.h ****     value_ = *state;
- 1520              		.loc 9 54 5 view .LVU425
+ 1521              		.loc 9 54 5 view .LVU426
   55:../../stmlib/dsp/parameter_interpolator.h ****     increment_ = (new_value - *state) / static_cast<float>(size);
- 1521              		.loc 9 55 5 view .LVU426
+ 1522              		.loc 9 55 5 view .LVU427
   56:../../stmlib/dsp/parameter_interpolator.h ****   }
- 1522              		.loc 9 56 5 view .LVU427
+ 1523              		.loc 9 56 5 view .LVU428
   56:../../stmlib/dsp/parameter_interpolator.h ****   }
- 1523              		.loc 9 56 5 is_stmt 0 view .LVU428
- 1524              	.LBE357:
- 1525              	.LBE360:
- 1526              	.LBE371:
+ 1524              		.loc 9 56 5 is_stmt 0 view .LVU429
+ 1525              	.LBE357:
+ 1526              	.LBE360:
+ 1527              	.LBE371:
  213:dsp/engine/../oscillator/sine_oscillator.h ****     float y = y_;
- 1527              		.loc 3 213 11 view .LVU429
- 1528 03ae 94ED107A 		vldr.32	s14, [r4, #64]
- 1529              	.LVL97:
- 1530              		.loc 3 216 17 view .LVU430
- 1531 03b2 E7EE077A 		vfma.f32	s15, s14, s14
- 1532              	.LVL98:
- 1533              	.LBB372:
+ 1528              		.loc 3 213 11 view .LVU430
+ 1529 03ae 94ED107A 		vldr.32	s14, [r4, #64]
+ 1530              	.LVL97:
+ 1531              		.loc 3 216 17 view .LVU431
+ 1532 03b2 E7EE077A 		vfma.f32	s15, s14, s14
+ 1533              	.LVL98:
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccUJOypg.s 			page 64
+
+
+ 1534              	.LBB372:
  217:dsp/engine/../oscillator/sine_oscillator.h ****     if (norm <= 0.5f || norm >= 2.0f) {
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccNx2UYb.s 			page 64
-
-
- 1534              		.loc 3 217 5 view .LVU431
- 1535 03b6 F4EECC7A 		vcmpe.f32	s15, s24
- 1536 03ba F1EE10FA 		vmrs	APSR_nzcv, FPSCR
- 1537              		.loc 3 217 5 view .LVU432
- 1538 03be 04D9     		bls	.L41
- 1539              		.loc 3 217 22 view .LVU433
- 1540 03c0 F4EEEC7A 		vcmpe.f32	s15, s25
- 1541 03c4 F1EE10FA 		vmrs	APSR_nzcv, FPSCR
- 1542 03c8 14DB     		blt	.L42
- 1543              	.L41:
- 1544              	.LVL99:
- 1545              	.LBB373:
- 1546              	.LBB374:
- 1547              	.LBI374:
- 1548              		.file 11 "../../stmlib/dsp/rsqrt.h"
+ 1535              		.loc 3 217 5 view .LVU432
+ 1536 03b6 F4EECC7A 		vcmpe.f32	s15, s24
+ 1537 03ba F1EE10FA 		vmrs	APSR_nzcv, FPSCR
+ 1538              		.loc 3 217 5 view .LVU433
+ 1539 03be 04D9     		bls	.L41
+ 1540              		.loc 3 217 22 view .LVU434
+ 1541 03c0 F4EEEC7A 		vcmpe.f32	s15, s25
+ 1542 03c4 F1EE10FA 		vmrs	APSR_nzcv, FPSCR
+ 1543 03c8 14DB     		blt	.L42
+ 1544              	.L41:
+ 1545              	.LVL99:
+ 1546              	.LBB373:
+ 1547              	.LBB374:
+ 1548              	.LBI374:
+ 1549              		.file 11 "../../stmlib/dsp/rsqrt.h"
    1:../../stmlib/dsp/rsqrt.h **** // Copyright 2014 Emilie Gillet.
    2:../../stmlib/dsp/rsqrt.h **** //
    3:../../stmlib/dsp/rsqrt.h **** // Author: Emilie Gillet (emilie.o.gillet@gmail.com)
@@ -3836,11 +3838,11 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccNx2UYb.s 			page 1
   38:../../stmlib/dsp/rsqrt.h ****   union {
   39:../../stmlib/dsp/rsqrt.h ****     From from;
   40:../../stmlib/dsp/rsqrt.h ****     To to;
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccUJOypg.s 			page 65
+
+
   41:../../stmlib/dsp/rsqrt.h ****   };
   42:../../stmlib/dsp/rsqrt.h **** };
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccNx2UYb.s 			page 65
-
-
   43:../../stmlib/dsp/rsqrt.h **** 
   44:../../stmlib/dsp/rsqrt.h **** template<typename To, typename From>
   45:../../stmlib/dsp/rsqrt.h **** To unsafe_bit_cast(From from) {
@@ -3851,187 +3853,187 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccNx2UYb.s 			page 1
   50:../../stmlib/dsp/rsqrt.h **** 
   51:../../stmlib/dsp/rsqrt.h **** 
   52:../../stmlib/dsp/rsqrt.h **** static inline float fast_rsqrt_carmack(float x) {
- 1549              		.loc 11 52 21 is_stmt 1 view .LVU434
- 1550              	.LBB375:
+ 1550              		.loc 11 52 21 is_stmt 1 view .LVU435
+ 1551              	.LBB375:
   53:../../stmlib/dsp/rsqrt.h ****   uint32_t i;
- 1551              		.loc 11 53 3 view .LVU435
+ 1552              		.loc 11 53 3 view .LVU436
   54:../../stmlib/dsp/rsqrt.h ****   float x2, y;
- 1552              		.loc 11 54 3 view .LVU436
+ 1553              		.loc 11 54 3 view .LVU437
   55:../../stmlib/dsp/rsqrt.h ****   const float threehalfs = 1.5f;
- 1553              		.loc 11 55 3 view .LVU437
+ 1554              		.loc 11 55 3 view .LVU438
   56:../../stmlib/dsp/rsqrt.h ****   y = x;
- 1554              		.loc 11 56 3 view .LVU438
+ 1555              		.loc 11 56 3 view .LVU439
   57:../../stmlib/dsp/rsqrt.h ****   i = unsafe_bit_cast<uint32_t, float>(y);
- 1555              		.loc 11 57 3 view .LVU439
- 1556              	.LBB376:
- 1557              	.LBI376:
+ 1556              		.loc 11 57 3 view .LVU440
+ 1557              	.LBB376:
+ 1558              	.LBI376:
   45:../../stmlib/dsp/rsqrt.h ****     unsafe_bit_cast_t<To, From> u;
- 1558              		.loc 11 45 4 view .LVU440
+ 1559              		.loc 11 45 4 view .LVU441
   45:../../stmlib/dsp/rsqrt.h ****     unsafe_bit_cast_t<To, From> u;
- 1559              		.loc 11 45 4 is_stmt 0 view .LVU441
- 1560              	.LBE376:
+ 1560              		.loc 11 45 4 is_stmt 0 view .LVU442
+ 1561              	.LBE376:
   58:../../stmlib/dsp/rsqrt.h ****   i = 0x5f3759df - (i >> 1);
- 1561              		.loc 11 58 3 is_stmt 1 view .LVU442
+ 1562              		.loc 11 58 3 is_stmt 1 view .LVU443
   59:../../stmlib/dsp/rsqrt.h ****   y = unsafe_bit_cast<float, uint32_t>(i);
- 1562              		.loc 11 59 3 view .LVU443
- 1563              	.LBB377:
- 1564              	.LBI377:
+ 1563              		.loc 11 59 3 view .LVU444
+ 1564              	.LBB377:
+ 1565              	.LBI377:
   45:../../stmlib/dsp/rsqrt.h ****     unsafe_bit_cast_t<To, From> u;
- 1565              		.loc 11 45 4 view .LVU444
- 1566              	.LBB378:
+ 1566              		.loc 11 45 4 view .LVU445
+ 1567              	.LBB378:
   48:../../stmlib/dsp/rsqrt.h **** }
- 1567              		.loc 11 48 14 is_stmt 0 view .LVU445
- 1568 03ca 17EE903A 		vmov	r3, s15	@ int
- 1569 03ce 1D49     		ldr	r1, .L66
- 1570              	.LBE378:
- 1571              	.LBE377:
+ 1568              		.loc 11 48 14 is_stmt 0 view .LVU446
+ 1569 03ca 17EE903A 		vmov	r3, s15	@ int
+ 1570 03ce 1D49     		ldr	r1, .L66
+ 1571              	.LBE378:
+ 1572              	.LBE377:
   60:../../stmlib/dsp/rsqrt.h ****   x2 = x * 0.5f;
- 1572              		.loc 11 60 6 view .LVU446
- 1573 03d0 67EE8C7A 		vmul.f32	s15, s15, s24
- 1574              	.LVL100:
- 1575              	.LBB381:
- 1576              	.LBB379:
+ 1573              		.loc 11 60 6 view .LVU447
+ 1574 03d0 67EE8C7A 		vmul.f32	s15, s15, s24
+ 1575              	.LVL100:
+ 1576              	.LBB381:
+ 1577              	.LBB379:
   48:../../stmlib/dsp/rsqrt.h **** }
- 1577              		.loc 11 48 14 view .LVU447
- 1578 03d4 A1EB5303 		sub	r3, r1, r3, lsr #1
- 1579              	.LVL101:
+ 1578              		.loc 11 48 14 view .LVU448
+ 1579 03d4 A1EB5303 		sub	r3, r1, r3, lsr #1
+ 1580              	.LVL101:
   48:../../stmlib/dsp/rsqrt.h **** }
- 1580              		.loc 11 48 14 view .LVU448
- 1581              	.LBE379:
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccNx2UYb.s 			page 66
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccUJOypg.s 			page 66
 
 
- 1582              	.LBE381:
+ 1581              		.loc 11 48 14 view .LVU449
+ 1582              	.LBE379:
+ 1583              	.LBE381:
   61:../../stmlib/dsp/rsqrt.h ****   y = y * (threehalfs - (x2 * y * y));
- 1583              		.loc 11 61 23 view .LVU449
- 1584 03d8 F7EE084A 		vmov.f32	s9, #1.5e+0
- 1585              	.LBB382:
- 1586              	.LBB380:
+ 1584              		.loc 11 61 23 view .LVU450
+ 1585 03d8 F7EE084A 		vmov.f32	s9, #1.5e+0
+ 1586              	.LBB382:
+ 1587              	.LBB380:
   48:../../stmlib/dsp/rsqrt.h **** }
- 1587              		.loc 11 48 14 view .LVU450
- 1588 03dc 06EE103A 		vmov	s12, r3	@ int
- 1589              	.LVL102:
+ 1588              		.loc 11 48 14 view .LVU451
+ 1589 03dc 06EE103A 		vmov	s12, r3	@ int
+ 1590              	.LVL102:
   48:../../stmlib/dsp/rsqrt.h **** }
- 1590              		.loc 11 48 14 view .LVU451
- 1591              	.LBE380:
- 1592              	.LBE382:
+ 1591              		.loc 11 48 14 view .LVU452
+ 1592              	.LBE380:
+ 1593              	.LBE382:
   60:../../stmlib/dsp/rsqrt.h ****   x2 = x * 0.5f;
- 1593              		.loc 11 60 3 is_stmt 1 view .LVU452
- 1594              		.loc 11 61 3 view .LVU453
- 1595              		.loc 11 61 29 is_stmt 0 view .LVU454
- 1596 03e0 67EE867A 		vmul.f32	s15, s15, s12
- 1597              		.loc 11 61 23 view .LVU455
- 1598 03e4 E6EE674A 		vfms.f32	s9, s12, s15
- 1599              		.loc 11 61 5 view .LVU456
- 1600 03e8 26EE246A 		vmul.f32	s12, s12, s9
- 1601              	.LVL103:
+ 1594              		.loc 11 60 3 is_stmt 1 view .LVU453
+ 1595              		.loc 11 61 3 view .LVU454
+ 1596              		.loc 11 61 29 is_stmt 0 view .LVU455
+ 1597 03e0 67EE867A 		vmul.f32	s15, s15, s12
+ 1598              		.loc 11 61 23 view .LVU456
+ 1599 03e4 E6EE674A 		vfms.f32	s9, s12, s15
+ 1600              		.loc 11 61 5 view .LVU457
+ 1601 03e8 26EE246A 		vmul.f32	s12, s12, s9
+ 1602              	.LVL103:
   62:../../stmlib/dsp/rsqrt.h **** 	return y;
- 1602              		.loc 11 62 2 is_stmt 1 view .LVU457
- 1603              		.loc 11 62 2 is_stmt 0 view .LVU458
- 1604              	.LBE375:
- 1605              	.LBE374:
+ 1603              		.loc 11 62 2 is_stmt 1 view .LVU458
+ 1604              		.loc 11 62 2 is_stmt 0 view .LVU459
+ 1605              	.LBE375:
+ 1606              	.LBE374:
  218:dsp/engine/../oscillator/sine_oscillator.h ****       const float scale = stmlib::fast_rsqrt_carmack(norm);
  219:dsp/engine/../oscillator/sine_oscillator.h ****       x *= scale;
- 1606              		.loc 3 219 9 view .LVU459
- 1607 03ec 27EE067A 		vmul.f32	s14, s14, s12
- 1608              	.LVL104:
+ 1607              		.loc 3 219 9 view .LVU460
+ 1608 03ec 27EE067A 		vmul.f32	s14, s14, s12
+ 1609              	.LVL104:
  220:dsp/engine/../oscillator/sine_oscillator.h ****       y *= scale;
- 1609              		.loc 3 220 9 view .LVU460
- 1610 03f0 66EE866A 		vmul.f32	s13, s13, s12
- 1611              	.LVL105:
- 1612              	.L42:
- 1613              		.loc 3 220 9 view .LVU461
- 1614              	.LBE373:
- 1615              	.LBE372:
+ 1610              		.loc 3 220 9 view .LVU461
+ 1611 03f0 66EE866A 		vmul.f32	s13, s13, s12
+ 1612              	.LVL105:
+ 1613              	.L42:
+ 1614              		.loc 3 220 9 view .LVU462
+ 1615              	.LBE373:
+ 1616              	.LBE372:
  205:dsp/engine/../oscillator/sine_oscillator.h ****       amplitude = 0.0f;
- 1616              		.loc 3 205 17 view .LVU462
- 1617 03f4 169A     		ldr	r2, [sp, #88]
- 1618 03f6 3B46     		mov	r3, r7
- 1619              	.LVL106:
- 1620              	.L45:
+ 1617              		.loc 3 205 17 view .LVU463
+ 1618 03f4 169A     		ldr	r2, [sp, #88]
+ 1619 03f6 3B46     		mov	r3, r7
+ 1620              	.LVL106:
+ 1621              	.L45:
  221:dsp/engine/../oscillator/sine_oscillator.h ****     }
  222:dsp/engine/../oscillator/sine_oscillator.h ****     
  223:dsp/engine/../oscillator/sine_oscillator.h ****     while (size--) {
- 1621              		.loc 3 223 5 is_stmt 1 view .LVU463
- 1622 03f8 013A     		subs	r2, r2, #1
- 1623              	.LVL107:
- 1624              		.loc 3 223 5 is_stmt 0 view .LVU464
- 1625 03fa 0ED3     		bcc	.L44
- 1626              	.LVL108:
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccNx2UYb.s 			page 67
+ 1622              		.loc 3 223 5 is_stmt 1 view .LVU464
+ 1623 03f8 013A     		subs	r2, r2, #1
+ 1624              	.LVL107:
+ 1625              		.loc 3 223 5 is_stmt 0 view .LVU465
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccUJOypg.s 			page 67
 
 
- 1627              	.LBB383:
- 1628              	.LBB384:
- 1629              	.LBI384:
+ 1626 03fa 0ED3     		bcc	.L44
+ 1627              	.LVL108:
+ 1628              	.LBB383:
+ 1629              	.LBB384:
+ 1630              	.LBI384:
   59:../../stmlib/dsp/parameter_interpolator.h ****     value_ += increment_;
- 1630              		.loc 9 59 16 is_stmt 1 view .LVU465
- 1631              	.LBB385:
+ 1631              		.loc 9 59 16 is_stmt 1 view .LVU466
+ 1632              	.LBB385:
   60:../../stmlib/dsp/parameter_interpolator.h ****     return value_;
- 1632              		.loc 9 60 5 view .LVU466
+ 1633              		.loc 9 60 5 view .LVU467
   60:../../stmlib/dsp/parameter_interpolator.h ****     return value_;
- 1633              		.loc 9 60 12 is_stmt 0 view .LVU467
- 1634 03fc 75EEA35A 		vadd.f32	s11, s11, s7
- 1635              	.LVL109:
- 1636              		.loc 9 61 5 is_stmt 1 view .LVU468
- 1637              		.loc 9 61 5 is_stmt 0 view .LVU469
- 1638              	.LBE385:
- 1639              	.LBE384:
- 1640              	.LBB386:
+ 1634              		.loc 9 60 12 is_stmt 0 view .LVU468
+ 1635 03fc 75EEA35A 		vadd.f32	s11, s11, s7
+ 1636              	.LVL109:
+ 1637              		.loc 9 61 5 is_stmt 1 view .LVU469
+ 1638              		.loc 9 61 5 is_stmt 0 view .LVU470
+ 1639              	.LBE385:
+ 1640              	.LBE384:
+ 1641              	.LBB386:
  224:dsp/engine/../oscillator/sine_oscillator.h ****       const float e = epsilon.Next();
  225:dsp/engine/../oscillator/sine_oscillator.h ****       x += e * y;
  226:dsp/engine/../oscillator/sine_oscillator.h ****       y -= e * x;
  227:dsp/engine/../oscillator/sine_oscillator.h ****       if (mode == ADDITIVE) {
  228:dsp/engine/../oscillator/sine_oscillator.h ****         *out++ += am.Next() * x;
- 1641              		.loc 3 228 16 view .LVU470
- 1642 0400 F3EC017A 		vldmia.32	r3!, {s15}
- 1643              	.LVL110:
- 1644              	.LBB387:
- 1645              	.LBB388:
+ 1642              		.loc 3 228 16 view .LVU471
+ 1643 0400 F3EC017A 		vldmia.32	r3!, {s15}
+ 1644              	.LVL110:
+ 1645              	.LBB387:
+ 1646              	.LBB388:
   60:../../stmlib/dsp/parameter_interpolator.h ****     return value_;
- 1646              		.loc 9 60 12 view .LVU471
- 1647 0404 35EE045A 		vadd.f32	s10, s10, s8
- 1648              	.LVL111:
+ 1647              		.loc 9 60 12 view .LVU472
+ 1648 0404 35EE045A 		vadd.f32	s10, s10, s8
+ 1649              	.LVL111:
   60:../../stmlib/dsp/parameter_interpolator.h ****     return value_;
- 1649              		.loc 9 60 12 view .LVU472
- 1650              	.LBE388:
- 1651              	.LBE387:
- 1652              	.LBE386:
+ 1650              		.loc 9 60 12 view .LVU473
+ 1651              	.LBE388:
+ 1652              	.LBE387:
+ 1653              	.LBE386:
  225:dsp/engine/../oscillator/sine_oscillator.h ****       y -= e * x;
- 1653              		.loc 3 225 9 view .LVU473
- 1654 0408 A5EEA67A 		vfma.f32	s14, s11, s13
- 1655              	.LVL112:
- 1656              	.LBB391:
- 1657              		.loc 3 228 16 view .LVU474
- 1658 040c E7EE057A 		vfma.f32	s15, s14, s10
- 1659              	.LBE391:
+ 1654              		.loc 3 225 9 view .LVU474
+ 1655 0408 A5EEA67A 		vfma.f32	s14, s11, s13
+ 1656              	.LVL112:
+ 1657              	.LBB391:
+ 1658              		.loc 3 228 16 view .LVU475
+ 1659 040c E7EE057A 		vfma.f32	s15, s14, s10
+ 1660              	.LBE391:
  226:dsp/engine/../oscillator/sine_oscillator.h ****       if (mode == ADDITIVE) {
- 1660              		.loc 3 226 9 view .LVU475
- 1661 0410 E5EEC76A 		vfms.f32	s13, s11, s14
- 1662              	.LVL113:
- 1663              	.LBB392:
- 1664              	.LBB390:
- 1665              	.LBI387:
+ 1661              		.loc 3 226 9 view .LVU476
+ 1662 0410 E5EEC76A 		vfms.f32	s13, s11, s14
+ 1663              	.LVL113:
+ 1664              	.LBB392:
+ 1665              	.LBB390:
+ 1666              	.LBI387:
   59:../../stmlib/dsp/parameter_interpolator.h ****     value_ += increment_;
- 1666              		.loc 9 59 16 is_stmt 1 view .LVU476
- 1667              	.LBB389:
+ 1667              		.loc 9 59 16 is_stmt 1 view .LVU477
+ 1668              	.LBB389:
   60:../../stmlib/dsp/parameter_interpolator.h ****     return value_;
- 1668              		.loc 9 60 5 view .LVU477
- 1669              		.loc 9 61 5 view .LVU478
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccNx2UYb.s 			page 68
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccUJOypg.s 			page 68
 
 
- 1670              		.loc 9 61 5 is_stmt 0 view .LVU479
- 1671              	.LBE389:
- 1672              	.LBE390:
- 1673              		.loc 3 228 16 view .LVU480
- 1674 0414 43ED017A 		vstr.32	s15, [r3, #-4]
- 1675 0418 EEE7     		b	.L45
- 1676              	.LVL114:
- 1677              	.L44:
- 1678              		.loc 3 228 16 view .LVU481
- 1679              	.LBE392:
- 1680              	.LBE383:
+ 1669              		.loc 9 60 5 view .LVU478
+ 1670              		.loc 9 61 5 view .LVU479
+ 1671              		.loc 9 61 5 is_stmt 0 view .LVU480
+ 1672              	.LBE389:
+ 1673              	.LBE390:
+ 1674              		.loc 3 228 16 view .LVU481
+ 1675 0414 43ED017A 		vstr.32	s15, [r3, #-4]
+ 1676 0418 EEE7     		b	.L45
+ 1677              	.LVL114:
+ 1678              	.L44:
+ 1679              		.loc 3 228 16 view .LVU482
+ 1680              	.LBE392:
+ 1681              	.LBE383:
  229:dsp/engine/../oscillator/sine_oscillator.h ****       } else if (mode == NORMAL) {
  230:dsp/engine/../oscillator/sine_oscillator.h ****         *out++ = x;
  231:dsp/engine/../oscillator/sine_oscillator.h ****       } else if (mode == QUADRATURE) {
@@ -4041,63 +4043,63 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccNx2UYb.s 			page 1
  235:dsp/engine/../oscillator/sine_oscillator.h ****       }
  236:dsp/engine/../oscillator/sine_oscillator.h ****     }
  237:dsp/engine/../oscillator/sine_oscillator.h ****     x_ = x;
- 1681              		.loc 3 237 8 view .LVU482
- 1682 041a 84ED107A 		vstr.32	s14, [r4, #64]
- 1683              	.LBE401:
- 1684              	.LBE407:
- 1685              	.LBE417:
- 1686              	.LBE423:
- 1687              	.LBE429:
+ 1682              		.loc 3 237 8 view .LVU483
+ 1683 041a 84ED107A 		vstr.32	s14, [r4, #64]
+ 1684              	.LBE401:
+ 1685              	.LBE407:
+ 1686              	.LBE417:
+ 1687              	.LBE423:
+ 1688              	.LBE429:
   69:dsp/engine/swarm_engine.cc ****     swarm_voice_[i].Render(
- 1688              		.loc 1 69 21 view .LVU483
- 1689 041e 4034     		adds	r4, r4, #64
- 1690              	.LBB430:
- 1691              	.LBB424:
- 1692              	.LBB418:
- 1693              	.LBB408:
- 1694              	.LBB402:
+ 1689              		.loc 1 69 21 view .LVU484
+ 1690 041e 4034     		adds	r4, r4, #64
+ 1691              	.LBB430:
+ 1692              	.LBB424:
+ 1693              	.LBB418:
+ 1694              	.LBB408:
+ 1695              	.LBB402:
  238:dsp/engine/../oscillator/sine_oscillator.h ****     y_ = y;
- 1695              		.loc 3 238 8 view .LVU484
- 1696 0420 C4ED016A 		vstr.32	s13, [r4, #4]
- 1697              	.LVL115:
- 1698              	.LBB393:
- 1699              	.LBI393:
+ 1696              		.loc 3 238 8 view .LVU485
+ 1697 0420 C4ED016A 		vstr.32	s13, [r4, #4]
+ 1698              	.LVL115:
+ 1699              	.LBB393:
+ 1700              	.LBI393:
   49:../../stmlib/dsp/parameter_interpolator.h ****     *state_ = value_;
- 1700              		.loc 9 49 3 is_stmt 1 view .LVU485
- 1701              	.LBB394:
+ 1701              		.loc 9 49 3 is_stmt 1 view .LVU486
+ 1702              	.LBB394:
   50:../../stmlib/dsp/parameter_interpolator.h ****   }
- 1702              		.loc 9 50 5 view .LVU486
+ 1703              		.loc 9 50 5 view .LVU487
   50:../../stmlib/dsp/parameter_interpolator.h ****   }
- 1703              		.loc 9 50 13 is_stmt 0 view .LVU487
- 1704 0424 84ED035A 		vstr.32	s10, [r4, #12]
- 1705              	.LVL116:
+ 1704              		.loc 9 50 13 is_stmt 0 view .LVU488
+ 1705 0424 84ED035A 		vstr.32	s10, [r4, #12]
+ 1706              	.LVL116:
   50:../../stmlib/dsp/parameter_interpolator.h ****   }
- 1706              		.loc 9 50 13 view .LVU488
- 1707              	.LBE394:
- 1708              	.LBE393:
- 1709              	.LBB395:
- 1710              	.LBI395:
-  49:../../stmlib/dsp/parameter_interpolator.h ****     *state_ = value_;
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccNx2UYb.s 			page 69
+ 1707              		.loc 9 50 13 view .LVU489
+ 1708              	.LBE394:
+ 1709              	.LBE393:
+ 1710              	.LBB395:
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccUJOypg.s 			page 69
 
 
- 1711              		.loc 9 49 3 is_stmt 1 view .LVU489
- 1712              	.LBB396:
+ 1711              	.LBI395:
+  49:../../stmlib/dsp/parameter_interpolator.h ****     *state_ = value_;
+ 1712              		.loc 9 49 3 is_stmt 1 view .LVU490
+ 1713              	.LBB396:
   50:../../stmlib/dsp/parameter_interpolator.h ****   }
- 1713              		.loc 9 50 5 view .LVU490
+ 1714              		.loc 9 50 5 view .LVU491
   50:../../stmlib/dsp/parameter_interpolator.h ****   }
- 1714              		.loc 9 50 13 is_stmt 0 view .LVU491
- 1715 0428 C4ED025A 		vstr.32	s11, [r4, #8]
- 1716              	.LVL117:
+ 1715              		.loc 9 50 13 is_stmt 0 view .LVU492
+ 1716 0428 C4ED025A 		vstr.32	s11, [r4, #8]
+ 1717              	.LVL117:
   50:../../stmlib/dsp/parameter_interpolator.h ****   }
- 1717              		.loc 9 50 13 view .LVU492
- 1718              	.LBE396:
- 1719              	.LBE395:
- 1720              	.LBE402:
- 1721              	.LBE408:
- 1722              	.LBE418:
- 1723              	.LBE424:
- 1724              	.LBE430:
+ 1718              		.loc 9 50 13 view .LVU493
+ 1719              	.LBE396:
+ 1720              	.LBE395:
+ 1721              	.LBE402:
+ 1722              	.LBE408:
+ 1723              	.LBE418:
+ 1724              	.LBE424:
+ 1725              	.LBE430:
   71:dsp/engine/swarm_engine.cc ****         f0,
   72:dsp/engine/swarm_engine.cc ****         density,
   73:dsp/engine/swarm_engine.cc ****         burst_mode,
@@ -4108,116 +4110,117 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccNx2UYb.s 			page 1
   78:dsp/engine/swarm_engine.cc ****         aux,
   79:dsp/engine/swarm_engine.cc ****         size);
   80:dsp/engine/swarm_engine.cc ****     size_ratio *= 0.97f;
- 1725              		.loc 1 80 5 is_stmt 1 view .LVU493
+ 1726              		.loc 1 80 5 is_stmt 1 view .LVU494
   69:dsp/engine/swarm_engine.cc ****     swarm_voice_[i].Render(
- 1726              		.loc 1 69 21 is_stmt 0 view .LVU494
- 1727 042c 4445     		cmp	r4, r8
- 1728              		.loc 1 80 16 view .LVU495
- 1729 042e DFED067A 		vldr.32	s15, .L66+4
- 1730 0432 28EE278A 		vmul.f32	s16, s16, s15
- 1731              	.LVL118:
+ 1727              		.loc 1 69 21 is_stmt 0 view .LVU495
+ 1728 042c 4445     		cmp	r4, r8
+ 1729              		.loc 1 80 16 view .LVU496
+ 1730 042e DFED067A 		vldr.32	s15, .L66+4
+ 1731 0432 28EE278A 		vmul.f32	s16, s16, s15
+ 1732              	.LVL118:
   69:dsp/engine/swarm_engine.cc ****     swarm_voice_[i].Render(
- 1732              		.loc 1 69 3 is_stmt 1 view .LVU496
+ 1733              		.loc 1 69 3 is_stmt 1 view .LVU497
   69:dsp/engine/swarm_engine.cc ****     swarm_voice_[i].Render(
- 1733              		.loc 1 69 21 view .LVU497
- 1734 0436 7FF42DAE 		bne	.L46
+ 1734              		.loc 1 69 21 view .LVU498
+ 1735 0436 7FF42DAE 		bne	.L46
   69:dsp/engine/swarm_engine.cc ****     swarm_voice_[i].Render(
- 1735              		.loc 1 69 21 is_stmt 0 view .LVU498
- 1736              	.LBE435:
+ 1736              		.loc 1 69 21 is_stmt 0 view .LVU499
+ 1737              	.LBE435:
   81:dsp/engine/swarm_engine.cc ****   }
   82:dsp/engine/swarm_engine.cc **** }
- 1737              		.loc 1 82 1 view .LVU499
- 1738 043a 03B0     		add	sp, sp, #12
- 1739              		.cfi_def_cfa_offset 76
- 1740              		@ sp needed
- 1741 043c BDEC0C8B 		vldm	sp!, {d8-d13}
- 1742              		.cfi_restore 90
- 1743              		.cfi_restore 91
- 1744              		.cfi_restore 88
- 1745              		.cfi_restore 89
- 1746              		.cfi_restore 86
- 1747              		.cfi_restore 87
- 1748              		.cfi_restore 84
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccNx2UYb.s 			page 70
+ 1738              		.loc 1 82 1 view .LVU500
+ 1739 043a 03B0     		add	sp, sp, #12
+ 1740              		.cfi_def_cfa_offset 76
+ 1741              		@ sp needed
+ 1742 043c BDEC0C8B 		vldm	sp!, {d8-d13}
+ 1743              		.cfi_restore 90
+ 1744              		.cfi_restore 91
+ 1745              		.cfi_restore 88
+ 1746              		.cfi_restore 89
+ 1747              		.cfi_restore 86
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccUJOypg.s 			page 70
 
 
- 1749              		.cfi_restore 85
- 1750              		.cfi_restore 82
- 1751              		.cfi_restore 83
- 1752              		.cfi_restore 80
- 1753              		.cfi_restore 81
- 1754              		.cfi_def_cfa_offset 28
- 1755              	.LVL119:
- 1756              		.loc 1 82 1 view .LVU500
- 1757 0440 BDE8F083 		pop	{r4, r5, r6, r7, r8, r9, pc}
- 1758              	.LVL120:
- 1759              	.L67:
- 1760              		.loc 1 82 1 view .LVU501
- 1761              		.align	2
- 1762              	.L66:
- 1763 0444 DF59375F 		.word	1597463007
- 1764 0448 EC51783F 		.word	1064849900
- 1765              		.cfi_endproc
- 1766              	.LFE1531:
- 1768              		.global	_ZTVN6plaits11SwarmEngineE
- 1769              		.section	.rodata._ZTVN6plaits11SwarmEngineE,"a"
- 1770              		.align	2
- 1773              	_ZTVN6plaits11SwarmEngineE:
- 1774 0000 00000000 		.word	0
- 1775 0004 00000000 		.word	0
- 1776 0008 00000000 		.word	_ZN6plaits11SwarmEngine4InitEPN6stmlib15BufferAllocatorE
- 1777 000c 00000000 		.word	_ZN6plaits11SwarmEngine5ResetEv
- 1778 0010 00000000 		.word	_ZN6plaits11SwarmEngine6RenderERKNS_16EngineParametersEPfS4_jPb
- 1779              		.text
- 1780              	.Letext0:
- 1781              		.file 12 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
- 1782              		.file 13 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
- 1783              		.file 14 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\lib\\gcc\\arm-non
- 1784              		.file 15 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
- 1785              		.file 16 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
- 1786              		.file 17 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
- 1787              		.file 18 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
- 1788              		.file 19 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
- 1789              		.file 20 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
- 1790              		.file 21 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
- 1791              		.file 22 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
- 1792              		.file 23 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
- 1793              		.file 24 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
- 1794              		.file 25 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
- 1795              		.file 26 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
- 1796              		.file 27 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
- 1797              		.file 28 "../../stmlib/stmlib.h"
- 1798              		.file 29 "../../stmlib/utils/buffer_allocator.h"
- 1799              		.file 30 "dsp/engine/../dsp.h"
- 1800              		.file 31 "dsp/engine/../oscillator/oscillator.h"
- 1801              		.file 32 "dsp/engine/../oscillator/../../resources.h"
- 1802              		.file 33 "<built-in>"
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccNx2UYb.s 			page 71
+ 1748              		.cfi_restore 87
+ 1749              		.cfi_restore 84
+ 1750              		.cfi_restore 85
+ 1751              		.cfi_restore 82
+ 1752              		.cfi_restore 83
+ 1753              		.cfi_restore 80
+ 1754              		.cfi_restore 81
+ 1755              		.cfi_def_cfa_offset 28
+ 1756              	.LVL119:
+ 1757              		.loc 1 82 1 view .LVU501
+ 1758 0440 BDE8F083 		pop	{r4, r5, r6, r7, r8, r9, pc}
+ 1759              	.LVL120:
+ 1760              	.L67:
+ 1761              		.loc 1 82 1 view .LVU502
+ 1762              		.align	2
+ 1763              	.L66:
+ 1764 0444 DF59375F 		.word	1597463007
+ 1765 0448 EC51783F 		.word	1064849900
+ 1766              		.cfi_endproc
+ 1767              	.LFE1531:
+ 1769              		.global	_ZTVN6plaits11SwarmEngineE
+ 1770              		.section	.rodata._ZTVN6plaits11SwarmEngineE,"a"
+ 1771              		.align	2
+ 1774              	_ZTVN6plaits11SwarmEngineE:
+ 1775 0000 00000000 		.word	0
+ 1776 0004 00000000 		.word	0
+ 1777 0008 00000000 		.word	_ZN6plaits11SwarmEngine4InitEPN6stmlib15BufferAllocatorE
+ 1778 000c 00000000 		.word	_ZN6plaits11SwarmEngine5ResetEv
+ 1779 0010 00000000 		.word	__cxa_pure_virtual
+ 1780 0014 00000000 		.word	_ZN6plaits11SwarmEngine6RenderERKNS_16EngineParametersEPfS4_jPb
+ 1781              		.text
+ 1782              	.Letext0:
+ 1783              		.file 12 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
+ 1784              		.file 13 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
+ 1785              		.file 14 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\lib\\gcc\\arm-non
+ 1786              		.file 15 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
+ 1787              		.file 16 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
+ 1788              		.file 17 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
+ 1789              		.file 18 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
+ 1790              		.file 19 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
+ 1791              		.file 20 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
+ 1792              		.file 21 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
+ 1793              		.file 22 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
+ 1794              		.file 23 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
+ 1795              		.file 24 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
+ 1796              		.file 25 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
+ 1797              		.file 26 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
+ 1798              		.file 27 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
+ 1799              		.file 28 "../../stmlib/stmlib.h"
+ 1800              		.file 29 "../../stmlib/utils/buffer_allocator.h"
+ 1801              		.file 30 "dsp/engine/../dsp.h"
+ 1802              		.file 31 "dsp/engine/../oscillator/oscillator.h"
+ 1803              		.file 32 "dsp/engine/../oscillator/../../resources.h"
+ 1804              		.file 33 "<built-in>"
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccUJOypg.s 			page 71
 
 
 DEFINED SYMBOLS
                             *ABS*:00000000 swarm_engine.cc
-C:\Users\tomoff\AppData\Local\Temp\ccNx2UYb.s:17     .text._ZN6plaits11SwarmEngine4InitEPN6stmlib15BufferAllocatorE:00000000 $t
-C:\Users\tomoff\AppData\Local\Temp\ccNx2UYb.s:25     .text._ZN6plaits11SwarmEngine4InitEPN6stmlib15BufferAllocatorE:00000000 _ZN6plaits11SwarmEngine4InitEPN6stmlib15BufferAllocatorE
-C:\Users\tomoff\AppData\Local\Temp\ccNx2UYb.s:229    .text._ZN6plaits11SwarmEngine4InitEPN6stmlib15BufferAllocatorE:00000060 $d
-C:\Users\tomoff\AppData\Local\Temp\ccNx2UYb.s:234    .text._ZN6plaits11SwarmEngine5ResetEv:00000000 $t
-C:\Users\tomoff\AppData\Local\Temp\ccNx2UYb.s:241    .text._ZN6plaits11SwarmEngine5ResetEv:00000000 _ZN6plaits11SwarmEngine5ResetEv
-C:\Users\tomoff\AppData\Local\Temp\ccNx2UYb.s:255    .text._ZN6stmlib16SemitonesToRatioEf:00000000 $t
-C:\Users\tomoff\AppData\Local\Temp\ccNx2UYb.s:262    .text._ZN6stmlib16SemitonesToRatioEf:00000000 _ZN6stmlib16SemitonesToRatioEf
-C:\Users\tomoff\AppData\Local\Temp\ccNx2UYb.s:310    .text._ZN6stmlib16SemitonesToRatioEf:0000003c $d
-C:\Users\tomoff\AppData\Local\Temp\ccNx2UYb.s:317    .text._ZN6stmlib6Random8GetFloatEv:00000000 $t
-C:\Users\tomoff\AppData\Local\Temp\ccNx2UYb.s:324    .text._ZN6stmlib6Random8GetFloatEv:00000000 _ZN6stmlib6Random8GetFloatEv
-C:\Users\tomoff\AppData\Local\Temp\ccNx2UYb.s:368    .text._ZN6stmlib6Random8GetFloatEv:00000020 $d
-C:\Users\tomoff\AppData\Local\Temp\ccNx2UYb.s:376    .text._ZN6plaits15NoteToFrequencyEf:00000000 $t
-C:\Users\tomoff\AppData\Local\Temp\ccNx2UYb.s:383    .text._ZN6plaits15NoteToFrequencyEf:00000000 _ZN6plaits15NoteToFrequencyEf
-C:\Users\tomoff\AppData\Local\Temp\ccNx2UYb.s:433    .text._ZN6plaits15NoteToFrequencyEf:0000003c $d
-C:\Users\tomoff\AppData\Local\Temp\ccNx2UYb.s:440    .text._ZN6plaits11SwarmEngine6RenderERKNS_16EngineParametersEPfS4_jPb:00000000 $t
-C:\Users\tomoff\AppData\Local\Temp\ccNx2UYb.s:447    .text._ZN6plaits11SwarmEngine6RenderERKNS_16EngineParametersEPfS4_jPb:00000000 _ZN6plaits11SwarmEngine6RenderERKNS_16EngineParametersEPfS4_jPb
-C:\Users\tomoff\AppData\Local\Temp\ccNx2UYb.s:1248   .text._ZN6plaits11SwarmEngine6RenderERKNS_16EngineParametersEPfS4_jPb:00000308 $d
-C:\Users\tomoff\AppData\Local\Temp\ccNx2UYb.s:1275   .text._ZN6plaits11SwarmEngine6RenderERKNS_16EngineParametersEPfS4_jPb:0000033c $t
-C:\Users\tomoff\AppData\Local\Temp\ccNx2UYb.s:1763   .text._ZN6plaits11SwarmEngine6RenderERKNS_16EngineParametersEPfS4_jPb:00000444 $d
-C:\Users\tomoff\AppData\Local\Temp\ccNx2UYb.s:1773   .rodata._ZTVN6plaits11SwarmEngineE:00000000 _ZTVN6plaits11SwarmEngineE
-C:\Users\tomoff\AppData\Local\Temp\ccNx2UYb.s:1770   .rodata._ZTVN6plaits11SwarmEngineE:00000000 $d
+C:\Users\tomoff\AppData\Local\Temp\ccUJOypg.s:17     .text._ZN6plaits11SwarmEngine4InitEPN6stmlib15BufferAllocatorE:00000000 $t
+C:\Users\tomoff\AppData\Local\Temp\ccUJOypg.s:25     .text._ZN6plaits11SwarmEngine4InitEPN6stmlib15BufferAllocatorE:00000000 _ZN6plaits11SwarmEngine4InitEPN6stmlib15BufferAllocatorE
+C:\Users\tomoff\AppData\Local\Temp\ccUJOypg.s:229    .text._ZN6plaits11SwarmEngine4InitEPN6stmlib15BufferAllocatorE:00000060 $d
+C:\Users\tomoff\AppData\Local\Temp\ccUJOypg.s:234    .text._ZN6plaits11SwarmEngine5ResetEv:00000000 $t
+C:\Users\tomoff\AppData\Local\Temp\ccUJOypg.s:241    .text._ZN6plaits11SwarmEngine5ResetEv:00000000 _ZN6plaits11SwarmEngine5ResetEv
+C:\Users\tomoff\AppData\Local\Temp\ccUJOypg.s:255    .text._ZN6stmlib16SemitonesToRatioEf:00000000 $t
+C:\Users\tomoff\AppData\Local\Temp\ccUJOypg.s:262    .text._ZN6stmlib16SemitonesToRatioEf:00000000 _ZN6stmlib16SemitonesToRatioEf
+C:\Users\tomoff\AppData\Local\Temp\ccUJOypg.s:310    .text._ZN6stmlib16SemitonesToRatioEf:0000003c $d
+C:\Users\tomoff\AppData\Local\Temp\ccUJOypg.s:317    .text._ZN6stmlib6Random8GetFloatEv:00000000 $t
+C:\Users\tomoff\AppData\Local\Temp\ccUJOypg.s:324    .text._ZN6stmlib6Random8GetFloatEv:00000000 _ZN6stmlib6Random8GetFloatEv
+C:\Users\tomoff\AppData\Local\Temp\ccUJOypg.s:368    .text._ZN6stmlib6Random8GetFloatEv:00000020 $d
+C:\Users\tomoff\AppData\Local\Temp\ccUJOypg.s:376    .text._ZN6plaits15NoteToFrequencyEf:00000000 $t
+C:\Users\tomoff\AppData\Local\Temp\ccUJOypg.s:383    .text._ZN6plaits15NoteToFrequencyEf:00000000 _ZN6plaits15NoteToFrequencyEf
+C:\Users\tomoff\AppData\Local\Temp\ccUJOypg.s:433    .text._ZN6plaits15NoteToFrequencyEf:0000003c $d
+C:\Users\tomoff\AppData\Local\Temp\ccUJOypg.s:440    .text._ZN6plaits11SwarmEngine6RenderERKNS_16EngineParametersEPfS4_jPb:00000000 $t
+C:\Users\tomoff\AppData\Local\Temp\ccUJOypg.s:447    .text._ZN6plaits11SwarmEngine6RenderERKNS_16EngineParametersEPfS4_jPb:00000000 _ZN6plaits11SwarmEngine6RenderERKNS_16EngineParametersEPfS4_jPb
+C:\Users\tomoff\AppData\Local\Temp\ccUJOypg.s:1249   .text._ZN6plaits11SwarmEngine6RenderERKNS_16EngineParametersEPfS4_jPb:00000308 $d
+C:\Users\tomoff\AppData\Local\Temp\ccUJOypg.s:1276   .text._ZN6plaits11SwarmEngine6RenderERKNS_16EngineParametersEPfS4_jPb:0000033c $t
+C:\Users\tomoff\AppData\Local\Temp\ccUJOypg.s:1764   .text._ZN6plaits11SwarmEngine6RenderERKNS_16EngineParametersEPfS4_jPb:00000444 $d
+C:\Users\tomoff\AppData\Local\Temp\ccUJOypg.s:1774   .rodata._ZTVN6plaits11SwarmEngineE:00000000 _ZTVN6plaits11SwarmEngineE
+C:\Users\tomoff\AppData\Local\Temp\ccUJOypg.s:1771   .rodata._ZTVN6plaits11SwarmEngineE:00000000 $d
 
 UNDEFINED SYMBOLS
 _ZN6stmlib19lut_pitch_ratio_lowE
@@ -4225,3 +4228,4 @@ _ZN6stmlib20lut_pitch_ratio_highE
 _ZN6stmlib6Random10rng_state_E
 memset
 _ZN6plaits8lut_sineE
+__cxa_pure_virtual

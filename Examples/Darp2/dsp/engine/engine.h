@@ -50,7 +50,7 @@ enum TriggerState {
 };
 
 struct EngineParameters {
-  TriggerState trigger;
+  int trigger;
   float note;
   float timbre;
   float morph;
@@ -81,6 +81,7 @@ class Engine {
   ~Engine() { }
   virtual void Init(stmlib::BufferAllocator* allocator) = 0;
   virtual void Reset() = 0;
+  virtual void LoadUserData(const uint8_t* user_data) = 0;
   virtual void Render(
       const EngineParameters& parameters,
       float* out,

@@ -1,4 +1,4 @@
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccarNeHR.s 			page 1
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccOwY0r1.s 			page 1
 
 
    1              		.cpu cortex-m7
@@ -58,7 +58,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccarNeHR.s 			page 1
   28:dsp/engine2/virtual_analog_vcf_engine.h **** 
   29:dsp/engine2/virtual_analog_vcf_engine.h **** #ifndef PLAITS_DSP_ENGINE_VIRTUAL_ANALOG_VCF_ENGINE_H_
   30:dsp/engine2/virtual_analog_vcf_engine.h **** #define PLAITS_DSP_ENGINE_VIRTUAL_ANALOG_VCF_ENGINE_H_
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccarNeHR.s 			page 2
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccOwY0r1.s 			page 2
 
 
   31:dsp/engine2/virtual_analog_vcf_engine.h **** 
@@ -118,7 +118,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccarNeHR.s 			page 1
   18:dsp/engine2/virtual_analog_vcf_engine.cc **** // AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
   19:dsp/engine2/virtual_analog_vcf_engine.cc **** // LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
   20:dsp/engine2/virtual_analog_vcf_engine.cc **** // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccarNeHR.s 			page 3
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccOwY0r1.s 			page 3
 
 
   21:dsp/engine2/virtual_analog_vcf_engine.cc **** // THE SOFTWARE.
@@ -178,7 +178,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccarNeHR.s 			page 1
   69              	_ZN6stmlib3Svf4InitEv:
   70              	.LVL2:
   71              	.LFB1409:
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccarNeHR.s 			page 4
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccOwY0r1.s 			page 4
 
 
   72              		.file 3 "../../stmlib/dsp/filter.h"
@@ -238,7 +238,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccarNeHR.s 			page 1
   54:../../stmlib/dsp/filter.h **** #define M_PI_F float(M_PI)
   55:../../stmlib/dsp/filter.h **** #define M_PI_POW_2 M_PI * M_PI
   56:../../stmlib/dsp/filter.h **** #define M_PI_POW_3 M_PI_POW_2 * M_PI
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccarNeHR.s 			page 5
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccOwY0r1.s 			page 5
 
 
   57:../../stmlib/dsp/filter.h **** #define M_PI_POW_5 M_PI_POW_3 * M_PI_POW_2
@@ -298,7 +298,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccarNeHR.s 			page 1
  111:../../stmlib/dsp/filter.h ****       return tanf(M_PI_F * f);
  112:../../stmlib/dsp/filter.h ****     } else if (approximation == FREQUENCY_DIRTY) {
  113:../../stmlib/dsp/filter.h ****       // Optimized for frequencies below 8kHz.
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccarNeHR.s 			page 6
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccOwY0r1.s 			page 6
 
 
  114:../../stmlib/dsp/filter.h ****       const float a = 3.736e-01f * M_PI_POW_3;
@@ -358,7 +358,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccarNeHR.s 			page 1
  168:../../stmlib/dsp/filter.h ****   float g_;
  169:../../stmlib/dsp/filter.h ****   float gi_;
  170:../../stmlib/dsp/filter.h ****   float state_;
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccarNeHR.s 			page 7
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccOwY0r1.s 			page 7
 
 
  171:../../stmlib/dsp/filter.h ****   
@@ -418,7 +418,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccarNeHR.s 			page 1
  217:../../stmlib/dsp/filter.h ****     h_ = 1.0f / (1.0f + r_ * g_ + g_ * g_);
  218:../../stmlib/dsp/filter.h ****   }
  219:../../stmlib/dsp/filter.h **** 
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccarNeHR.s 			page 8
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccOwY0r1.s 			page 8
 
 
  220:../../stmlib/dsp/filter.h ****   // Set frequency and resonance from true units. Various approximations
@@ -478,7 +478,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccarNeHR.s 			page 1
  122              		.section	.text._ZN6plaits22VirtualAnalogVCFEngine4InitEPN6stmlib15BufferAllocatorE,"ax",%progbits
  123              		.align	1
  124              		.global	_ZN6plaits22VirtualAnalogVCFEngine4InitEPN6stmlib15BufferAllocatorE
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccarNeHR.s 			page 9
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccOwY0r1.s 			page 9
 
 
  125              		.syntax unified
@@ -527,33 +527,36 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccarNeHR.s 			page 1
   27:dsp/engine2/../oscillator/variable_shape_oscillator.h **** // Continuously variable waveform: triangle > saw > square. Both square and
   28:dsp/engine2/../oscillator/variable_shape_oscillator.h **** // triangle have variable slope / pulse-width. Additionally, the phase resets
   29:dsp/engine2/../oscillator/variable_shape_oscillator.h **** // can be locked to a master frequency.
-  30:dsp/engine2/../oscillator/variable_shape_oscillator.h **** 
-  31:dsp/engine2/../oscillator/variable_shape_oscillator.h **** #ifndef PLAITS_DSP_OSCILLATOR_VARIABLE_SHAPE_OSCILLATOR_H_
-  32:dsp/engine2/../oscillator/variable_shape_oscillator.h **** #define PLAITS_DSP_OSCILLATOR_VARIABLE_SHAPE_OSCILLATOR_H_
+  30:dsp/engine2/../oscillator/variable_shape_oscillator.h **** //
+  31:dsp/engine2/../oscillator/variable_shape_oscillator.h **** // A template parameter allows the generation of a master + slave signal,
+  32:dsp/engine2/../oscillator/variable_shape_oscillator.h **** // which can be used as the phase for phase distortion or modulation synthesis.
   33:dsp/engine2/../oscillator/variable_shape_oscillator.h **** 
-  34:dsp/engine2/../oscillator/variable_shape_oscillator.h **** #include "stmlib/dsp/dsp.h"
-  35:dsp/engine2/../oscillator/variable_shape_oscillator.h **** #include "stmlib/dsp/parameter_interpolator.h"
-  36:dsp/engine2/../oscillator/variable_shape_oscillator.h **** #include "stmlib/dsp/polyblep.h"
-  37:dsp/engine2/../oscillator/variable_shape_oscillator.h **** 
-  38:dsp/engine2/../oscillator/variable_shape_oscillator.h **** #include "oscillator.h"
-  39:dsp/engine2/../oscillator/variable_shape_oscillator.h **** 
-  40:dsp/engine2/../oscillator/variable_shape_oscillator.h **** #include <algorithm>
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccarNeHR.s 			page 10
+  34:dsp/engine2/../oscillator/variable_shape_oscillator.h **** #ifndef PLAITS_DSP_OSCILLATOR_VARIABLE_SHAPE_OSCILLATOR_H_
+  35:dsp/engine2/../oscillator/variable_shape_oscillator.h **** #define PLAITS_DSP_OSCILLATOR_VARIABLE_SHAPE_OSCILLATOR_H_
+  36:dsp/engine2/../oscillator/variable_shape_oscillator.h **** 
+  37:dsp/engine2/../oscillator/variable_shape_oscillator.h **** #include "stmlib/dsp/dsp.h"
+  38:dsp/engine2/../oscillator/variable_shape_oscillator.h **** #include "stmlib/dsp/parameter_interpolator.h"
+  39:dsp/engine2/../oscillator/variable_shape_oscillator.h **** #include "stmlib/dsp/polyblep.h"
+  40:dsp/engine2/../oscillator/variable_shape_oscillator.h **** 
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccOwY0r1.s 			page 10
 
 
-  41:dsp/engine2/../oscillator/variable_shape_oscillator.h **** 
-  42:dsp/engine2/../oscillator/variable_shape_oscillator.h **** namespace plaits {
-  43:dsp/engine2/../oscillator/variable_shape_oscillator.h **** 
-  44:dsp/engine2/../oscillator/variable_shape_oscillator.h **** class VariableShapeOscillator {
-  45:dsp/engine2/../oscillator/variable_shape_oscillator.h ****  public:
-  46:dsp/engine2/../oscillator/variable_shape_oscillator.h ****   VariableShapeOscillator() { }
-  47:dsp/engine2/../oscillator/variable_shape_oscillator.h ****   ~VariableShapeOscillator() { }
-  48:dsp/engine2/../oscillator/variable_shape_oscillator.h **** 
-  49:dsp/engine2/../oscillator/variable_shape_oscillator.h ****   void Init() {
- 141              		.loc 4 49 8 view .LVU20
+  41:dsp/engine2/../oscillator/variable_shape_oscillator.h **** #include "oscillator.h"
+  42:dsp/engine2/../oscillator/variable_shape_oscillator.h **** 
+  43:dsp/engine2/../oscillator/variable_shape_oscillator.h **** #include <algorithm>
+  44:dsp/engine2/../oscillator/variable_shape_oscillator.h **** 
+  45:dsp/engine2/../oscillator/variable_shape_oscillator.h **** namespace plaits {
+  46:dsp/engine2/../oscillator/variable_shape_oscillator.h **** 
+  47:dsp/engine2/../oscillator/variable_shape_oscillator.h **** class VariableShapeOscillator {
+  48:dsp/engine2/../oscillator/variable_shape_oscillator.h ****  public:
+  49:dsp/engine2/../oscillator/variable_shape_oscillator.h ****   VariableShapeOscillator() { }
+  50:dsp/engine2/../oscillator/variable_shape_oscillator.h ****   ~VariableShapeOscillator() { }
+  51:dsp/engine2/../oscillator/variable_shape_oscillator.h **** 
+  52:dsp/engine2/../oscillator/variable_shape_oscillator.h ****   void Init() {
+ 141              		.loc 4 52 8 view .LVU20
  142              	.LBB124:
-  50:dsp/engine2/../oscillator/variable_shape_oscillator.h ****     master_phase_ = 0.0f;
- 143              		.loc 4 50 5 view .LVU21
+  53:dsp/engine2/../oscillator/variable_shape_oscillator.h ****     master_phase_ = 0.0f;
+ 143              		.loc 4 53 5 view .LVU21
  144              	.LBE124:
  145              	.LBE123:
   42:dsp/engine2/virtual_analog_vcf_engine.cc ****   oscillator_.Init();
@@ -566,23 +569,23 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccarNeHR.s 			page 1
  152              		.cfi_offset 14, -4
  153              	.LBB129:
  154              	.LBB125:
-  51:dsp/engine2/../oscillator/variable_shape_oscillator.h ****     slave_phase_ = 0.0f;
-  52:dsp/engine2/../oscillator/variable_shape_oscillator.h ****     next_sample_ = 0.0f;
-  53:dsp/engine2/../oscillator/variable_shape_oscillator.h ****     previous_pw_ = 0.5f;
-  54:dsp/engine2/../oscillator/variable_shape_oscillator.h ****     high_ = false;
- 155              		.loc 4 54 11 view .LVU23
+  54:dsp/engine2/../oscillator/variable_shape_oscillator.h ****     slave_phase_ = 0.0f;
+  55:dsp/engine2/../oscillator/variable_shape_oscillator.h ****     next_sample_ = 0.0f;
+  56:dsp/engine2/../oscillator/variable_shape_oscillator.h ****     previous_pw_ = 0.5f;
+  57:dsp/engine2/../oscillator/variable_shape_oscillator.h ****     high_ = false;
+ 155              		.loc 4 57 11 view .LVU23
  156 0002 0021     		movs	r1, #0
  157              	.LVL6:
-  50:dsp/engine2/../oscillator/variable_shape_oscillator.h ****     slave_phase_ = 0.0f;
- 158              		.loc 4 50 19 view .LVU24
+  53:dsp/engine2/../oscillator/variable_shape_oscillator.h ****     slave_phase_ = 0.0f;
+ 158              		.loc 4 53 19 view .LVU24
  159 0004 0025     		movs	r5, #0
-  53:dsp/engine2/../oscillator/variable_shape_oscillator.h ****     high_ = false;
- 160              		.loc 4 53 18 view .LVU25
+  56:dsp/engine2/../oscillator/variable_shape_oscillator.h ****     high_ = false;
+ 160              		.loc 4 56 18 view .LVU25
  161 0006 4FF07C53 		mov	r3, #1056964608
-  55:dsp/engine2/../oscillator/variable_shape_oscillator.h ****   
-  56:dsp/engine2/../oscillator/variable_shape_oscillator.h ****     master_frequency_ = 0.0f;
-  57:dsp/engine2/../oscillator/variable_shape_oscillator.h ****     slave_frequency_ = 0.01f;
- 162              		.loc 4 57 22 view .LVU26
+  58:dsp/engine2/../oscillator/variable_shape_oscillator.h ****   
+  59:dsp/engine2/../oscillator/variable_shape_oscillator.h ****     master_frequency_ = 0.0f;
+  60:dsp/engine2/../oscillator/variable_shape_oscillator.h ****     slave_frequency_ = 0.01f;
+ 162              		.loc 4 60 22 view .LVU26
  163 000a 154A     		ldr	r2, .L7
  164              	.LBE125:
  165              	.LBE129:
@@ -591,16 +594,16 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccarNeHR.s 			page 1
  167 000c 0446     		mov	r4, r0
  168              	.LBB130:
  169              	.LBB126:
-  54:dsp/engine2/../oscillator/variable_shape_oscillator.h ****   
- 170              		.loc 4 54 11 view .LVU28
+  57:dsp/engine2/../oscillator/variable_shape_oscillator.h ****   
+ 170              		.loc 4 57 11 view .LVU28
  171 000e 80F84810 		strb	r1, [r0, #72]
-  53:dsp/engine2/../oscillator/variable_shape_oscillator.h ****     high_ = false;
- 172              		.loc 4 53 18 view .LVU29
+  56:dsp/engine2/../oscillator/variable_shape_oscillator.h ****     high_ = false;
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccOwY0r1.s 			page 11
+
+
+ 172              		.loc 4 56 18 view .LVU29
  173 0012 4364     		str	r3, [r0, #68]	@ float
  174              	.LBE126:
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccarNeHR.s 			page 11
-
-
  175              	.LBE130:
   46:dsp/engine2/virtual_analog_vcf_engine.cc ****   svf_[1].Init();
  176              		.loc 2 46 15 view .LVU30
@@ -608,119 +611,119 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccarNeHR.s 			page 1
  178              	.LVL7:
  179              	.LBB131:
  180              	.LBB127:
- 181              		.loc 4 57 22 view .LVU31
+ 181              		.loc 4 60 22 view .LVU31
  182 0016 0264     		str	r2, [r0, #64]	@ float
-  58:dsp/engine2/../oscillator/variable_shape_oscillator.h ****     pw_ = 0.5f;
- 183              		.loc 4 58 9 view .LVU32
+  61:dsp/engine2/../oscillator/variable_shape_oscillator.h ****     pw_ = 0.5f;
+ 183              		.loc 4 61 9 view .LVU32
  184 0018 4364     		str	r3, [r0, #68]	@ float
  185              	.LBE127:
  186              	.LBE131:
  187              	.LBB132:
  188              	.LBB133:
-  53:dsp/engine2/../oscillator/variable_shape_oscillator.h ****     high_ = false;
- 189              		.loc 4 53 18 view .LVU33
+  56:dsp/engine2/../oscillator/variable_shape_oscillator.h ****     high_ = false;
+ 189              		.loc 4 56 18 view .LVU33
  190 001a C365     		str	r3, [r0, #92]	@ float
-  54:dsp/engine2/../oscillator/variable_shape_oscillator.h ****   
- 191              		.loc 4 54 11 view .LVU34
+  57:dsp/engine2/../oscillator/variable_shape_oscillator.h ****   
+ 191              		.loc 4 57 11 view .LVU34
  192 001c 80F86010 		strb	r1, [r0, #96]
-  57:dsp/engine2/../oscillator/variable_shape_oscillator.h ****     pw_ = 0.5f;
- 193              		.loc 4 57 22 view .LVU35
+  60:dsp/engine2/../oscillator/variable_shape_oscillator.h ****     pw_ = 0.5f;
+ 193              		.loc 4 60 22 view .LVU35
  194 0020 8266     		str	r2, [r0, #104]	@ float
- 195              		.loc 4 58 9 view .LVU36
+ 195              		.loc 4 61 9 view .LVU36
  196 0022 C366     		str	r3, [r0, #108]	@ float
  197              	.LBE133:
  198              	.LBE132:
  199              	.LBB135:
  200              	.LBB128:
-  50:dsp/engine2/../oscillator/variable_shape_oscillator.h ****     slave_phase_ = 0.0f;
- 201              		.loc 4 50 19 view .LVU37
+  53:dsp/engine2/../oscillator/variable_shape_oscillator.h ****     slave_phase_ = 0.0f;
+ 201              		.loc 4 53 19 view .LVU37
  202 0024 8562     		str	r5, [r0, #40]	@ float
-  51:dsp/engine2/../oscillator/variable_shape_oscillator.h ****     next_sample_ = 0.0f;
- 203              		.loc 4 51 5 is_stmt 1 view .LVU38
-  51:dsp/engine2/../oscillator/variable_shape_oscillator.h ****     next_sample_ = 0.0f;
- 204              		.loc 4 51 18 is_stmt 0 view .LVU39
+  54:dsp/engine2/../oscillator/variable_shape_oscillator.h ****     next_sample_ = 0.0f;
+ 203              		.loc 4 54 5 is_stmt 1 view .LVU38
+  54:dsp/engine2/../oscillator/variable_shape_oscillator.h ****     next_sample_ = 0.0f;
+ 204              		.loc 4 54 18 is_stmt 0 view .LVU39
  205 0026 C562     		str	r5, [r0, #44]	@ float
-  52:dsp/engine2/../oscillator/variable_shape_oscillator.h ****     previous_pw_ = 0.5f;
- 206              		.loc 4 52 5 is_stmt 1 view .LVU40
-  52:dsp/engine2/../oscillator/variable_shape_oscillator.h ****     previous_pw_ = 0.5f;
- 207              		.loc 4 52 18 is_stmt 0 view .LVU41
+  55:dsp/engine2/../oscillator/variable_shape_oscillator.h ****     previous_pw_ = 0.5f;
+ 206              		.loc 4 55 5 is_stmt 1 view .LVU40
+  55:dsp/engine2/../oscillator/variable_shape_oscillator.h ****     previous_pw_ = 0.5f;
+ 207              		.loc 4 55 18 is_stmt 0 view .LVU41
  208 0028 0563     		str	r5, [r0, #48]	@ float
-  53:dsp/engine2/../oscillator/variable_shape_oscillator.h ****     high_ = false;
- 209              		.loc 4 53 5 is_stmt 1 view .LVU42
-  54:dsp/engine2/../oscillator/variable_shape_oscillator.h ****   
- 210              		.loc 4 54 5 view .LVU43
-  56:dsp/engine2/../oscillator/variable_shape_oscillator.h ****     slave_frequency_ = 0.01f;
- 211              		.loc 4 56 5 view .LVU44
-  56:dsp/engine2/../oscillator/variable_shape_oscillator.h ****     slave_frequency_ = 0.01f;
- 212              		.loc 4 56 23 is_stmt 0 view .LVU45
+  56:dsp/engine2/../oscillator/variable_shape_oscillator.h ****     high_ = false;
+ 209              		.loc 4 56 5 is_stmt 1 view .LVU42
+  57:dsp/engine2/../oscillator/variable_shape_oscillator.h ****   
+ 210              		.loc 4 57 5 view .LVU43
+  59:dsp/engine2/../oscillator/variable_shape_oscillator.h ****     slave_frequency_ = 0.01f;
+ 211              		.loc 4 59 5 view .LVU44
+  59:dsp/engine2/../oscillator/variable_shape_oscillator.h ****     slave_frequency_ = 0.01f;
+ 212              		.loc 4 59 23 is_stmt 0 view .LVU45
  213 002a C563     		str	r5, [r0, #60]	@ float
-  57:dsp/engine2/../oscillator/variable_shape_oscillator.h ****     pw_ = 0.5f;
- 214              		.loc 4 57 5 is_stmt 1 view .LVU46
- 215              		.loc 4 58 5 view .LVU47
-  59:dsp/engine2/../oscillator/variable_shape_oscillator.h ****     waveshape_ = 0.0f;
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccarNeHR.s 			page 12
+  60:dsp/engine2/../oscillator/variable_shape_oscillator.h ****     pw_ = 0.5f;
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccOwY0r1.s 			page 12
 
 
- 216              		.loc 4 59 5 view .LVU48
- 217              		.loc 4 59 16 is_stmt 0 view .LVU49
+ 214              		.loc 4 60 5 is_stmt 1 view .LVU46
+ 215              		.loc 4 61 5 view .LVU47
+  62:dsp/engine2/../oscillator/variable_shape_oscillator.h ****     waveshape_ = 0.0f;
+ 216              		.loc 4 62 5 view .LVU48
+ 217              		.loc 4 62 16 is_stmt 0 view .LVU49
  218 002c 8564     		str	r5, [r0, #72]	@ float
-  60:dsp/engine2/../oscillator/variable_shape_oscillator.h ****     phase_modulation_ = 0.0f;
- 219              		.loc 4 60 5 is_stmt 1 view .LVU50
- 220              		.loc 4 60 23 is_stmt 0 view .LVU51
+  63:dsp/engine2/../oscillator/variable_shape_oscillator.h ****     phase_modulation_ = 0.0f;
+ 219              		.loc 4 63 5 is_stmt 1 view .LVU50
+ 220              		.loc 4 63 23 is_stmt 0 view .LVU51
  221 002e C564     		str	r5, [r0, #76]	@ float
  222              	.LVL8:
- 223              		.loc 4 60 23 view .LVU52
+ 223              		.loc 4 63 23 view .LVU52
  224              	.LBE128:
  225              	.LBE135:
   44:dsp/engine2/virtual_analog_vcf_engine.cc ****   
  226              		.loc 2 44 3 is_stmt 1 view .LVU53
  227              	.LBB136:
  228              	.LBI132:
-  49:dsp/engine2/../oscillator/variable_shape_oscillator.h ****     master_phase_ = 0.0f;
- 229              		.loc 4 49 8 view .LVU54
+  52:dsp/engine2/../oscillator/variable_shape_oscillator.h ****     master_phase_ = 0.0f;
+ 229              		.loc 4 52 8 view .LVU54
  230              	.LBB134:
-  50:dsp/engine2/../oscillator/variable_shape_oscillator.h ****     slave_phase_ = 0.0f;
- 231              		.loc 4 50 5 view .LVU55
-  50:dsp/engine2/../oscillator/variable_shape_oscillator.h ****     slave_phase_ = 0.0f;
- 232              		.loc 4 50 19 is_stmt 0 view .LVU56
+  53:dsp/engine2/../oscillator/variable_shape_oscillator.h ****     slave_phase_ = 0.0f;
+ 231              		.loc 4 53 5 view .LVU55
+  53:dsp/engine2/../oscillator/variable_shape_oscillator.h ****     slave_phase_ = 0.0f;
+ 232              		.loc 4 53 19 is_stmt 0 view .LVU56
  233 0030 0565     		str	r5, [r0, #80]	@ float
-  51:dsp/engine2/../oscillator/variable_shape_oscillator.h ****     next_sample_ = 0.0f;
- 234              		.loc 4 51 5 is_stmt 1 view .LVU57
-  51:dsp/engine2/../oscillator/variable_shape_oscillator.h ****     next_sample_ = 0.0f;
- 235              		.loc 4 51 18 is_stmt 0 view .LVU58
+  54:dsp/engine2/../oscillator/variable_shape_oscillator.h ****     next_sample_ = 0.0f;
+ 234              		.loc 4 54 5 is_stmt 1 view .LVU57
+  54:dsp/engine2/../oscillator/variable_shape_oscillator.h ****     next_sample_ = 0.0f;
+ 235              		.loc 4 54 18 is_stmt 0 view .LVU58
  236 0032 4565     		str	r5, [r0, #84]	@ float
-  52:dsp/engine2/../oscillator/variable_shape_oscillator.h ****     previous_pw_ = 0.5f;
- 237              		.loc 4 52 5 is_stmt 1 view .LVU59
-  52:dsp/engine2/../oscillator/variable_shape_oscillator.h ****     previous_pw_ = 0.5f;
- 238              		.loc 4 52 18 is_stmt 0 view .LVU60
+  55:dsp/engine2/../oscillator/variable_shape_oscillator.h ****     previous_pw_ = 0.5f;
+ 237              		.loc 4 55 5 is_stmt 1 view .LVU59
+  55:dsp/engine2/../oscillator/variable_shape_oscillator.h ****     previous_pw_ = 0.5f;
+ 238              		.loc 4 55 18 is_stmt 0 view .LVU60
  239 0034 8565     		str	r5, [r0, #88]	@ float
-  53:dsp/engine2/../oscillator/variable_shape_oscillator.h ****     high_ = false;
- 240              		.loc 4 53 5 is_stmt 1 view .LVU61
-  54:dsp/engine2/../oscillator/variable_shape_oscillator.h ****   
- 241              		.loc 4 54 5 view .LVU62
-  56:dsp/engine2/../oscillator/variable_shape_oscillator.h ****     slave_frequency_ = 0.01f;
- 242              		.loc 4 56 5 view .LVU63
-  56:dsp/engine2/../oscillator/variable_shape_oscillator.h ****     slave_frequency_ = 0.01f;
- 243              		.loc 4 56 23 is_stmt 0 view .LVU64
+  56:dsp/engine2/../oscillator/variable_shape_oscillator.h ****     high_ = false;
+ 240              		.loc 4 56 5 is_stmt 1 view .LVU61
+  57:dsp/engine2/../oscillator/variable_shape_oscillator.h ****   
+ 241              		.loc 4 57 5 view .LVU62
+  59:dsp/engine2/../oscillator/variable_shape_oscillator.h ****     slave_frequency_ = 0.01f;
+ 242              		.loc 4 59 5 view .LVU63
+  59:dsp/engine2/../oscillator/variable_shape_oscillator.h ****     slave_frequency_ = 0.01f;
+ 243              		.loc 4 59 23 is_stmt 0 view .LVU64
  244 0036 4566     		str	r5, [r0, #100]	@ float
-  57:dsp/engine2/../oscillator/variable_shape_oscillator.h ****     pw_ = 0.5f;
- 245              		.loc 4 57 5 is_stmt 1 view .LVU65
-  58:dsp/engine2/../oscillator/variable_shape_oscillator.h ****     waveshape_ = 0.0f;
- 246              		.loc 4 58 5 view .LVU66
-  59:dsp/engine2/../oscillator/variable_shape_oscillator.h ****     phase_modulation_ = 0.0f;
- 247              		.loc 4 59 5 view .LVU67
-  59:dsp/engine2/../oscillator/variable_shape_oscillator.h ****     phase_modulation_ = 0.0f;
- 248              		.loc 4 59 16 is_stmt 0 view .LVU68
+  60:dsp/engine2/../oscillator/variable_shape_oscillator.h ****     pw_ = 0.5f;
+ 245              		.loc 4 60 5 is_stmt 1 view .LVU65
+  61:dsp/engine2/../oscillator/variable_shape_oscillator.h ****     waveshape_ = 0.0f;
+ 246              		.loc 4 61 5 view .LVU66
+  62:dsp/engine2/../oscillator/variable_shape_oscillator.h ****     phase_modulation_ = 0.0f;
+ 247              		.loc 4 62 5 view .LVU67
+  62:dsp/engine2/../oscillator/variable_shape_oscillator.h ****     phase_modulation_ = 0.0f;
+ 248              		.loc 4 62 16 is_stmt 0 view .LVU68
  249 0038 0567     		str	r5, [r0, #112]	@ float
- 250              		.loc 4 60 5 is_stmt 1 view .LVU69
- 251              		.loc 4 60 23 is_stmt 0 view .LVU70
+ 250              		.loc 4 63 5 is_stmt 1 view .LVU69
+ 251              		.loc 4 63 23 is_stmt 0 view .LVU70
  252 003a 4567     		str	r5, [r0, #116]	@ float
- 253              		.loc 4 60 23 view .LVU71
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccOwY0r1.s 			page 13
+
+
+ 253              		.loc 4 63 23 view .LVU71
  254              	.LBE134:
  255              	.LBE136:
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccarNeHR.s 			page 13
-
-
   46:dsp/engine2/virtual_analog_vcf_engine.cc ****   svf_[1].Init();
  256              		.loc 2 46 3 is_stmt 1 view .LVU72
   46:dsp/engine2/virtual_analog_vcf_engine.cc ****   svf_[1].Init();
@@ -775,12 +778,12 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccarNeHR.s 			page 1
  292              		.align	1
  293              		.weak	_ZN6stmlib8SoftClipEf
  294              		.syntax unified
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccOwY0r1.s 			page 14
+
+
  295              		.thumb
  296              		.thumb_func
  297              		.fpu fpv5-d16
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccarNeHR.s 			page 14
-
-
  299              	_ZN6stmlib8SoftClipEf:
  300              	.LVL12:
  301              	.LFB1470:
@@ -835,12 +838,12 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccarNeHR.s 			page 1
   48:../../stmlib/dsp/dsp.h ****   return a + (b - a) * index_fractional;
   49:../../stmlib/dsp/dsp.h **** }
   50:../../stmlib/dsp/dsp.h **** 
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccOwY0r1.s 			page 15
+
+
   51:../../stmlib/dsp/dsp.h **** 
   52:../../stmlib/dsp/dsp.h **** inline float InterpolateHermite(const float* table, float index, float size) {
   53:../../stmlib/dsp/dsp.h ****   index *= size;
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccarNeHR.s 			page 15
-
-
   54:../../stmlib/dsp/dsp.h ****   MAKE_INTEGRAL_FRACTIONAL(index)
   55:../../stmlib/dsp/dsp.h ****   const float xm1 = table[index_integral - 1];
   56:../../stmlib/dsp/dsp.h ****   const float x0 = table[index_integral + 0];
@@ -895,12 +898,12 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccarNeHR.s 			page 1
  105:../../stmlib/dsp/dsp.h **** inline float SoftClip(float x) {
  303              		.loc 5 105 32 is_stmt 1 view -0
  304              		.cfi_startproc
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccOwY0r1.s 			page 16
+
+
  305              		@ args = 0, pretend = 0, frame = 0
  306              		@ frame_needed = 0, uses_anonymous_args = 0
  307              		@ link register save eliminated.
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccarNeHR.s 			page 16
-
-
  106:../../stmlib/dsp/dsp.h ****   if (x < -3.0f) {
  308              		.loc 5 106 3 view .LVU89
  309 0000 F8EE087A 		vmov.f32	s15, #-3.0e+0
@@ -955,12 +958,12 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccarNeHR.s 			page 1
  343 0034 20EE077A 		vmul.f32	s14, s0, s14
  102:../../stmlib/dsp/dsp.h **** }
  344              		.loc 5 102 53 view .LVU102
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccOwY0r1.s 			page 17
+
+
  345 0038 87EE270A 		vdiv.f32	s0, s14, s15
  346              	.LVL15:
  102:../../stmlib/dsp/dsp.h **** }
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccarNeHR.s 			page 17
-
-
  347              		.loc 5 102 53 view .LVU103
  348              	.LBE144:
  349              	.LBE143:
@@ -1015,12 +1018,12 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccarNeHR.s 			page 1
    6:../../stmlib/dsp/units.h **** // of this software and associated documentation files (the "Software"), to deal
    7:../../stmlib/dsp/units.h **** // in the Software without restriction, including without limitation the rights
    8:../../stmlib/dsp/units.h **** // to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccOwY0r1.s 			page 18
+
+
    9:../../stmlib/dsp/units.h **** // copies of the Software, and to permit persons to whom the Software is
   10:../../stmlib/dsp/units.h **** // furnished to do so, subject to the following conditions:
   11:../../stmlib/dsp/units.h **** // 
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccarNeHR.s 			page 18
-
-
   12:../../stmlib/dsp/units.h **** // The above copyright notice and this permission notice shall be included in
   13:../../stmlib/dsp/units.h **** // all copies or substantial portions of the Software.
   14:../../stmlib/dsp/units.h **** // 
@@ -1075,12 +1078,12 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccarNeHR.s 			page 1
  404              	.LVL22:
   42:../../stmlib/dsp/units.h ****   MAKE_INTEGRAL_FRACTIONAL(pitch)
  405              		.loc 6 42 3 view .LVU117
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccOwY0r1.s 			page 19
+
+
   44:../../stmlib/dsp/units.h ****       lut_pitch_ratio_low[static_cast<int32_t>(pitch_fractional * 256.0f)];
  406              		.loc 6 44 3 view .LVU118
   42:../../stmlib/dsp/units.h ****   MAKE_INTEGRAL_FRACTIONAL(pitch)
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccarNeHR.s 			page 19
-
-
  407              		.loc 6 42 3 is_stmt 0 view .LVU119
  408 000e B8EEE77A 		vcvt.f32.s32	s14, s15
   44:../../stmlib/dsp/units.h ****       lut_pitch_ratio_low[static_cast<int32_t>(pitch_fractional * 256.0f)];
@@ -1135,12 +1138,12 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccarNeHR.s 			page 1
    6:../../stmlib/dsp/parameter_interpolator.h **** // of this software and associated documentation files (the "Software"), to deal
    7:../../stmlib/dsp/parameter_interpolator.h **** // in the Software without restriction, including without limitation the rights
    8:../../stmlib/dsp/parameter_interpolator.h **** // to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccOwY0r1.s 			page 20
+
+
    9:../../stmlib/dsp/parameter_interpolator.h **** // copies of the Software, and to permit persons to whom the Software is
   10:../../stmlib/dsp/parameter_interpolator.h **** // furnished to do so, subject to the following conditions:
   11:../../stmlib/dsp/parameter_interpolator.h **** // 
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccarNeHR.s 			page 20
-
-
   12:../../stmlib/dsp/parameter_interpolator.h **** // The above copyright notice and this permission notice shall be included in
   13:../../stmlib/dsp/parameter_interpolator.h **** // all copies or substantial portions of the Software.
   14:../../stmlib/dsp/parameter_interpolator.h **** // 
@@ -1195,12 +1198,12 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccarNeHR.s 			page 1
  458 0000 0B68     		ldr	r3, [r1]	@ float
   54:../../stmlib/dsp/parameter_interpolator.h ****     state_ = state;
  459              		.loc 7 54 12 view .LVU130
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccOwY0r1.s 			page 21
+
+
  460 0002 0160     		str	r1, [r0]
  461              		.loc 7 55 5 is_stmt 1 view .LVU131
  462              		.loc 7 55 12 is_stmt 0 view .LVU132
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccarNeHR.s 			page 21
-
-
  463 0004 4360     		str	r3, [r0, #4]	@ float
   56:../../stmlib/dsp/parameter_interpolator.h ****     increment_ = (new_value - *state) / static_cast<float>(size);
  464              		.loc 7 56 5 is_stmt 1 view .LVU133
@@ -1255,12 +1258,12 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccarNeHR.s 			page 1
   22:../../stmlib/dsp/polyblep.h **** // 
   23:../../stmlib/dsp/polyblep.h **** // See http://creativecommons.org/licenses/MIT/ for more information.
   24:../../stmlib/dsp/polyblep.h **** //
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccOwY0r1.s 			page 22
+
+
   25:../../stmlib/dsp/polyblep.h **** // -----------------------------------------------------------------------------
   26:../../stmlib/dsp/polyblep.h **** //
   27:../../stmlib/dsp/polyblep.h **** // Polynomial approximation of band-limited step for band-limited waveform
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccarNeHR.s 			page 22
-
-
   28:../../stmlib/dsp/polyblep.h **** // synthesis.
   29:../../stmlib/dsp/polyblep.h **** 
   30:../../stmlib/dsp/polyblep.h **** #ifndef STMLIB_DSP_POLYBLEP_H_
@@ -1315,12 +1318,12 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccarNeHR.s 			page 1
   51:../../stmlib/dsp/polyblep.h **** }
  519              		.loc 8 51 1 view .LVU150
  520 001c A7EE470A 		vfms.f32	s0, s14, s14
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccOwY0r1.s 			page 23
+
+
  521 0020 7047     		bx	lr
  522              		.cfi_endproc
  523              	.LFE1522:
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccarNeHR.s 			page 23
-
-
  525              		.section	.text._ZN6plaits23VariableShapeOscillator6RenderILb0ELb0EEEvfffffPfj,"axG",%progbits,_ZN6
  526              		.align	1
  527              		.weak	_ZN6plaits23VariableShapeOscillator6RenderILb0ELb0EEEvfffffPfj
@@ -1331,80 +1334,80 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccarNeHR.s 			page 1
  533              	_ZN6plaits23VariableShapeOscillator6RenderILb0ELb0EEEvfffffPfj:
  534              	.LVL33:
  535              	.LFB1568:
-  61:dsp/engine2/../oscillator/variable_shape_oscillator.h ****   }
-  62:dsp/engine2/../oscillator/variable_shape_oscillator.h **** 
-  63:dsp/engine2/../oscillator/variable_shape_oscillator.h ****   void Render(
-  64:dsp/engine2/../oscillator/variable_shape_oscillator.h ****       float frequency,
-  65:dsp/engine2/../oscillator/variable_shape_oscillator.h ****       float pw,
-  66:dsp/engine2/../oscillator/variable_shape_oscillator.h ****       float waveshape,
-  67:dsp/engine2/../oscillator/variable_shape_oscillator.h ****       float* out,
-  68:dsp/engine2/../oscillator/variable_shape_oscillator.h ****       size_t size) {
-  69:dsp/engine2/../oscillator/variable_shape_oscillator.h ****     Render<false, false>(0.0f, frequency, pw, waveshape, 0.0f, out, size);
-  70:dsp/engine2/../oscillator/variable_shape_oscillator.h ****   }
-  71:dsp/engine2/../oscillator/variable_shape_oscillator.h ****   
-  72:dsp/engine2/../oscillator/variable_shape_oscillator.h ****   void Render(
-  73:dsp/engine2/../oscillator/variable_shape_oscillator.h ****       float master_frequency,
-  74:dsp/engine2/../oscillator/variable_shape_oscillator.h ****       float frequency,
-  75:dsp/engine2/../oscillator/variable_shape_oscillator.h ****       float pw,
-  76:dsp/engine2/../oscillator/variable_shape_oscillator.h ****       float waveshape,
-  77:dsp/engine2/../oscillator/variable_shape_oscillator.h ****       float* out,
-  78:dsp/engine2/../oscillator/variable_shape_oscillator.h ****       size_t size) {
-  79:dsp/engine2/../oscillator/variable_shape_oscillator.h ****     Render<true, false>(
-  80:dsp/engine2/../oscillator/variable_shape_oscillator.h ****         master_frequency,
-  81:dsp/engine2/../oscillator/variable_shape_oscillator.h ****         frequency,
-  82:dsp/engine2/../oscillator/variable_shape_oscillator.h ****         pw,
-  83:dsp/engine2/../oscillator/variable_shape_oscillator.h ****         waveshape,
-  84:dsp/engine2/../oscillator/variable_shape_oscillator.h ****         0.0f,
-  85:dsp/engine2/../oscillator/variable_shape_oscillator.h ****         out, size);
-  86:dsp/engine2/../oscillator/variable_shape_oscillator.h ****   }
-  87:dsp/engine2/../oscillator/variable_shape_oscillator.h ****   
-  88:dsp/engine2/../oscillator/variable_shape_oscillator.h ****   template<bool enable_sync, bool output_phase>
-  89:dsp/engine2/../oscillator/variable_shape_oscillator.h ****   void Render(
- 536              		.loc 4 89 8 is_stmt 1 view -0
+  64:dsp/engine2/../oscillator/variable_shape_oscillator.h ****   }
+  65:dsp/engine2/../oscillator/variable_shape_oscillator.h **** 
+  66:dsp/engine2/../oscillator/variable_shape_oscillator.h ****   void Render(
+  67:dsp/engine2/../oscillator/variable_shape_oscillator.h ****       float frequency,
+  68:dsp/engine2/../oscillator/variable_shape_oscillator.h ****       float pw,
+  69:dsp/engine2/../oscillator/variable_shape_oscillator.h ****       float waveshape,
+  70:dsp/engine2/../oscillator/variable_shape_oscillator.h ****       float* out,
+  71:dsp/engine2/../oscillator/variable_shape_oscillator.h ****       size_t size) {
+  72:dsp/engine2/../oscillator/variable_shape_oscillator.h ****     Render<false, false>(0.0f, frequency, pw, waveshape, 0.0f, out, size);
+  73:dsp/engine2/../oscillator/variable_shape_oscillator.h ****   }
+  74:dsp/engine2/../oscillator/variable_shape_oscillator.h ****   
+  75:dsp/engine2/../oscillator/variable_shape_oscillator.h ****   void Render(
+  76:dsp/engine2/../oscillator/variable_shape_oscillator.h ****       float master_frequency,
+  77:dsp/engine2/../oscillator/variable_shape_oscillator.h ****       float frequency,
+  78:dsp/engine2/../oscillator/variable_shape_oscillator.h ****       float pw,
+  79:dsp/engine2/../oscillator/variable_shape_oscillator.h ****       float waveshape,
+  80:dsp/engine2/../oscillator/variable_shape_oscillator.h ****       float* out,
+  81:dsp/engine2/../oscillator/variable_shape_oscillator.h ****       size_t size) {
+  82:dsp/engine2/../oscillator/variable_shape_oscillator.h ****     Render<true, false>(
+  83:dsp/engine2/../oscillator/variable_shape_oscillator.h ****         master_frequency,
+  84:dsp/engine2/../oscillator/variable_shape_oscillator.h ****         frequency,
+  85:dsp/engine2/../oscillator/variable_shape_oscillator.h ****         pw,
+  86:dsp/engine2/../oscillator/variable_shape_oscillator.h ****         waveshape,
+  87:dsp/engine2/../oscillator/variable_shape_oscillator.h ****         0.0f,
+  88:dsp/engine2/../oscillator/variable_shape_oscillator.h ****         out, size);
+  89:dsp/engine2/../oscillator/variable_shape_oscillator.h ****   }
+  90:dsp/engine2/../oscillator/variable_shape_oscillator.h ****   
+  91:dsp/engine2/../oscillator/variable_shape_oscillator.h ****   template<bool enable_sync, bool output_phase>
+  92:dsp/engine2/../oscillator/variable_shape_oscillator.h ****   void Render(
+ 536              		.loc 4 92 8 is_stmt 1 view -0
  537              		.cfi_startproc
  538              		@ args = 0, pretend = 0, frame = 72
  539              		@ frame_needed = 0, uses_anonymous_args = 0
-  90:dsp/engine2/../oscillator/variable_shape_oscillator.h ****       float master_frequency,
-  91:dsp/engine2/../oscillator/variable_shape_oscillator.h ****       float frequency,
-  92:dsp/engine2/../oscillator/variable_shape_oscillator.h ****       float pw,
-  93:dsp/engine2/../oscillator/variable_shape_oscillator.h ****       float waveshape,
-  94:dsp/engine2/../oscillator/variable_shape_oscillator.h ****       float phase_modulation_amount,
-  95:dsp/engine2/../oscillator/variable_shape_oscillator.h ****       float* out,
-  96:dsp/engine2/../oscillator/variable_shape_oscillator.h ****       size_t size) {
-  97:dsp/engine2/../oscillator/variable_shape_oscillator.h ****     if (master_frequency >= kMaxFrequency) {
- 540              		.loc 4 97 5 is_stmt 0 view .LVU152
+  93:dsp/engine2/../oscillator/variable_shape_oscillator.h ****       float master_frequency,
+  94:dsp/engine2/../oscillator/variable_shape_oscillator.h ****       float frequency,
+  95:dsp/engine2/../oscillator/variable_shape_oscillator.h ****       float pw,
+  96:dsp/engine2/../oscillator/variable_shape_oscillator.h ****       float waveshape,
+  97:dsp/engine2/../oscillator/variable_shape_oscillator.h ****       float phase_modulation_amount,
+  98:dsp/engine2/../oscillator/variable_shape_oscillator.h ****       float* out,
+  99:dsp/engine2/../oscillator/variable_shape_oscillator.h ****       size_t size) {
+ 100:dsp/engine2/../oscillator/variable_shape_oscillator.h ****     if (master_frequency >= kMaxFrequency) {
+ 540              		.loc 4 100 5 is_stmt 0 view .LVU152
  541 0000 F5EE007A 		vmov.f32	s15, #2.5e-1
-  89:dsp/engine2/../oscillator/variable_shape_oscillator.h ****       float master_frequency,
- 542              		.loc 4 89 8 view .LVU153
+  92:dsp/engine2/../oscillator/variable_shape_oscillator.h ****       float master_frequency,
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccOwY0r1.s 			page 24
+
+
+ 542              		.loc 4 92 8 view .LVU153
  543 0004 70B5     		push	{r4, r5, r6, lr}
  544              		.cfi_def_cfa_offset 16
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccarNeHR.s 			page 24
-
-
  545              		.cfi_offset 4, -16
  546              		.cfi_offset 5, -12
  547              		.cfi_offset 6, -8
  548              		.cfi_offset 14, -4
-  98:dsp/engine2/../oscillator/variable_shape_oscillator.h ****       master_frequency = kMaxFrequency;
- 549              		.loc 4 98 24 view .LVU154
+ 101:dsp/engine2/../oscillator/variable_shape_oscillator.h ****       master_frequency = kMaxFrequency;
+ 549              		.loc 4 101 24 view .LVU154
  550 0006 B4EE670A 		vcmp.f32	s0, s15
-  89:dsp/engine2/../oscillator/variable_shape_oscillator.h ****       float master_frequency,
- 551              		.loc 4 89 8 view .LVU155
+  92:dsp/engine2/../oscillator/variable_shape_oscillator.h ****       float master_frequency,
+ 551              		.loc 4 92 8 view .LVU155
  552 000a 0446     		mov	r4, r0
  553 000c 0E46     		mov	r6, r1
  554 000e 1546     		mov	r5, r2
- 555              		.loc 4 98 24 view .LVU156
+ 555              		.loc 4 101 24 view .LVU156
  556 0010 F1EE10FA 		vmrs	APSR_nzcv, FPSCR
-  99:dsp/engine2/../oscillator/variable_shape_oscillator.h ****     }
- 100:dsp/engine2/../oscillator/variable_shape_oscillator.h ****     if (frequency >= kMaxFrequency) {
- 557              		.loc 4 100 5 view .LVU157
+ 102:dsp/engine2/../oscillator/variable_shape_oscillator.h ****     }
+ 103:dsp/engine2/../oscillator/variable_shape_oscillator.h ****     if (frequency >= kMaxFrequency) {
+ 557              		.loc 4 103 5 view .LVU157
  558 0014 F4EEE70A 		vcmpe.f32	s1, s15
-  98:dsp/engine2/../oscillator/variable_shape_oscillator.h ****       master_frequency = kMaxFrequency;
- 559              		.loc 4 98 24 view .LVU158
+ 101:dsp/engine2/../oscillator/variable_shape_oscillator.h ****       master_frequency = kMaxFrequency;
+ 559              		.loc 4 101 24 view .LVU158
  560 0018 27FE800A 		vselge.f32	s0, s15, s0
  561              	.LVL34:
-  89:dsp/engine2/../oscillator/variable_shape_oscillator.h ****       float master_frequency,
- 562              		.loc 4 89 8 view .LVU159
+  92:dsp/engine2/../oscillator/variable_shape_oscillator.h ****       float master_frequency,
+ 562              		.loc 4 92 8 view .LVU159
  563 001c 2DED108B 		vpush.64	{d8, d9, d10, d11, d12, d13, d14, d15}
  564              		.cfi_def_cfa_offset 80
  565              		.cfi_offset 80, -80
@@ -1423,35 +1426,35 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccarNeHR.s 			page 1
  578              		.cfi_offset 93, -28
  579              		.cfi_offset 94, -24
  580              		.cfi_offset 95, -20
- 581              		.loc 4 100 5 view .LVU160
+ 581              		.loc 4 103 5 view .LVU160
  582 0020 F1EE10FA 		vmrs	APSR_nzcv, FPSCR
-  89:dsp/engine2/../oscillator/variable_shape_oscillator.h ****       float master_frequency,
- 583              		.loc 4 89 8 view .LVU161
+  92:dsp/engine2/../oscillator/variable_shape_oscillator.h ****       float master_frequency,
+ 583              		.loc 4 92 8 view .LVU161
  584 0024 92B0     		sub	sp, sp, #72
  585              		.cfi_def_cfa_offset 152
-  89:dsp/engine2/../oscillator/variable_shape_oscillator.h ****       float master_frequency,
- 586              		.loc 4 89 8 view .LVU162
+  92:dsp/engine2/../oscillator/variable_shape_oscillator.h ****       float master_frequency,
+ 586              		.loc 4 92 8 view .LVU162
  587 0026 F0EE608A 		vmov.f32	s17, s1
  588 002a F0EE619A 		vmov.f32	s19, s3
  589 002e B0EE429A 		vmov.f32	s18, s4
- 590              		.loc 4 100 5 view .LVU163
+ 590              		.loc 4 103 5 view .LVU163
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccOwY0r1.s 			page 25
+
+
  591 0032 80F2E580 		bge	.L35
- 101:dsp/engine2/../oscillator/variable_shape_oscillator.h ****       frequency = kMaxFrequency;
- 102:dsp/engine2/../oscillator/variable_shape_oscillator.h ****     }
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccarNeHR.s 			page 25
-
-
- 103:dsp/engine2/../oscillator/variable_shape_oscillator.h ****     
- 104:dsp/engine2/../oscillator/variable_shape_oscillator.h ****     if (frequency >= 0.25f) {
- 105:dsp/engine2/../oscillator/variable_shape_oscillator.h ****       pw = 0.5f;
- 106:dsp/engine2/../oscillator/variable_shape_oscillator.h ****     } else {
- 107:dsp/engine2/../oscillator/variable_shape_oscillator.h ****       CONSTRAIN(pw, frequency * 2.0f, 1.0f - 2.0f * frequency);
- 592              		.loc 4 107 7 view .LVU164
+ 104:dsp/engine2/../oscillator/variable_shape_oscillator.h ****       frequency = kMaxFrequency;
+ 105:dsp/engine2/../oscillator/variable_shape_oscillator.h ****     }
+ 106:dsp/engine2/../oscillator/variable_shape_oscillator.h ****     
+ 107:dsp/engine2/../oscillator/variable_shape_oscillator.h ****     if (frequency >= 0.25f) {
+ 108:dsp/engine2/../oscillator/variable_shape_oscillator.h ****       pw = 0.5f;
+ 109:dsp/engine2/../oscillator/variable_shape_oscillator.h ****     } else {
+ 110:dsp/engine2/../oscillator/variable_shape_oscillator.h ****       CONSTRAIN(pw, frequency * 2.0f, 1.0f - 2.0f * frequency);
+ 592              		.loc 4 110 7 view .LVU164
  593 0036 30EEA08A 		vadd.f32	s16, s1, s1
  594 003a B4EEC18A 		vcmpe.f32	s16, s2
  595 003e F1EE10FA 		vmrs	APSR_nzcv, FPSCR
  596 0042 0ADC     		bgt	.L21
- 597              		.loc 4 107 7 discriminator 2 view .LVU165
+ 597              		.loc 4 110 7 discriminator 2 view .LVU165
  598 0044 F7EE007A 		vmov.f32	s15, #1.0e+0
  599 0048 37EEC88A 		vsub.f32	s16, s15, s16
  600 004c B4EEC18A 		vcmpe.f32	s16, s2
@@ -1495,12 +1498,12 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccarNeHR.s 			page 1
  630              		.loc 7 39 3 is_stmt 1 view .LVU173
  631              	.LBB208:
  632              	.LBB209:
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccOwY0r1.s 			page 26
+
+
   40:../../stmlib/dsp/parameter_interpolator.h ****   }
  633              		.loc 7 40 5 view .LVU174
   40:../../stmlib/dsp/parameter_interpolator.h ****   }
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccarNeHR.s 			page 26
-
-
  634              		.loc 7 40 9 is_stmt 0 view .LVU175
  635 0066 B0EE680A 		vmov.f32	s0, s17
  636 006a 2A46     		mov	r2, r5
@@ -1555,12 +1558,12 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccarNeHR.s 			page 1
   40:../../stmlib/dsp/parameter_interpolator.h ****   }
  675              		.loc 7 40 5 view .LVU186
   40:../../stmlib/dsp/parameter_interpolator.h ****   }
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccOwY0r1.s 			page 27
+
+
  676              		.loc 7 40 9 is_stmt 0 view .LVU187
  677 0086 B0EE690A 		vmov.f32	s0, s19
  678 008a 2A46     		mov	r2, r5
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccarNeHR.s 			page 27
-
-
  679 008c 04F12001 		add	r1, r4, #32
  680              	.LVL46:
   40:../../stmlib/dsp/parameter_interpolator.h ****   }
@@ -1603,24 +1606,24 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccarNeHR.s 			page 1
  709              	.LBE218:
  710              	.LBE217:
  711              	.LBE216:
- 108:dsp/engine2/../oscillator/variable_shape_oscillator.h ****     }
- 109:dsp/engine2/../oscillator/variable_shape_oscillator.h **** 
- 110:dsp/engine2/../oscillator/variable_shape_oscillator.h ****     stmlib::ParameterInterpolator master_fm(
- 111:dsp/engine2/../oscillator/variable_shape_oscillator.h ****         &master_frequency_, master_frequency, size);
- 112:dsp/engine2/../oscillator/variable_shape_oscillator.h ****     stmlib::ParameterInterpolator fm(&slave_frequency_, frequency, size);
- 113:dsp/engine2/../oscillator/variable_shape_oscillator.h ****     stmlib::ParameterInterpolator pwm(&pw_, pw, size);
- 114:dsp/engine2/../oscillator/variable_shape_oscillator.h ****     stmlib::ParameterInterpolator waveshape_modulation(
- 115:dsp/engine2/../oscillator/variable_shape_oscillator.h ****         &waveshape_, waveshape, size);
- 116:dsp/engine2/../oscillator/variable_shape_oscillator.h ****     stmlib::ParameterInterpolator phase_modulation(
- 117:dsp/engine2/../oscillator/variable_shape_oscillator.h ****         &phase_modulation_, phase_modulation_amount, size);
- 118:dsp/engine2/../oscillator/variable_shape_oscillator.h **** 
- 119:dsp/engine2/../oscillator/variable_shape_oscillator.h ****     float next_sample = next_sample_;
- 712              		.loc 4 119 11 view .LVU197
+ 111:dsp/engine2/../oscillator/variable_shape_oscillator.h ****     }
+ 112:dsp/engine2/../oscillator/variable_shape_oscillator.h ****     
+ 113:dsp/engine2/../oscillator/variable_shape_oscillator.h ****     stmlib::ParameterInterpolator master_fm(
+ 114:dsp/engine2/../oscillator/variable_shape_oscillator.h ****         &master_frequency_, master_frequency, size);
+ 115:dsp/engine2/../oscillator/variable_shape_oscillator.h ****     stmlib::ParameterInterpolator fm(&slave_frequency_, frequency, size);
+ 116:dsp/engine2/../oscillator/variable_shape_oscillator.h ****     stmlib::ParameterInterpolator pwm(&pw_, pw, size);
+ 117:dsp/engine2/../oscillator/variable_shape_oscillator.h ****     stmlib::ParameterInterpolator waveshape_modulation(
+ 118:dsp/engine2/../oscillator/variable_shape_oscillator.h ****         &waveshape_, waveshape, size);
+ 119:dsp/engine2/../oscillator/variable_shape_oscillator.h ****     stmlib::ParameterInterpolator phase_modulation(
+ 120:dsp/engine2/../oscillator/variable_shape_oscillator.h ****         &phase_modulation_, phase_modulation_amount, size);
+ 121:dsp/engine2/../oscillator/variable_shape_oscillator.h **** 
+ 122:dsp/engine2/../oscillator/variable_shape_oscillator.h ****     float next_sample = next_sample_;
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccOwY0r1.s 			page 28
+
+
+ 712              		.loc 4 122 11 view .LVU197
  713 00a6 94ED02BA 		vldr.32	s22, [r4, #8]
  714              	.LVL52:
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccarNeHR.s 			page 28
-
-
  715              	.LBB219:
  716              	.LBB220:
  717              	.LBB221:
@@ -1652,12 +1655,12 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccarNeHR.s 			page 1
  740              	.LBE238:
  741              	.LBE237:
  742              	.LBE219:
- 120:dsp/engine2/../oscillator/variable_shape_oscillator.h ****     
- 121:dsp/engine2/../oscillator/variable_shape_oscillator.h ****     while (size--) {
- 743              		.loc 4 121 5 is_stmt 1 view .LVU201
+ 123:dsp/engine2/../oscillator/variable_shape_oscillator.h ****     
+ 124:dsp/engine2/../oscillator/variable_shape_oscillator.h ****     while (size--) {
+ 743              		.loc 4 124 5 is_stmt 1 view .LVU201
  744 00ba 013D     		subs	r5, r5, #1
  745              	.LVL55:
- 746              		.loc 4 121 5 is_stmt 0 view .LVU202
+ 746              		.loc 4 124 5 is_stmt 0 view .LVU202
  747 00bc C0F0DB80 		bcc	.L23
  748              	.LVL56:
  749              	.LBB309:
@@ -1671,24 +1674,24 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccarNeHR.s 			page 1
  756 00c0 DDED047A 		vldr.32	s15, [sp, #16]
  757              	.LBE222:
  758              	.LBE243:
- 122:dsp/engine2/../oscillator/variable_shape_oscillator.h ****       bool reset = false;
- 123:dsp/engine2/../oscillator/variable_shape_oscillator.h ****       bool transition_during_reset = false;
- 124:dsp/engine2/../oscillator/variable_shape_oscillator.h ****       float reset_time = 0.0f;
- 125:dsp/engine2/../oscillator/variable_shape_oscillator.h **** 
- 126:dsp/engine2/../oscillator/variable_shape_oscillator.h ****       float this_sample = next_sample;
- 127:dsp/engine2/../oscillator/variable_shape_oscillator.h ****       next_sample = 0.0f;
- 128:dsp/engine2/../oscillator/variable_shape_oscillator.h ****     
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccarNeHR.s 			page 29
+ 125:dsp/engine2/../oscillator/variable_shape_oscillator.h ****       bool reset = false;
+ 126:dsp/engine2/../oscillator/variable_shape_oscillator.h ****       bool transition_during_reset = false;
+ 127:dsp/engine2/../oscillator/variable_shape_oscillator.h ****       float reset_time = 0.0f;
+ 128:dsp/engine2/../oscillator/variable_shape_oscillator.h **** 
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccOwY0r1.s 			page 29
 
 
- 129:dsp/engine2/../oscillator/variable_shape_oscillator.h ****       const float master_frequency = master_fm.Next();
- 130:dsp/engine2/../oscillator/variable_shape_oscillator.h ****       const float slave_frequency = fm.Next();
- 131:dsp/engine2/../oscillator/variable_shape_oscillator.h ****       const float pw = pwm.Next();
- 132:dsp/engine2/../oscillator/variable_shape_oscillator.h ****       const float waveshape = waveshape_modulation.Next();
- 133:dsp/engine2/../oscillator/variable_shape_oscillator.h ****       
- 134:dsp/engine2/../oscillator/variable_shape_oscillator.h ****       const float square_amount = std::max(waveshape - 0.5f, 0.0f) * 2.0f;
- 135:dsp/engine2/../oscillator/variable_shape_oscillator.h ****       const float triangle_amount = std::max(1.0f - waveshape * 2.0f, 0.0f);
- 759              		.loc 4 135 51 view .LVU206
+ 129:dsp/engine2/../oscillator/variable_shape_oscillator.h ****       float this_sample = next_sample;
+ 130:dsp/engine2/../oscillator/variable_shape_oscillator.h ****       next_sample = 0.0f;
+ 131:dsp/engine2/../oscillator/variable_shape_oscillator.h ****     
+ 132:dsp/engine2/../oscillator/variable_shape_oscillator.h ****       const float master_frequency = master_fm.Next();
+ 133:dsp/engine2/../oscillator/variable_shape_oscillator.h ****       const float slave_frequency = fm.Next();
+ 134:dsp/engine2/../oscillator/variable_shape_oscillator.h ****       const float pw = pwm.Next();
+ 135:dsp/engine2/../oscillator/variable_shape_oscillator.h ****       const float waveshape = waveshape_modulation.Next();
+ 136:dsp/engine2/../oscillator/variable_shape_oscillator.h ****       
+ 137:dsp/engine2/../oscillator/variable_shape_oscillator.h ****       const float square_amount = std::max(waveshape - 0.5f, 0.0f) * 2.0f;
+ 138:dsp/engine2/../oscillator/variable_shape_oscillator.h ****       const float triangle_amount = std::max(1.0f - waveshape * 2.0f, 0.0f);
+ 759              		.loc 4 138 51 view .LVU206
  760 00c4 B7EE00CA 		vmov.f32	s24, #1.0e+0
  761              	.LBB244:
  762              	.LBB233:
@@ -1696,8 +1699,8 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccarNeHR.s 			page 1
  764 00c8 DDED0ABA 		vldr.32	s23, [sp, #40]
  765              	.LBE233:
  766              	.LBE244:
- 134:dsp/engine2/../oscillator/variable_shape_oscillator.h ****       const float triangle_amount = std::max(1.0f - waveshape * 2.0f, 0.0f);
- 767              		.loc 4 134 54 view .LVU208
+ 137:dsp/engine2/../oscillator/variable_shape_oscillator.h ****       const float triangle_amount = std::max(1.0f - waveshape * 2.0f, 0.0f);
+ 767              		.loc 4 137 54 view .LVU208
  768 00cc F6EE00FA 		vmov.f32	s31, #5.0e-1
  769              	.LBB245:
  770              	.LBB223:
@@ -1715,10 +1718,10 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccarNeHR.s 			page 1
  782 00d8 78EEABBA 		vadd.f32	s23, s17, s23
  783              	.LBE234:
  784              	.LBE247:
- 127:dsp/engine2/../oscillator/variable_shape_oscillator.h ****     
- 785              		.loc 4 127 19 view .LVU210
+ 130:dsp/engine2/../oscillator/variable_shape_oscillator.h ****     
+ 785              		.loc 4 130 19 view .LVU210
  786 00dc 9FED707A 		vldr.32	s14, .L43
- 787              		.loc 4 135 51 view .LVU211
+ 787              		.loc 4 138 51 view .LVU211
  788 00e0 F0EE00AA 		vmov.f32	s21, #2.0e+0
  789              	.LBB248:
  790              	.LBB224:
@@ -1735,14 +1738,14 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccarNeHR.s 			page 1
   59:../../stmlib/dsp/parameter_interpolator.h ****     value_ += increment_;
  800              		.loc 7 59 16 is_stmt 1 view .LVU215
  801              	.LBB228:
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccOwY0r1.s 			page 30
+
+
   60:../../stmlib/dsp/parameter_interpolator.h ****     return value_;
  802              		.loc 7 60 5 view .LVU216
  803              	.LBE228:
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccarNeHR.s 			page 30
-
-
  804              	.LBE249:
- 805              		.loc 4 135 51 is_stmt 0 view .LVU217
+ 805              		.loc 4 138 51 is_stmt 0 view .LVU217
  806 00e8 F0EE4CEA 		vmov.f32	s29, s24
  807              	.LBB250:
  808              	.LBB239:
@@ -1754,9 +1757,9 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccarNeHR.s 			page 1
  812              		.loc 7 60 12 view .LVU219
  813              	.LBE239:
  814              	.LBE250:
- 136:dsp/engine2/../oscillator/variable_shape_oscillator.h ****       
- 137:dsp/engine2/../oscillator/variable_shape_oscillator.h ****       const float slope_up = 1.0f / (pw);
- 815              		.loc 4 137 19 view .LVU220
+ 139:dsp/engine2/../oscillator/variable_shape_oscillator.h ****       
+ 140:dsp/engine2/../oscillator/variable_shape_oscillator.h ****       const float slope_up = 1.0f / (pw);
+ 815              		.loc 4 140 19 view .LVU220
  816 00f0 8CEE2BDA 		vdiv.f32	s26, s24, s23
  817              	.LBB251:
  818              	.LBB235:
@@ -1775,8 +1778,8 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccarNeHR.s 			page 1
  830 00fc 39EE8EEA 		vadd.f32	s28, s19, s28
  831              	.LBE229:
  832              	.LBE253:
- 134:dsp/engine2/../oscillator/variable_shape_oscillator.h ****       const float triangle_amount = std::max(1.0f - waveshape * 2.0f, 0.0f);
- 833              		.loc 4 134 54 view .LVU222
+ 137:dsp/engine2/../oscillator/variable_shape_oscillator.h ****       const float triangle_amount = std::max(1.0f - waveshape * 2.0f, 0.0f);
+ 833              		.loc 4 137 54 view .LVU222
  834 0100 77EEEFCA 		vsub.f32	s25, s15, s31
  835              	.LBB254:
  836              	.LBB241:
@@ -1785,8 +1788,8 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccarNeHR.s 			page 1
  838 0104 CDED0D7A 		vstr.32	s15, [sp, #52]
  839              	.LBE241:
  840              	.LBE254:
- 135:dsp/engine2/../oscillator/variable_shape_oscillator.h ****       
- 841              		.loc 4 135 51 view .LVU224
+ 138:dsp/engine2/../oscillator/variable_shape_oscillator.h ****       
+ 841              		.loc 4 138 51 view .LVU224
  842 0108 E7EEEAEA 		vfms.f32	s29, s15, s21
  843              	.LBB255:
  844              	.LBB230:
@@ -1795,12 +1798,12 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccarNeHR.s 			page 1
  846 010c 8DED07EA 		vstr.32	s28, [sp, #28]
  847              		.loc 7 61 5 is_stmt 1 view .LVU226
  848              	.LVL59:
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccOwY0r1.s 			page 31
+
+
  849              		.loc 7 61 5 is_stmt 0 view .LVU227
  850              	.LBE230:
  851              	.LBE255:
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccarNeHR.s 			page 31
-
-
  852              	.LBB256:
  853              	.LBI231:
   59:../../stmlib/dsp/parameter_interpolator.h ****     value_ += increment_;
@@ -1855,12 +1858,12 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccarNeHR.s 			page 1
   27:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****  * Copyright (c) 1994
   28:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****  * Hewlett-Packard Company
   29:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****  *
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccOwY0r1.s 			page 32
+
+
   30:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****  * Permission to use, copy, modify, distribute and sell this software
   31:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****  * and its documentation for any purpose is hereby granted without fee,
   32:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****  * provided that the above copyright notice appear in all copies and
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccarNeHR.s 			page 32
-
-
   33:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****  * that both that copyright notice and this permission notice appear
   34:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****  * in supporting documentation.  Hewlett-Packard Company makes no
   35:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****  * representations about the suitability of this software for any
@@ -1915,12 +1918,12 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccarNeHR.s 			page 1
   84:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****    * A constexpr wrapper for __builtin_memcmp.
   85:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****    * @param __num The number of elements of type _Tp (not bytes).
   86:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****    */
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccOwY0r1.s 			page 33
+
+
   87:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****   template<typename _Tp, typename _Up>
   88:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****     _GLIBCXX14_CONSTEXPR
   89:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****     inline int
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccarNeHR.s 			page 33
-
-
   90:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****     __memcmp(const _Tp* __first1, const _Up* __first2, size_t __num)
   91:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****     {
   92:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** #if __cplusplus >= 201103L
@@ -1975,12 +1978,12 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccarNeHR.s 			page 1
  141:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****    *  @ingroup mutating_algorithms
  142:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****    *  @param  __a  An iterator.
  143:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****    *  @param  __b  Another iterator.
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccOwY0r1.s 			page 34
+
+
  144:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****    *  @return   Nothing.
  145:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****    *
  146:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****    *  This function swaps the values pointed to by two iterators, not the
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccarNeHR.s 			page 34
-
-
  147:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****    *  iterators themselves.
  148:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****   */
  149:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****   template<typename _ForwardIterator1, typename _ForwardIterator2>
@@ -2035,12 +2038,12 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccarNeHR.s 			page 1
  198:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****   template<typename _ForwardIterator1, typename _ForwardIterator2>
  199:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****     _GLIBCXX20_CONSTEXPR
  200:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****     _ForwardIterator2
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccOwY0r1.s 			page 35
+
+
  201:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****     swap_ranges(_ForwardIterator1 __first1, _ForwardIterator1 __last1,
  202:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** 		_ForwardIterator2 __first2)
  203:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****     {
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccarNeHR.s 			page 35
-
-
  204:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****       // concept requirements
  205:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****       __glibcxx_function_requires(_Mutable_ForwardIteratorConcept<
  206:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** 				  _ForwardIterator1>)
@@ -2094,13 +2097,13 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccarNeHR.s 			page 1
  254:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****     max(const _Tp& __a, const _Tp& __b)
  873              		.loc 9 254 5 is_stmt 1 view .LVU236
  874              	.LBE258:
- 138:dsp/engine2/../oscillator/variable_shape_oscillator.h ****       const float slope_down = 1.0f / (1.0f - pw);
- 875              		.loc 4 138 45 is_stmt 0 view .LVU237
+ 141:dsp/engine2/../oscillator/variable_shape_oscillator.h ****       const float slope_down = 1.0f / (1.0f - pw);
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccOwY0r1.s 			page 36
+
+
+ 875              		.loc 4 141 45 is_stmt 0 view .LVU237
  876 0110 7CEE6B7A 		vsub.f32	s15, s24, s23
  877              	.LVL60:
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccarNeHR.s 			page 36
-
-
  878              	.LBB262:
  879              	.LBB259:
  255:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****     {
@@ -2112,44 +2115,52 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccarNeHR.s 			page 1
  881 0114 F5EEC0CA 		vcmpe.f32	s25, #0
  882              	.LBE259:
  883              	.LBE262:
- 884              		.loc 4 138 19 view .LVU239
+ 884              		.loc 4 141 19 view .LVU239
  885 0118 8CEE27FA 		vdiv.f32	s30, s24, s15
- 139:dsp/engine2/../oscillator/variable_shape_oscillator.h **** 
- 140:dsp/engine2/../oscillator/variable_shape_oscillator.h ****       if (enable_sync) {
- 141:dsp/engine2/../oscillator/variable_shape_oscillator.h ****         master_phase_ += master_frequency;
- 142:dsp/engine2/../oscillator/variable_shape_oscillator.h ****         if (master_phase_ >= 1.0f) {
- 143:dsp/engine2/../oscillator/variable_shape_oscillator.h ****           master_phase_ -= 1.0f;
- 144:dsp/engine2/../oscillator/variable_shape_oscillator.h ****           reset_time = master_phase_ / master_frequency;
- 145:dsp/engine2/../oscillator/variable_shape_oscillator.h ****       
- 146:dsp/engine2/../oscillator/variable_shape_oscillator.h ****           float slave_phase_at_reset = slave_phase_ + \
- 147:dsp/engine2/../oscillator/variable_shape_oscillator.h ****               (1.0f - reset_time) * slave_frequency;
- 148:dsp/engine2/../oscillator/variable_shape_oscillator.h ****           reset = true;
- 149:dsp/engine2/../oscillator/variable_shape_oscillator.h ****           if (slave_phase_at_reset >= 1.0f) {
- 150:dsp/engine2/../oscillator/variable_shape_oscillator.h ****             slave_phase_at_reset -= 1.0f;
- 151:dsp/engine2/../oscillator/variable_shape_oscillator.h ****             transition_during_reset = true;
- 152:dsp/engine2/../oscillator/variable_shape_oscillator.h ****           }
- 153:dsp/engine2/../oscillator/variable_shape_oscillator.h ****           if (!high_ && slave_phase_at_reset >= pw) {
+ 142:dsp/engine2/../oscillator/variable_shape_oscillator.h **** 
+ 143:dsp/engine2/../oscillator/variable_shape_oscillator.h ****       if (enable_sync) {
+ 144:dsp/engine2/../oscillator/variable_shape_oscillator.h ****         master_phase_ += master_frequency;
+ 145:dsp/engine2/../oscillator/variable_shape_oscillator.h ****         if (master_phase_ >= 1.0f) {
+ 146:dsp/engine2/../oscillator/variable_shape_oscillator.h ****           master_phase_ -= 1.0f;
+ 147:dsp/engine2/../oscillator/variable_shape_oscillator.h ****           reset_time = master_phase_ / master_frequency;
+ 148:dsp/engine2/../oscillator/variable_shape_oscillator.h ****       
+ 149:dsp/engine2/../oscillator/variable_shape_oscillator.h ****           float slave_phase_at_reset = slave_phase_ + \
+ 150:dsp/engine2/../oscillator/variable_shape_oscillator.h ****               (1.0f - reset_time) * slave_frequency;
+ 151:dsp/engine2/../oscillator/variable_shape_oscillator.h ****           reset = true;
+ 152:dsp/engine2/../oscillator/variable_shape_oscillator.h ****           if (slave_phase_at_reset >= 1.0f) {
+ 153:dsp/engine2/../oscillator/variable_shape_oscillator.h ****             slave_phase_at_reset -= 1.0f;
  154:dsp/engine2/../oscillator/variable_shape_oscillator.h ****             transition_during_reset = true;
  155:dsp/engine2/../oscillator/variable_shape_oscillator.h ****           }
- 156:dsp/engine2/../oscillator/variable_shape_oscillator.h ****           float value = ComputeNaiveSample(
- 157:dsp/engine2/../oscillator/variable_shape_oscillator.h ****               slave_phase_at_reset,
- 158:dsp/engine2/../oscillator/variable_shape_oscillator.h ****               pw,
- 159:dsp/engine2/../oscillator/variable_shape_oscillator.h ****               slope_up,
- 160:dsp/engine2/../oscillator/variable_shape_oscillator.h ****               slope_down,
- 161:dsp/engine2/../oscillator/variable_shape_oscillator.h ****               triangle_amount,
- 162:dsp/engine2/../oscillator/variable_shape_oscillator.h ****               square_amount);
- 163:dsp/engine2/../oscillator/variable_shape_oscillator.h ****           this_sample -= value * stmlib::ThisBlepSample(reset_time);
- 164:dsp/engine2/../oscillator/variable_shape_oscillator.h ****           next_sample -= value * stmlib::NextBlepSample(reset_time);
- 165:dsp/engine2/../oscillator/variable_shape_oscillator.h ****         }
- 166:dsp/engine2/../oscillator/variable_shape_oscillator.h ****       }
- 167:dsp/engine2/../oscillator/variable_shape_oscillator.h ****       
- 168:dsp/engine2/../oscillator/variable_shape_oscillator.h ****       slave_phase_ += slave_frequency;
- 886              		.loc 4 168 20 view .LVU240
+ 156:dsp/engine2/../oscillator/variable_shape_oscillator.h ****           if (!high_ && slave_phase_at_reset >= pw) {
+ 157:dsp/engine2/../oscillator/variable_shape_oscillator.h ****             transition_during_reset = true;
+ 158:dsp/engine2/../oscillator/variable_shape_oscillator.h ****           }
+ 159:dsp/engine2/../oscillator/variable_shape_oscillator.h ****           float value = ComputeNaiveSample(
+ 160:dsp/engine2/../oscillator/variable_shape_oscillator.h ****               slave_phase_at_reset,
+ 161:dsp/engine2/../oscillator/variable_shape_oscillator.h ****               pw,
+ 162:dsp/engine2/../oscillator/variable_shape_oscillator.h ****               slope_up,
+ 163:dsp/engine2/../oscillator/variable_shape_oscillator.h ****               slope_down,
+ 164:dsp/engine2/../oscillator/variable_shape_oscillator.h ****               triangle_amount,
+ 165:dsp/engine2/../oscillator/variable_shape_oscillator.h ****               square_amount);
+ 166:dsp/engine2/../oscillator/variable_shape_oscillator.h ****           this_sample -= value * stmlib::ThisBlepSample(reset_time);
+ 167:dsp/engine2/../oscillator/variable_shape_oscillator.h ****           next_sample -= value * stmlib::NextBlepSample(reset_time);
+ 168:dsp/engine2/../oscillator/variable_shape_oscillator.h ****         }
+ 169:dsp/engine2/../oscillator/variable_shape_oscillator.h ****       } else if (output_phase) {
+ 170:dsp/engine2/../oscillator/variable_shape_oscillator.h ****         master_phase_ += master_frequency;
+ 171:dsp/engine2/../oscillator/variable_shape_oscillator.h ****         if (master_phase_ >= 1.0f) {
+ 172:dsp/engine2/../oscillator/variable_shape_oscillator.h ****           master_phase_ -= 1.0f;
+ 173:dsp/engine2/../oscillator/variable_shape_oscillator.h ****         }
+ 174:dsp/engine2/../oscillator/variable_shape_oscillator.h ****       }
+ 175:dsp/engine2/../oscillator/variable_shape_oscillator.h ****       
+ 176:dsp/engine2/../oscillator/variable_shape_oscillator.h ****       slave_phase_ += slave_frequency;
+ 886              		.loc 4 176 20 view .LVU240
  887 011c D4ED017A 		vldr.32	s15, [r4, #4]
  888              	.LBB263:
  889              	.LBB260:
  890              		.loc 9 259 7 view .LVU241
  891 0120 F1EE10FA 		vmrs	APSR_nzcv, FPSCR
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccOwY0r1.s 			page 37
+
+
  892              	.LBE260:
  893              	.LBE263:
  894              	.LBB264:
@@ -2157,10 +2168,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccarNeHR.s 			page 1
  896 0124 F5EEC0EA 		vcmpe.f32	s29, #0
  897              	.LBE265:
  898              	.LBE264:
- 899              		.loc 4 168 20 view .LVU242
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccarNeHR.s 			page 37
-
-
+ 899              		.loc 4 176 20 view .LVU242
  900 0128 77EE8E7A 		vadd.f32	s15, s15, s28
  901              	.LBB268:
  902              	.LBB261:
@@ -2179,8 +2187,8 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccarNeHR.s 			page 1
  913 0132 F1EE10FA 		vmrs	APSR_nzcv, FPSCR
  914              	.LBE266:
  915              	.LBE269:
- 134:dsp/engine2/../oscillator/variable_shape_oscillator.h ****       const float triangle_amount = std::max(1.0f - waveshape * 2.0f, 0.0f);
- 916              		.loc 4 134 19 view .LVU246
+ 137:dsp/engine2/../oscillator/variable_shape_oscillator.h ****       const float triangle_amount = std::max(1.0f - waveshape * 2.0f, 0.0f);
+ 916              		.loc 4 137 19 view .LVU246
  917 0136 7CEEACCA 		vadd.f32	s25, s25, s25
  918              	.LVL62:
  919              	.LBB270:
@@ -2188,7 +2196,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccarNeHR.s 			page 1
  254:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****     {
  921              		.loc 9 254 5 is_stmt 1 view .LVU247
  922              	.LBE270:
- 923              		.loc 4 168 20 is_stmt 0 view .LVU248
+ 923              		.loc 4 176 20 is_stmt 0 view .LVU248
  924 013a C4ED017A 		vstr.32	s15, [r4, #4]
  925              	.LBB271:
  926              	.LBB267:
@@ -2200,51 +2208,51 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccarNeHR.s 			page 1
  932              		.loc 9 260 9 view .LVU250
  933              	.LBE267:
  934              	.LBE271:
- 169:dsp/engine2/../oscillator/variable_shape_oscillator.h ****       while (transition_during_reset || !reset) {
- 935              		.loc 4 169 38 is_stmt 1 view .LVU251
+ 177:dsp/engine2/../oscillator/variable_shape_oscillator.h ****       while (transition_during_reset || !reset) {
+ 935              		.loc 4 177 38 is_stmt 1 view .LVU251
  936              	.LBB272:
- 170:dsp/engine2/../oscillator/variable_shape_oscillator.h ****         if (!high_) {
- 937              		.loc 4 170 9 is_stmt 0 view .LVU252
+ 178:dsp/engine2/../oscillator/variable_shape_oscillator.h ****         if (!high_) {
+ 937              		.loc 4 178 9 is_stmt 0 view .LVU252
  938 0144 237C     		ldrb	r3, [r4, #16]	@ zero_extendqisi2
  939              	.LBB273:
- 171:dsp/engine2/../oscillator/variable_shape_oscillator.h ****           if (slave_phase_ < pw) {
- 940              		.loc 4 171 15 view .LVU253
+ 179:dsp/engine2/../oscillator/variable_shape_oscillator.h ****           if (slave_phase_ < pw) {
+ 940              		.loc 4 179 15 view .LVU253
  941 0146 94ED018A 		vldr.32	s16, [r4, #4]
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccOwY0r1.s 			page 38
+
+
  942              	.LBE273:
- 170:dsp/engine2/../oscillator/variable_shape_oscillator.h ****         if (!high_) {
- 943              		.loc 4 170 9 view .LVU254
+ 178:dsp/engine2/../oscillator/variable_shape_oscillator.h ****         if (!high_) {
+ 943              		.loc 4 178 9 view .LVU254
  944 014a C3BB     		cbnz	r3, .L26
  945              	.LBB284:
- 946              		.loc 4 171 11 view .LVU255
+ 946              		.loc 4 179 11 view .LVU255
  947 014c B4EEEB8A 		vcmpe.f32	s16, s23
  948 0150 F1EE10FA 		vmrs	APSR_nzcv, FPSCR
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccarNeHR.s 			page 38
-
-
  949 0154 3DD4     		bmi	.L27
- 172:dsp/engine2/../oscillator/variable_shape_oscillator.h ****             break;
- 173:dsp/engine2/../oscillator/variable_shape_oscillator.h ****           }
- 174:dsp/engine2/../oscillator/variable_shape_oscillator.h ****           float t = (slave_phase_ - pw) / (previous_pw_ - pw + slave_frequency);
- 950              		.loc 4 174 57 view .LVU256
+ 180:dsp/engine2/../oscillator/variable_shape_oscillator.h ****             break;
+ 181:dsp/engine2/../oscillator/variable_shape_oscillator.h ****           }
+ 182:dsp/engine2/../oscillator/variable_shape_oscillator.h ****           float t = (slave_phase_ - pw) / (previous_pw_ - pw + slave_frequency);
+ 950              		.loc 4 182 57 view .LVU256
  951 0156 D4ED037A 		vldr.32	s15, [r4, #12]
- 952              		.loc 4 174 35 view .LVU257
+ 952              		.loc 4 182 35 view .LVU257
  953 015a 38EE6B6A 		vsub.f32	s12, s16, s23
- 175:dsp/engine2/../oscillator/variable_shape_oscillator.h ****           float triangle_step = (slope_up + slope_down) * slave_frequency;
- 954              		.loc 4 175 43 view .LVU258
+ 183:dsp/engine2/../oscillator/variable_shape_oscillator.h ****           float triangle_step = (slope_up + slope_down) * slave_frequency;
+ 954              		.loc 4 183 43 view .LVU258
  955 015e 7DEE0FDA 		vadd.f32	s27, s26, s30
- 174:dsp/engine2/../oscillator/variable_shape_oscillator.h ****           float triangle_step = (slope_up + slope_down) * slave_frequency;
- 956              		.loc 4 174 57 view .LVU259
+ 182:dsp/engine2/../oscillator/variable_shape_oscillator.h ****           float triangle_step = (slope_up + slope_down) * slave_frequency;
+ 956              		.loc 4 182 57 view .LVU259
  957 0162 77EEEB7A 		vsub.f32	s15, s15, s23
- 958              		.loc 4 175 17 view .LVU260
+ 958              		.loc 4 183 17 view .LVU260
  959 0166 6DEE8EDA 		vmul.f32	s27, s27, s28
- 174:dsp/engine2/../oscillator/variable_shape_oscillator.h ****           float triangle_step = (slope_up + slope_down) * slave_frequency;
- 960              		.loc 4 174 62 view .LVU261
+ 182:dsp/engine2/../oscillator/variable_shape_oscillator.h ****           float triangle_step = (slope_up + slope_down) * slave_frequency;
+ 960              		.loc 4 182 62 view .LVU261
  961 016a 77EE8E7A 		vadd.f32	s15, s15, s28
- 176:dsp/engine2/../oscillator/variable_shape_oscillator.h ****           triangle_step *= triangle_amount;
- 962              		.loc 4 176 25 view .LVU262
+ 184:dsp/engine2/../oscillator/variable_shape_oscillator.h ****           triangle_step *= triangle_amount;
+ 962              		.loc 4 184 25 view .LVU262
  963 016e 6EEEADDA 		vmul.f32	s27, s29, s27
- 174:dsp/engine2/../oscillator/variable_shape_oscillator.h ****           float triangle_step = (slope_up + slope_down) * slave_frequency;
- 964              		.loc 4 174 17 view .LVU263
+ 182:dsp/engine2/../oscillator/variable_shape_oscillator.h ****           float triangle_step = (slope_up + slope_down) * slave_frequency;
+ 964              		.loc 4 182 17 view .LVU263
  965 0172 C6EE276A 		vdiv.f32	s13, s12, s15
  966              	.LVL64:
  967              	.LBB274:
@@ -2270,17 +2278,17 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccarNeHR.s 			page 1
  983              	.LBB280:
  984              	.LBB276:
   38:../../stmlib/dsp/polyblep.h **** }
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccOwY0r1.s 			page 39
+
+
  985              		.loc 8 38 21 view .LVU268
  986 0182 67EEA67A 		vmul.f32	s15, s15, s13
  987              	.LBE276:
  988              	.LBE280:
- 177:dsp/engine2/../oscillator/variable_shape_oscillator.h ****           
- 178:dsp/engine2/../oscillator/variable_shape_oscillator.h ****           this_sample += square_amount * stmlib::ThisBlepSample(t);
- 989              		.loc 4 178 23 view .LVU269
+ 185:dsp/engine2/../oscillator/variable_shape_oscillator.h ****           
+ 186:dsp/engine2/../oscillator/variable_shape_oscillator.h ****           this_sample += square_amount * stmlib::ThisBlepSample(t);
+ 989              		.loc 4 186 23 view .LVU269
  990 0186 ACEEA7BA 		vfma.f32	s22, s25, s15
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccarNeHR.s 			page 39
-
-
  991              	.LVL65:
  992              	.LBB281:
  993              	.LBI277:
@@ -2300,11 +2308,11 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccarNeHR.s 			page 1
  1002 0192 67EE807A 		vmul.f32	s15, s15, s0
  1003              	.LBE279:
  1004              	.LBE281:
- 179:dsp/engine2/../oscillator/variable_shape_oscillator.h ****           next_sample += square_amount * stmlib::NextBlepSample(t);
- 1005              		.loc 4 179 23 view .LVU275
+ 187:dsp/engine2/../oscillator/variable_shape_oscillator.h ****           next_sample += square_amount * stmlib::NextBlepSample(t);
+ 1005              		.loc 4 187 23 view .LVU275
  1006 0196 ACEEA77A 		vfma.f32	s14, s25, s15
  1007              	.LVL66:
- 1008              		.loc 4 179 23 view .LVU276
+ 1008              		.loc 4 187 23 view .LVU276
  1009 019a 8DED007A 		vstr.32	s14, [sp]	@ int
  1010              	.LVL67:
  1011              	.LBB282:
@@ -2321,234 +2329,234 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccarNeHR.s 			page 1
  1019              		.loc 8 54 34 view .LVU280
  1020              	.LBE283:
  1021              	.LBE282:
- 180:dsp/engine2/../oscillator/variable_shape_oscillator.h ****           this_sample -= triangle_step * stmlib::ThisIntegratedBlepSample(t);
- 181:dsp/engine2/../oscillator/variable_shape_oscillator.h ****           next_sample -= triangle_step * stmlib::NextIntegratedBlepSample(t);
- 1022              		.loc 4 181 74 view .LVU281
+ 188:dsp/engine2/../oscillator/variable_shape_oscillator.h ****           this_sample -= triangle_step * stmlib::ThisIntegratedBlepSample(t);
+ 189:dsp/engine2/../oscillator/variable_shape_oscillator.h ****           next_sample -= triangle_step * stmlib::NextIntegratedBlepSample(t);
+ 1022              		.loc 4 189 74 view .LVU281
  1023 01a2 DDED016A 		vldr.32	s13, [sp, #4]	@ int
- 180:dsp/engine2/../oscillator/variable_shape_oscillator.h ****           this_sample -= triangle_step * stmlib::ThisIntegratedBlepSample(t);
- 1024              		.loc 4 180 23 view .LVU282
+ 188:dsp/engine2/../oscillator/variable_shape_oscillator.h ****           this_sample -= triangle_step * stmlib::ThisIntegratedBlepSample(t);
+ 1024              		.loc 4 188 23 view .LVU282
  1025 01a6 ADEEC0BA 		vfms.f32	s22, s27, s0
  1026              	.LVL69:
- 1027              		.loc 4 181 74 view .LVU283
+ 1027              		.loc 4 189 74 view .LVU283
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccOwY0r1.s 			page 40
+
+
  1028 01aa B0EE660A 		vmov.f32	s0, s13
  1029 01ae FFF7FEFF 		bl	_ZN6stmlib24NextIntegratedBlepSampleEf
  1030              	.LVL70:
- 1031              		.loc 4 181 23 view .LVU284
+ 1031              		.loc 4 189 23 view .LVU284
  1032 01b2 9DED007A 		vldr.32	s14, [sp]	@ int
- 182:dsp/engine2/../oscillator/variable_shape_oscillator.h ****           high_ = true;
- 1033              		.loc 4 182 17 view .LVU285
+ 190:dsp/engine2/../oscillator/variable_shape_oscillator.h ****           high_ = true;
+ 1033              		.loc 4 190 17 view .LVU285
  1034 01b6 0123     		movs	r3, #1
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccarNeHR.s 			page 40
-
-
- 181:dsp/engine2/../oscillator/variable_shape_oscillator.h ****           high_ = true;
- 1035              		.loc 4 181 23 view .LVU286
+ 189:dsp/engine2/../oscillator/variable_shape_oscillator.h ****           high_ = true;
+ 1035              		.loc 4 189 23 view .LVU286
  1036 01b8 A0EE6D7A 		vfms.f32	s14, s0, s27
  1037              	.LVL71:
- 1038              		.loc 4 182 17 view .LVU287
+ 1038              		.loc 4 190 17 view .LVU287
  1039 01bc 2374     		strb	r3, [r4, #16]
  1040              	.LVL72:
  1041              	.L26:
- 1042              		.loc 4 182 17 view .LVU288
+ 1042              		.loc 4 190 17 view .LVU288
  1043              	.LBE284:
  1044              	.LBE272:
  1045              	.LBB285:
  1046              	.LBB286:
- 183:dsp/engine2/../oscillator/variable_shape_oscillator.h ****         }
- 184:dsp/engine2/../oscillator/variable_shape_oscillator.h ****       
- 185:dsp/engine2/../oscillator/variable_shape_oscillator.h ****         if (high_) {
- 186:dsp/engine2/../oscillator/variable_shape_oscillator.h ****           if (slave_phase_ < 1.0f) {
- 1047              		.loc 4 186 11 view .LVU289
+ 191:dsp/engine2/../oscillator/variable_shape_oscillator.h ****         }
+ 192:dsp/engine2/../oscillator/variable_shape_oscillator.h ****       
+ 193:dsp/engine2/../oscillator/variable_shape_oscillator.h ****         if (high_) {
+ 194:dsp/engine2/../oscillator/variable_shape_oscillator.h ****           if (slave_phase_ < 1.0f) {
+ 1047              		.loc 4 194 11 view .LVU289
  1048 01be B4EECC8A 		vcmpe.f32	s16, s24
  1049 01c2 F1EE10FA 		vmrs	APSR_nzcv, FPSCR
  1050 01c6 20D5     		bpl	.L42
  1051              	.LVL73:
- 1052              		.loc 4 186 11 view .LVU290
+ 1052              		.loc 4 194 11 view .LVU290
  1053              	.LBE286:
  1054              	.LBE285:
  1055              	.LBB298:
  1056              	.LBI298:
- 187:dsp/engine2/../oscillator/variable_shape_oscillator.h ****             break;
- 188:dsp/engine2/../oscillator/variable_shape_oscillator.h ****           }
- 189:dsp/engine2/../oscillator/variable_shape_oscillator.h ****           slave_phase_ -= 1.0f;
- 190:dsp/engine2/../oscillator/variable_shape_oscillator.h ****           float t = slave_phase_ / slave_frequency;
- 191:dsp/engine2/../oscillator/variable_shape_oscillator.h ****           float triangle_step = (slope_up + slope_down) * slave_frequency;
- 192:dsp/engine2/../oscillator/variable_shape_oscillator.h ****           triangle_step *= triangle_amount;
- 193:dsp/engine2/../oscillator/variable_shape_oscillator.h **** 
- 194:dsp/engine2/../oscillator/variable_shape_oscillator.h ****           this_sample -= (1.0f - triangle_amount) * stmlib::ThisBlepSample(t);
- 195:dsp/engine2/../oscillator/variable_shape_oscillator.h ****           next_sample -= (1.0f - triangle_amount) * stmlib::NextBlepSample(t);
- 196:dsp/engine2/../oscillator/variable_shape_oscillator.h ****           this_sample += triangle_step * stmlib::ThisIntegratedBlepSample(t);
- 197:dsp/engine2/../oscillator/variable_shape_oscillator.h ****           next_sample += triangle_step * stmlib::NextIntegratedBlepSample(t);
- 198:dsp/engine2/../oscillator/variable_shape_oscillator.h ****           high_ = false;
- 199:dsp/engine2/../oscillator/variable_shape_oscillator.h ****         }
- 200:dsp/engine2/../oscillator/variable_shape_oscillator.h ****       }
- 201:dsp/engine2/../oscillator/variable_shape_oscillator.h ****     
- 202:dsp/engine2/../oscillator/variable_shape_oscillator.h ****       if (enable_sync && reset) {
- 203:dsp/engine2/../oscillator/variable_shape_oscillator.h ****         slave_phase_ = reset_time * slave_frequency;
- 204:dsp/engine2/../oscillator/variable_shape_oscillator.h ****         high_ = false;
- 205:dsp/engine2/../oscillator/variable_shape_oscillator.h ****       }
- 206:dsp/engine2/../oscillator/variable_shape_oscillator.h ****     
- 207:dsp/engine2/../oscillator/variable_shape_oscillator.h ****       next_sample += ComputeNaiveSample(
- 208:dsp/engine2/../oscillator/variable_shape_oscillator.h ****           slave_phase_,
- 209:dsp/engine2/../oscillator/variable_shape_oscillator.h ****           pw,
- 210:dsp/engine2/../oscillator/variable_shape_oscillator.h ****           slope_up,
- 211:dsp/engine2/../oscillator/variable_shape_oscillator.h ****           slope_down,
- 212:dsp/engine2/../oscillator/variable_shape_oscillator.h ****           triangle_amount,
- 213:dsp/engine2/../oscillator/variable_shape_oscillator.h ****           square_amount);
- 214:dsp/engine2/../oscillator/variable_shape_oscillator.h ****       previous_pw_ = pw;
- 215:dsp/engine2/../oscillator/variable_shape_oscillator.h **** 
- 216:dsp/engine2/../oscillator/variable_shape_oscillator.h ****       if (output_phase) {
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccarNeHR.s 			page 41
+ 195:dsp/engine2/../oscillator/variable_shape_oscillator.h ****             break;
+ 196:dsp/engine2/../oscillator/variable_shape_oscillator.h ****           }
+ 197:dsp/engine2/../oscillator/variable_shape_oscillator.h ****           slave_phase_ -= 1.0f;
+ 198:dsp/engine2/../oscillator/variable_shape_oscillator.h ****           float t = slave_phase_ / slave_frequency;
+ 199:dsp/engine2/../oscillator/variable_shape_oscillator.h ****           float triangle_step = (slope_up + slope_down) * slave_frequency;
+ 200:dsp/engine2/../oscillator/variable_shape_oscillator.h ****           triangle_step *= triangle_amount;
+ 201:dsp/engine2/../oscillator/variable_shape_oscillator.h **** 
+ 202:dsp/engine2/../oscillator/variable_shape_oscillator.h ****           this_sample -= (1.0f - triangle_amount) * stmlib::ThisBlepSample(t);
+ 203:dsp/engine2/../oscillator/variable_shape_oscillator.h ****           next_sample -= (1.0f - triangle_amount) * stmlib::NextBlepSample(t);
+ 204:dsp/engine2/../oscillator/variable_shape_oscillator.h ****           this_sample += triangle_step * stmlib::ThisIntegratedBlepSample(t);
+ 205:dsp/engine2/../oscillator/variable_shape_oscillator.h ****           next_sample += triangle_step * stmlib::NextIntegratedBlepSample(t);
+ 206:dsp/engine2/../oscillator/variable_shape_oscillator.h ****           high_ = false;
+ 207:dsp/engine2/../oscillator/variable_shape_oscillator.h ****         }
+ 208:dsp/engine2/../oscillator/variable_shape_oscillator.h ****       }
+ 209:dsp/engine2/../oscillator/variable_shape_oscillator.h ****     
+ 210:dsp/engine2/../oscillator/variable_shape_oscillator.h ****       if (enable_sync && reset) {
+ 211:dsp/engine2/../oscillator/variable_shape_oscillator.h ****         slave_phase_ = reset_time * slave_frequency;
+ 212:dsp/engine2/../oscillator/variable_shape_oscillator.h ****         high_ = false;
+ 213:dsp/engine2/../oscillator/variable_shape_oscillator.h ****       }
+ 214:dsp/engine2/../oscillator/variable_shape_oscillator.h ****     
+ 215:dsp/engine2/../oscillator/variable_shape_oscillator.h ****       next_sample += ComputeNaiveSample(
+ 216:dsp/engine2/../oscillator/variable_shape_oscillator.h ****           slave_phase_,
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccOwY0r1.s 			page 41
 
 
- 217:dsp/engine2/../oscillator/variable_shape_oscillator.h ****         float phasor = master_phase_;
- 218:dsp/engine2/../oscillator/variable_shape_oscillator.h ****         if (enable_sync) {
- 219:dsp/engine2/../oscillator/variable_shape_oscillator.h ****           // A trick to prevent discontinuities when the phase wraps around.
- 220:dsp/engine2/../oscillator/variable_shape_oscillator.h ****           const float w = 4.0f * (1.0f - master_phase_) * master_phase_;
- 221:dsp/engine2/../oscillator/variable_shape_oscillator.h ****           this_sample *= w * (2.0f - w);
- 222:dsp/engine2/../oscillator/variable_shape_oscillator.h ****           
- 223:dsp/engine2/../oscillator/variable_shape_oscillator.h ****           // Apply some asymmetry on the main phasor too.
- 224:dsp/engine2/../oscillator/variable_shape_oscillator.h ****           const float p2 = phasor * phasor;
- 225:dsp/engine2/../oscillator/variable_shape_oscillator.h ****           phasor += (p2 * p2 - phasor) * fabsf(pw - 0.5f) * 2.0f;
- 226:dsp/engine2/../oscillator/variable_shape_oscillator.h ****         }
- 227:dsp/engine2/../oscillator/variable_shape_oscillator.h ****         *out++ = phasor + phase_modulation.Next() * this_sample;
- 228:dsp/engine2/../oscillator/variable_shape_oscillator.h ****       } else {
- 229:dsp/engine2/../oscillator/variable_shape_oscillator.h ****         *out++ = (2.0f * this_sample - 1.0f);
- 230:dsp/engine2/../oscillator/variable_shape_oscillator.h ****       }
- 231:dsp/engine2/../oscillator/variable_shape_oscillator.h ****     }
- 232:dsp/engine2/../oscillator/variable_shape_oscillator.h ****     
- 233:dsp/engine2/../oscillator/variable_shape_oscillator.h ****     next_sample_ = next_sample;
- 234:dsp/engine2/../oscillator/variable_shape_oscillator.h ****   }
- 235:dsp/engine2/../oscillator/variable_shape_oscillator.h **** 
- 236:dsp/engine2/../oscillator/variable_shape_oscillator.h ****   inline void set_master_phase(float master_phase) {
- 237:dsp/engine2/../oscillator/variable_shape_oscillator.h ****     master_phase_ = master_phase;
- 238:dsp/engine2/../oscillator/variable_shape_oscillator.h ****   }
- 239:dsp/engine2/../oscillator/variable_shape_oscillator.h **** 
- 240:dsp/engine2/../oscillator/variable_shape_oscillator.h ****  private:
- 241:dsp/engine2/../oscillator/variable_shape_oscillator.h ****   inline float ComputeNaiveSample(
- 1057              		.loc 4 241 16 is_stmt 1 view .LVU291
+ 217:dsp/engine2/../oscillator/variable_shape_oscillator.h ****           pw,
+ 218:dsp/engine2/../oscillator/variable_shape_oscillator.h ****           slope_up,
+ 219:dsp/engine2/../oscillator/variable_shape_oscillator.h ****           slope_down,
+ 220:dsp/engine2/../oscillator/variable_shape_oscillator.h ****           triangle_amount,
+ 221:dsp/engine2/../oscillator/variable_shape_oscillator.h ****           square_amount);
+ 222:dsp/engine2/../oscillator/variable_shape_oscillator.h ****       previous_pw_ = pw;
+ 223:dsp/engine2/../oscillator/variable_shape_oscillator.h ****       
+ 224:dsp/engine2/../oscillator/variable_shape_oscillator.h ****       if (output_phase) {
+ 225:dsp/engine2/../oscillator/variable_shape_oscillator.h ****         float phasor = master_phase_;
+ 226:dsp/engine2/../oscillator/variable_shape_oscillator.h ****         if (enable_sync) {
+ 227:dsp/engine2/../oscillator/variable_shape_oscillator.h ****           // A trick to prevent discontinuities when the phase wraps around.
+ 228:dsp/engine2/../oscillator/variable_shape_oscillator.h ****           const float w = 4.0f * (1.0f - master_phase_) * master_phase_;
+ 229:dsp/engine2/../oscillator/variable_shape_oscillator.h ****           this_sample *= w * (2.0f - w);
+ 230:dsp/engine2/../oscillator/variable_shape_oscillator.h ****           
+ 231:dsp/engine2/../oscillator/variable_shape_oscillator.h ****           // Apply some asymmetry on the main phasor too.
+ 232:dsp/engine2/../oscillator/variable_shape_oscillator.h ****           const float p2 = phasor * phasor;
+ 233:dsp/engine2/../oscillator/variable_shape_oscillator.h ****           phasor += (p2 * p2 - phasor) * fabsf(pw - 0.5f) * 2.0f;
+ 234:dsp/engine2/../oscillator/variable_shape_oscillator.h ****         }
+ 235:dsp/engine2/../oscillator/variable_shape_oscillator.h ****         *out++ = phasor + phase_modulation.Next() * this_sample;
+ 236:dsp/engine2/../oscillator/variable_shape_oscillator.h ****       } else {
+ 237:dsp/engine2/../oscillator/variable_shape_oscillator.h ****         *out++ = (2.0f * this_sample - 1.0f);
+ 238:dsp/engine2/../oscillator/variable_shape_oscillator.h ****       }
+ 239:dsp/engine2/../oscillator/variable_shape_oscillator.h ****     }
+ 240:dsp/engine2/../oscillator/variable_shape_oscillator.h ****     
+ 241:dsp/engine2/../oscillator/variable_shape_oscillator.h ****     next_sample_ = next_sample;
+ 242:dsp/engine2/../oscillator/variable_shape_oscillator.h ****   }
+ 243:dsp/engine2/../oscillator/variable_shape_oscillator.h ****   
+ 244:dsp/engine2/../oscillator/variable_shape_oscillator.h ****   inline void set_master_phase(float master_phase) {
+ 245:dsp/engine2/../oscillator/variable_shape_oscillator.h ****     master_phase_ = master_phase;
+ 246:dsp/engine2/../oscillator/variable_shape_oscillator.h ****   }
+ 247:dsp/engine2/../oscillator/variable_shape_oscillator.h ****   
+ 248:dsp/engine2/../oscillator/variable_shape_oscillator.h ****  private:
+ 249:dsp/engine2/../oscillator/variable_shape_oscillator.h ****   inline float ComputeNaiveSample(
+ 1057              		.loc 4 249 16 is_stmt 1 view .LVU291
  1058              	.LBB299:
- 242:dsp/engine2/../oscillator/variable_shape_oscillator.h ****       float phase,
- 243:dsp/engine2/../oscillator/variable_shape_oscillator.h ****       float pw,
- 244:dsp/engine2/../oscillator/variable_shape_oscillator.h ****       float slope_up,
- 245:dsp/engine2/../oscillator/variable_shape_oscillator.h ****       float slope_down,
- 246:dsp/engine2/../oscillator/variable_shape_oscillator.h ****       float triangle_amount,
- 247:dsp/engine2/../oscillator/variable_shape_oscillator.h ****       float square_amount) const {
- 248:dsp/engine2/../oscillator/variable_shape_oscillator.h ****     float saw = phase;
- 1059              		.loc 4 248 5 view .LVU292
- 249:dsp/engine2/../oscillator/variable_shape_oscillator.h ****     float square = phase < pw ? 0.0f : 1.0f;
- 1060              		.loc 4 249 5 view .LVU293
- 1061              		.loc 4 249 31 is_stmt 0 view .LVU294
+ 250:dsp/engine2/../oscillator/variable_shape_oscillator.h ****       float phase,
+ 251:dsp/engine2/../oscillator/variable_shape_oscillator.h ****       float pw,
+ 252:dsp/engine2/../oscillator/variable_shape_oscillator.h ****       float slope_up,
+ 253:dsp/engine2/../oscillator/variable_shape_oscillator.h ****       float slope_down,
+ 254:dsp/engine2/../oscillator/variable_shape_oscillator.h ****       float triangle_amount,
+ 255:dsp/engine2/../oscillator/variable_shape_oscillator.h ****       float square_amount) const {
+ 256:dsp/engine2/../oscillator/variable_shape_oscillator.h ****     float saw = phase;
+ 1059              		.loc 4 256 5 view .LVU292
+ 257:dsp/engine2/../oscillator/variable_shape_oscillator.h ****     float square = phase < pw ? 0.0f : 1.0f;
+ 1060              		.loc 4 257 5 view .LVU293
+ 1061              		.loc 4 257 31 is_stmt 0 view .LVU294
  1062 01c8 B4EEEB8A 		vcmpe.f32	s16, s23
  1063 01cc F1EE10FA 		vmrs	APSR_nzcv, FPSCR
  1064 01d0 4AD5     		bpl	.L40
  1065              	.LVL74:
  1066              	.L27:
- 250:dsp/engine2/../oscillator/variable_shape_oscillator.h ****     float triangle = phase < pw
- 251:dsp/engine2/../oscillator/variable_shape_oscillator.h ****         ? phase * slope_up
- 1067              		.loc 4 251 9 view .LVU295
+ 258:dsp/engine2/../oscillator/variable_shape_oscillator.h ****     float triangle = phase < pw
+ 259:dsp/engine2/../oscillator/variable_shape_oscillator.h ****         ? phase * slope_up
+ 1067              		.loc 4 259 9 view .LVU295
  1068 01d2 28EE0DCA 		vmul.f32	s24, s16, s26
  1069 01d6 DFED327A 		vldr.32	s15, .L43
  1070              	.LVL75:
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccOwY0r1.s 			page 42
+
+
  1071              	.L31:
- 252:dsp/engine2/../oscillator/variable_shape_oscillator.h ****         : 1.0f - (phase - pw) * slope_down;
- 253:dsp/engine2/../oscillator/variable_shape_oscillator.h ****     saw += (square - saw) * square_amount;
- 1072              		.loc 4 253 5 is_stmt 1 view .LVU296
- 1073              		.loc 4 253 20 is_stmt 0 view .LVU297
+ 260:dsp/engine2/../oscillator/variable_shape_oscillator.h ****         : 1.0f - (phase - pw) * slope_down;
+ 261:dsp/engine2/../oscillator/variable_shape_oscillator.h ****     saw += (square - saw) * square_amount;
+ 1072              		.loc 4 261 5 is_stmt 1 view .LVU296
+ 1073              		.loc 4 261 20 is_stmt 0 view .LVU297
  1074 01da 77EEC87A 		vsub.f32	s15, s15, s16
  1075              	.LBE299:
  1076              	.LBE298:
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccarNeHR.s 			page 42
-
-
- 214:dsp/engine2/../oscillator/variable_shape_oscillator.h **** 
- 1077              		.loc 4 214 20 view .LVU298
+ 222:dsp/engine2/../oscillator/variable_shape_oscillator.h ****       
+ 1077              		.loc 4 222 20 view .LVU298
  1078 01de C4ED03BA 		vstr.32	s23, [r4, #12]
  1079              	.LBB303:
  1080              	.LBB300:
- 1081              		.loc 4 253 9 view .LVU299
+ 1081              		.loc 4 261 9 view .LVU299
  1082 01e2 ACEEA78A 		vfma.f32	s16, s25, s15
  1083              	.LVL76:
- 254:dsp/engine2/../oscillator/variable_shape_oscillator.h ****     saw += (triangle - saw) * triangle_amount;
- 1084              		.loc 4 254 5 is_stmt 1 view .LVU300
+ 262:dsp/engine2/../oscillator/variable_shape_oscillator.h ****     saw += (triangle - saw) * triangle_amount;
+ 1084              		.loc 4 262 5 is_stmt 1 view .LVU300
  1085              	.LBE300:
  1086              	.LBE303:
  1087              	.LBB304:
- 229:dsp/engine2/../oscillator/variable_shape_oscillator.h ****       }
- 1088              		.loc 4 229 38 is_stmt 0 view .LVU301
+ 237:dsp/engine2/../oscillator/variable_shape_oscillator.h ****       }
+ 1088              		.loc 4 237 38 is_stmt 0 view .LVU301
  1089 01e6 FFEE007A 		vmov.f32	s15, #-1.0e+0
  1090 01ea EBEE2A7A 		vfma.f32	s15, s22, s21
  1091              	.LBE304:
  1092              	.LBB305:
  1093              	.LBB301:
- 1094              		.loc 4 254 22 view .LVU302
+ 1094              		.loc 4 262 22 view .LVU302
  1095 01ee 3CEE48CA 		vsub.f32	s24, s24, s16
  1096              	.LVL77:
- 1097              		.loc 4 254 9 view .LVU303
+ 1097              		.loc 4 262 9 view .LVU303
  1098 01f2 AEEE8C8A 		vfma.f32	s16, s29, s24
  1099              	.LVL78:
- 255:dsp/engine2/../oscillator/variable_shape_oscillator.h ****     return saw;
- 1100              		.loc 4 255 5 is_stmt 1 view .LVU304
- 1101              		.loc 4 255 5 is_stmt 0 view .LVU305
+ 263:dsp/engine2/../oscillator/variable_shape_oscillator.h ****     return saw;
+ 1100              		.loc 4 263 5 is_stmt 1 view .LVU304
+ 1101              		.loc 4 263 5 is_stmt 0 view .LVU305
  1102              	.LBE301:
  1103              	.LBE305:
  1104              	.LBB306:
- 229:dsp/engine2/../oscillator/variable_shape_oscillator.h ****       }
- 1105              		.loc 4 229 16 view .LVU306
+ 237:dsp/engine2/../oscillator/variable_shape_oscillator.h ****       }
+ 1105              		.loc 4 237 16 view .LVU306
  1106 01f6 E6EC017A 		vstmia.32	r6!, {s15}
  1107              	.LVL79:
- 229:dsp/engine2/../oscillator/variable_shape_oscillator.h ****       }
- 1108              		.loc 4 229 16 view .LVU307
+ 237:dsp/engine2/../oscillator/variable_shape_oscillator.h ****       }
+ 1108              		.loc 4 237 16 view .LVU307
  1109              	.LBE306:
- 207:dsp/engine2/../oscillator/variable_shape_oscillator.h ****           slave_phase_,
- 1110              		.loc 4 207 19 view .LVU308
+ 215:dsp/engine2/../oscillator/variable_shape_oscillator.h ****           slave_phase_,
+ 1110              		.loc 4 215 19 view .LVU308
  1111 01fa 37EE08BA 		vadd.f32	s22, s14, s16
  1112              	.LVL80:
- 207:dsp/engine2/../oscillator/variable_shape_oscillator.h ****           slave_phase_,
- 1113              		.loc 4 207 19 view .LVU309
+ 215:dsp/engine2/../oscillator/variable_shape_oscillator.h ****           slave_phase_,
+ 1113              		.loc 4 215 19 view .LVU309
  1114 01fe 5CE7     		b	.L32
  1115              	.LVL81:
  1116              	.L35:
- 207:dsp/engine2/../oscillator/variable_shape_oscillator.h ****           slave_phase_,
- 1117              		.loc 4 207 19 view .LVU310
+ 215:dsp/engine2/../oscillator/variable_shape_oscillator.h ****           slave_phase_,
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccOwY0r1.s 			page 43
+
+
+ 1117              		.loc 4 215 19 view .LVU310
  1118              	.LBE309:
- 101:dsp/engine2/../oscillator/variable_shape_oscillator.h ****     }
- 1119              		.loc 4 101 17 view .LVU311
+ 104:dsp/engine2/../oscillator/variable_shape_oscillator.h ****     }
+ 1119              		.loc 4 104 17 view .LVU311
  1120 0200 F0EE678A 		vmov.f32	s17, s15
- 105:dsp/engine2/../oscillator/variable_shape_oscillator.h ****     } else {
- 1121              		.loc 4 105 10 view .LVU312
+ 108:dsp/engine2/../oscillator/variable_shape_oscillator.h ****     } else {
+ 1121              		.loc 4 108 10 view .LVU312
  1122 0204 B6EE008A 		vmov.f32	s16, #5.0e-1
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccarNeHR.s 			page 43
-
-
  1123 0208 27E7     		b	.L21
  1124              	.LVL82:
  1125              	.L42:
  1126              	.LBB310:
  1127              	.LBB307:
  1128              	.LBB297:
- 189:dsp/engine2/../oscillator/variable_shape_oscillator.h ****           float t = slave_phase_ / slave_frequency;
- 1129              		.loc 4 189 24 view .LVU313
+ 197:dsp/engine2/../oscillator/variable_shape_oscillator.h ****           float t = slave_phase_ / slave_frequency;
+ 1129              		.loc 4 197 24 view .LVU313
  1130 020a 38EE4C8A 		vsub.f32	s16, s16, s24
- 194:dsp/engine2/../oscillator/variable_shape_oscillator.h ****           next_sample -= (1.0f - triangle_amount) * stmlib::NextBlepSample(t);
- 1131              		.loc 4 194 32 view .LVU314
+ 202:dsp/engine2/../oscillator/variable_shape_oscillator.h ****           next_sample -= (1.0f - triangle_amount) * stmlib::NextBlepSample(t);
+ 1131              		.loc 4 202 32 view .LVU314
  1132 020e 7CEE6E6A 		vsub.f32	s13, s24, s29
- 190:dsp/engine2/../oscillator/variable_shape_oscillator.h ****           float triangle_step = (slope_up + slope_down) * slave_frequency;
- 1133              		.loc 4 190 17 view .LVU315
+ 198:dsp/engine2/../oscillator/variable_shape_oscillator.h ****           float triangle_step = (slope_up + slope_down) * slave_frequency;
+ 1133              		.loc 4 198 17 view .LVU315
  1134 0212 C8EE0EDA 		vdiv.f32	s27, s16, s28
  1135              	.LVL83:
- 189:dsp/engine2/../oscillator/variable_shape_oscillator.h ****           float t = slave_phase_ / slave_frequency;
- 1136              		.loc 4 189 24 view .LVU316
+ 197:dsp/engine2/../oscillator/variable_shape_oscillator.h ****           float t = slave_phase_ / slave_frequency;
+ 1136              		.loc 4 197 24 view .LVU316
  1137 0216 84ED018A 		vstr.32	s16, [r4, #4]
- 191:dsp/engine2/../oscillator/variable_shape_oscillator.h ****           triangle_step *= triangle_amount;
- 1138              		.loc 4 191 43 view .LVU317
+ 199:dsp/engine2/../oscillator/variable_shape_oscillator.h ****           triangle_step *= triangle_amount;
+ 1138              		.loc 4 199 43 view .LVU317
  1139 021a 3DEE0F8A 		vadd.f32	s16, s26, s30
- 191:dsp/engine2/../oscillator/variable_shape_oscillator.h ****           triangle_step *= triangle_amount;
- 1140              		.loc 4 191 17 view .LVU318
+ 199:dsp/engine2/../oscillator/variable_shape_oscillator.h ****           triangle_step *= triangle_amount;
+ 1140              		.loc 4 199 17 view .LVU318
  1141 021e 28EE0E8A 		vmul.f32	s16, s16, s28
  1142              	.LVL84:
- 192:dsp/engine2/../oscillator/variable_shape_oscillator.h **** 
- 1143              		.loc 4 192 25 view .LVU319
+ 200:dsp/engine2/../oscillator/variable_shape_oscillator.h **** 
+ 1143              		.loc 4 200 25 view .LVU319
  1144 0222 2EEE888A 		vmul.f32	s16, s29, s16
  1145              	.LVL85:
  1146              	.LBB287:
@@ -2570,6 +2578,9 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccarNeHR.s 			page 1
  1158 022a 3CEE6D0A 		vsub.f32	s0, s24, s27
  1159              	.LBE291:
  1160              	.LBE290:
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccOwY0r1.s 			page 44
+
+
  1161              	.LBB293:
  1162              	.LBB289:
   38:../../stmlib/dsp/polyblep.h **** }
@@ -2577,11 +2588,8 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccarNeHR.s 			page 1
  1164 022e 67EEAD7A 		vmul.f32	s15, s15, s27
  1165              	.LBE289:
  1166              	.LBE293:
- 194:dsp/engine2/../oscillator/variable_shape_oscillator.h ****           next_sample -= (1.0f - triangle_amount) * stmlib::NextBlepSample(t);
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccarNeHR.s 			page 44
-
-
- 1167              		.loc 4 194 23 view .LVU325
+ 202:dsp/engine2/../oscillator/variable_shape_oscillator.h ****           next_sample -= (1.0f - triangle_amount) * stmlib::NextBlepSample(t);
+ 1167              		.loc 4 202 23 view .LVU325
  1168 0232 A6EEE7BA 		vfms.f32	s22, s13, s15
  1169              	.LVL86:
  1170              	.LBB294:
@@ -2602,12 +2610,12 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccarNeHR.s 			page 1
  1180 023e 67EE807A 		vmul.f32	s15, s15, s0
  1181              	.LBE292:
  1182              	.LBE294:
- 195:dsp/engine2/../oscillator/variable_shape_oscillator.h ****           this_sample += triangle_step * stmlib::ThisIntegratedBlepSample(t);
- 1183              		.loc 4 195 23 view .LVU331
+ 203:dsp/engine2/../oscillator/variable_shape_oscillator.h ****           this_sample += triangle_step * stmlib::ThisIntegratedBlepSample(t);
+ 1183              		.loc 4 203 23 view .LVU331
  1184 0242 A6EEE77A 		vfms.f32	s14, s13, s15
  1185              	.LVL87:
- 195:dsp/engine2/../oscillator/variable_shape_oscillator.h ****           this_sample += triangle_step * stmlib::ThisIntegratedBlepSample(t);
- 1186              		.loc 4 195 23 view .LVU332
+ 203:dsp/engine2/../oscillator/variable_shape_oscillator.h ****           this_sample += triangle_step * stmlib::ThisIntegratedBlepSample(t);
+ 1186              		.loc 4 203 23 view .LVU332
  1187 0246 8DED007A 		vstr.32	s14, [sp]	@ int
  1188              	.LVL88:
  1189              	.LBB295:
@@ -2622,56 +2630,56 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccarNeHR.s 			page 1
  1197              		.loc 8 54 34 view .LVU336
  1198              	.LBE296:
  1199              	.LBE295:
- 196:dsp/engine2/../oscillator/variable_shape_oscillator.h ****           next_sample += triangle_step * stmlib::NextIntegratedBlepSample(t);
- 1200              		.loc 4 196 23 view .LVU337
+ 204:dsp/engine2/../oscillator/variable_shape_oscillator.h ****           next_sample += triangle_step * stmlib::NextIntegratedBlepSample(t);
+ 1200              		.loc 4 204 23 view .LVU337
  1201 024e A8EE00BA 		vfma.f32	s22, s16, s0
  1202              	.LVL90:
- 197:dsp/engine2/../oscillator/variable_shape_oscillator.h ****           high_ = false;
- 1203              		.loc 4 197 74 view .LVU338
+ 205:dsp/engine2/../oscillator/variable_shape_oscillator.h ****           high_ = false;
+ 1203              		.loc 4 205 74 view .LVU338
  1204 0252 B0EE6D0A 		vmov.f32	s0, s27
  1205 0256 FFF7FEFF 		bl	_ZN6stmlib24NextIntegratedBlepSampleEf
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccOwY0r1.s 			page 45
+
+
  1206              	.LVL91:
- 197:dsp/engine2/../oscillator/variable_shape_oscillator.h ****           high_ = false;
- 1207              		.loc 4 197 23 view .LVU339
+ 205:dsp/engine2/../oscillator/variable_shape_oscillator.h ****           high_ = false;
+ 1207              		.loc 4 205 23 view .LVU339
  1208 025a 9DED007A 		vldr.32	s14, [sp]	@ int
- 198:dsp/engine2/../oscillator/variable_shape_oscillator.h ****         }
- 1209              		.loc 4 198 17 view .LVU340
+ 206:dsp/engine2/../oscillator/variable_shape_oscillator.h ****         }
+ 1209              		.loc 4 206 17 view .LVU340
  1210 025e 0023     		movs	r3, #0
- 197:dsp/engine2/../oscillator/variable_shape_oscillator.h ****           high_ = false;
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccarNeHR.s 			page 45
-
-
- 1211              		.loc 4 197 23 view .LVU341
+ 205:dsp/engine2/../oscillator/variable_shape_oscillator.h ****           high_ = false;
+ 1211              		.loc 4 205 23 view .LVU341
  1212 0260 A0EE087A 		vfma.f32	s14, s0, s16
  1213              	.LVL92:
- 198:dsp/engine2/../oscillator/variable_shape_oscillator.h ****         }
- 1214              		.loc 4 198 17 view .LVU342
+ 206:dsp/engine2/../oscillator/variable_shape_oscillator.h ****         }
+ 1214              		.loc 4 206 17 view .LVU342
  1215 0264 2374     		strb	r3, [r4, #16]
  1216              	.LBE297:
  1217 0266 6DE7     		b	.L28
  1218              	.LVL93:
  1219              	.L40:
- 198:dsp/engine2/../oscillator/variable_shape_oscillator.h ****         }
- 1220              		.loc 4 198 17 view .LVU343
+ 206:dsp/engine2/../oscillator/variable_shape_oscillator.h ****         }
+ 1220              		.loc 4 206 17 view .LVU343
  1221              	.LBE307:
  1222              	.LBB308:
  1223              	.LBB302:
- 250:dsp/engine2/../oscillator/variable_shape_oscillator.h ****         ? phase * slope_up
- 1224              		.loc 4 250 5 is_stmt 1 view .LVU344
- 252:dsp/engine2/../oscillator/variable_shape_oscillator.h ****     saw += (square - saw) * square_amount;
- 1225              		.loc 4 252 25 is_stmt 0 view .LVU345
+ 258:dsp/engine2/../oscillator/variable_shape_oscillator.h ****         ? phase * slope_up
+ 1224              		.loc 4 258 5 is_stmt 1 view .LVU344
+ 260:dsp/engine2/../oscillator/variable_shape_oscillator.h ****     saw += (square - saw) * square_amount;
+ 1225              		.loc 4 260 25 is_stmt 0 view .LVU345
  1226 0268 78EE6B7A 		vsub.f32	s15, s16, s23
- 251:dsp/engine2/../oscillator/variable_shape_oscillator.h ****         : 1.0f - (phase - pw) * slope_down;
- 1227              		.loc 4 251 9 view .LVU346
+ 259:dsp/engine2/../oscillator/variable_shape_oscillator.h ****         : 1.0f - (phase - pw) * slope_down;
+ 1227              		.loc 4 259 9 view .LVU346
  1228 026c AFEE67CA 		vfms.f32	s24, s30, s15
- 249:dsp/engine2/../oscillator/variable_shape_oscillator.h ****     float triangle = phase < pw
- 1229              		.loc 4 249 31 view .LVU347
+ 257:dsp/engine2/../oscillator/variable_shape_oscillator.h ****     float triangle = phase < pw
+ 1229              		.loc 4 257 31 view .LVU347
  1230 0270 F7EE007A 		vmov.f32	s15, #1.0e+0
  1231 0274 B1E7     		b	.L31
  1232              	.LVL94:
  1233              	.L23:
- 249:dsp/engine2/../oscillator/variable_shape_oscillator.h ****     float triangle = phase < pw
- 1234              		.loc 4 249 31 view .LVU348
+ 257:dsp/engine2/../oscillator/variable_shape_oscillator.h ****     float triangle = phase < pw
+ 1234              		.loc 4 257 31 view .LVU348
  1235              	.LBE302:
  1236              	.LBE308:
  1237              	.LBE310:
@@ -2683,13 +2691,16 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccarNeHR.s 			page 1
  1242 0278 0F9B     		ldr	r3, [sp, #60]
  1243              	.LBE312:
  1244              	.LBE311:
- 233:dsp/engine2/../oscillator/variable_shape_oscillator.h ****   }
- 1245              		.loc 4 233 18 view .LVU350
+ 241:dsp/engine2/../oscillator/variable_shape_oscillator.h ****   }
+ 1245              		.loc 4 241 18 view .LVU350
  1246 027a 84ED02BA 		vstr.32	s22, [r4, #8]
  1247              	.LVL95:
  1248              	.LBB314:
  1249              	.LBI311:
   49:../../stmlib/dsp/parameter_interpolator.h ****     *state_ = value_;
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccOwY0r1.s 			page 46
+
+
  1250              		.loc 7 49 3 is_stmt 1 view .LVU351
  1251              	.LBB313:
   50:../../stmlib/dsp/parameter_interpolator.h ****   }
@@ -2698,9 +2709,6 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccarNeHR.s 			page 1
  1253              		.loc 7 50 13 is_stmt 0 view .LVU353
  1254 027e 1A60     		str	r2, [r3]	@ float
  1255              	.LVL96:
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccarNeHR.s 			page 46
-
-
   50:../../stmlib/dsp/parameter_interpolator.h ****   }
  1256              		.loc 7 50 13 view .LVU354
  1257              	.LBE313:
@@ -2750,6 +2758,9 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccarNeHR.s 			page 1
  1290              		.loc 7 50 13 is_stmt 0 view .LVU365
  1291 028c 079A     		ldr	r2, [sp, #28]	@ float
  1292 028e 069B     		ldr	r3, [sp, #24]
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccOwY0r1.s 			page 47
+
+
  1293 0290 1A60     		str	r2, [r3]	@ float
  1294              	.LVL99:
   50:../../stmlib/dsp/parameter_interpolator.h ****   }
@@ -2758,9 +2769,6 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccarNeHR.s 			page 1
  1297              	.LBE319:
  1298              	.LBB321:
  1299              	.LBI321:
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccarNeHR.s 			page 47
-
-
   49:../../stmlib/dsp/parameter_interpolator.h ****     *state_ = value_;
  1300              		.loc 7 49 3 is_stmt 1 view .LVU367
  1301              	.LBB322:
@@ -2776,8 +2784,8 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccarNeHR.s 			page 1
  1308              		.loc 7 50 13 view .LVU370
  1309              	.LBE322:
  1310              	.LBE321:
- 234:dsp/engine2/../oscillator/variable_shape_oscillator.h **** 
- 1311              		.loc 4 234 3 view .LVU371
+ 242:dsp/engine2/../oscillator/variable_shape_oscillator.h ****   
+ 1311              		.loc 4 242 3 view .LVU371
  1312 0298 12B0     		add	sp, sp, #72
  1313              		.cfi_def_cfa_offset 80
  1314              		@ sp needed
@@ -2800,16 +2808,19 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccarNeHR.s 			page 1
  1331              		.cfi_restore 81
  1332              		.cfi_def_cfa_offset 16
  1333              	.LVL101:
- 234:dsp/engine2/../oscillator/variable_shape_oscillator.h **** 
- 1334              		.loc 4 234 3 view .LVU372
+ 242:dsp/engine2/../oscillator/variable_shape_oscillator.h ****   
+ 1334              		.loc 4 242 3 view .LVU372
  1335 029e 70BD     		pop	{r4, r5, r6, pc}
  1336              	.LVL102:
  1337              	.L44:
- 234:dsp/engine2/../oscillator/variable_shape_oscillator.h **** 
- 1338              		.loc 4 234 3 view .LVU373
+ 242:dsp/engine2/../oscillator/variable_shape_oscillator.h ****   
+ 1338              		.loc 4 242 3 view .LVU373
  1339              		.align	2
  1340              	.L43:
  1341 02a0 00000000 		.word	0
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccOwY0r1.s 			page 48
+
+
  1342              		.cfi_endproc
  1343              	.LFE1568:
  1345              		.section	.text._ZN6stmlib3Svf7set_f_qILNS_22FrequencyApproximationE2EEEvff,"axG",%progbits,_ZN6stm
@@ -2818,9 +2829,6 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccarNeHR.s 			page 1
  1348              		.syntax unified
  1349              		.thumb
  1350              		.thumb_func
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccarNeHR.s 			page 48
-
-
  1351              		.fpu fpv5-d16
  1353              	_ZN6stmlib3Svf7set_f_qILNS_22FrequencyApproximationE2EEEvff:
  1354              	.LVL103:
@@ -2870,6 +2878,9 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccarNeHR.s 			page 1
  1390 0024 F0EE477A 		vmov.f32	s15, s14
  224:../../stmlib/dsp/filter.h ****     r_ = 1.0f / resonance;
  1391              		.loc 3 224 8 view .LVU383
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccOwY0r1.s 			page 49
+
+
  1392 0028 80ED000A 		vstr.32	s0, [r0]
  1393              		.loc 3 226 23 view .LVU384
  1394 002c E6EE807A 		vfma.f32	s15, s13, s0
@@ -2878,9 +2889,6 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccarNeHR.s 			page 1
  1396 0030 C0ED016A 		vstr.32	s13, [r0, #4]
  1397              		.loc 3 226 33 view .LVU386
  1398 0034 E0EE007A 		vfma.f32	s15, s0, s0
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccarNeHR.s 			page 49
-
-
  1399              		.loc 3 226 15 view .LVU387
  1400 0038 C7EE276A 		vdiv.f32	s13, s14, s15
  1401              		.loc 3 226 8 view .LVU388
@@ -2930,6 +2938,9 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccarNeHR.s 			page 1
    5:dsp/engine2/../engine/engine.h **** // Permission is hereby granted, free of charge, to any person obtaining a copy
    6:dsp/engine2/../engine/engine.h **** // of this software and associated documentation files (the "Software"), to deal
    7:dsp/engine2/../engine/engine.h **** // in the Software without restriction, including without limitation the rights
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccOwY0r1.s 			page 50
+
+
    8:dsp/engine2/../engine/engine.h **** // to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
    9:dsp/engine2/../engine/engine.h **** // copies of the Software, and to permit persons to whom the Software is
   10:dsp/engine2/../engine/engine.h **** // furnished to do so, subject to the following conditions:
@@ -2938,9 +2949,6 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccarNeHR.s 			page 1
   13:dsp/engine2/../engine/engine.h **** // all copies or substantial portions of the Software.
   14:dsp/engine2/../engine/engine.h **** // 
   15:dsp/engine2/../engine/engine.h **** // THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccarNeHR.s 			page 50
-
-
   16:dsp/engine2/../engine/engine.h **** // IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
   17:dsp/engine2/../engine/engine.h **** // FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
   18:dsp/engine2/../engine/engine.h **** // AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
@@ -2990,6 +2998,9 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccarNeHR.s 			page 1
  1453 000c 30EE670A 		vsub.f32	s0, s0, s15
  1454              	.LVL108:
   41:dsp/engine2/../engine/engine.h ****   CONSTRAIN(midi_note, -128.0f, 127.0f);
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccOwY0r1.s 			page 51
+
+
  1455              		.loc 10 41 3 is_stmt 1 view .LVU397
  1456 0010 DFEDE27A 		vldr.32	s15, .L79
  1457              	.LBE385:
@@ -2998,9 +3009,6 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccarNeHR.s 			page 1
  1459              		.loc 2 65 30 is_stmt 0 view .LVU398
  1460 0014 0446     		mov	r4, r0
  1461 0016 8846     		mov	r8, r1
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccarNeHR.s 			page 51
-
-
  1462 0018 1646     		mov	r6, r2
  1463 001a 1D46     		mov	r5, r3
  1464              	.LBB394:
@@ -3050,6 +3058,9 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccarNeHR.s 			page 1
  1505              		.loc 10 41 40 view .LVU406
   42:dsp/engine2/../engine/engine.h ****   return a0 * 0.25f * stmlib::SemitonesToRatio(midi_note);
  1506              		.loc 10 42 3 view .LVU407
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccOwY0r1.s 			page 52
+
+
  1507              	.LBE388:
  1508              	.LBE396:
   68:dsp/engine2/virtual_analog_vcf_engine.cc **** 
@@ -3058,9 +3069,6 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccarNeHR.s 			page 1
  1510 0040 B6EE009A 		vmov.f32	s18, #5.0e-1
  1511              	.LBB397:
  1512              	.LBB389:
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccarNeHR.s 			page 52
-
-
  1513              		.loc 10 42 47 view .LVU409
  1514 0044 FFF7FEFF 		bl	_ZN6stmlib16SemitonesToRatioEf
  1515              	.LVL110:
@@ -3110,6 +3118,9 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccarNeHR.s 			page 1
  1558              		.loc 2 70 31 discriminator 6 view .LVU423
   71:dsp/engine2/virtual_analog_vcf_engine.cc **** 
   72:dsp/engine2/virtual_analog_vcf_engine.cc ****   float pw = (parameters.morph - 0.5f) * 2.0f + 0.5f;
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccOwY0r1.s 			page 53
+
+
  1559              		.loc 2 72 3 discriminator 6 view .LVU424
   73:dsp/engine2/virtual_analog_vcf_engine.cc ****   if (parameters.morph > 0.75f) {
  1560              		.loc 2 73 3 is_stmt 0 discriminator 6 view .LVU425
@@ -3118,9 +3129,6 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccarNeHR.s 			page 1
  1562              		.loc 2 72 32 discriminator 6 view .LVU426
  1563 0088 77EE497A 		vsub.f32	s15, s14, s18
  1564              	.LVL114:
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccarNeHR.s 			page 53
-
-
  1565              		.loc 2 73 3 is_stmt 1 discriminator 6 view .LVU427
  1566 008c B4EEC67A 		vcmpe.f32	s14, s12
  1567 0090 F1EE10FA 		vmrs	APSR_nzcv, FPSCR
@@ -3161,8 +3169,8 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccarNeHR.s 			page 1
  1595 00c6 9FEDB9CA 		vldr.32	s24, .L79+16
  1596              	.LBB400:
  1597              	.LBB401:
-  69:dsp/engine2/../oscillator/variable_shape_oscillator.h ****   }
- 1598              		.loc 4 69 25 discriminator 6 view .LVU439
+  72:dsp/engine2/../oscillator/variable_shape_oscillator.h ****   }
+ 1598              		.loc 4 72 25 discriminator 6 view .LVU439
  1599 00ca 9FEDB92A 		vldr.32	s4, .L79+20
  1600              	.LBE401:
  1601              	.LBE400:
@@ -3170,17 +3178,17 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccarNeHR.s 			page 1
  1603 00ce F1EE049A 		vmov.f32	s19, #5.0e+0
  1604              	.LBB405:
  1605              	.LBB402:
-  69:dsp/engine2/../oscillator/variable_shape_oscillator.h ****   }
- 1606              		.loc 4 69 25 discriminator 6 view .LVU441
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccOwY0r1.s 			page 54
+
+
+  72:dsp/engine2/../oscillator/variable_shape_oscillator.h ****   }
+ 1606              		.loc 4 72 25 discriminator 6 view .LVU441
  1607 00d2 F0EE480A 		vmov.f32	s1, s16
  1608 00d6 3A46     		mov	r2, r7
  1609              	.LBE402:
  1610              	.LBE405:
  1611              		.loc 2 78 55 discriminator 6 view .LVU442
  1612 00d8 77EECC7A 		vsub.f32	s15, s15, s24
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccarNeHR.s 			page 54
-
-
  1613              	.LVL117:
  1614              	.LBB406:
  1615              	.LBI406:
@@ -3189,8 +3197,8 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccarNeHR.s 			page 1
  1617              	.LBE406:
  1618              	.LBB408:
  1619              	.LBB403:
-  69:dsp/engine2/../oscillator/variable_shape_oscillator.h ****   }
- 1620              		.loc 4 69 25 is_stmt 0 discriminator 6 view .LVU444
+  72:dsp/engine2/../oscillator/variable_shape_oscillator.h ****   }
+ 1620              		.loc 4 72 25 is_stmt 0 discriminator 6 view .LVU444
  1621 00dc 3146     		mov	r1, r6
  1622 00de B0EE420A 		vmov.f32	s0, s4
  1623 00e2 04F13800 		add	r0, r4, #56
@@ -3227,33 +3235,33 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccarNeHR.s 			page 1
  1643              		.loc 2 80 3 is_stmt 1 discriminator 6 view .LVU450
  1644              	.LBB410:
  1645              	.LBI400:
-  63:dsp/engine2/../oscillator/variable_shape_oscillator.h ****       float frequency,
- 1646              		.loc 4 63 8 discriminator 6 view .LVU451
+  66:dsp/engine2/../oscillator/variable_shape_oscillator.h ****       float frequency,
+ 1646              		.loc 4 66 8 discriminator 6 view .LVU451
  1647              	.LBB404:
-  69:dsp/engine2/../oscillator/variable_shape_oscillator.h ****   }
- 1648              		.loc 4 69 5 discriminator 6 view .LVU452
-  69:dsp/engine2/../oscillator/variable_shape_oscillator.h ****   }
- 1649              		.loc 4 69 25 is_stmt 0 discriminator 6 view .LVU453
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccOwY0r1.s 			page 55
+
+
+  72:dsp/engine2/../oscillator/variable_shape_oscillator.h ****   }
+ 1648              		.loc 4 72 5 discriminator 6 view .LVU452
+  72:dsp/engine2/../oscillator/variable_shape_oscillator.h ****   }
+ 1649              		.loc 4 72 25 is_stmt 0 discriminator 6 view .LVU453
  1650 00fc FFF7FEFF 		bl	_ZN6plaits23VariableShapeOscillator6RenderILb0ELb0EEEvfffffPfj
  1651              	.LVL120:
-  69:dsp/engine2/../oscillator/variable_shape_oscillator.h ****   }
- 1652              		.loc 4 69 25 discriminator 6 view .LVU454
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccarNeHR.s 			page 55
-
-
+  72:dsp/engine2/../oscillator/variable_shape_oscillator.h ****   }
+ 1652              		.loc 4 72 25 discriminator 6 view .LVU454
  1653              	.LBE404:
  1654              	.LBE410:
   81:dsp/engine2/virtual_analog_vcf_engine.cc ****   
  1655              		.loc 2 81 3 is_stmt 1 discriminator 6 view .LVU455
  1656              	.LBB411:
  1657              	.LBI411:
-  63:dsp/engine2/../oscillator/variable_shape_oscillator.h ****       float frequency,
- 1658              		.loc 4 63 8 discriminator 6 view .LVU456
+  66:dsp/engine2/../oscillator/variable_shape_oscillator.h ****       float frequency,
+ 1658              		.loc 4 66 8 discriminator 6 view .LVU456
  1659              	.LBB412:
-  69:dsp/engine2/../oscillator/variable_shape_oscillator.h ****   }
- 1660              		.loc 4 69 5 discriminator 6 view .LVU457
-  69:dsp/engine2/../oscillator/variable_shape_oscillator.h ****   }
- 1661              		.loc 4 69 25 is_stmt 0 discriminator 6 view .LVU458
+  72:dsp/engine2/../oscillator/variable_shape_oscillator.h ****   }
+ 1660              		.loc 4 72 5 discriminator 6 view .LVU457
+  72:dsp/engine2/../oscillator/variable_shape_oscillator.h ****   }
+ 1661              		.loc 4 72 25 is_stmt 0 discriminator 6 view .LVU458
  1662 0100 9FEDAB2A 		vldr.32	s4, .L79+20
  1663 0104 F7EE001A 		vmov.f32	s3, #1.0e+0
  1664 0108 DFEDAA0A 		vldr.32	s1, .L79+24
@@ -3262,17 +3270,17 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccarNeHR.s 			page 1
  1667 0114 3A46     		mov	r2, r7
  1668 0116 68EE200A 		vmul.f32	s1, s16, s1
  1669              	.LVL121:
-  69:dsp/engine2/../oscillator/variable_shape_oscillator.h ****   }
- 1670              		.loc 4 69 25 discriminator 6 view .LVU459
+  72:dsp/engine2/../oscillator/variable_shape_oscillator.h ****   }
+ 1670              		.loc 4 72 25 discriminator 6 view .LVU459
  1671 011a 2946     		mov	r1, r5
  1672 011c 04F16000 		add	r0, r4, #96
  1673              	.LVL122:
-  69:dsp/engine2/../oscillator/variable_shape_oscillator.h ****   }
- 1674              		.loc 4 69 25 discriminator 6 view .LVU460
+  72:dsp/engine2/../oscillator/variable_shape_oscillator.h ****   }
+ 1674              		.loc 4 72 25 discriminator 6 view .LVU460
  1675 0120 FFF7FEFF 		bl	_ZN6plaits23VariableShapeOscillator6RenderILb0ELb0EEEvfffffPfj
  1676              	.LVL123:
-  69:dsp/engine2/../oscillator/variable_shape_oscillator.h ****   }
- 1677              		.loc 4 69 25 discriminator 6 view .LVU461
+  72:dsp/engine2/../oscillator/variable_shape_oscillator.h ****   }
+ 1677              		.loc 4 72 25 discriminator 6 view .LVU461
  1678              	.LBE412:
  1679              	.LBE411:
   83:dsp/engine2/virtual_analog_vcf_engine.cc ****       (parameters.timbre - 0.2f) * 120.0f);
@@ -3290,6 +3298,9 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccarNeHR.s 			page 1
  1689              	.LVL124:
  1690              		.loc 2 86 42 discriminator 6 view .LVU465
  1691 013c 98ED047A 		vldr.32	s14, [r8, #16]
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccOwY0r1.s 			page 56
+
+
  1692              		.loc 2 86 52 discriminator 6 view .LVU466
  1693 0140 DFED9F7A 		vldr.32	s15, .L79+36
  1694              		.loc 2 86 9 discriminator 6 view .LVU467
@@ -3298,9 +3309,6 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccarNeHR.s 			page 1
  1696              		.loc 2 84 42 discriminator 6 view .LVU468
  1697 0148 60EE08BA 		vmul.f32	s23, s0, s16
  1698              	.LVL125:
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccarNeHR.s 			page 56
-
-
  1699              		.loc 2 86 3 is_stmt 1 discriminator 6 view .LVU469
  1700              		.loc 2 86 52 is_stmt 0 discriminator 6 view .LVU470
  1701 014c 77EE677A 		vsub.f32	s15, s14, s15
@@ -3350,6 +3358,9 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccarNeHR.s 			page 1
  1734              		.loc 9 254 5 is_stmt 1 discriminator 6 view .LVU482
  1735              	.LBE413:
   90:dsp/engine2/virtual_analog_vcf_engine.cc ****       max(fabsf(parameters.harmonics - 0.5f) - 0.125f, 0.0f);
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccOwY0r1.s 			page 57
+
+
  1736              		.loc 2 90 60 is_stmt 0 discriminator 6 view .LVU483
  1737 0188 DFED8F6A 		vldr.32	s13, .L79+44
  1738              	.LBB415:
@@ -3358,9 +3369,6 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccarNeHR.s 			page 1
  1740              		.loc 9 259 7 discriminator 6 view .LVU484
  1741 018c F5EEC07A 		vcmpe.f32	s15, #0
  1742 0190 F1EE10FA 		vmrs	APSR_nzcv, FPSCR
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccarNeHR.s 			page 57
-
-
  1743              		.loc 9 260 9 discriminator 6 view .LVU485
  1744 0194 48BF     		it	mi
  1745 0196 DFED867A 		vldrmi.32	s15, .L79+20
@@ -3410,6 +3418,9 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccarNeHR.s 			page 1
   93:dsp/engine2/virtual_analog_vcf_engine.cc ****   CONSTRAIN(gain, 0.7f - resonance_sqr * 0.3f, 1.0f);
  1779              		.loc 2 93 9 is_stmt 0 discriminator 2 view .LVU500
  1780 01c4 B4EEEA7A 		vcmpe.f32	s14, s21
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccOwY0r1.s 			page 58
+
+
  1781 01c8 B7EE008A 		vmov.f32	s16, #1.0e+0
  1782 01cc F1EE10FA 		vmrs	APSR_nzcv, FPSCR
  1783 01d0 38FE078A 		vselgt.f32	s16, s16, s14
@@ -3418,9 +3429,6 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccarNeHR.s 			page 1
  1786              		.loc 2 94 53 is_stmt 1 discriminator 6 view .LVU501
   95:dsp/engine2/virtual_analog_vcf_engine.cc **** 
   96:dsp/engine2/virtual_analog_vcf_engine.cc ****   ParameterInterpolator sub_gain_modulation(
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccarNeHR.s 			page 58
-
-
  1787              		.loc 2 96 3 discriminator 6 view .LVU502
  1788              	.LBB416:
  1789              	.LBI416:
@@ -3470,6 +3478,9 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccarNeHR.s 			page 1
  1821              		.loc 7 40 9 discriminator 6 view .LVU513
  1822 01ee 04A8     		add	r0, sp, #16
  1823              	.LVL141:
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccOwY0r1.s 			page 59
+
+
   40:../../stmlib/dsp/parameter_interpolator.h ****   }
  1824              		.loc 7 40 9 discriminator 6 view .LVU514
  1825              	.LBE421:
@@ -3478,9 +3489,6 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccarNeHR.s 			page 1
  1828              	.LBB424:
   99:dsp/engine2/virtual_analog_vcf_engine.cc ****       &previous_cutoff_, cutoff, size);
  100:dsp/engine2/virtual_analog_vcf_engine.cc ****   ParameterInterpolator stage2_gain_modulation(
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccarNeHR.s 			page 59
-
-
  101:dsp/engine2/virtual_analog_vcf_engine.cc ****       &previous_stage2_gain_, stage2_gain, size);
  102:dsp/engine2/virtual_analog_vcf_engine.cc ****   ParameterInterpolator q_modulation(
  103:dsp/engine2/virtual_analog_vcf_engine.cc ****       &previous_q_, q, size);
@@ -3530,6 +3538,9 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccarNeHR.s 			page 1
  1861              	.LVL146:
   40:../../stmlib/dsp/parameter_interpolator.h ****   }
  1862              		.loc 7 40 9 discriminator 6 view .LVU525
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccOwY0r1.s 			page 60
+
+
  1863              	.LBE482:
  1864              	.LBE481:
  1865              	.LBE480:
@@ -3538,9 +3549,6 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccarNeHR.s 			page 1
  1867              	.LBB483:
  1868              	.LBI483:
   39:../../stmlib/dsp/parameter_interpolator.h ****     Init(state, new_value, size);
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccarNeHR.s 			page 60
-
-
  1869              		.loc 7 39 3 discriminator 6 view .LVU527
  1870              	.LBB484:
  1871              	.LBB485:
@@ -3590,6 +3598,9 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccarNeHR.s 			page 1
  1904 0224 FFF7FEFF 		bl	_ZN6stmlib21ParameterInterpolator4InitEPffj
  1905              	.LVL152:
   40:../../stmlib/dsp/parameter_interpolator.h ****   }
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccOwY0r1.s 			page 61
+
+
  1906              		.loc 7 40 9 discriminator 6 view .LVU539
  1907              	.LBE488:
  1908              	.LBE487:
@@ -3598,9 +3609,6 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccarNeHR.s 			page 1
  1911              	.L65:
  1912              	.LBB489:
  1913              		.loc 2 106 24 discriminator 3 view .LVU541
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccarNeHR.s 			page 61
-
-
  1914 0228 B845     		cmp	r8, r7
  1915 022a 00F0D580 		beq	.L63
  1916              	.LBB425:
@@ -3650,6 +3658,9 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccarNeHR.s 			page 1
  106:dsp/engine2/virtual_analog_vcf_engine.cc ****     const float cutoff = min(cutoff_modulation.Next(), 0.25f);
  1949              		.loc 2 106 3 view .LVU550
  1950 0242 08F10108 		add	r8, r8, #1
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccOwY0r1.s 			page 62
+
+
  1951              	.LVL154:
  1952              	.LBB478:
  1953              	.LBB441:
@@ -3658,9 +3669,6 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccarNeHR.s 			page 1
  1955              		.loc 7 60 12 view .LVU551
  1956 0246 38EE008A 		vadd.f32	s16, s16, s0
  1957              	.LBE429:
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccarNeHR.s 			page 62
-
-
  1958              	.LBE441:
  1959              	.LBB442:
  1960              	.LBB443:
@@ -3710,6 +3718,9 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccarNeHR.s 			page 1
   60:../../stmlib/dsp/parameter_interpolator.h ****     return value_;
  1996              		.loc 7 60 12 is_stmt 0 view .LVU562
  1997 025e DDED0C7A 		vldr.32	s15, [sp, #48]
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccOwY0r1.s 			page 63
+
+
  1998              	.LBE438:
  1999              	.LBE449:
  2000              		.loc 2 111 36 view .LVU563
@@ -3718,9 +3729,6 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccarNeHR.s 			page 1
  2003              	.LBB439:
   60:../../stmlib/dsp/parameter_interpolator.h ****     return value_;
  2004              		.loc 7 60 12 view .LVU564
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccarNeHR.s 			page 63
-
-
  2005 0266 79EEA79A 		vadd.f32	s19, s19, s15
  2006              	.LBE439:
  2007              	.LBE450:
@@ -3770,6 +3778,9 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccarNeHR.s 			page 1
  2045 0286 DFED537A 		vldr.32	s15, .L79+56
  2046 028a 04F12400 		add	r0, r4, #36
  2047 028e B0EE480A 		vmov.f32	s0, s16
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccOwY0r1.s 			page 64
+
+
  2048 0292 E9EEA70A 		vfma.f32	s1, s19, s15
  2049 0296 FFF7FEFF 		bl	_ZN6stmlib3Svf7set_f_qILNS_22FrequencyApproximationE2EEEvff
  2050              	.LVL160:
@@ -3778,9 +3789,6 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccarNeHR.s 			page 1
  2051              		.loc 2 114 5 is_stmt 1 view .LVU579
  2052              	.LBB454:
  2053              	.LBI454:
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccarNeHR.s 			page 64
-
-
   59:../../stmlib/dsp/parameter_interpolator.h ****     value_ += increment_;
  2054              		.loc 7 59 16 view .LVU580
  2055              	.LBB455:
@@ -3830,6 +3838,9 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccarNeHR.s 			page 1
  2093              		.loc 7 61 5 is_stmt 0 view .LVU588
  2094              	.LBE457:
  2095              	.LBE467:
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccOwY0r1.s 			page 65
+
+
  115:dsp/engine2/virtual_analog_vcf_engine.cc ****     const float input = SoftClip(
  2096              		.loc 2 115 5 is_stmt 1 view .LVU589
  2097              	.LBB468:
@@ -3838,9 +3849,6 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccarNeHR.s 			page 1
  2099              		.loc 7 59 16 view .LVU590
  2100              	.LBB462:
   60:../../stmlib/dsp/parameter_interpolator.h ****     return value_;
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccarNeHR.s 			page 65
-
-
  2101              		.loc 7 60 5 view .LVU591
  2102              	.LBE462:
  2103              	.LBE468:
@@ -3890,6 +3898,9 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccarNeHR.s 			page 1
  247:../../stmlib/dsp/filter.h ****   }
  248:../../stmlib/dsp/filter.h ****   
  249:../../stmlib/dsp/filter.h ****   template<FilterMode mode_1, FilterMode mode_2>
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccOwY0r1.s 			page 66
+
+
  250:../../stmlib/dsp/filter.h ****   inline void Process(float in, float* out_1, float* out_2) {
  2123              		.loc 3 250 15 view .LVU599
  2124              	.LBB471:
@@ -3898,9 +3909,6 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccarNeHR.s 			page 1
  2125              		.loc 3 252 21 is_stmt 0 view .LVU600
  2126 02ce D4ED077A 		vldr.32	s15, [r4, #28]
  2127              		.loc 3 252 14 view .LVU601
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccarNeHR.s 			page 66
-
-
  2128 02d2 94ED057A 		vldr.32	s14, [r4, #20]
  2129              		.loc 3 252 32 view .LVU602
  2130 02d6 D4ED046A 		vldr.32	s13, [r4, #16]
@@ -3950,6 +3958,9 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccarNeHR.s 			page 1
  2165              		.loc 3 254 14 view .LVU615
  2166 030e 84ED076A 		vstr.32	s12, [r4, #28]
  2167              		.loc 3 256 14 view .LVU616
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccOwY0r1.s 			page 67
+
+
  2168 0312 84ED087A 		vstr.32	s14, [r4, #32]
  2169              	.LVL169:
  2170              		.loc 3 256 14 view .LVU617
@@ -3958,9 +3969,6 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccarNeHR.s 			page 1
  2173              		.loc 2 122 5 is_stmt 1 view .LVU618
  2174              		.loc 2 122 18 is_stmt 0 view .LVU619
  2175 0316 FFF7FEFF 		bl	_ZN6stmlib8SoftClipEf
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccarNeHR.s 			page 67
-
-
  2176              	.LVL170:
  2177              	.LBB474:
  2178              	.LBB475:
@@ -4010,6 +4018,9 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccarNeHR.s 			page 1
  2210 0342 67EE867A 		vmul.f32	s15, s15, s12
  2211              	.LVL174:
  233:../../stmlib/dsp/filter.h ****     state_1_ = g_ * hp + bp;
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccOwY0r1.s 			page 68
+
+
  2212              		.loc 3 233 8 view .LVU633
  2213 0346 A6EEA77A 		vfma.f32	s14, s13, s15
  2214              	.LVL175:
@@ -4018,9 +4029,6 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccarNeHR.s 			page 1
  2216 034a A6EE870A 		vfma.f32	s0, s13, s14
  2217              	.LVL176:
  234:../../stmlib/dsp/filter.h ****     lp = g_ * bp + state_2_;
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccarNeHR.s 			page 68
-
-
  2218              		.loc 3 234 24 view .LVU635
  2219 034e B0EE476A 		vmov.f32	s12, s14
  2220 0352 A6EEA76A 		vfma.f32	s12, s13, s15
@@ -4070,6 +4078,9 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccarNeHR.s 			page 1
  2253 037e A5EC010A 		vstmia.32	r5!, {s0}
  2254              	.LVL183:
  2255              		.loc 2 127 12 view .LVU650
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccOwY0r1.s 			page 69
+
+
  2256              	.LBE478:
  106:dsp/engine2/virtual_analog_vcf_engine.cc ****     const float cutoff = min(cutoff_modulation.Next(), 0.25f);
  2257              		.loc 2 106 3 is_stmt 1 view .LVU651
@@ -4078,9 +4089,6 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccarNeHR.s 			page 1
  2259 0382 51E7     		b	.L65
  2260              	.LVL184:
  2261              	.L66:
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccarNeHR.s 			page 69
-
-
  106:dsp/engine2/virtual_analog_vcf_engine.cc ****     const float cutoff = min(cutoff_modulation.Next(), 0.25f);
  2262              		.loc 2 106 3 view .LVU653
  2263              	.LBE489:
@@ -4130,6 +4138,9 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccarNeHR.s 			page 1
  2298 039c 000000C3 		.word	-1023410176
  2299 03a0 0000FE42 		.word	1123942400
  2300 03a4 51969639 		.word	966170193
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccOwY0r1.s 			page 70
+
+
  2301 03a8 48E17A3F 		.word	1065017672
  2302 03ac 9A99993E 		.word	1050253722
  2303 03b0 00000000 		.word	0
@@ -4138,9 +4149,6 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccarNeHR.s 			page 1
  2306 03bc 0000F042 		.word	1123024896
  2307 03c0 CDCCCC3E 		.word	1053609165
  2308 03c4 3333333F 		.word	1060320051
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccarNeHR.s 			page 70
-
-
  2309 03c8 21B02A40 		.word	1076539425
  2310 03cc 00004042 		.word	1111490560
  2311 03d0 9A99593F 		.word	1062836634
@@ -4190,6 +4198,9 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccarNeHR.s 			page 1
  2345              		.loc 7 50 5 view .LVU672
   50:../../stmlib/dsp/parameter_interpolator.h ****   }
  2346              		.loc 7 50 13 is_stmt 0 view .LVU673
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccOwY0r1.s 			page 71
+
+
  2347 03e4 089A     		ldr	r2, [sp, #32]	@ float
  2348 03e6 079B     		ldr	r3, [sp, #28]
  2349 03e8 1A60     		str	r2, [r3]	@ float
@@ -4198,9 +4209,6 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccarNeHR.s 			page 1
  2351              		.loc 7 50 13 view .LVU674
  2352              	.LBE496:
  2353              	.LBE495:
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccarNeHR.s 			page 71
-
-
  2354              	.LBB497:
  2355              	.LBI497:
   49:../../stmlib/dsp/parameter_interpolator.h ****     *state_ = value_;
@@ -4250,6 +4258,9 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccarNeHR.s 			page 1
  2390              		.cfi_restore 85
  2391              		.cfi_restore 82
  2392              		.cfi_restore 83
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccOwY0r1.s 			page 72
+
+
  2393              		.cfi_restore 80
  2394              		.cfi_restore 81
  2395              		.cfi_def_cfa_offset 24
@@ -4258,9 +4269,6 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccarNeHR.s 			page 1
  2398 03fc BDE8F081 		pop	{r4, r5, r6, r7, r8, pc}
  2399              		.loc 2 129 1 view .LVU685
  2400              		.cfi_endproc
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccarNeHR.s 			page 72
-
-
  2401              	.LFE1564:
  2403              		.global	_ZTVN6plaits22VirtualAnalogVCFEngineE
  2404              		.section	.rodata._ZTVN6plaits22VirtualAnalogVCFEngineE,"a"
@@ -4270,8 +4278,8 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccarNeHR.s 			page 1
  2410 0004 00000000 		.word	0
  2411 0008 00000000 		.word	_ZN6plaits22VirtualAnalogVCFEngine4InitEPN6stmlib15BufferAllocatorE
  2412 000c 00000000 		.word	_ZN6plaits22VirtualAnalogVCFEngine5ResetEv
- 2413 0010 00000000 		.word	_ZN6plaits22VirtualAnalogVCFEngine6RenderERKNS_16EngineParametersEPfS4_jPb
- 2414 0014 00000000 		.word	_ZN6plaits22VirtualAnalogVCFEngine12LoadUserDataEPKh
+ 2413 0010 00000000 		.word	_ZN6plaits22VirtualAnalogVCFEngine12LoadUserDataEPKh
+ 2414 0014 00000000 		.word	_ZN6plaits22VirtualAnalogVCFEngine6RenderERKNS_16EngineParametersEPfS4_jPb
  2415              		.text
  2416              	.Letext0:
  2417              		.file 11 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
@@ -4296,42 +4304,42 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccarNeHR.s 			page 1
  2436              		.file 30 "dsp/engine2/../oscillator/oscillator.h"
  2437              		.file 31 "dsp/engine2/../oscillator/variable_saw_oscillator.h"
  2438              		.file 32 "<built-in>"
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccarNeHR.s 			page 73
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccOwY0r1.s 			page 73
 
 
 DEFINED SYMBOLS
                             *ABS*:00000000 virtual_analog_vcf_engine.cc
-C:\Users\tomoff\AppData\Local\Temp\ccarNeHR.s:17     .text._ZN6plaits22VirtualAnalogVCFEngine12LoadUserDataEPKh:00000000 $t
-C:\Users\tomoff\AppData\Local\Temp\ccarNeHR.s:25     .text._ZN6plaits22VirtualAnalogVCFEngine12LoadUserDataEPKh:00000000 _ZN6plaits22VirtualAnalogVCFEngine12LoadUserDataEPKh
-C:\Users\tomoff\AppData\Local\Temp\ccarNeHR.s:40     .text._ZN6plaits22VirtualAnalogVCFEngine5ResetEv:00000000 $t
-C:\Users\tomoff\AppData\Local\Temp\ccarNeHR.s:47     .text._ZN6plaits22VirtualAnalogVCFEngine5ResetEv:00000000 _ZN6plaits22VirtualAnalogVCFEngine5ResetEv
-C:\Users\tomoff\AppData\Local\Temp\ccarNeHR.s:62     .text._ZN6stmlib3Svf4InitEv:00000000 $t
-C:\Users\tomoff\AppData\Local\Temp\ccarNeHR.s:69     .text._ZN6stmlib3Svf4InitEv:00000000 _ZN6stmlib3Svf4InitEv
-C:\Users\tomoff\AppData\Local\Temp\ccarNeHR.s:116    .text._ZN6stmlib3Svf4InitEv:00000014 $d
-C:\Users\tomoff\AppData\Local\Temp\ccarNeHR.s:123    .text._ZN6plaits22VirtualAnalogVCFEngine4InitEPN6stmlib15BufferAllocatorE:00000000 $t
-C:\Users\tomoff\AppData\Local\Temp\ccarNeHR.s:130    .text._ZN6plaits22VirtualAnalogVCFEngine4InitEPN6stmlib15BufferAllocatorE:00000000 _ZN6plaits22VirtualAnalogVCFEngine4InitEPN6stmlib15BufferAllocatorE
-C:\Users\tomoff\AppData\Local\Temp\ccarNeHR.s:287    .text._ZN6plaits22VirtualAnalogVCFEngine4InitEPN6stmlib15BufferAllocatorE:00000060 $d
-C:\Users\tomoff\AppData\Local\Temp\ccarNeHR.s:292    .text._ZN6stmlib8SoftClipEf:00000000 $t
-C:\Users\tomoff\AppData\Local\Temp\ccarNeHR.s:299    .text._ZN6stmlib8SoftClipEf:00000000 _ZN6stmlib8SoftClipEf
-C:\Users\tomoff\AppData\Local\Temp\ccarNeHR.s:378    .text._ZN6stmlib16SemitonesToRatioEf:00000000 $t
-C:\Users\tomoff\AppData\Local\Temp\ccarNeHR.s:385    .text._ZN6stmlib16SemitonesToRatioEf:00000000 _ZN6stmlib16SemitonesToRatioEf
-C:\Users\tomoff\AppData\Local\Temp\ccarNeHR.s:433    .text._ZN6stmlib16SemitonesToRatioEf:0000003c $d
-C:\Users\tomoff\AppData\Local\Temp\ccarNeHR.s:440    .text._ZN6stmlib21ParameterInterpolator4InitEPffj:00000000 $t
-C:\Users\tomoff\AppData\Local\Temp\ccarNeHR.s:447    .text._ZN6stmlib21ParameterInterpolator4InitEPffj:00000000 _ZN6stmlib21ParameterInterpolator4InitEPffj
-C:\Users\tomoff\AppData\Local\Temp\ccarNeHR.s:482    .text._ZN6stmlib24NextIntegratedBlepSampleEf:00000000 $t
-C:\Users\tomoff\AppData\Local\Temp\ccarNeHR.s:489    .text._ZN6stmlib24NextIntegratedBlepSampleEf:00000000 _ZN6stmlib24NextIntegratedBlepSampleEf
-C:\Users\tomoff\AppData\Local\Temp\ccarNeHR.s:526    .text._ZN6plaits23VariableShapeOscillator6RenderILb0ELb0EEEvfffffPfj:00000000 $t
-C:\Users\tomoff\AppData\Local\Temp\ccarNeHR.s:533    .text._ZN6plaits23VariableShapeOscillator6RenderILb0ELb0EEEvfffffPfj:00000000 _ZN6plaits23VariableShapeOscillator6RenderILb0ELb0EEEvfffffPfj
-C:\Users\tomoff\AppData\Local\Temp\ccarNeHR.s:1341   .text._ZN6plaits23VariableShapeOscillator6RenderILb0ELb0EEEvfffffPfj:000002a0 $d
-C:\Users\tomoff\AppData\Local\Temp\ccarNeHR.s:1346   .text._ZN6stmlib3Svf7set_f_qILNS_22FrequencyApproximationE2EEEvff:00000000 $t
-C:\Users\tomoff\AppData\Local\Temp\ccarNeHR.s:1353   .text._ZN6stmlib3Svf7set_f_qILNS_22FrequencyApproximationE2EEEvff:00000000 _ZN6stmlib3Svf7set_f_qILNS_22FrequencyApproximationE2EEEvff
-C:\Users\tomoff\AppData\Local\Temp\ccarNeHR.s:1408   .text._ZN6stmlib3Svf7set_f_qILNS_22FrequencyApproximationE2EEEvff:00000044 $d
-C:\Users\tomoff\AppData\Local\Temp\ccarNeHR.s:1415   .text._ZN6plaits22VirtualAnalogVCFEngine6RenderERKNS_16EngineParametersEPfS4_jPb:00000000 $t
-C:\Users\tomoff\AppData\Local\Temp\ccarNeHR.s:1422   .text._ZN6plaits22VirtualAnalogVCFEngine6RenderERKNS_16EngineParametersEPfS4_jPb:00000000 _ZN6plaits22VirtualAnalogVCFEngine6RenderERKNS_16EngineParametersEPfS4_jPb
-C:\Users\tomoff\AppData\Local\Temp\ccarNeHR.s:2298   .text._ZN6plaits22VirtualAnalogVCFEngine6RenderERKNS_16EngineParametersEPfS4_jPb:0000039c $d
-C:\Users\tomoff\AppData\Local\Temp\ccarNeHR.s:2321   .text._ZN6plaits22VirtualAnalogVCFEngine6RenderERKNS_16EngineParametersEPfS4_jPb:000003d8 $t
-C:\Users\tomoff\AppData\Local\Temp\ccarNeHR.s:2408   .rodata._ZTVN6plaits22VirtualAnalogVCFEngineE:00000000 _ZTVN6plaits22VirtualAnalogVCFEngineE
-C:\Users\tomoff\AppData\Local\Temp\ccarNeHR.s:2405   .rodata._ZTVN6plaits22VirtualAnalogVCFEngineE:00000000 $d
+C:\Users\tomoff\AppData\Local\Temp\ccOwY0r1.s:17     .text._ZN6plaits22VirtualAnalogVCFEngine12LoadUserDataEPKh:00000000 $t
+C:\Users\tomoff\AppData\Local\Temp\ccOwY0r1.s:25     .text._ZN6plaits22VirtualAnalogVCFEngine12LoadUserDataEPKh:00000000 _ZN6plaits22VirtualAnalogVCFEngine12LoadUserDataEPKh
+C:\Users\tomoff\AppData\Local\Temp\ccOwY0r1.s:40     .text._ZN6plaits22VirtualAnalogVCFEngine5ResetEv:00000000 $t
+C:\Users\tomoff\AppData\Local\Temp\ccOwY0r1.s:47     .text._ZN6plaits22VirtualAnalogVCFEngine5ResetEv:00000000 _ZN6plaits22VirtualAnalogVCFEngine5ResetEv
+C:\Users\tomoff\AppData\Local\Temp\ccOwY0r1.s:62     .text._ZN6stmlib3Svf4InitEv:00000000 $t
+C:\Users\tomoff\AppData\Local\Temp\ccOwY0r1.s:69     .text._ZN6stmlib3Svf4InitEv:00000000 _ZN6stmlib3Svf4InitEv
+C:\Users\tomoff\AppData\Local\Temp\ccOwY0r1.s:116    .text._ZN6stmlib3Svf4InitEv:00000014 $d
+C:\Users\tomoff\AppData\Local\Temp\ccOwY0r1.s:123    .text._ZN6plaits22VirtualAnalogVCFEngine4InitEPN6stmlib15BufferAllocatorE:00000000 $t
+C:\Users\tomoff\AppData\Local\Temp\ccOwY0r1.s:130    .text._ZN6plaits22VirtualAnalogVCFEngine4InitEPN6stmlib15BufferAllocatorE:00000000 _ZN6plaits22VirtualAnalogVCFEngine4InitEPN6stmlib15BufferAllocatorE
+C:\Users\tomoff\AppData\Local\Temp\ccOwY0r1.s:287    .text._ZN6plaits22VirtualAnalogVCFEngine4InitEPN6stmlib15BufferAllocatorE:00000060 $d
+C:\Users\tomoff\AppData\Local\Temp\ccOwY0r1.s:292    .text._ZN6stmlib8SoftClipEf:00000000 $t
+C:\Users\tomoff\AppData\Local\Temp\ccOwY0r1.s:299    .text._ZN6stmlib8SoftClipEf:00000000 _ZN6stmlib8SoftClipEf
+C:\Users\tomoff\AppData\Local\Temp\ccOwY0r1.s:378    .text._ZN6stmlib16SemitonesToRatioEf:00000000 $t
+C:\Users\tomoff\AppData\Local\Temp\ccOwY0r1.s:385    .text._ZN6stmlib16SemitonesToRatioEf:00000000 _ZN6stmlib16SemitonesToRatioEf
+C:\Users\tomoff\AppData\Local\Temp\ccOwY0r1.s:433    .text._ZN6stmlib16SemitonesToRatioEf:0000003c $d
+C:\Users\tomoff\AppData\Local\Temp\ccOwY0r1.s:440    .text._ZN6stmlib21ParameterInterpolator4InitEPffj:00000000 $t
+C:\Users\tomoff\AppData\Local\Temp\ccOwY0r1.s:447    .text._ZN6stmlib21ParameterInterpolator4InitEPffj:00000000 _ZN6stmlib21ParameterInterpolator4InitEPffj
+C:\Users\tomoff\AppData\Local\Temp\ccOwY0r1.s:482    .text._ZN6stmlib24NextIntegratedBlepSampleEf:00000000 $t
+C:\Users\tomoff\AppData\Local\Temp\ccOwY0r1.s:489    .text._ZN6stmlib24NextIntegratedBlepSampleEf:00000000 _ZN6stmlib24NextIntegratedBlepSampleEf
+C:\Users\tomoff\AppData\Local\Temp\ccOwY0r1.s:526    .text._ZN6plaits23VariableShapeOscillator6RenderILb0ELb0EEEvfffffPfj:00000000 $t
+C:\Users\tomoff\AppData\Local\Temp\ccOwY0r1.s:533    .text._ZN6plaits23VariableShapeOscillator6RenderILb0ELb0EEEvfffffPfj:00000000 _ZN6plaits23VariableShapeOscillator6RenderILb0ELb0EEEvfffffPfj
+C:\Users\tomoff\AppData\Local\Temp\ccOwY0r1.s:1341   .text._ZN6plaits23VariableShapeOscillator6RenderILb0ELb0EEEvfffffPfj:000002a0 $d
+C:\Users\tomoff\AppData\Local\Temp\ccOwY0r1.s:1346   .text._ZN6stmlib3Svf7set_f_qILNS_22FrequencyApproximationE2EEEvff:00000000 $t
+C:\Users\tomoff\AppData\Local\Temp\ccOwY0r1.s:1353   .text._ZN6stmlib3Svf7set_f_qILNS_22FrequencyApproximationE2EEEvff:00000000 _ZN6stmlib3Svf7set_f_qILNS_22FrequencyApproximationE2EEEvff
+C:\Users\tomoff\AppData\Local\Temp\ccOwY0r1.s:1408   .text._ZN6stmlib3Svf7set_f_qILNS_22FrequencyApproximationE2EEEvff:00000044 $d
+C:\Users\tomoff\AppData\Local\Temp\ccOwY0r1.s:1415   .text._ZN6plaits22VirtualAnalogVCFEngine6RenderERKNS_16EngineParametersEPfS4_jPb:00000000 $t
+C:\Users\tomoff\AppData\Local\Temp\ccOwY0r1.s:1422   .text._ZN6plaits22VirtualAnalogVCFEngine6RenderERKNS_16EngineParametersEPfS4_jPb:00000000 _ZN6plaits22VirtualAnalogVCFEngine6RenderERKNS_16EngineParametersEPfS4_jPb
+C:\Users\tomoff\AppData\Local\Temp\ccOwY0r1.s:2298   .text._ZN6plaits22VirtualAnalogVCFEngine6RenderERKNS_16EngineParametersEPfS4_jPb:0000039c $d
+C:\Users\tomoff\AppData\Local\Temp\ccOwY0r1.s:2321   .text._ZN6plaits22VirtualAnalogVCFEngine6RenderERKNS_16EngineParametersEPfS4_jPb:000003d8 $t
+C:\Users\tomoff\AppData\Local\Temp\ccOwY0r1.s:2408   .rodata._ZTVN6plaits22VirtualAnalogVCFEngineE:00000000 _ZTVN6plaits22VirtualAnalogVCFEngineE
+C:\Users\tomoff\AppData\Local\Temp\ccOwY0r1.s:2405   .rodata._ZTVN6plaits22VirtualAnalogVCFEngineE:00000000 $d
 
 UNDEFINED SYMBOLS
 _ZN6stmlib19lut_pitch_ratio_lowE

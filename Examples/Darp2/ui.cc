@@ -348,8 +348,22 @@ void Ui::UpdateLEDs() {
             hw_->SetRGBColor(DaisyWhite::RGB_LED_3,DaisyWhite::WHITE);
             hw_->SetRGBColor(DaisyWhite::RGB_LED_4,DaisyWhite::GREEN);
           }
+          break;
 
+          case UI_MODE_RANDOM:
+          {
+            
+              if (pwm_counter < triangle && i == 1) {
+                hw_->SetRGBColor(DaisyWhite::RGB_LED_1,DaisyWhite::CYAN);
+                hw_->SetRGBColor(DaisyWhite::RGB_LED_2,DaisyWhite::CYAN);
+                hw_->SetRGBColor(DaisyWhite::RGB_LED_3,DaisyWhite::CYAN);
+                hw_->SetRGBColor(DaisyWhite::RGB_LED_4,DaisyWhite::CYAN);
+              }
+            
+          }
         break;
+
+        
 
       
       case UI_MODE_ERROR:
@@ -397,6 +411,15 @@ void Ui::ReadSwitches() {
               } else {
                 press_time_[2] = 0;
               }
+              if (hw_->SwitchRisingEdge(hw_->S4)) {
+                press_time_[3] = 0;
+                ignore_release_[3] = false;
+              }
+              if (!hw_->SwitchState(hw_->S4)) {
+                ++press_time_[3];
+              } else {
+                press_time_[3] = 0;
+              }
               if (hw_->SwitchRisingEdge(hw_->S1)) {
                 press_time_[0] = 0;
                 ignore_release_[0] = false;
@@ -424,7 +447,9 @@ void Ui::ReadSwitches() {
               }
 
               if(!lock_mode_[i]) {
-                if (hw_->SwitchRisingEdge(hw_->S4)) {
+                //if (hw_->SwitchRisingEdge(hw_->S4)) {
+                if (hw_->SwitchFallingEdge(hw_->S4) && !ignore_release_[3]) {
+
                       
                       if(engineCounter_[i] > kNumEngines -1 ) 
                       { 
@@ -460,6 +485,15 @@ void Ui::ReadSwitches() {
                 StartCalibration();
               }
             } else {
+              if (hw_->SwitchRisingEdge(hw_->S5)) {
+                press_time_[4] = 0;
+                ignore_release_[4] = false;
+              }
+              if (!hw_->SwitchState(hw_->S5)) {
+                ++press_time_[4];
+              } else {
+                press_time_[4] = 0;
+              }
               if (hw_->SwitchRisingEdge(hw_->S6)) {
                 press_time_[5] = 0;
                 ignore_release_[5] = false;
@@ -487,7 +521,8 @@ void Ui::ReadSwitches() {
               }
               if(!lock_mode_[i]) {
             
-                if (hw_->SwitchRisingEdge(hw_->S5)) {
+                //if (hw_->SwitchRisingEdge(hw_->S5)) {
+                if (hw_->SwitchFallingEdge(hw_->S5) && !ignore_release_[4]) {
                   if(engineCounter_[i] > kNumEngines -1 ) 
                   { 
                       engineCounter_[i] = 0;
@@ -516,6 +551,11 @@ void Ui::ReadSwitches() {
                   //tunerMode = true;
                   press_time_[5] = press_time_[6] = 0;
                   mode_[i] = UI_MODE_TUNER;
+              }
+              if (press_time_[3] >= kLongPressTime && press_time_[4] >= kLongPressTime) {
+                  //tunerMode = true;
+                  press_time_[3] = press_time_[4] = 0;
+                  mode_[i] = UI_MODE_RANDOM;
               }
             }          
         }
@@ -791,6 +831,18 @@ void Ui::ReadSwitches() {
               if (hw_->SwitchRisingEdge(sw_pins[5]) || hw_->SwitchRisingEdge(sw_pins[6])) {
               press_time_[5] = press_time_[6] = 0;
               ignore_release_[5] = ignore_release_[6] = true;
+              //tunerMode = false;
+              mode_[i] = UI_MODE_NORMAL;
+            }
+          }
+        break;
+
+        case UI_MODE_RANDOM:
+          if(i == 1)
+          {
+              if (hw_->SwitchRisingEdge(hw_->S4)) {
+                RandomState();
+                //ignore_release_[5] = ignore_release_[6] = true;
               //tunerMode = false;
               mode_[i] = UI_MODE_NORMAL;
             }
@@ -1121,6 +1173,23 @@ void Ui::PotsInit(int e1, int e2){
 
 }
 
+void Ui::RandomState() {
 
+  for (size_t i = 0; i < NUM_ARPS; i++)
+  {
+    
+  
+    arp_[i]->arpsettings.scaleIdx = 0;
+    arp_[i]->arpsettings.chordRepeats = 0;
+    arp_[i]->arpsettings.chordDirection = 0;
+    engineCounter_[i] = 0;
+    
+    for(int j = 0; j < arpSlots; j++)
+    {
+      arp_[i]->arpsettings.slotChordIdx[j] = 0;
+    }
+  }
+         
+}
 
 }  // namespace plaits

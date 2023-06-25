@@ -36,6 +36,7 @@
 #include "../fm/lfo.h"
 #include "../fm/voice.h"
 #include "../fm/patch.h"
+#include "../../resources_fm.h"
 
 namespace plaits {
 
