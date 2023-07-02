@@ -1,4 +1,4 @@
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccEl4lVW.s 			page 1
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccvPCkAg.s 			page 1
 
 
    1              		.cpu cortex-m7
@@ -58,7 +58,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccEl4lVW.s 			page 1
   28:dsp/engine/modal_engine.cc **** 
   29:dsp/engine/modal_engine.cc **** #include "modal_engine.h"
   30:dsp/engine/modal_engine.cc **** 
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccEl4lVW.s 			page 2
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccvPCkAg.s 			page 2
 
 
   31:dsp/engine/modal_engine.cc **** #include <algorithm>
@@ -118,7 +118,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccEl4lVW.s 			page 1
   37:../../stmlib/utils/buffer_allocator.h ****  public:
   38:../../stmlib/utils/buffer_allocator.h ****   BufferAllocator() { }
   39:../../stmlib/utils/buffer_allocator.h ****   ~BufferAllocator() { }
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccEl4lVW.s 			page 3
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccvPCkAg.s 			page 3
 
 
   40:../../stmlib/utils/buffer_allocator.h ****   
@@ -178,7 +178,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccEl4lVW.s 			page 1
   64 000e 4FF00003 		mov	r3, #0
   38:dsp/engine/modal_engine.cc ****   temp_buffer_ = allocator->Allocate<float>(kMaxBlockSize);
   65              		.loc 1 38 52 view .LVU10
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccEl4lVW.s 			page 4
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccvPCkAg.s 			page 4
 
 
   66 0012 10B4     		push	{r4}
@@ -238,7 +238,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccEl4lVW.s 			page 1
   43:dsp/engine/modal_engine.cc **** 
   44:dsp/engine/modal_engine.cc **** void ModalEngine::Reset() {
  113              		.loc 1 44 27 is_stmt 1 view -0
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccEl4lVW.s 			page 5
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccvPCkAg.s 			page 5
 
 
  114              		.cfi_startproc
@@ -298,7 +298,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccEl4lVW.s 			page 1
  158 0006 1746     		mov	r7, r2
  159 0008 9846     		mov	r8, r3
  160 000a 0C46     		mov	r4, r1
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccEl4lVW.s 			page 6
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccvPCkAg.s 			page 6
 
 
  161 000c DDF83890 		ldr	r9, [sp, #56]
@@ -358,7 +358,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccEl4lVW.s 			page 1
   48:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****  * purpose.  It is provided "as is" without express or implied warranty.
   49:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****  */
   50:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** 
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccEl4lVW.s 			page 7
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccvPCkAg.s 			page 7
 
 
   51:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** /** @file bits/stl_algobase.h
@@ -418,7 +418,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccEl4lVW.s 			page 1
  105:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** 	return __builtin_memcmp(__first1, __first2, sizeof(_Tp) * __num);
  106:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****     }
  107:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** 
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccEl4lVW.s 			page 8
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccvPCkAg.s 			page 8
 
 
  108:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** #if __cplusplus < 201103L
@@ -478,7 +478,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccEl4lVW.s 			page 1
  162:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** 	_ValueType1;
  163:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****       typedef typename iterator_traits<_ForwardIterator2>::value_type
  164:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** 	_ValueType2;
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccEl4lVW.s 			page 9
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccvPCkAg.s 			page 9
 
 
  165:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** 
@@ -538,7 +538,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccEl4lVW.s 			page 1
  219:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****    *  @param  __a  A thing of arbitrary type.
  220:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****    *  @param  __b  Another thing of arbitrary type.
  221:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****    *  @return   The lesser of the parameters.
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccEl4lVW.s 			page 10
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccvPCkAg.s 			page 10
 
 
  222:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****    *
@@ -598,7 +598,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccEl4lVW.s 			page 1
  276:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****     _GLIBCXX14_CONSTEXPR
  277:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****     inline const _Tp&
  278:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****     min(const _Tp& __a, const _Tp& __b, _Compare __comp)
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccEl4lVW.s 			page 11
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccvPCkAg.s 			page 11
 
 
  279:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****     {
@@ -658,7 +658,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccEl4lVW.s 			page 1
  333:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****   // All of these auxiliary structs serve two purposes.  (1) Replace
  334:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****   // calls to copy with memmove whenever possible.  (Memmove, not memcpy,
  335:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****   // because the input and output ranges are permitted to overlap.)
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccEl4lVW.s 			page 12
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccvPCkAg.s 			page 12
 
 
  336:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****   // (2) If we're using random access iterators, then write the loop as
@@ -718,7 +718,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccEl4lVW.s 			page 1
  390:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****     struct __copy_move<true, false, random_access_iterator_tag>
  391:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****     {
  392:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****       template<typename _II, typename _OI>
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccEl4lVW.s 			page 13
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccvPCkAg.s 			page 13
 
 
  393:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** 	_GLIBCXX20_CONSTEXPR
@@ -778,7 +778,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccEl4lVW.s 			page 1
  447:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** 
  448:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****   template<bool _IsMove, typename _CharT>
  449:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****     typename __gnu_cxx::__enable_if<__is_char<_CharT>::__value,
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccEl4lVW.s 			page 14
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccvPCkAg.s 			page 14
 
 
  450:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** 	     ostreambuf_iterator<_CharT, char_traits<_CharT> > >::__type
@@ -838,7 +838,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccEl4lVW.s 			page 1
  504:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****     inline _OI
  505:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****     __copy_move_a1(_II __first, _II __last, _OI __result)
  506:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****     { return std::__copy_move_a2<_IsMove>(__first, __last, __result); }
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccEl4lVW.s 			page 15
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccvPCkAg.s 			page 15
 
 
  507:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** 
@@ -898,7 +898,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccEl4lVW.s 			page 1
  561:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****     {
  562:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****       // concept requirements
  563:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****       __glibcxx_function_requires(_InputIteratorConcept<_II>)
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccEl4lVW.s 			page 16
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccvPCkAg.s 			page 16
 
 
  564:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****       __glibcxx_function_requires(_OutputIteratorConcept<_OI,
@@ -958,7 +958,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccEl4lVW.s 			page 1
  618:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** 	  while (__first != __last)
  619:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** 	    *--__result = *--__last;
  620:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** 	  return __result;
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccEl4lVW.s 			page 17
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccvPCkAg.s 			page 17
 
 
  621:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** 	}
@@ -1018,7 +1018,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccEl4lVW.s 			page 1
  675:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****     struct __copy_move_backward<_IsMove, true, random_access_iterator_tag>
  676:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****     {
  677:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****       template<typename _Tp>
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccEl4lVW.s 			page 18
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccvPCkAg.s 			page 18
 
 
  678:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** 	_GLIBCXX20_CONSTEXPR
@@ -1078,7 +1078,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccEl4lVW.s 			page 1
  732:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** 			_GLIBCXX_STD_C::_Deque_iterator<_ITp, _IRef, _IPtr>,
  733:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** 			_GLIBCXX_STD_C::_Deque_iterator<_OTp, _OTp&, _OTp*>);
  734:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** 
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccEl4lVW.s 			page 19
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccvPCkAg.s 			page 19
 
 
  735:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****   template<bool _IsMove, typename _II, typename _Tp>
@@ -1138,7 +1138,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccEl4lVW.s 			page 1
  789:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****    *  optimizations such as unrolling).
  790:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****    *
  791:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****    *  Result may not be in the range (first,last].  Use copy instead.  Note
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccEl4lVW.s 			page 20
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccvPCkAg.s 			page 20
 
 
  792:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****    *  that the start of the output range may overlap [first,last).
@@ -1198,7 +1198,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccEl4lVW.s 			page 1
  846:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****     }
  847:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** 
  848:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** #define _GLIBCXX_MOVE_BACKWARD3(_Tp, _Up, _Vp) std::move_backward(_Tp, _Up, _Vp)
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccEl4lVW.s 			page 21
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccvPCkAg.s 			page 21
 
 
  849:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** #else
@@ -1258,7 +1258,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccEl4lVW.s 			page 1
  887:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** 	  for (; __first != __last; ++__first)
  888:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** 	    *__first = __tmp;
  889:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** 	  return;
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccEl4lVW.s 			page 22
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccvPCkAg.s 			page 22
 
 
  890:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** 	}
@@ -1318,7 +1318,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccEl4lVW.s 			page 1
  189              	.LBI41:
  868:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** 	      const _Tp& __value)
  190              		.loc 3 868 5 view .LVU36
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccEl4lVW.s 			page 23
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccvPCkAg.s 			page 23
 
 
  191              	.LBB43:
@@ -1378,7 +1378,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccEl4lVW.s 			page 1
  232 003e 2268     		ldr	r2, [r4]
   61:dsp/engine/modal_engine.cc ****       parameters.trigger & TRIGGER_RISING_EDGE,
   62:dsp/engine/modal_engine.cc ****       parameters.accent,
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccEl4lVW.s 			page 24
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccvPCkAg.s 			page 24
 
 
  233              		.loc 1 62 18 view .LVU49
@@ -1438,7 +1438,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccEl4lVW.s 			page 1
  245 0054 B2EE027A 		vmov.f32	s14, #9.0e+0
  246 0058 77EEC77A 		vsub.f32	s15, s15, s14
   41:dsp/engine/engine.h ****   CONSTRAIN(midi_note, -128.0f, 127.0f);
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccEl4lVW.s 			page 25
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccvPCkAg.s 			page 25
 
 
  247              		.loc 4 41 3 view .LVU53
@@ -1498,7 +1498,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccEl4lVW.s 			page 1
   19:../../stmlib/dsp/units.h **** // LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
   20:../../stmlib/dsp/units.h **** // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
   21:../../stmlib/dsp/units.h **** // THE SOFTWARE.
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccEl4lVW.s 			page 26
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccvPCkAg.s 			page 26
 
 
   22:../../stmlib/dsp/units.h **** // 
@@ -1558,7 +1558,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccEl4lVW.s 			page 1
   42:../../stmlib/dsp/units.h ****   MAKE_INTEGRAL_FRACTIONAL(pitch)
  303              		.loc 5 42 3 is_stmt 1 view .LVU71
   44:../../stmlib/dsp/units.h ****       lut_pitch_ratio_low[static_cast<int32_t>(pitch_fractional * 256.0f)];
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccEl4lVW.s 			page 27
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccvPCkAg.s 			page 27
 
 
  304              		.loc 5 44 3 view .LVU72
@@ -1618,7 +1618,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccEl4lVW.s 			page 1
  350 00c8 DFED0B0A 		vldr.32	s1, .L10+24
  351 00cc 67EEA00A 		vmul.f32	s1, s15, s1
  352 00d0 FFF7FEFF 		bl	_ZN6plaits10ModalVoice6RenderEbbfffffPfS1_S1_j
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccEl4lVW.s 			page 28
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccvPCkAg.s 			page 28
 
 
  353              	.LVL17:
@@ -1678,7 +1678,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccEl4lVW.s 			page 1
  399              		.file 6 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\inc
  400              		.file 7 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\inc
  401              		.file 8 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\lib\\gcc\\arm-none
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccEl4lVW.s 			page 29
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccvPCkAg.s 			page 29
 
 
  402              		.file 9 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\inc
@@ -1700,20 +1700,20 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccEl4lVW.s 			page 1
  418              		.file 25 "dsp/engine/../physical_modelling/modal_voice.h"
  419              		.file 26 "dsp/engine/modal_engine.h"
  420              		.file 27 "<built-in>"
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccEl4lVW.s 			page 30
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccvPCkAg.s 			page 30
 
 
 DEFINED SYMBOLS
                             *ABS*:00000000 modal_engine.cc
-C:\Users\tomoff\AppData\Local\Temp\ccEl4lVW.s:17     .text._ZN6plaits11ModalEngine4InitEPN6stmlib15BufferAllocatorE:00000000 $t
-C:\Users\tomoff\AppData\Local\Temp\ccEl4lVW.s:25     .text._ZN6plaits11ModalEngine4InitEPN6stmlib15BufferAllocatorE:00000000 _ZN6plaits11ModalEngine4InitEPN6stmlib15BufferAllocatorE
-C:\Users\tomoff\AppData\Local\Temp\ccEl4lVW.s:103    .text._ZN6plaits11ModalEngine5ResetEv:00000000 $t
-C:\Users\tomoff\AppData\Local\Temp\ccEl4lVW.s:110    .text._ZN6plaits11ModalEngine5ResetEv:00000000 _ZN6plaits11ModalEngine5ResetEv
-C:\Users\tomoff\AppData\Local\Temp\ccEl4lVW.s:130    .text._ZN6plaits11ModalEngine6RenderERKNS_16EngineParametersEPfS4_jPb:00000000 $t
-C:\Users\tomoff\AppData\Local\Temp\ccEl4lVW.s:137    .text._ZN6plaits11ModalEngine6RenderERKNS_16EngineParametersEPfS4_jPb:00000000 _ZN6plaits11ModalEngine6RenderERKNS_16EngineParametersEPfS4_jPb
-C:\Users\tomoff\AppData\Local\Temp\ccEl4lVW.s:373    .text._ZN6plaits11ModalEngine6RenderERKNS_16EngineParametersEPfS4_jPb:000000e0 $d
-C:\Users\tomoff\AppData\Local\Temp\ccEl4lVW.s:390    .rodata._ZTVN6plaits11ModalEngineE:00000000 _ZTVN6plaits11ModalEngineE
-C:\Users\tomoff\AppData\Local\Temp\ccEl4lVW.s:387    .rodata._ZTVN6plaits11ModalEngineE:00000000 $d
+C:\Users\tomoff\AppData\Local\Temp\ccvPCkAg.s:17     .text._ZN6plaits11ModalEngine4InitEPN6stmlib15BufferAllocatorE:00000000 $t
+C:\Users\tomoff\AppData\Local\Temp\ccvPCkAg.s:25     .text._ZN6plaits11ModalEngine4InitEPN6stmlib15BufferAllocatorE:00000000 _ZN6plaits11ModalEngine4InitEPN6stmlib15BufferAllocatorE
+C:\Users\tomoff\AppData\Local\Temp\ccvPCkAg.s:103    .text._ZN6plaits11ModalEngine5ResetEv:00000000 $t
+C:\Users\tomoff\AppData\Local\Temp\ccvPCkAg.s:110    .text._ZN6plaits11ModalEngine5ResetEv:00000000 _ZN6plaits11ModalEngine5ResetEv
+C:\Users\tomoff\AppData\Local\Temp\ccvPCkAg.s:130    .text._ZN6plaits11ModalEngine6RenderERKNS_16EngineParametersEPfS4_jPb:00000000 $t
+C:\Users\tomoff\AppData\Local\Temp\ccvPCkAg.s:137    .text._ZN6plaits11ModalEngine6RenderERKNS_16EngineParametersEPfS4_jPb:00000000 _ZN6plaits11ModalEngine6RenderERKNS_16EngineParametersEPfS4_jPb
+C:\Users\tomoff\AppData\Local\Temp\ccvPCkAg.s:373    .text._ZN6plaits11ModalEngine6RenderERKNS_16EngineParametersEPfS4_jPb:000000e0 $d
+C:\Users\tomoff\AppData\Local\Temp\ccvPCkAg.s:390    .rodata._ZTVN6plaits11ModalEngineE:00000000 _ZTVN6plaits11ModalEngineE
+C:\Users\tomoff\AppData\Local\Temp\ccvPCkAg.s:387    .rodata._ZTVN6plaits11ModalEngineE:00000000 $d
 
 UNDEFINED SYMBOLS
 _ZN6plaits10ModalVoice4InitEv

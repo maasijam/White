@@ -160,6 +160,8 @@ void Voice::Render(
   
   p.harmonics = patch.harmonics + modulations.harmonics;
   CONSTRAIN(p.harmonics, 0.0f, 1.0f);
+  p.decay = patch.decay + modulations.decay;
+  CONSTRAIN(p.decay, 0.0f, 1.0f);
   //fmap(p.harmonics, 0.0f, 1.0f);
   //lfoval = p.harmonics;
 

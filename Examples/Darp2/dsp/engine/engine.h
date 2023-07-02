@@ -56,6 +56,7 @@ struct EngineParameters {
   float morph;
   float harmonics;
   float accent;
+  float decay;
 };
 
 struct PostProcessingSettings {

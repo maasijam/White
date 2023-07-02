@@ -143,6 +143,7 @@ struct Modulations {
   float morph;
   float trigger;
   float level;
+  float decay;
 
   bool frequency_patched;
   bool timbre_patched;
