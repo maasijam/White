@@ -156,6 +156,8 @@ void AudioCallback(AudioHandle::InputBuffer in, AudioHandle::OutputBuffer out, s
       OUT_L[i] = outL;
       OUT_R[i] = outR;
     }
+    ui.set_active_engine(voiceArr_[0]->active_engine(),0);
+    ui.set_active_engine(voiceArr_[1]->active_engine(),1);
   
 
 }

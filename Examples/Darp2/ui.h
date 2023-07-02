@@ -50,13 +50,14 @@ const int kNumNormalizedChannels = 3;
 const int kProbeSequenceDuration = 32;
 const int kNumLEDs = 4;
 const int kNumSWs = 8;
-const int kNumEngines = 2;
+const int kNumEngines = 3;
 
 enum UiMode {
   UI_MODE_NORMAL,
   UI_MODE_SLOT_CHORD,
   UI_MODE_CONFIG,
   UI_MODE_HIDDEN,
+  UI_MODE_DISPLAY_OCTAVE,
   UI_MODE_CALIBRATION_C1_L,
   UI_MODE_CALIBRATION_C3_L,
   UI_MODE_CALIBRATION_C1_R,
@@ -94,6 +95,9 @@ class Ui {
   
   void Poll();
   
+  void set_active_engine(int active_engine, int idx) {
+    active_engine_[idx] = active_engine;
+  }
   
   
   void SaveCalibrationData();
@@ -140,6 +144,10 @@ class Ui {
   void RealignPots() {
     pots_[DaisyWhite::KNOB_9].Realign();
     pots_[DaisyWhite::KNOB_10].Realign();
+    pots_[DaisyWhite::KNOB_0].Realign();
+    pots_[DaisyWhite::KNOB_3].Realign();
+    pots_[DaisyWhite::KNOB_4].Realign();
+    pots_[DaisyWhite::KNOB_7].Realign();
   }
 
   //void LoadStateData();
@@ -157,6 +165,7 @@ class Ui {
   UiMode mode_[NUM_ARPS];
   bool lock_mode_[NUM_ARPS];
   float transposition_[NUM_ARPS];
+  float fine_tune_[NUM_ARPS];
   
   int ui_task_;
   float cv_ctrl_;

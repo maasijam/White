@@ -101,10 +101,9 @@ build/bass_drum_engine.o: dsp/engine/bass_drum_engine.cc \
  ../../stmlib/dsp/rsqrt.h \
  dsp/engine/../drums/../oscillator/../../resources.h \
  dsp/engine/../drums/synthetic_bass_drum.h ../../stmlib/utils/random.h \
- dsp/engine/../drums/../../resources.h dsp/engine/engine.h \
- dsp/engine/../dsp.h ../../stmlib/utils/buffer_allocator.h \
- dsp/engine/../fx/overdrive.h dsp/engine/../fx/sample_rate_reducer.h \
- ../../stmlib/dsp/polyblep.h
+ dsp/engine/engine.h dsp/engine/../dsp.h \
+ ../../stmlib/utils/buffer_allocator.h dsp/engine/../fx/overdrive.h \
+ dsp/engine/../fx/sample_rate_reducer.h ../../stmlib/dsp/polyblep.h
 ../../libDaisy/Drivers/CMSIS/Device/ST/STM32H7xx/Include/stm32h7xx.h:
 ../../libDaisy/Drivers/CMSIS/Device/ST/STM32H7xx/Include/stm32h750xx.h:
 ../../libDaisy/Drivers/CMSIS/Include/core_cm7.h:
@@ -212,7 +211,6 @@ dsp/engine/../drums/../oscillator/sine_oscillator.h:
 dsp/engine/../drums/../oscillator/../../resources.h:
 dsp/engine/../drums/synthetic_bass_drum.h:
 ../../stmlib/utils/random.h:
-dsp/engine/../drums/../../resources.h:
 dsp/engine/engine.h:
 dsp/engine/../dsp.h:
 ../../stmlib/utils/buffer_allocator.h:

@@ -39,6 +39,7 @@ void Voice::Init(BufferAllocator* allocator) {
   engines_.Init();
   engines_.RegisterInstance(&virtual_analog_engine_, false, 0.8f, 0.8f);
   engines_.RegisterInstance(&six_op_engine_, true, 1.0f, 1.0f);
+  engines_.RegisterInstance(&six_op_engine_, true, 1.0f, 1.0f);
   //engines_.RegisterInstance(&waveshaping_engine_, false, 0.7f, 0.6f);
   //engines_.RegisterInstance(&fm_engine_, false, 0.6f, 0.6f);
   //engines_.RegisterInstance(&grain_engine_, false, 0.7f, 0.6f);
@@ -120,13 +121,14 @@ void Voice::Render(
   if (engine_index != previous_engine_index_) {
 
     const uint8_t* data = nullptr;
-    if (engine_index == 1) {
+    if (engine_index >= 1 && engine_index <= 2) {
       data = fm_patches_table[engine_index - 1];
     }
     e->LoadUserData(data);
     e->Reset();
     out_post_processor_.Reset();
     previous_engine_index_ = engine_index;
+    reload_user_data_ = false;
   }
   EngineParameters p;
 
@@ -136,7 +138,8 @@ void Voice::Render(
   const PostProcessingSettings& pp_s = e->post_processing_settings;
 
   if (modulations.trigger_patched) {
-    p.trigger = rising_edge ? TRIGGER_RISING_EDGE : TRIGGER_LOW;
+    p.trigger = (rising_edge ? TRIGGER_RISING_EDGE : TRIGGER_LOW) | \
+      (trigger_state_ ? TRIGGER_HIGH : TRIGGER_LOW);
   } else {
     p.trigger = TRIGGER_UNPATCHED;
   }
@@ -146,21 +149,22 @@ void Voice::Render(
 
   decay_envelope_.Process(short_decay * 2.0f);
 
-  const float compressed_level = max(
-      1.3f * modulations.level / (0.3f + fabsf(modulations.level)),
-      0.0f);
+  float compressed_level = 1.3f * modulations.level / (0.3f + fabsf(modulations.level));
+  CONSTRAIN(compressed_level, 0.0f, 1.0f);
   p.accent = modulations.level_patched ? compressed_level : 0.8f;
 
   bool use_internal_envelope = modulations.trigger_patched;
+
 
   // Actual synthesis parameters.
   
   p.harmonics = patch.harmonics + modulations.harmonics;
   CONSTRAIN(p.harmonics, 0.0f, 1.0f);
   //fmap(p.harmonics, 0.0f, 1.0f);
-  lfoval = p.harmonics;
+  //lfoval = p.harmonics;
 
   float internal_envelope_amplitude = 1.0f;
+  float internal_envelope_amplitude_timbre = 1.0f;
   /*
   if (engine_index == 7) {
     internal_envelope_amplitude = 2.0f - p.harmonics * 6.0f;
@@ -193,7 +197,7 @@ void Voice::Render(
       modulations.timbre_patched,
       modulations.timbre,
       use_internal_envelope,
-      decay_envelope_.value(),
+      internal_envelope_amplitude_timbre * decay_envelope_.value(),
       0.0f,
       0.0f,
       1.0f);
@@ -227,6 +231,8 @@ void Voice::Render(
       const float attack = NoteToFrequency(p.note) * float(kBlockSize) * 2.0f;
       lpg_envelope_.ProcessPing(attack, short_decay, decay_tail, hf);
     }
+  } else {
+    lpg_envelope_.Init();
   }
   
   out_post_processor_.Process(

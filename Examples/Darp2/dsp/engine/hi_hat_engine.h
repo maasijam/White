@@ -49,8 +49,8 @@ class HiHatEngine : public Engine {
       bool* already_enveloped);
 
  private:
-  HiHat<SquareNoise, SwingVCA, true> hi_hat_1_;
-  HiHat<RingModNoise, LinearVCA, false> hi_hat_2_;
+  HiHat<SquareNoise, SwingVCA, true, false> hi_hat_1_;
+  HiHat<RingModNoise, LinearVCA, false, true> hi_hat_2_;
   
   float* temp_buffer_[2];
   

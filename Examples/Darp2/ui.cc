@@ -54,6 +54,7 @@ void Ui::Init(Patch** patch,
   settings_ = settings;
   ui_task_ = 0;
   cv_ctrl_ = VOCT;
+  octave_quantizer_.Init(9, 0.01f, false);
 
   for (size_t i = 0; i < NUM_ARPS; i++)
   {
@@ -86,7 +87,7 @@ void Ui::Init(Patch** patch,
     pitch_lp_calibration_[i] = 0.0f;
 
     
-    octave_[i] = 1.0f;
+    //octave_[i] = 1.0f;
 
     mute[i] = false;
      
@@ -117,6 +118,8 @@ void Ui::LoadState() {
     arp_[i]->arpsettings.chordDirection = state.direction[i];
     engineCounter_[i] = state.engine[i];
     pan[i] = state.pan[i];
+    octave_[i] = static_cast<float>(state.octave[i]) / 256.0f;
+    fine_tune_[i] = static_cast<float>(state.fine_tune[i]) / 256.0f;
 
     for(int j = 0; j < arpSlots; j++)
     {
@@ -136,6 +139,8 @@ void Ui::SaveState() {
     state->repeats[i] = arp_[i]->arpsettings.chordRepeats;
     state->engine[i] = engineCounter_[i];
     state->pan[i] = pan[i];
+    state->octave[i] = static_cast<uint8_t>(octave_[i] * 256.0f);
+    state->fine_tune[i] = static_cast<uint8_t>(fine_tune_[i] * 256.0f);
 
     for(int j = 0; j < arpSlots; j++)
     {
@@ -283,6 +288,33 @@ void Ui::UpdateLEDs() {
           
         }
         break;
+
+        case UI_MODE_DISPLAY_OCTAVE:
+      {
+        int octave = static_cast<float>(octave_[i] * 11.0f);
+        int ledidx[8] = {hw_->GREEN_LED_3,hw_->GREEN_LED_4,hw_->GREEN_D_LED_1,hw_->GREEN_D_LED_2,hw_->GREEN_D_LED_3,hw_->GREEN_D_LED_4,hw_->GREEN_D_LED_5,hw_->GREEN_D_LED_6};
+        for (int i = 0; i < 8; ++i) {
+          float GateColor = 0.f;
+          if (octave == 0) {
+            GateColor = i == (triangle >> 1) ? 0.f : 1.f;
+          } else if (octave == 10) {
+            GateColor = 1.f;
+          } else if (octave == 9) {
+            GateColor = (i & 1) == ((triangle >> 3) & 1)
+                ? 0.f
+                : 1.f;
+          } else {
+            GateColor = (octave - 1) == i ? 1.f : 0.f;
+          }
+          if(i < 2) 
+          {
+            hw_->SetGreenLeds(ledidx[i],GateColor);
+          } else {
+            hw_->SetGreenDirectLeds(static_cast<DaisyWhite::DirectLeds>(ledidx[i]),GateColor);
+          }
+        }
+      }
+      break;
 
         case UI_MODE_HIDDEN:
         {
@@ -445,6 +477,13 @@ void Ui::ReadSwitches() {
                 lock_mode_[1] = true;
                 mode_[i] = UI_MODE_HIDDEN; 
               }
+              if (hw_->SwitchRisingEdge(hw_->S4)) {
+                pots_[DaisyWhite::KNOB_4].Lock();          
+              }
+              if (pots_[DaisyWhite::KNOB_4].editing_hidden_parameter()) {
+                lock_mode_[1] = true;
+                mode_[i] = UI_MODE_DISPLAY_OCTAVE; 
+              }
 
               if(!lock_mode_[i]) {
                 //if (hw_->SwitchRisingEdge(hw_->S4)) {
@@ -458,6 +497,7 @@ void Ui::ReadSwitches() {
                           engineCounter_[i] = (engineCounter_[i] + 1) % kNumEngines; 
                       }  
                       patch_[i]->engine = engineCounter_[i];  
+                      RealignPots();
                       readyToSaveState = true;    
                   }
               }
@@ -530,6 +570,7 @@ void Ui::ReadSwitches() {
                       engineCounter_[i] = (engineCounter_[i] + 1) % kNumEngines; 
                   }   
                   patch_[i]->engine = engineCounter_[i];  
+                  RealignPots();
                   readyToSaveState = true;     
                 }
               }
@@ -764,8 +805,22 @@ void Ui::ReadSwitches() {
             mode_[i] = UI_MODE_NORMAL;
           }
         }
-            
-          
+
+      case UI_MODE_DISPLAY_OCTAVE:
+        for (int i = 0; i < kNumSWs; ++i) {
+          if (hw_->SwitchFallingEdge(sw_pins[i])) {
+            pots_[DaisyWhite::KNOB_0].Unlock();
+            pots_[DaisyWhite::KNOB_3].Unlock();
+            pots_[DaisyWhite::KNOB_4].Unlock();
+            pots_[DaisyWhite::KNOB_7].Unlock();
+            pots_[DaisyWhite::KNOB_9].Unlock();
+            pots_[DaisyWhite::KNOB_10].Unlock();
+            press_time_[i] = 0;
+            lock_mode_[0] = lock_mode_[1] = false;
+            readyToSaveState = true;
+            mode_[0] = mode_[1]  = UI_MODE_NORMAL;
+          }
+        }
       break;
       
       case UI_MODE_CALIBRATION_C1_L:
@@ -921,29 +976,22 @@ void Ui::Poll() {
   }
   
 
-#ifdef ENABLE_LFO_MODE
-  int octave = static_cast<int>(octaveL_ * 10.0f);
-  if (octave == 0) {
-    patch_->note = -48.37f + transpositionL_ * 60.0f;
-  } else if (octave == 9) {
-    patch_->note = 60.0f + transpositionL_ * 48.0f;
-  } else {
-    const float fine = transpositionL_ * 7.0f;
-    patch_->note = fine + static_cast<float>(octave) * 12.0f;
-  }
-#else
   for (size_t i = 0; i < NUM_ARPS; i++)
   {
-    
-    int octave[i] = {static_cast<int>(octave_[i] * 9.0f)};
-    if (octave[i] < 8) {
-      const float fine[i] = {transposition_[i] * 7.0f};
-      patch_[i]->note = fine[i] + static_cast<float>(octave[i]) * 12.0f + 12.0f;
+    const int octave = static_cast<int>(octave_[i] * 11.0f);
+    if (octave == 0) {
+      patch_[i]->note = -48.37f + transposition_[i] * 60.0f;
+    } else if (octave == 9) {
+      patch_[i]->note = 53.0f + fine_tune_[i] * 14.0f + 12.0f * static_cast<float>(
+          octave_quantizer_.Process(0.5f * transposition_[i] + 0.5f) - 4);
+    } else if (octave == 10) {
+      patch_[i]->note = 60.0f + transposition_[i] * 48.0f;
     } else {
-      patch_[i]->note = 24.0f + transposition_[i] * 48.0f;
+      const float fine = transposition_[i] * 7.0f;
+      patch_[i]->note = fine + static_cast<float>(octave) * 12.0f;
     }
   }
-#endif  // ENABLE_LFO_MODE
+
 }
 
 
@@ -1154,17 +1202,17 @@ void Ui::PotsInit(int e1, int e2){
   {
 
     pots_[i == 0 ? DaisyWhite::KNOB_0 : DaisyWhite::KNOB_3].Init(
-        &transposition_[i], NULL, 1.0f, 0.0f);
+        &transposition_[i], &fine_tune_[i], 0.005f, 2.0f, -1.0f);
     pots_[i == 0 ? DaisyWhite::KNOB_4 : DaisyWhite::KNOB_7].Init(
-        &patch_[i]->harmonics, NULL,1.0f, 0.0f);
+        &patch_[i]->harmonics, &octave_[i], 0.005f, 1.0f, 0.0f);
     pots_[i == 0 ? DaisyWhite::KNOB_1 : DaisyWhite::KNOB_2].Init(
-          &patch_[i]->decay, NULL ,1.0f, 0.0f);
+          &patch_[i]->decay, NULL ,0.01f,1.0f, 0.0f);
     pots_[i == 0 ? DaisyWhite::KNOB_8 : DaisyWhite::KNOB_11].Init(
-          &patch_[i]->morph, NULL ,1.0f, 0.0f);
+          &patch_[i]->morph, NULL,0.01f ,1.0f, 0.0f);
     pots_[i == 0 ? DaisyWhite::KNOB_5 : DaisyWhite::KNOB_6].Init(
-        &patch_[i]->timbre, NULL, 1.0f, 0.0f);
+        &patch_[i]->timbre, NULL,0.01f, 1.0f, 0.0f);
     pots_[i == 0 ? DaisyWhite::KNOB_9 : DaisyWhite::KNOB_10].Init(
-        &level[i], &pan[i], 1.0f, 0.0f);
+        &level[i], &pan[i],0.01f, 1.0f, 0.0f);
 
     patch_[i]->engine = i == 0 ? e1 : e2;
     patch_[i]->lpg_colour = static_cast<float>(0.5f) / 256.0f;

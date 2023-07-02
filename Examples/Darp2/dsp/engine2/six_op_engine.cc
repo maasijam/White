@@ -30,7 +30,7 @@
 
 #include <algorithm>
 
-#include "../../resources.h"
+#include "../../resources_fm.h"
 
 namespace plaits {
 

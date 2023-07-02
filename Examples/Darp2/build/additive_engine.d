@@ -100,7 +100,8 @@ build/additive_engine.o: dsp/engine/additive_engine.cc \
  ../../stmlib/dsp/parameter_interpolator.h \
  dsp/engine/../oscillator/sine_oscillator.h ../../stmlib/dsp/rsqrt.h \
  dsp/engine/../oscillator/../../resources.h \
- ../../stmlib/dsp/cosine_oscillator.h dsp/engine/../../resources.h
+ ../../stmlib/dsp/cosine_oscillator.h \
+ dsp/engine/../oscillator/sine_oscillator.h
 ../../libDaisy/Drivers/CMSIS/Device/ST/STM32H7xx/Include/stm32h7xx.h:
 ../../libDaisy/Drivers/CMSIS/Device/ST/STM32H7xx/Include/stm32h750xx.h:
 ../../libDaisy/Drivers/CMSIS/Include/core_cm7.h:
@@ -208,4 +209,4 @@ dsp/engine/../oscillator/sine_oscillator.h:
 ../../stmlib/dsp/rsqrt.h:
 dsp/engine/../oscillator/../../resources.h:
 ../../stmlib/dsp/cosine_oscillator.h:
-dsp/engine/../../resources.h:
+dsp/engine/../oscillator/sine_oscillator.h:

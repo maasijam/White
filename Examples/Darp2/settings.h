@@ -57,21 +57,20 @@ struct State {
   repeats{0,0},
   direction{0,0},
   engine{0,0},
-  pan{0.5,0.5}  {}
+  pan{0.5,0.5},
+  octave{255,255},
+  fine_tune{128,128}  {}
 
   
   int arpscale[NUM_ARPS];
-  //int scaleR;
   int slotChord[NUM_ARPS][4];
-  //int slotChordR[4];
   int repeats[NUM_ARPS];
-  //int repeatsR;
   int direction[NUM_ARPS];
-  //int directionR;
   int engine[NUM_ARPS];
-  //int engineR;
   float pan[NUM_ARPS];
-  //float panR;
+  uint8_t octave[NUM_ARPS];
+  uint8_t fine_tune[NUM_ARPS];
+
   
 
 
@@ -93,6 +92,12 @@ struct State {
             {
                 return false;
             } else if(pan[i] != rhs.pan[i])
+            {
+                return false;
+            } else if(octave[i] != rhs.octave[i])
+            {
+                return false;
+            } else if(fine_tune[i] != rhs.fine_tune[i])
             {
                 return false;
             } else
