@@ -59,7 +59,8 @@ struct State {
   engine{0,0},
   pan{0.5,0.5},
   octave{255,255},
-  fine_tune{128,128}  {}
+  fine_tune{128,128},
+  cv_ctrl{2,2}  {}
 
   
   int arpscale[NUM_ARPS];
@@ -70,6 +71,7 @@ struct State {
   float pan[NUM_ARPS];
   uint8_t octave[NUM_ARPS];
   uint8_t fine_tune[NUM_ARPS];
+  uint8_t cv_ctrl[NUM_ARPS];
 
   
 
@@ -100,7 +102,10 @@ struct State {
             } else if(fine_tune[i] != rhs.fine_tune[i])
             {
                 return false;
-            } else
+            } else if(cv_ctrl[i] != rhs.cv_ctrl[i])
+            {
+                return false;
+            }else
             {
                 for(int j = 0; j < 4; j++)
                 {

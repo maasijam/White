@@ -53,7 +53,7 @@ void Ui::Init(Patch** patch,
   hw_ = hw;
   settings_ = settings;
   ui_task_ = 0;
-  cv_ctrl_ = VOCT;
+  
   octave_quantizer_.Init(9, 0.01f, false);
 
   for (size_t i = 0; i < NUM_ARPS; i++)
@@ -68,6 +68,7 @@ void Ui::Init(Patch** patch,
     
     mode_[i] = UI_MODE_NORMAL;
     lock_mode_[i] = false;
+    cv_ctrl_[i] = MORPH;
   }
 
 
@@ -120,6 +121,7 @@ void Ui::LoadState() {
     pan[i] = state.pan[i];
     octave_[i] = static_cast<float>(state.octave[i]) / 256.0f;
     fine_tune_[i] = static_cast<float>(state.fine_tune[i]) / 256.0f;
+    cv_ctrl_[i] = static_cast<CvCtrlState>(state.cv_ctrl[i]);
 
     for(int j = 0; j < arpSlots; j++)
     {
@@ -141,6 +143,7 @@ void Ui::SaveState() {
     state->pan[i] = pan[i];
     state->octave[i] = static_cast<uint8_t>(octave_[i] * 256.0f);
     state->fine_tune[i] = static_cast<uint8_t>(fine_tune_[i] * 256.0f);
+    state->cv_ctrl[i] = static_cast<uint8_t>(cv_ctrl_[i]);
 
     for(int j = 0; j < arpSlots; j++)
     {
@@ -263,6 +266,7 @@ void Ui::UpdateLEDs() {
             SetConfigColor(arp_[i]->arpsettings.scaleIdx, DaisyWhite::RGB_LED_1);
             SetConfigColor(arp_[i]->arpsettings.chordDirection, DaisyWhite::RGB_LED_2);
             SetConfigColor(arp_[i]->arpsettings.chordRepeats, DaisyWhite::RGB_LED_3);
+            SetConfigColor(cv_ctrl_[i], DaisyWhite::RGB_LED_4);
 
             switch (mode_slotchord_count_[i])
               {
@@ -740,7 +744,12 @@ void Ui::ReadSwitches() {
               }
               break;
             case 3:
-              /* code */
+              if(cv_ctrl_[i] > CV_CTRL_LAST ) 
+              { 
+                  cv_ctrl_[i] = static_cast<CvCtrlState>(0);
+              } else {
+                  cv_ctrl_[i] = static_cast<CvCtrlState>((cv_ctrl_[i] + 1) % CV_CTRL_LAST); 
+              }
               break;
             
             default:
@@ -774,8 +783,13 @@ void Ui::ReadSwitches() {
                   arp_[i]->arpsettings.chordRepeats = (arp_[i]->arpsettings.chordRepeats - 1) % maxRepeats; 
               }
               break;
-            case 3:
-              /* code */
+             case 3:
+              if(cv_ctrl_[i] == 0) 
+              { 
+                  cv_ctrl_[i] = static_cast<CvCtrlState>(CV_CTRL_LAST - 1);
+              } else {
+                  cv_ctrl_[i] = static_cast<CvCtrlState>((cv_ctrl_[i] - 1) % CV_CTRL_LAST); 
+              }
               break;
             
             default:
@@ -948,6 +962,34 @@ void Ui::Poll() {
 
   for (int i = 0; i < DaisyWhite::KNOB_LAST; ++i) {
     pots_[i].ProcessControlRate(hw_->knob[i].Value());
+  }
+
+  for (size_t i = 0; i < NUM_ARPS; i++)
+  {
+    modulations_[i]->timbre = (i == 0 ? hw_->cv[hw_->CV_2].Value() * plaits_cv_scale[i][1] : hw_->cv[hw_->CV_6].Value() * plaits_cv_scale[i][1]);
+    modulations_[i]->decay = (i == 0 ? hw_->cv[hw_->CV_1].Value() * plaits_cv_scale[i][0] : hw_->cv[hw_->CV_5].Value() * plaits_cv_scale[i][0]);
+
+    if(i == 0)
+    {
+      modulations_[i]->engine = cv_ctrl_[i] == ENGINE ? hw_->cv[hw_->CV_3].Value() * plaits_cvx_scale[i][3] : 0;
+      modulations_[i]->harmonics = cv_ctrl_[i] == HARM ? hw_->cv[hw_->CV_3].Value() * plaits_cvx_scale[i][1] : 0;
+      modulations_[i]->morph = cv_ctrl_[i] == MORPH ? hw_->cv[hw_->CV_3].Value() * plaits_cvx_scale[i][2] : 0;
+      modulations_[i]->frequency = cv_ctrl_[i] == FM ? hw_->cv[hw_->CV_3].Value() * plaits_cvx_scale[i][0] : 0;
+      modulations_[i]->level = cv_ctrl_[i] == LEVEL ? hw_->cv[hw_->CV_3].Value() * plaits_cvx_scale[i][4] : 0;
+    } else {
+      modulations_[i]->engine = cv_ctrl_[i] == ENGINE ? hw_->cv[hw_->CV_7].Value() * plaits_cvx_scale[i][3] : 0;
+      modulations_[i]->harmonics = cv_ctrl_[i] == HARM ? hw_->cv[hw_->CV_7].Value() * plaits_cvx_scale[i][1] : 0;
+      modulations_[i]->morph = cv_ctrl_[i] == MORPH ? hw_->cv[hw_->CV_7].Value() * plaits_cvx_scale[i][2] : 0;
+      modulations_[i]->frequency = cv_ctrl_[i] == FM ? hw_->cv[hw_->CV_7].Value() * plaits_cvx_scale[i][0] : 0;
+      modulations_[i]->level = cv_ctrl_[i] == LEVEL ? hw_->cv[hw_->CV_7].Value() * plaits_cvx_scale[i][4] : 0;
+    }
+    if(cv_ctrl_[i] == LEVEL) 
+    {
+      modulations_[i]->level_patched = true;
+    } else {
+      modulations_[i]->level_patched = false;
+    }
+    
   }
   
   ONE_POLE(pitch_lp_[0], GetWarpVoctL(), 0.7f);

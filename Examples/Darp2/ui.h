@@ -69,12 +69,11 @@ enum UiMode {
 };
 
 enum CvCtrlState {
-  VOCT,
   FM,
   HARM,
-  TIMBRE,
   MORPH,
-  MODEL,
+  ENGINE,
+  LEVEL,
   CV_CTRL_LAST,
 };
 
@@ -117,7 +116,8 @@ class Ui {
   bool readyToRestore = false;
 
   float lfovalue;
-  float plaits_cv_scale[CV_CTRL_LAST] = {0,60.0,1,1.6,1.6,1.03};
+  float plaits_cv_scale[NUM_ARPS][2] = {{1,1.6},{1,1.6}}; // Decay, Timbre
+  float plaits_cvx_scale[NUM_ARPS][5] = {{60.0,1,1.6,1.03,0.6},{60.0,1,1.6,1.03,0.6}}; // FM, Harm, Morph, Engine
 
   float level[NUM_ARPS];
   float pan[NUM_ARPS];
@@ -163,12 +163,13 @@ class Ui {
   //bool PotsCalCheck();
     
   UiMode mode_[NUM_ARPS];
+
+  CvCtrlState cv_ctrl_[NUM_ARPS];
   bool lock_mode_[NUM_ARPS];
   float transposition_[NUM_ARPS];
   float fine_tune_[NUM_ARPS];
   
   int ui_task_;
-  float cv_ctrl_;
   uint8_t cblind_;
   float octave_[NUM_ARPS];
 

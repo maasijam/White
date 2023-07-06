@@ -50,8 +50,7 @@ Arp* arpeggiatorArr_[NUM_ARPS];
 Settings settings;
 Ui ui;
 
-float plaits_cv_scale[NUM_ARPS][2] = {{1,1.6},{1,1.6}}; // Decay, Timbre
-float plaits_cvx_scale[NUM_ARPS][4] = {{60.0,1,1.6,1.03},{60.0,1,1.6,1.03}}; // FM, Harm, Morph, Engine
+
 
 char shared_buffer1[16384] = {};
 char shared_buffer2[16384] = {};
@@ -89,13 +88,7 @@ void AudioCallback(AudioHandle::InputBuffer in, AudioHandle::OutputBuffer out, s
   
   for(size_t i = 0; i < NUM_ARPS; i++) {
     
-    modulationsArr_[i]->timbre = (i == 0 ? hw.cv[hw.CV_2].Value() * plaits_cv_scale[i][1] : hw.cv[hw.CV_6].Value() * plaits_cv_scale[i][1]);
-    modulationsArr_[i]->decay = (i == 0 ? hw.cv[hw.CV_1].Value() * plaits_cv_scale[i][0] : hw.cv[hw.CV_5].Value() * plaits_cv_scale[i][0]);
-
-    //modulationsArr_[i]->engine = (i == 0 ? hw.cv[hw.CV_3].Value() * plaits_cvx_scale[i][3] : hw.cv[hw.CV_7].Value() * plaits_cvx_scale[i][3]);
-    //modulationsArr_[i]->harmonics = (i == 0 ? hw.cv[hw.CV_3].Value() * plaits_cvx_scale[i][1] : hw.cv[hw.CV_7].Value() * plaits_cvx_scale[i][1]);
-    modulationsArr_[i]->morph = (i == 0 ? hw.cv[hw.CV_3].Value() * plaits_cvx_scale[i][2] : hw.cv[hw.CV_7].Value() * plaits_cvx_scale[i][2]);
-    //modulationsArr_[i]->frequency = (i == 0 ? hw.cv[hw.CV_3].Value() * plaits_cvx_scale[i][0] : hw.cv[hw.CV_7].Value() * plaits_cvx_scale[i][0]);
+    
     
     modulationsArr_[i]->level = 1;
 
@@ -107,7 +100,7 @@ void AudioCallback(AudioHandle::InputBuffer in, AudioHandle::OutputBuffer out, s
     modulationsArr_[i]->frequency_patched = true;
     modulationsArr_[i]->morph_patched = true;
     modulationsArr_[i]->trigger_patched = true;
-    modulationsArr_[i]->level_patched = false;
+    //modulationsArr_[i]->level_patched = false;
 
 
     if(hw.gate_in[i].Trig())
