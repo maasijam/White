@@ -143,9 +143,12 @@ void Voice::Render(
   } else {
     p.trigger = TRIGGER_UNPATCHED;
   }
+
+  p.decay = patch.decay + modulations.decay;
+  CONSTRAIN(p.decay, 0.0f, 1.0f);
   
   const float short_decay = (200.0f * kBlockSize) / kSampleRate *
-      SemitonesToRatio(-96.0f * patch.decay);
+      SemitonesToRatio(-96.0f * p.decay);
 
   decay_envelope_.Process(short_decay * 2.0f);
 
@@ -160,8 +163,7 @@ void Voice::Render(
   
   p.harmonics = patch.harmonics + modulations.harmonics;
   CONSTRAIN(p.harmonics, 0.0f, 1.0f);
-  p.decay = patch.decay + modulations.decay;
-  CONSTRAIN(p.decay, 0.0f, 1.0f);
+  
   //fmap(p.harmonics, 0.0f, 1.0f);
   //lfoval = p.harmonics;
 
@@ -225,7 +227,7 @@ void Voice::Render(
   if (!lpg_bypass) {
     const float hf = patch.lpg_colour;
     const float decay_tail = (20.0f * kBlockSize) / kSampleRate *
-        SemitonesToRatio(-72.0f * patch.decay + 12.0f * hf) - short_decay;
+        SemitonesToRatio(-72.0f * p.decay + 12.0f * hf) - short_decay;
     
     if (modulations.level_patched) {
       lpg_envelope_.ProcessLP(compressed_level, short_decay, decay_tail, hf);
