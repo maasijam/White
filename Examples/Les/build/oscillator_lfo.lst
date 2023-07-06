@@ -1,0 +1,1472 @@
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc8omCwe.s 			page 1
+
+
+   1              		.cpu cortex-m7
+   2              		.eabi_attribute 28, 1
+   3              		.eabi_attribute 20, 1
+   4              		.eabi_attribute 21, 1
+   5              		.eabi_attribute 23, 3
+   6              		.eabi_attribute 24, 1
+   7              		.eabi_attribute 25, 1
+   8              		.eabi_attribute 26, 1
+   9              		.eabi_attribute 30, 2
+  10              		.eabi_attribute 34, 1
+  11              		.eabi_attribute 18, 4
+  12              		.file	"oscillator_lfo.cpp"
+  13              		.text
+  14              	.Ltext0:
+  15              		.cfi_sections	.debug_frame
+  16              		.section	.text._ZN7daisysp14Oscillator_lfo7ProcessEv,"ax",%progbits
+  17              		.align	1
+  18              		.p2align 2,,3
+  19              		.global	_ZN7daisysp14Oscillator_lfo7ProcessEv
+  20              		.arch armv7e-m
+  21              		.syntax unified
+  22              		.thumb
+  23              		.thumb_func
+  24              		.fpu fpv5-d16
+  26              	_ZN7daisysp14Oscillator_lfo7ProcessEv:
+  27              	.LVL0:
+  28              	.LFB2804:
+  29              		.file 1 "oscillator_lfo.cpp"
+   1:oscillator_lfo.cpp **** #include "dsp.h"
+   2:oscillator_lfo.cpp **** #include "oscillator_lfo.h"
+   3:oscillator_lfo.cpp **** 
+   4:oscillator_lfo.cpp **** using namespace daisysp;
+   5:oscillator_lfo.cpp **** static inline float Polyblep(float phase_inc, float t);
+   6:oscillator_lfo.cpp **** 
+   7:oscillator_lfo.cpp **** constexpr float TWO_PI_RECIP = 1.0f / TWOPI_F;
+   8:oscillator_lfo.cpp **** 
+   9:oscillator_lfo.cpp **** float Oscillator_lfo::Process()
+  10:oscillator_lfo.cpp **** {
+  30              		.loc 1 10 1 view -0
+  31              		.cfi_startproc
+  32              		@ args = 0, pretend = 0, frame = 0
+  33              		@ frame_needed = 0, uses_anonymous_args = 0
+  11:oscillator_lfo.cpp ****   float out, t;
+  34              		.loc 1 11 3 view .LVU1
+  12:oscillator_lfo.cpp ****   switch (waveform_) {
+  35              		.loc 1 12 3 view .LVU2
+  10:oscillator_lfo.cpp ****   float out, t;
+  36              		.loc 1 10 1 is_stmt 0 view .LVU3
+  37 0000 10B5     		push	{r4, lr}
+  38              		.cfi_def_cfa_offset 8
+  39              		.cfi_offset 4, -8
+  40              		.cfi_offset 14, -4
+  41 0002 2DED048B 		vpush.64	{d8, d9}
+  42              		.cfi_def_cfa_offset 24
+  43              		.cfi_offset 80, -24
+  44              		.cfi_offset 81, -20
+  45              		.cfi_offset 82, -16
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc8omCwe.s 			page 2
+
+
+  46              		.cfi_offset 83, -12
+  47 0006 0378     		ldrb	r3, [r0]	@ zero_extendqisi2
+  10:oscillator_lfo.cpp ****   float out, t;
+  48              		.loc 1 10 1 view .LVU4
+  49 0008 0446     		mov	r4, r0
+  50 000a 092B     		cmp	r3, #9
+  51 000c 00F24282 		bhi	.L2
+  52 0010 DFE813F0 		tbh	[pc, r3, lsl #1]
+  53              	.L4:
+  54 0014 6300     		.2byte	(.L13-.L4)/2
+  55 0016 9800     		.2byte	(.L12-.L4)/2
+  56 0018 AD00     		.2byte	(.L11-.L4)/2
+  57 001a 7F01     		.2byte	(.L10-.L4)/2
+  58 001c 8E01     		.2byte	(.L9-.L4)/2
+  59 001e BE00     		.2byte	(.L8-.L4)/2
+  60 0020 DF00     		.2byte	(.L7-.L4)/2
+  61 0022 F000     		.2byte	(.L6-.L4)/2
+  62 0024 4F01     		.2byte	(.L5-.L4)/2
+  63 0026 0A00     		.2byte	(.L3-.L4)/2
+  64              		.p2align 1
+  65              	.L3:
+  13:oscillator_lfo.cpp ****   case WAVE_SIN:
+  14:oscillator_lfo.cpp ****     out = sinf(phase_);
+  15:oscillator_lfo.cpp ****     break;
+  16:oscillator_lfo.cpp ****   case WAVE_TRI:
+  17:oscillator_lfo.cpp ****     t = -1.0f + (2.0f * phase_ * TWO_PI_RECIP);
+  18:oscillator_lfo.cpp ****     out = 2.0f * (fabsf(t) - 0.5f);
+  19:oscillator_lfo.cpp ****     break;
+  20:oscillator_lfo.cpp ****   case WAVE_SAW:
+  21:oscillator_lfo.cpp ****     out = -1.0f * (((phase_ * TWO_PI_RECIP * 2.0f)) - 1.0f);
+  22:oscillator_lfo.cpp ****     break;
+  23:oscillator_lfo.cpp ****   case WAVE_RAMP:
+  24:oscillator_lfo.cpp ****     out = ((phase_ * TWO_PI_RECIP * 2.0f)) - 1.0f;
+  25:oscillator_lfo.cpp ****     break;
+  26:oscillator_lfo.cpp ****   case WAVE_SQUARE:
+  27:oscillator_lfo.cpp ****     //out = phase_ < PI_F ? (1.0f) : -1.0f;
+  28:oscillator_lfo.cpp ****     out = phase_ < pw_rad_ ? (1.0f) : -1.0f; break;
+  29:oscillator_lfo.cpp ****     break;
+  30:oscillator_lfo.cpp ****   case WAVE_SMOOTH:
+  31:oscillator_lfo.cpp ****     phase_ += slew_freq_;
+  32:oscillator_lfo.cpp ****     if (phase_ >= 1.0f) {
+  33:oscillator_lfo.cpp ****       phase_ -= 1.0f;
+  34:oscillator_lfo.cpp ****       last_out_ += interval_;
+  35:oscillator_lfo.cpp ****       interval_ = rand() * kRandFrac * 2.0f - 1.0f - last_out_;
+  36:oscillator_lfo.cpp ****     }
+  37:oscillator_lfo.cpp ****     t = phase_ * phase_ * (3.0f - 2.0f * phase_);
+  38:oscillator_lfo.cpp ****     out = last_out_ + interval_ * t;
+  39:oscillator_lfo.cpp ****     break;
+  40:oscillator_lfo.cpp ****   case WAVE_RANDOM:
+  41:oscillator_lfo.cpp ****     phase_ += phase_inc_;
+  42:oscillator_lfo.cpp ****     if (phase_ >= 1.0f) {
+  43:oscillator_lfo.cpp ****       phase_ -= 1.0f;
+  44:oscillator_lfo.cpp ****       last_out_ = rand() * kRandFrac * 2.0f - 1.0f;
+  45:oscillator_lfo.cpp ****     }
+  46:oscillator_lfo.cpp ****     t = phase_ * phase_ * (3.0f - 2.0f * phase_);
+  47:oscillator_lfo.cpp ****     out = last_out_;
+  48:oscillator_lfo.cpp ****     break;
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc8omCwe.s 			page 3
+
+
+  49:oscillator_lfo.cpp ****   case WAVE_POLYBLEP_TRI:
+  50:oscillator_lfo.cpp ****     t = phase_ * TWO_PI_RECIP;
+  51:oscillator_lfo.cpp ****     out = phase_ < PI_F ? 1.0f : -1.0f;
+  52:oscillator_lfo.cpp ****     out += Polyblep(phase_inc_, t);
+  53:oscillator_lfo.cpp ****     out -= Polyblep(phase_inc_, fmodf(t + 0.5f, 1.0f));
+  54:oscillator_lfo.cpp ****     // Leaky Integrator:
+  55:oscillator_lfo.cpp ****     // y[n] = A + x[n] + (1 - A) * y[n-1]
+  56:oscillator_lfo.cpp ****     out = phase_inc_ * out + (1.0f - phase_inc_) * last_out_;
+  57:oscillator_lfo.cpp ****     last_out_ = out;
+  58:oscillator_lfo.cpp ****     break;
+  59:oscillator_lfo.cpp ****   case WAVE_POLYBLEP_SAW:
+  60:oscillator_lfo.cpp ****     t = phase_ * TWO_PI_RECIP;
+  61:oscillator_lfo.cpp ****     out = (2.0f * t) - 1.0f;
+  62:oscillator_lfo.cpp ****     out -= Polyblep(phase_inc_, t);
+  63:oscillator_lfo.cpp ****     out *= -1.0f;
+  64:oscillator_lfo.cpp ****     break;
+  65:oscillator_lfo.cpp ****   case WAVE_POLYBLEP_SQUARE:
+  66              		.loc 1 65 3 is_stmt 1 view .LVU5
+  66:oscillator_lfo.cpp ****     t   = phase_ * TWO_PI_RECIP;
+  67              		.loc 1 66 5 view .LVU6
+  68              		.loc 1 66 11 is_stmt 0 view .LVU7
+  69 0028 D0ED087A 		vldr.32	s15, [r0, #32]
+  67:oscillator_lfo.cpp ****     out = phase_ < pw_rad_ ? 1.0f : -1.0f;
+  70              		.loc 1 67 28 view .LVU8
+  71 002c FFEE008A 		vmov.f32	s17, #-1.0e+0
+  72 0030 90ED057A 		vldr.32	s14, [r0, #20]
+  66:oscillator_lfo.cpp ****     t   = phase_ * TWO_PI_RECIP;
+  73              		.loc 1 66 9 view .LVU9
+  74 0034 DFEDE26A 		vldr.32	s13, .L85
+  75              	.LBB12:
+  76              	.LBB13:
+  68:oscillator_lfo.cpp ****     out += Polyblep(phase_inc_, t);
+  69:oscillator_lfo.cpp ****     out -= Polyblep(phase_inc_, fmodf(t + (1.0f - pw_), 1.0f));
+  70:oscillator_lfo.cpp ****     out *= 0.707f; // ?
+  71:oscillator_lfo.cpp ****     break;
+  72:oscillator_lfo.cpp ****   default:
+  73:oscillator_lfo.cpp ****     out = 0.0f;
+  74:oscillator_lfo.cpp ****     break;
+  75:oscillator_lfo.cpp ****     }
+  76:oscillator_lfo.cpp ****     phase_ += phase_inc_;
+  77:oscillator_lfo.cpp ****     if(phase_ > TWOPI_F)
+  78:oscillator_lfo.cpp ****     {
+  79:oscillator_lfo.cpp ****         phase_ -= TWOPI_F;
+  80:oscillator_lfo.cpp ****         eoc_ = true;
+  81:oscillator_lfo.cpp ****     }
+  82:oscillator_lfo.cpp ****     else
+  83:oscillator_lfo.cpp ****     {
+  84:oscillator_lfo.cpp ****         eoc_ = false;
+  85:oscillator_lfo.cpp ****     }
+  86:oscillator_lfo.cpp ****     eor_ = (phase_ - phase_inc_ < PI_F && phase_ >= PI_F);
+  87:oscillator_lfo.cpp **** 
+  88:oscillator_lfo.cpp ****     return out * amp_;
+  89:oscillator_lfo.cpp **** }
+  90:oscillator_lfo.cpp **** 
+  91:oscillator_lfo.cpp **** float Oscillator_lfo::CalcPhaseInc(float f)
+  92:oscillator_lfo.cpp **** {
+  93:oscillator_lfo.cpp ****     return (TWOPI_F * f) * sr_recip_;
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc8omCwe.s 			page 4
+
+
+  94:oscillator_lfo.cpp **** }
+  95:oscillator_lfo.cpp **** 
+  96:oscillator_lfo.cpp **** static float Polyblep(float phase_inc, float t)
+  97:oscillator_lfo.cpp **** {
+  98:oscillator_lfo.cpp ****     float dt = phase_inc * TWO_PI_RECIP;
+  77              		.loc 1 98 11 view .LVU10
+  78 0038 90ED098A 		vldr.32	s16, [r0, #36]
+  79              	.LBE13:
+  80              	.LBE12:
+  67:oscillator_lfo.cpp ****     out = phase_ < pw_rad_ ? 1.0f : -1.0f;
+  81              		.loc 1 67 28 view .LVU11
+  82 003c F4EEC77A 		vcmpe.f32	s15, s14
+  66:oscillator_lfo.cpp ****     out = phase_ < pw_rad_ ? 1.0f : -1.0f;
+  83              		.loc 1 66 9 view .LVU12
+  84 0040 67EEA67A 		vmul.f32	s15, s15, s13
+  85              	.LVL1:
+  67:oscillator_lfo.cpp ****     out = phase_ < pw_rad_ ? 1.0f : -1.0f;
+  86              		.loc 1 67 5 is_stmt 1 view .LVU13
+  87              	.LBB19:
+  88              	.LBB14:
+  89              		.loc 1 98 11 is_stmt 0 view .LVU14
+  90 0044 28EE268A 		vmul.f32	s16, s16, s13
+  91              	.LBE14:
+  92              	.LBE19:
+  67:oscillator_lfo.cpp ****     out = phase_ < pw_rad_ ? 1.0f : -1.0f;
+  93              		.loc 1 67 28 view .LVU15
+  94 0048 F1EE10FA 		vmrs	APSR_nzcv, FPSCR
+  95 004c B7EE007A 		vmov.f32	s14, #1.0e+0
+  96              	.LBB20:
+  97              	.LBB15:
+  99:oscillator_lfo.cpp ****     if(t < dt)
+  98              		.loc 1 99 5 view .LVU16
+  99 0050 F4EEC87A 		vcmpe.f32	s15, s16
+ 100              	.LBE15:
+ 101              	.LBE20:
+  67:oscillator_lfo.cpp ****     out += Polyblep(phase_inc_, t);
+ 102              		.loc 1 67 28 view .LVU17
+ 103 0054 48BF     		it	mi
+ 104 0056 F0EE478A 		vmovmi.f32	s17, s14
+ 105              	.LVL2:
+  68:oscillator_lfo.cpp ****     out -= Polyblep(phase_inc_, fmodf(t + (1.0f - pw_), 1.0f));
+ 106              		.loc 1 68 5 is_stmt 1 view .LVU18
+ 107              	.LBB21:
+ 108              	.LBI12:
+  96:oscillator_lfo.cpp **** {
+ 109              		.loc 1 96 14 view .LVU19
+ 110              	.LBB16:
+  98:oscillator_lfo.cpp ****     if(t < dt)
+ 111              		.loc 1 98 5 view .LVU20
+ 112              		.loc 1 99 5 view .LVU21
+ 113 005a F1EE10FA 		vmrs	APSR_nzcv, FPSCR
+ 114 005e 00F10E82 		bmi	.L78
+ 100:oscillator_lfo.cpp ****     {
+ 101:oscillator_lfo.cpp ****         t /= dt;
+ 102:oscillator_lfo.cpp ****         return t + t - t * t - 1.0f;
+ 103:oscillator_lfo.cpp ****     }
+ 104:oscillator_lfo.cpp ****     else if(t > 1.0f - dt)
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc8omCwe.s 			page 5
+
+
+ 115              		.loc 1 104 10 view .LVU22
+ 116              		.loc 1 104 22 is_stmt 0 view .LVU23
+ 117 0062 77EE486A 		vsub.f32	s13, s14, s16
+ 118              		.loc 1 104 10 view .LVU24
+ 119 0066 F4EEE67A 		vcmpe.f32	s15, s13
+ 120 006a F1EE10FA 		vmrs	APSR_nzcv, FPSCR
+ 121 006e 00F38281 		bgt	.L79
+ 105:oscillator_lfo.cpp ****     {
+ 106:oscillator_lfo.cpp ****         t = (t - 1.0f) / dt;
+ 107:oscillator_lfo.cpp ****         return t * t + t + t + 1.0f;
+ 108:oscillator_lfo.cpp ****     }
+ 109:oscillator_lfo.cpp ****     else
+ 110:oscillator_lfo.cpp ****     {
+ 111:oscillator_lfo.cpp ****         return 0.0f;
+ 122              		.loc 1 111 16 view .LVU25
+ 123 0072 9FEDD70A 		vldr.32	s0, .L85+16
+ 124              	.LVL3:
+ 125              	.L37:
+ 126              		.loc 1 111 16 view .LVU26
+ 127              	.LBE16:
+ 128              	.LBE21:
+  69:oscillator_lfo.cpp ****     out *= 0.707f; // ?
+ 129              		.loc 1 69 49 view .LVU27
+ 130 0076 B7EE009A 		vmov.f32	s18, #1.0e+0
+ 131 007a 94ED047A 		vldr.32	s14, [r4, #16]
+  68:oscillator_lfo.cpp ****     out -= Polyblep(phase_inc_, fmodf(t + (1.0f - pw_), 1.0f));
+ 132              		.loc 1 68 9 view .LVU28
+ 133 007e 78EE808A 		vadd.f32	s17, s17, s0
+ 134              	.LVL4:
+  69:oscillator_lfo.cpp ****     out *= 0.707f; // ?
+ 135              		.loc 1 69 5 is_stmt 1 view .LVU29
+  69:oscillator_lfo.cpp ****     out *= 0.707f; // ?
+ 136              		.loc 1 69 49 is_stmt 0 view .LVU30
+ 137 0082 39EE470A 		vsub.f32	s0, s18, s14
+  69:oscillator_lfo.cpp ****     out *= 0.707f; // ?
+ 138              		.loc 1 69 20 view .LVU31
+ 139 0086 F0EE490A 		vmov.f32	s1, s18
+ 140 008a 30EE270A 		vadd.f32	s0, s0, s15
+ 141 008e FFF7FEFF 		bl	fmodf
+ 142              	.LVL5:
+ 143              	.LBB22:
+ 144              	.LBI22:
+  96:oscillator_lfo.cpp **** {
+ 145              		.loc 1 96 14 is_stmt 1 view .LVU32
+ 146              	.LBB23:
+  98:oscillator_lfo.cpp ****     if(t < dt)
+ 147              		.loc 1 98 5 view .LVU33
+  99:oscillator_lfo.cpp ****     {
+ 148              		.loc 1 99 5 view .LVU34
+ 149 0092 B4EEC80A 		vcmpe.f32	s0, s16
+ 150 0096 F1EE10FA 		vmrs	APSR_nzcv, FPSCR
+ 151 009a 00F1D881 		bmi	.L80
+ 104:oscillator_lfo.cpp ****     {
+ 152              		.loc 1 104 10 view .LVU35
+ 104:oscillator_lfo.cpp ****     {
+ 153              		.loc 1 104 22 is_stmt 0 view .LVU36
+ 154 009e 79EE487A 		vsub.f32	s15, s18, s16
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc8omCwe.s 			page 6
+
+
+ 104:oscillator_lfo.cpp ****     {
+ 155              		.loc 1 104 10 view .LVU37
+ 156 00a2 B4EEE70A 		vcmpe.f32	s0, s15
+ 157 00a6 F1EE10FA 		vmrs	APSR_nzcv, FPSCR
+ 158 00aa 0DDD     		ble	.L41
+ 106:oscillator_lfo.cpp ****         return t * t + t + t + 1.0f;
+ 159              		.loc 1 106 9 is_stmt 1 view .LVU38
+ 106:oscillator_lfo.cpp ****         return t * t + t + t + 1.0f;
+ 160              		.loc 1 106 16 is_stmt 0 view .LVU39
+ 161 00ac 30EE490A 		vsub.f32	s0, s0, s18
+ 162              	.LVL6:
+ 106:oscillator_lfo.cpp ****         return t * t + t + t + 1.0f;
+ 163              		.loc 1 106 11 view .LVU40
+ 164 00b0 C0EE087A 		vdiv.f32	s15, s0, s16
+ 165              	.LVL7:
+ 107:oscillator_lfo.cpp ****     }
+ 166              		.loc 1 107 9 is_stmt 1 view .LVU41
+ 107:oscillator_lfo.cpp ****     }
+ 167              		.loc 1 107 22 is_stmt 0 view .LVU42
+ 168 00b4 B0EE677A 		vmov.f32	s14, s15
+ 169 00b8 A7EEA77A 		vfma.f32	s14, s15, s15
+ 107:oscillator_lfo.cpp ****     }
+ 170              		.loc 1 107 26 view .LVU43
+ 171 00bc 77EE877A 		vadd.f32	s15, s15, s14
+ 172              	.LVL8:
+ 107:oscillator_lfo.cpp ****     }
+ 173              		.loc 1 107 32 view .LVU44
+ 174 00c0 77EE897A 		vadd.f32	s15, s15, s18
+ 175              	.LBE23:
+ 176              	.LBE22:
+  69:oscillator_lfo.cpp ****     out *= 0.707f; // ?
+ 177              		.loc 1 69 9 view .LVU45
+ 178 00c4 78EEE78A 		vsub.f32	s17, s17, s15
+ 179              	.LVL9:
+ 180              	.L41:
+  70:oscillator_lfo.cpp ****     break;
+ 181              		.loc 1 70 5 is_stmt 1 view .LVU46
+  70:oscillator_lfo.cpp ****     break;
+ 182              		.loc 1 70 9 is_stmt 0 view .LVU47
+ 183 00c8 9FEDBE0A 		vldr.32	s0, .L85+4
+  76:oscillator_lfo.cpp ****     if(phase_ > TWOPI_F)
+ 184              		.loc 1 76 12 view .LVU48
+ 185 00cc 94ED088A 		vldr.32	s16, [r4, #32]
+  70:oscillator_lfo.cpp ****     break;
+ 186              		.loc 1 70 9 view .LVU49
+ 187 00d0 28EE800A 		vmul.f32	s0, s17, s0
+ 188              	.LVL10:
+  71:oscillator_lfo.cpp ****   default:
+ 189              		.loc 1 71 5 is_stmt 1 view .LVU50
+  76:oscillator_lfo.cpp ****     if(phase_ > TWOPI_F)
+ 190              		.loc 1 76 15 is_stmt 0 view .LVU51
+ 191 00d4 94ED097A 		vldr.32	s14, [r4, #36]
+  71:oscillator_lfo.cpp ****   default:
+ 192              		.loc 1 71 5 view .LVU52
+ 193 00d8 07E0     		b	.L14
+ 194              	.LVL11:
+ 195              	.L13:
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc8omCwe.s 			page 7
+
+
+  13:oscillator_lfo.cpp ****     out = sinf(phase_);
+ 196              		.loc 1 13 3 is_stmt 1 view .LVU53
+  14:oscillator_lfo.cpp ****     break;
+ 197              		.loc 1 14 5 view .LVU54
+  14:oscillator_lfo.cpp ****     break;
+ 198              		.loc 1 14 15 is_stmt 0 view .LVU55
+ 199 00da 90ED088A 		vldr.32	s16, [r0, #32]
+ 200 00de B0EE480A 		vmov.f32	s0, s16
+ 201 00e2 FFF7FEFF 		bl	sinf
+ 202              	.LVL12:
+  76:oscillator_lfo.cpp ****     if(phase_ > TWOPI_F)
+ 203              		.loc 1 76 15 view .LVU56
+ 204 00e6 94ED097A 		vldr.32	s14, [r4, #36]
+ 205              	.LVL13:
+  15:oscillator_lfo.cpp ****   case WAVE_TRI:
+ 206              		.loc 1 15 5 is_stmt 1 view .LVU57
+ 207              	.L14:
+  76:oscillator_lfo.cpp ****     if(phase_ > TWOPI_F)
+ 208              		.loc 1 76 5 view .LVU58
+  76:oscillator_lfo.cpp ****     if(phase_ > TWOPI_F)
+ 209              		.loc 1 76 12 is_stmt 0 view .LVU59
+ 210 00ea 78EE077A 		vadd.f32	s15, s16, s14
+  77:oscillator_lfo.cpp ****     {
+ 211              		.loc 1 77 5 view .LVU60
+ 212 00ee DFEDB66A 		vldr.32	s13, .L85+8
+ 213 00f2 F4EEE67A 		vcmpe.f32	s15, s13
+  76:oscillator_lfo.cpp ****     if(phase_ > TWOPI_F)
+ 214              		.loc 1 76 12 view .LVU61
+ 215 00f6 C4ED087A 		vstr.32	s15, [r4, #32]
+  77:oscillator_lfo.cpp ****     {
+ 216              		.loc 1 77 5 is_stmt 1 view .LVU62
+ 217 00fa F1EE10FA 		vmrs	APSR_nzcv, FPSCR
+ 218 00fe 40F32981 		ble	.L74
+  79:oscillator_lfo.cpp ****         eoc_ = true;
+ 219              		.loc 1 79 9 view .LVU63
+  79:oscillator_lfo.cpp ****         eoc_ = true;
+ 220              		.loc 1 79 16 is_stmt 0 view .LVU64
+ 221 0102 77EEE67A 		vsub.f32	s15, s15, s13
+  80:oscillator_lfo.cpp ****     }
+ 222              		.loc 1 80 14 view .LVU65
+ 223 0106 0123     		movs	r3, #1
+ 224 0108 84F83130 		strb	r3, [r4, #49]
+  79:oscillator_lfo.cpp ****         eoc_ = true;
+ 225              		.loc 1 79 16 view .LVU66
+ 226 010c C4ED087A 		vstr.32	s15, [r4, #32]
+  80:oscillator_lfo.cpp ****     }
+ 227              		.loc 1 80 9 is_stmt 1 view .LVU67
+ 228              	.L45:
+  86:oscillator_lfo.cpp **** 
+ 229              		.loc 1 86 5 view .LVU68
+  86:oscillator_lfo.cpp **** 
+ 230              		.loc 1 86 20 is_stmt 0 view .LVU69
+ 231 0110 37EEC77A 		vsub.f32	s14, s15, s14
+  86:oscillator_lfo.cpp **** 
+ 232              		.loc 1 86 40 view .LVU70
+ 233 0114 DFEDAD6A 		vldr.32	s13, .L85+12
+ 234 0118 B4EEE67A 		vcmpe.f32	s14, s13
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc8omCwe.s 			page 8
+
+
+ 235 011c F1EE10FA 		vmrs	APSR_nzcv, FPSCR
+ 236 0120 40F11681 		bpl	.L75
+  86:oscillator_lfo.cpp **** 
+ 237              		.loc 1 86 40 discriminator 1 view .LVU71
+ 238 0124 F4EEE67A 		vcmpe.f32	s15, s13
+ 239 0128 F1EE10FA 		vmrs	APSR_nzcv, FPSCR
+ 240 012c ACBF     		ite	ge
+ 241 012e 0123     		movge	r3, #1
+ 242 0130 0023     		movlt	r3, #0
+ 243              	.L46:
+  88:oscillator_lfo.cpp **** }
+ 244              		.loc 1 88 18 discriminator 6 view .LVU72
+ 245 0132 D4ED017A 		vldr.32	s15, [r4, #4]
+  86:oscillator_lfo.cpp **** 
+ 246              		.loc 1 86 10 discriminator 6 view .LVU73
+ 247 0136 84F83030 		strb	r3, [r4, #48]
+  88:oscillator_lfo.cpp **** }
+ 248              		.loc 1 88 5 is_stmt 1 discriminator 6 view .LVU74
+  89:oscillator_lfo.cpp **** 
+ 249              		.loc 1 89 1 is_stmt 0 discriminator 6 view .LVU75
+ 250 013a 20EE270A 		vmul.f32	s0, s0, s15
+ 251              	.LVL14:
+  89:oscillator_lfo.cpp **** 
+ 252              		.loc 1 89 1 discriminator 6 view .LVU76
+ 253 013e BDEC048B 		vldm	sp!, {d8-d9}
+ 254              		.cfi_remember_state
+ 255              		.cfi_restore 82
+ 256              		.cfi_restore 83
+ 257              		.cfi_restore 80
+ 258              		.cfi_restore 81
+ 259              		.cfi_def_cfa_offset 8
+ 260 0142 10BD     		pop	{r4, pc}
+ 261              	.LVL15:
+ 262              	.L12:
+ 263              		.cfi_restore_state
+  16:oscillator_lfo.cpp ****     t = -1.0f + (2.0f * phase_ * TWO_PI_RECIP);
+ 264              		.loc 1 16 3 is_stmt 1 view .LVU77
+  17:oscillator_lfo.cpp ****     out = 2.0f * (fabsf(t) - 0.5f);
+ 265              		.loc 1 17 5 view .LVU78
+  17:oscillator_lfo.cpp ****     out = 2.0f * (fabsf(t) - 0.5f);
+ 266              		.loc 1 17 25 is_stmt 0 view .LVU79
+ 267 0144 90ED088A 		vldr.32	s16, [r0, #32]
+  17:oscillator_lfo.cpp ****     out = 2.0f * (fabsf(t) - 0.5f);
+ 268              		.loc 1 17 7 view .LVU80
+ 269 0148 BFEE000A 		vmov.f32	s0, #-1.0e+0
+ 270 014c DFED9C6A 		vldr.32	s13, .L85
+  18:oscillator_lfo.cpp ****     break;
+ 271              		.loc 1 18 28 view .LVU81
+ 272 0150 F6EE007A 		vmov.f32	s15, #5.0e-1
+  17:oscillator_lfo.cpp ****     out = 2.0f * (fabsf(t) - 0.5f);
+ 273              		.loc 1 17 23 view .LVU82
+ 274 0154 38EE086A 		vadd.f32	s12, s16, s16
+  76:oscillator_lfo.cpp ****     if(phase_ > TWOPI_F)
+ 275              		.loc 1 76 15 view .LVU83
+ 276 0158 90ED097A 		vldr.32	s14, [r0, #36]
+  17:oscillator_lfo.cpp ****     out = 2.0f * (fabsf(t) - 0.5f);
+ 277              		.loc 1 17 7 view .LVU84
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc8omCwe.s 			page 9
+
+
+ 278 015c A6EE260A 		vfma.f32	s0, s12, s13
+ 279              	.LVL16:
+  18:oscillator_lfo.cpp ****     break;
+ 280              		.loc 1 18 5 is_stmt 1 view .LVU85
+  18:oscillator_lfo.cpp ****     break;
+ 281              		.loc 1 18 24 is_stmt 0 view .LVU86
+ 282 0160 B0EEC00A 		vabs.f32	s0, s0
+ 283              	.LVL17:
+  18:oscillator_lfo.cpp ****     break;
+ 284              		.loc 1 18 28 view .LVU87
+ 285 0164 30EE670A 		vsub.f32	s0, s0, s15
+  18:oscillator_lfo.cpp ****     break;
+ 286              		.loc 1 18 9 view .LVU88
+ 287 0168 30EE000A 		vadd.f32	s0, s0, s0
+ 288              	.LVL18:
+  19:oscillator_lfo.cpp ****   case WAVE_SAW:
+ 289              		.loc 1 19 5 is_stmt 1 view .LVU89
+ 290 016c BDE7     		b	.L14
+ 291              	.LVL19:
+ 292              	.L11:
+  20:oscillator_lfo.cpp ****     out = -1.0f * (((phase_ * TWO_PI_RECIP * 2.0f)) - 1.0f);
+ 293              		.loc 1 20 3 view .LVU90
+  21:oscillator_lfo.cpp ****     break;
+ 294              		.loc 1 21 5 view .LVU91
+  21:oscillator_lfo.cpp ****     break;
+ 295              		.loc 1 21 22 is_stmt 0 view .LVU92
+ 296 016e 90ED088A 		vldr.32	s16, [r0, #32]
+  21:oscillator_lfo.cpp ****     break;
+ 297              		.loc 1 21 53 view .LVU93
+ 298 0172 F0EE006A 		vmov.f32	s13, #2.0e+0
+  21:oscillator_lfo.cpp ****     break;
+ 299              		.loc 1 21 29 view .LVU94
+ 300 0176 DFED927A 		vldr.32	s15, .L85
+  21:oscillator_lfo.cpp ****     break;
+ 301              		.loc 1 21 53 view .LVU95
+ 302 017a BFEE000A 		vmov.f32	s0, #-1.0e+0
+  76:oscillator_lfo.cpp ****     if(phase_ > TWOPI_F)
+ 303              		.loc 1 76 15 view .LVU96
+ 304 017e 90ED097A 		vldr.32	s14, [r0, #36]
+  21:oscillator_lfo.cpp ****     break;
+ 305              		.loc 1 21 29 view .LVU97
+ 306 0182 68EE277A 		vmul.f32	s15, s16, s15
+  21:oscillator_lfo.cpp ****     break;
+ 307              		.loc 1 21 53 view .LVU98
+ 308 0186 A7EEA60A 		vfma.f32	s0, s15, s13
+  21:oscillator_lfo.cpp ****     break;
+ 309              		.loc 1 21 9 view .LVU99
+ 310 018a B1EE400A 		vneg.f32	s0, s0
+ 311              	.LVL20:
+  22:oscillator_lfo.cpp ****   case WAVE_RAMP:
+ 312              		.loc 1 22 5 is_stmt 1 view .LVU100
+ 313 018e ACE7     		b	.L14
+ 314              	.LVL21:
+ 315              	.L8:
+  30:oscillator_lfo.cpp ****     phase_ += slew_freq_;
+ 316              		.loc 1 30 3 view .LVU101
+  31:oscillator_lfo.cpp ****     if (phase_ >= 1.0f) {
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc8omCwe.s 			page 10
+
+
+ 317              		.loc 1 31 5 view .LVU102
+  31:oscillator_lfo.cpp ****     if (phase_ >= 1.0f) {
+ 318              		.loc 1 31 12 is_stmt 0 view .LVU103
+ 319 0190 90ED088A 		vldr.32	s16, [r0, #32]
+  32:oscillator_lfo.cpp ****       phase_ -= 1.0f;
+ 320              		.loc 1 32 5 view .LVU104
+ 321 0194 B7EE007A 		vmov.f32	s14, #1.0e+0
+  31:oscillator_lfo.cpp ****     if (phase_ >= 1.0f) {
+ 322              		.loc 1 31 12 view .LVU105
+ 323 0198 D0ED037A 		vldr.32	s15, [r0, #12]
+ 324 019c 38EE278A 		vadd.f32	s16, s16, s15
+  32:oscillator_lfo.cpp ****       phase_ -= 1.0f;
+ 325              		.loc 1 32 5 is_stmt 1 view .LVU106
+ 326 01a0 B4EEC78A 		vcmpe.f32	s16, s14
+ 327 01a4 F1EE10FA 		vmrs	APSR_nzcv, FPSCR
+ 328 01a8 80F21481 		bge	.L17
+  38:oscillator_lfo.cpp ****     break;
+ 329              		.loc 1 38 11 is_stmt 0 view .LVU107
+ 330 01ac 90ED0A0A 		vldr.32	s0, [r0, #40]
+  38:oscillator_lfo.cpp ****     break;
+ 331              		.loc 1 38 23 view .LVU108
+ 332 01b0 D0ED0D6A 		vldr.32	s13, [r0, #52]
+ 333              	.LVL22:
+ 334              	.L18:
+  37:oscillator_lfo.cpp ****     out = last_out_ + interval_ * t;
+ 335              		.loc 1 37 5 is_stmt 1 view .LVU109
+  37:oscillator_lfo.cpp ****     out = last_out_ + interval_ * t;
+ 336              		.loc 1 37 33 is_stmt 0 view .LVU110
+ 337 01b4 F0EE005A 		vmov.f32	s11, #2.0e+0
+  76:oscillator_lfo.cpp ****     if(phase_ > TWOPI_F)
+ 338              		.loc 1 76 15 view .LVU111
+ 339 01b8 94ED097A 		vldr.32	s14, [r4, #36]
+  37:oscillator_lfo.cpp ****     out = last_out_ + interval_ * t;
+ 340              		.loc 1 37 33 view .LVU112
+ 341 01bc B0EE086A 		vmov.f32	s12, #3.0e+0
+  37:oscillator_lfo.cpp ****     out = last_out_ + interval_ * t;
+ 342              		.loc 1 37 16 view .LVU113
+ 343 01c0 68EE087A 		vmul.f32	s15, s16, s16
+  37:oscillator_lfo.cpp ****     out = last_out_ + interval_ * t;
+ 344              		.loc 1 37 33 view .LVU114
+ 345 01c4 A8EE656A 		vfms.f32	s12, s16, s11
+  38:oscillator_lfo.cpp ****     break;
+ 346              		.loc 1 38 5 is_stmt 1 view .LVU115
+  37:oscillator_lfo.cpp ****     out = last_out_ + interval_ * t;
+ 347              		.loc 1 37 7 is_stmt 0 view .LVU116
+ 348 01c8 67EE867A 		vmul.f32	s15, s15, s12
+  38:oscillator_lfo.cpp ****     break;
+ 349              		.loc 1 38 9 view .LVU117
+ 350 01cc A7EEA60A 		vfma.f32	s0, s15, s13
+ 351              	.LVL23:
+  39:oscillator_lfo.cpp ****   case WAVE_RANDOM:
+ 352              		.loc 1 39 5 is_stmt 1 view .LVU118
+ 353 01d0 8BE7     		b	.L14
+ 354              	.LVL24:
+ 355              	.L7:
+  40:oscillator_lfo.cpp ****     phase_ += phase_inc_;
+ 356              		.loc 1 40 3 view .LVU119
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc8omCwe.s 			page 11
+
+
+  41:oscillator_lfo.cpp ****     if (phase_ >= 1.0f) {
+ 357              		.loc 1 41 5 view .LVU120
+  41:oscillator_lfo.cpp ****     if (phase_ >= 1.0f) {
+ 358              		.loc 1 41 15 is_stmt 0 view .LVU121
+ 359 01d2 90ED097A 		vldr.32	s14, [r0, #36]
+  42:oscillator_lfo.cpp ****       phase_ -= 1.0f;
+ 360              		.loc 1 42 5 view .LVU122
+ 361 01d6 F7EE006A 		vmov.f32	s13, #1.0e+0
+  41:oscillator_lfo.cpp ****     if (phase_ >= 1.0f) {
+ 362              		.loc 1 41 12 view .LVU123
+ 363 01da D0ED087A 		vldr.32	s15, [r0, #32]
+ 364 01de 37EE278A 		vadd.f32	s16, s14, s15
+  42:oscillator_lfo.cpp ****       phase_ -= 1.0f;
+ 365              		.loc 1 42 5 is_stmt 1 view .LVU124
+ 366 01e2 B4EEE68A 		vcmpe.f32	s16, s13
+ 367 01e6 F1EE10FA 		vmrs	APSR_nzcv, FPSCR
+ 368 01ea 80F2D180 		bge	.L19
+  47:oscillator_lfo.cpp ****     break;
+ 369              		.loc 1 47 9 is_stmt 0 view .LVU125
+ 370 01ee 90ED0A0A 		vldr.32	s0, [r0, #40]
+ 371 01f2 7AE7     		b	.L14
+ 372              	.L6:
+  49:oscillator_lfo.cpp ****     t = phase_ * TWO_PI_RECIP;
+ 373              		.loc 1 49 3 is_stmt 1 view .LVU126
+  50:oscillator_lfo.cpp ****     out = phase_ < PI_F ? 1.0f : -1.0f;
+ 374              		.loc 1 50 5 view .LVU127
+  50:oscillator_lfo.cpp ****     out = phase_ < PI_F ? 1.0f : -1.0f;
+ 375              		.loc 1 50 9 is_stmt 0 view .LVU128
+ 376 01f4 D0ED087A 		vldr.32	s15, [r0, #32]
+  51:oscillator_lfo.cpp ****     out += Polyblep(phase_inc_, t);
+ 377              		.loc 1 51 25 view .LVU129
+ 378 01f8 FFEE008A 		vmov.f32	s17, #-1.0e+0
+ 379 01fc 9FED737A 		vldr.32	s14, .L85+12
+  50:oscillator_lfo.cpp ****     out = phase_ < PI_F ? 1.0f : -1.0f;
+ 380              		.loc 1 50 7 view .LVU130
+ 381 0200 DFED6F6A 		vldr.32	s13, .L85
+ 382              	.LBB26:
+ 383              	.LBB27:
+  98:oscillator_lfo.cpp ****     if(t < dt)
+ 384              		.loc 1 98 11 view .LVU131
+ 385 0204 90ED098A 		vldr.32	s16, [r0, #36]
+ 386              	.LBE27:
+ 387              	.LBE26:
+  51:oscillator_lfo.cpp ****     out += Polyblep(phase_inc_, t);
+ 388              		.loc 1 51 25 view .LVU132
+ 389 0208 F4EEC77A 		vcmpe.f32	s15, s14
+  50:oscillator_lfo.cpp ****     out = phase_ < PI_F ? 1.0f : -1.0f;
+ 390              		.loc 1 50 7 view .LVU133
+ 391 020c 67EEA67A 		vmul.f32	s15, s15, s13
+ 392              	.LVL25:
+  51:oscillator_lfo.cpp ****     out += Polyblep(phase_inc_, t);
+ 393              		.loc 1 51 5 is_stmt 1 view .LVU134
+ 394              	.LBB33:
+ 395              	.LBB28:
+  98:oscillator_lfo.cpp ****     if(t < dt)
+ 396              		.loc 1 98 11 is_stmt 0 view .LVU135
+ 397 0210 28EE268A 		vmul.f32	s16, s16, s13
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc8omCwe.s 			page 12
+
+
+ 398              	.LBE28:
+ 399              	.LBE33:
+  51:oscillator_lfo.cpp ****     out += Polyblep(phase_inc_, t);
+ 400              		.loc 1 51 25 view .LVU136
+ 401 0214 F1EE10FA 		vmrs	APSR_nzcv, FPSCR
+ 402 0218 B7EE007A 		vmov.f32	s14, #1.0e+0
+ 403              	.LBB34:
+ 404              	.LBB29:
+  99:oscillator_lfo.cpp ****     {
+ 405              		.loc 1 99 5 view .LVU137
+ 406 021c F4EEC87A 		vcmpe.f32	s15, s16
+ 407              	.LBE29:
+ 408              	.LBE34:
+  51:oscillator_lfo.cpp ****     out += Polyblep(phase_inc_, t);
+ 409              		.loc 1 51 25 view .LVU138
+ 410 0220 48BF     		it	mi
+ 411 0222 F0EE478A 		vmovmi.f32	s17, s14
+ 412              	.LVL26:
+  52:oscillator_lfo.cpp ****     out -= Polyblep(phase_inc_, fmodf(t + 0.5f, 1.0f));
+ 413              		.loc 1 52 5 is_stmt 1 view .LVU139
+ 414              	.LBB35:
+ 415              	.LBI26:
+  96:oscillator_lfo.cpp **** {
+ 416              		.loc 1 96 14 view .LVU140
+ 417              	.LBB30:
+  98:oscillator_lfo.cpp ****     if(t < dt)
+ 418              		.loc 1 98 5 view .LVU141
+  99:oscillator_lfo.cpp ****     {
+ 419              		.loc 1 99 5 view .LVU142
+ 420 0226 F1EE10FA 		vmrs	APSR_nzcv, FPSCR
+ 421 022a 00F11D81 		bmi	.L81
+ 104:oscillator_lfo.cpp ****     {
+ 422              		.loc 1 104 10 view .LVU143
+ 104:oscillator_lfo.cpp ****     {
+ 423              		.loc 1 104 22 is_stmt 0 view .LVU144
+ 424 022e 77EE486A 		vsub.f32	s13, s14, s16
+ 104:oscillator_lfo.cpp ****     {
+ 425              		.loc 1 104 10 view .LVU145
+ 426 0232 F4EEE67A 		vcmpe.f32	s15, s13
+ 427 0236 F1EE10FA 		vmrs	APSR_nzcv, FPSCR
+ 428 023a 00F38F80 		bgt	.L82
+ 429              		.loc 1 111 16 view .LVU146
+ 430 023e 9FED647A 		vldr.32	s14, .L85+16
+ 431              	.LVL27:
+ 432              	.L24:
+ 433              		.loc 1 111 16 view .LVU147
+ 434              	.LBE30:
+ 435              	.LBE35:
+  53:oscillator_lfo.cpp ****     // Leaky Integrator:
+ 436              		.loc 1 53 20 view .LVU148
+ 437 0242 B6EE000A 		vmov.f32	s0, #5.0e-1
+ 438 0246 F7EE000A 		vmov.f32	s1, #1.0e+0
+  52:oscillator_lfo.cpp ****     out -= Polyblep(phase_inc_, fmodf(t + 0.5f, 1.0f));
+ 439              		.loc 1 52 9 view .LVU149
+ 440 024a 78EE878A 		vadd.f32	s17, s17, s14
+ 441              	.LVL28:
+  53:oscillator_lfo.cpp ****     // Leaky Integrator:
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc8omCwe.s 			page 13
+
+
+ 442              		.loc 1 53 5 is_stmt 1 view .LVU150
+  53:oscillator_lfo.cpp ****     // Leaky Integrator:
+ 443              		.loc 1 53 20 is_stmt 0 view .LVU151
+ 444 024e 37EE800A 		vadd.f32	s0, s15, s0
+ 445 0252 FFF7FEFF 		bl	fmodf
+ 446              	.LVL29:
+ 447              	.LBB36:
+ 448              	.LBI36:
+  96:oscillator_lfo.cpp **** {
+ 449              		.loc 1 96 14 is_stmt 1 view .LVU152
+ 450              	.LBB37:
+  98:oscillator_lfo.cpp ****     if(t < dt)
+ 451              		.loc 1 98 5 view .LVU153
+  99:oscillator_lfo.cpp ****     {
+ 452              		.loc 1 99 5 view .LVU154
+ 453 0256 B4EEC80A 		vcmpe.f32	s0, s16
+ 454 025a F1EE10FA 		vmrs	APSR_nzcv, FPSCR
+ 455 025e 00F1DA80 		bmi	.L83
+ 104:oscillator_lfo.cpp ****     {
+ 456              		.loc 1 104 10 view .LVU155
+ 104:oscillator_lfo.cpp ****     {
+ 457              		.loc 1 104 22 is_stmt 0 view .LVU156
+ 458 0262 B7EE007A 		vmov.f32	s14, #1.0e+0
+ 459 0266 77EE487A 		vsub.f32	s15, s14, s16
+ 104:oscillator_lfo.cpp ****     {
+ 460              		.loc 1 104 10 view .LVU157
+ 461 026a B4EEE70A 		vcmpe.f32	s0, s15
+ 462 026e F1EE10FA 		vmrs	APSR_nzcv, FPSCR
+ 463 0272 0DDD     		ble	.L28
+ 106:oscillator_lfo.cpp ****         return t * t + t + t + 1.0f;
+ 464              		.loc 1 106 9 is_stmt 1 view .LVU158
+ 106:oscillator_lfo.cpp ****         return t * t + t + t + 1.0f;
+ 465              		.loc 1 106 16 is_stmt 0 view .LVU159
+ 466 0274 30EE470A 		vsub.f32	s0, s0, s14
+ 467              	.LVL30:
+ 106:oscillator_lfo.cpp ****         return t * t + t + t + 1.0f;
+ 468              		.loc 1 106 11 view .LVU160
+ 469 0278 C0EE087A 		vdiv.f32	s15, s0, s16
+ 470              	.LVL31:
+ 107:oscillator_lfo.cpp ****     }
+ 471              		.loc 1 107 9 is_stmt 1 view .LVU161
+ 107:oscillator_lfo.cpp ****     }
+ 472              		.loc 1 107 22 is_stmt 0 view .LVU162
+ 473 027c F0EE676A 		vmov.f32	s13, s15
+ 474 0280 E7EEA76A 		vfma.f32	s13, s15, s15
+ 107:oscillator_lfo.cpp ****     }
+ 475              		.loc 1 107 26 view .LVU163
+ 476 0284 77EEA67A 		vadd.f32	s15, s15, s13
+ 477              	.LVL32:
+ 107:oscillator_lfo.cpp ****     }
+ 478              		.loc 1 107 32 view .LVU164
+ 479 0288 77EE877A 		vadd.f32	s15, s15, s14
+ 480              	.LBE37:
+ 481              	.LBE36:
+  53:oscillator_lfo.cpp ****     // Leaky Integrator:
+ 482              		.loc 1 53 9 view .LVU165
+ 483 028c 78EEE78A 		vsub.f32	s17, s17, s15
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc8omCwe.s 			page 14
+
+
+ 484              	.LVL33:
+ 485              	.L28:
+  56:oscillator_lfo.cpp ****     last_out_ = out;
+ 486              		.loc 1 56 5 is_stmt 1 view .LVU166
+  56:oscillator_lfo.cpp ****     last_out_ = out;
+ 487              		.loc 1 56 36 is_stmt 0 view .LVU167
+ 488 0290 B7EE000A 		vmov.f32	s0, #1.0e+0
+  56:oscillator_lfo.cpp ****     last_out_ = out;
+ 489              		.loc 1 56 11 view .LVU168
+ 490 0294 94ED097A 		vldr.32	s14, [r4, #36]
+  56:oscillator_lfo.cpp ****     last_out_ = out;
+ 491              		.loc 1 56 50 view .LVU169
+ 492 0298 D4ED0A7A 		vldr.32	s15, [r4, #40]
+  76:oscillator_lfo.cpp ****     if(phase_ > TWOPI_F)
+ 493              		.loc 1 76 12 view .LVU170
+ 494 029c 94ED088A 		vldr.32	s16, [r4, #32]
+  56:oscillator_lfo.cpp ****     last_out_ = out;
+ 495              		.loc 1 56 36 view .LVU171
+ 496 02a0 30EE470A 		vsub.f32	s0, s0, s14
+  56:oscillator_lfo.cpp ****     last_out_ = out;
+ 497              		.loc 1 56 50 view .LVU172
+ 498 02a4 20EE270A 		vmul.f32	s0, s0, s15
+  56:oscillator_lfo.cpp ****     last_out_ = out;
+ 499              		.loc 1 56 9 view .LVU173
+ 500 02a8 A7EE280A 		vfma.f32	s0, s14, s17
+ 501              	.LVL34:
+  57:oscillator_lfo.cpp ****     break;
+ 502              		.loc 1 57 5 is_stmt 1 view .LVU174
+  57:oscillator_lfo.cpp ****     break;
+ 503              		.loc 1 57 15 is_stmt 0 view .LVU175
+ 504 02ac 84ED0A0A 		vstr.32	s0, [r4, #40]
+  58:oscillator_lfo.cpp ****   case WAVE_POLYBLEP_SAW:
+ 505              		.loc 1 58 5 is_stmt 1 view .LVU176
+ 506 02b0 1BE7     		b	.L14
+ 507              	.LVL35:
+ 508              	.L5:
+  59:oscillator_lfo.cpp ****     t = phase_ * TWO_PI_RECIP;
+ 509              		.loc 1 59 3 view .LVU177
+  60:oscillator_lfo.cpp ****     out = (2.0f * t) - 1.0f;
+ 510              		.loc 1 60 5 view .LVU178
+  60:oscillator_lfo.cpp ****     out = (2.0f * t) - 1.0f;
+ 511              		.loc 1 60 7 is_stmt 0 view .LVU179
+ 512 02b2 DFED437A 		vldr.32	s15, .L85
+  61:oscillator_lfo.cpp ****     out -= Polyblep(phase_inc_, t);
+ 513              		.loc 1 61 9 view .LVU180
+ 514 02b6 B0EE006A 		vmov.f32	s12, #2.0e+0
+  60:oscillator_lfo.cpp ****     out = (2.0f * t) - 1.0f;
+ 515              		.loc 1 60 9 view .LVU181
+ 516 02ba 90ED088A 		vldr.32	s16, [r0, #32]
+  61:oscillator_lfo.cpp ****     out -= Polyblep(phase_inc_, t);
+ 517              		.loc 1 61 9 view .LVU182
+ 518 02be BFEE000A 		vmov.f32	s0, #-1.0e+0
+  62:oscillator_lfo.cpp ****     out *= -1.0f;
+ 519              		.loc 1 62 20 view .LVU183
+ 520 02c2 90ED097A 		vldr.32	s14, [r0, #36]
+  60:oscillator_lfo.cpp ****     out = (2.0f * t) - 1.0f;
+ 521              		.loc 1 60 7 view .LVU184
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc8omCwe.s 			page 15
+
+
+ 522 02c6 68EE276A 		vmul.f32	s13, s16, s15
+ 523              	.LVL36:
+  61:oscillator_lfo.cpp ****     out -= Polyblep(phase_inc_, t);
+ 524              		.loc 1 61 5 is_stmt 1 view .LVU185
+ 525              	.LBB40:
+ 526              	.LBB41:
+  98:oscillator_lfo.cpp ****     if(t < dt)
+ 527              		.loc 1 98 11 is_stmt 0 view .LVU186
+ 528 02ca 67EE277A 		vmul.f32	s15, s14, s15
+ 529              	.LBE41:
+ 530              	.LBE40:
+  61:oscillator_lfo.cpp ****     out -= Polyblep(phase_inc_, t);
+ 531              		.loc 1 61 9 view .LVU187
+ 532 02ce A6EE860A 		vfma.f32	s0, s13, s12
+ 533              	.LVL37:
+  62:oscillator_lfo.cpp ****     out *= -1.0f;
+ 534              		.loc 1 62 5 is_stmt 1 view .LVU188
+ 535              	.LBB45:
+ 536              	.LBI40:
+  96:oscillator_lfo.cpp **** {
+ 537              		.loc 1 96 14 view .LVU189
+ 538              	.LBB42:
+  98:oscillator_lfo.cpp ****     if(t < dt)
+ 539              		.loc 1 98 5 view .LVU190
+  99:oscillator_lfo.cpp ****     {
+ 540              		.loc 1 99 5 view .LVU191
+ 541 02d2 F4EEE76A 		vcmpe.f32	s13, s15
+ 542 02d6 F1EE10FA 		vmrs	APSR_nzcv, FPSCR
+ 543 02da 00F1AB80 		bmi	.L84
+ 104:oscillator_lfo.cpp ****     {
+ 544              		.loc 1 104 10 view .LVU192
+ 104:oscillator_lfo.cpp ****     {
+ 545              		.loc 1 104 22 is_stmt 0 view .LVU193
+ 546 02de F7EE005A 		vmov.f32	s11, #1.0e+0
+ 547 02e2 35EEE76A 		vsub.f32	s12, s11, s15
+ 104:oscillator_lfo.cpp ****     {
+ 548              		.loc 1 104 10 view .LVU194
+ 549 02e6 F4EEC66A 		vcmpe.f32	s13, s12
+ 550 02ea F1EE10FA 		vmrs	APSR_nzcv, FPSCR
+ 551 02ee 0DDD     		ble	.L32
+ 106:oscillator_lfo.cpp ****         return t * t + t + t + 1.0f;
+ 552              		.loc 1 106 9 is_stmt 1 view .LVU195
+ 106:oscillator_lfo.cpp ****         return t * t + t + t + 1.0f;
+ 553              		.loc 1 106 16 is_stmt 0 view .LVU196
+ 554 02f0 76EEE56A 		vsub.f32	s13, s13, s11
+ 555              	.LVL38:
+ 106:oscillator_lfo.cpp ****         return t * t + t + t + 1.0f;
+ 556              		.loc 1 106 11 view .LVU197
+ 557 02f4 86EEA76A 		vdiv.f32	s12, s13, s15
+ 558              	.LVL39:
+ 107:oscillator_lfo.cpp ****     }
+ 559              		.loc 1 107 9 is_stmt 1 view .LVU198
+ 107:oscillator_lfo.cpp ****     }
+ 560              		.loc 1 107 22 is_stmt 0 view .LVU199
+ 561 02f8 F0EE467A 		vmov.f32	s15, s12
+ 562              	.LVL40:
+ 107:oscillator_lfo.cpp ****     }
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc8omCwe.s 			page 16
+
+
+ 563              		.loc 1 107 22 view .LVU200
+ 564 02fc E6EE067A 		vfma.f32	s15, s12, s12
+ 107:oscillator_lfo.cpp ****     }
+ 565              		.loc 1 107 26 view .LVU201
+ 566 0300 36EE276A 		vadd.f32	s12, s12, s15
+ 567              	.LVL41:
+ 107:oscillator_lfo.cpp ****     }
+ 568              		.loc 1 107 32 view .LVU202
+ 569 0304 36EE256A 		vadd.f32	s12, s12, s11
+ 570              	.LBE42:
+ 571              	.LBE45:
+  62:oscillator_lfo.cpp ****     out *= -1.0f;
+ 572              		.loc 1 62 9 view .LVU203
+ 573 0308 30EE460A 		vsub.f32	s0, s0, s12
+ 574              	.LVL42:
+ 575              	.L32:
+  63:oscillator_lfo.cpp ****     break;
+ 576              		.loc 1 63 5 is_stmt 1 view .LVU204
+  63:oscillator_lfo.cpp ****     break;
+ 577              		.loc 1 63 9 is_stmt 0 view .LVU205
+ 578 030c B1EE400A 		vneg.f32	s0, s0
+ 579              	.LVL43:
+  64:oscillator_lfo.cpp ****   case WAVE_POLYBLEP_SQUARE:
+ 580              		.loc 1 64 5 is_stmt 1 view .LVU206
+ 581 0310 EBE6     		b	.L14
+ 582              	.LVL44:
+ 583              	.L10:
+  23:oscillator_lfo.cpp ****     out = ((phase_ * TWO_PI_RECIP * 2.0f)) - 1.0f;
+ 584              		.loc 1 23 3 view .LVU207
+  24:oscillator_lfo.cpp ****     break;
+ 585              		.loc 1 24 5 view .LVU208
+  24:oscillator_lfo.cpp ****     break;
+ 586              		.loc 1 24 13 is_stmt 0 view .LVU209
+ 587 0312 90ED088A 		vldr.32	s16, [r0, #32]
+  24:oscillator_lfo.cpp ****     break;
+ 588              		.loc 1 24 9 view .LVU210
+ 589 0316 F0EE006A 		vmov.f32	s13, #2.0e+0
+  24:oscillator_lfo.cpp ****     break;
+ 590              		.loc 1 24 20 view .LVU211
+ 591 031a DFED297A 		vldr.32	s15, .L85
+  24:oscillator_lfo.cpp ****     break;
+ 592              		.loc 1 24 9 view .LVU212
+ 593 031e BFEE000A 		vmov.f32	s0, #-1.0e+0
+  76:oscillator_lfo.cpp ****     if(phase_ > TWOPI_F)
+ 594              		.loc 1 76 15 view .LVU213
+ 595 0322 90ED097A 		vldr.32	s14, [r0, #36]
+  24:oscillator_lfo.cpp ****     break;
+ 596              		.loc 1 24 20 view .LVU214
+ 597 0326 68EE277A 		vmul.f32	s15, s16, s15
+  24:oscillator_lfo.cpp ****     break;
+ 598              		.loc 1 24 9 view .LVU215
+ 599 032a A7EEA60A 		vfma.f32	s0, s15, s13
+ 600              	.LVL45:
+  25:oscillator_lfo.cpp ****   case WAVE_SQUARE:
+ 601              		.loc 1 25 5 is_stmt 1 view .LVU216
+ 602 032e DCE6     		b	.L14
+ 603              	.LVL46:
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc8omCwe.s 			page 17
+
+
+ 604              	.L9:
+  26:oscillator_lfo.cpp ****     //out = phase_ < PI_F ? (1.0f) : -1.0f;
+ 605              		.loc 1 26 3 view .LVU217
+  28:oscillator_lfo.cpp ****     break;
+ 606              		.loc 1 28 5 view .LVU218
+  28:oscillator_lfo.cpp ****     break;
+ 607              		.loc 1 28 11 is_stmt 0 view .LVU219
+ 608 0330 90ED088A 		vldr.32	s16, [r0, #32]
+  28:oscillator_lfo.cpp ****     break;
+ 609              		.loc 1 28 28 view .LVU220
+ 610 0334 D0ED057A 		vldr.32	s15, [r0, #20]
+  76:oscillator_lfo.cpp ****     if(phase_ > TWOPI_F)
+ 611              		.loc 1 76 15 view .LVU221
+ 612 0338 90ED097A 		vldr.32	s14, [r0, #36]
+  28:oscillator_lfo.cpp ****     break;
+ 613              		.loc 1 28 28 view .LVU222
+ 614 033c B4EEE78A 		vcmpe.f32	s16, s15
+ 615 0340 F1EE10FA 		vmrs	APSR_nzcv, FPSCR
+ 616 0344 4CBF     		ite	mi
+ 617 0346 B7EE000A 		vmovmi.f32	s0, #1.0e+0
+ 618 034a BFEE000A 		vmovpl.f32	s0, #-1.0e+0
+ 619 034e CCE6     		b	.L14
+ 620              	.LVL47:
+ 621              	.L75:
+  86:oscillator_lfo.cpp **** 
+ 622              		.loc 1 86 40 view .LVU223
+ 623 0350 0023     		movs	r3, #0
+ 624 0352 EEE6     		b	.L46
+ 625              	.L74:
+  84:oscillator_lfo.cpp ****     }
+ 626              		.loc 1 84 9 is_stmt 1 view .LVU224
+  84:oscillator_lfo.cpp ****     }
+ 627              		.loc 1 84 14 is_stmt 0 view .LVU225
+ 628 0354 0023     		movs	r3, #0
+ 629 0356 84F83130 		strb	r3, [r4, #49]
+ 630 035a D9E6     		b	.L45
+ 631              	.LVL48:
+ 632              	.L82:
+ 633              	.LBB46:
+ 634              	.LBB31:
+ 106:oscillator_lfo.cpp ****         return t * t + t + t + 1.0f;
+ 635              		.loc 1 106 9 is_stmt 1 view .LVU226
+ 106:oscillator_lfo.cpp ****         return t * t + t + t + 1.0f;
+ 636              		.loc 1 106 16 is_stmt 0 view .LVU227
+ 637 035c 37EEC76A 		vsub.f32	s12, s15, s14
+ 106:oscillator_lfo.cpp ****         return t * t + t + t + 1.0f;
+ 638              		.loc 1 106 11 view .LVU228
+ 639 0360 C6EE086A 		vdiv.f32	s13, s12, s16
+ 640              	.LVL49:
+ 107:oscillator_lfo.cpp ****     }
+ 641              		.loc 1 107 9 is_stmt 1 view .LVU229
+ 107:oscillator_lfo.cpp ****     }
+ 642              		.loc 1 107 22 is_stmt 0 view .LVU230
+ 643 0364 B0EE666A 		vmov.f32	s12, s13
+ 644 0368 A6EEA66A 		vfma.f32	s12, s13, s13
+ 107:oscillator_lfo.cpp ****     }
+ 645              		.loc 1 107 26 view .LVU231
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc8omCwe.s 			page 18
+
+
+ 646 036c 76EE866A 		vadd.f32	s13, s13, s12
+ 647              	.LVL50:
+ 107:oscillator_lfo.cpp ****     }
+ 648              		.loc 1 107 32 view .LVU232
+ 649 0370 36EE877A 		vadd.f32	s14, s13, s14
+ 650              	.LVL51:
+ 107:oscillator_lfo.cpp ****     }
+ 651              		.loc 1 107 32 view .LVU233
+ 652 0374 65E7     		b	.L24
+ 653              	.LVL52:
+ 654              	.L79:
+ 107:oscillator_lfo.cpp ****     }
+ 655              		.loc 1 107 32 view .LVU234
+ 656              	.LBE31:
+ 657              	.LBE46:
+ 658              	.LBB47:
+ 659              	.LBB17:
+ 106:oscillator_lfo.cpp ****         return t * t + t + t + 1.0f;
+ 660              		.loc 1 106 9 is_stmt 1 view .LVU235
+ 106:oscillator_lfo.cpp ****         return t * t + t + t + 1.0f;
+ 661              		.loc 1 106 16 is_stmt 0 view .LVU236
+ 662 0376 77EEC76A 		vsub.f32	s13, s15, s14
+ 106:oscillator_lfo.cpp ****         return t * t + t + t + 1.0f;
+ 663              		.loc 1 106 11 view .LVU237
+ 664 037a 86EE880A 		vdiv.f32	s0, s13, s16
+ 665              	.LVL53:
+ 107:oscillator_lfo.cpp ****     }
+ 666              		.loc 1 107 9 is_stmt 1 view .LVU238
+ 107:oscillator_lfo.cpp ****     }
+ 667              		.loc 1 107 22 is_stmt 0 view .LVU239
+ 668 037e F0EE406A 		vmov.f32	s13, s0
+ 669 0382 E0EE006A 		vfma.f32	s13, s0, s0
+ 107:oscillator_lfo.cpp ****     }
+ 670              		.loc 1 107 26 view .LVU240
+ 671 0386 30EE260A 		vadd.f32	s0, s0, s13
+ 672              	.LVL54:
+ 107:oscillator_lfo.cpp ****     }
+ 673              		.loc 1 107 32 view .LVU241
+ 674 038a 30EE070A 		vadd.f32	s0, s0, s14
+ 675 038e 72E6     		b	.L37
+ 676              	.LVL55:
+ 677              	.L19:
+ 107:oscillator_lfo.cpp ****     }
+ 678              		.loc 1 107 32 view .LVU242
+ 679              	.LBE17:
+ 680              	.LBE47:
+  43:oscillator_lfo.cpp ****       last_out_ = rand() * kRandFrac * 2.0f - 1.0f;
+ 681              		.loc 1 43 7 is_stmt 1 view .LVU243
+  43:oscillator_lfo.cpp ****       last_out_ = rand() * kRandFrac * 2.0f - 1.0f;
+ 682              		.loc 1 43 14 is_stmt 0 view .LVU244
+ 683 0390 78EE667A 		vsub.f32	s15, s16, s13
+ 684 0394 C0ED087A 		vstr.32	s15, [r0, #32]
+  44:oscillator_lfo.cpp ****     }
+ 685              		.loc 1 44 7 is_stmt 1 view .LVU245
+  44:oscillator_lfo.cpp ****     }
+ 686              		.loc 1 44 23 is_stmt 0 view .LVU246
+ 687 0398 FFF7FEFF 		bl	rand
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc8omCwe.s 			page 19
+
+
+ 688              	.LVL56:
+  44:oscillator_lfo.cpp ****     }
+ 689              		.loc 1 44 26 view .LVU247
+ 690 039c 07EE900A 		vmov	s15, r0	@ int
+  44:oscillator_lfo.cpp ****     }
+ 691              		.loc 1 44 45 view .LVU248
+ 692 03a0 F0EE006A 		vmov.f32	s13, #2.0e+0
+  76:oscillator_lfo.cpp ****     if(phase_ > TWOPI_F)
+ 693              		.loc 1 76 12 view .LVU249
+ 694 03a4 94ED088A 		vldr.32	s16, [r4, #32]
+  44:oscillator_lfo.cpp ****     }
+ 695              		.loc 1 44 45 view .LVU250
+ 696 03a8 BFEE000A 		vmov.f32	s0, #-1.0e+0
+  76:oscillator_lfo.cpp ****     if(phase_ > TWOPI_F)
+ 697              		.loc 1 76 15 view .LVU251
+ 698 03ac 94ED097A 		vldr.32	s14, [r4, #36]
+  46:oscillator_lfo.cpp ****     out = last_out_;
+ 699              		.loc 1 46 5 is_stmt 1 view .LVU252
+ 700              	.LVL57:
+  47:oscillator_lfo.cpp ****     break;
+ 701              		.loc 1 47 5 view .LVU253
+  48:oscillator_lfo.cpp ****   case WAVE_POLYBLEP_TRI:
+ 702              		.loc 1 48 5 view .LVU254
+  44:oscillator_lfo.cpp ****     }
+ 703              		.loc 1 44 26 is_stmt 0 view .LVU255
+ 704 03b0 FAEEE07A 		vcvt.f32.s32	s15, s15, #31
+  44:oscillator_lfo.cpp ****     }
+ 705              		.loc 1 44 45 view .LVU256
+ 706 03b4 A7EEA60A 		vfma.f32	s0, s15, s13
+  44:oscillator_lfo.cpp ****     }
+ 707              		.loc 1 44 17 view .LVU257
+ 708 03b8 84ED0A0A 		vstr.32	s0, [r4, #40]
+ 709              	.LVL58:
+  48:oscillator_lfo.cpp ****   case WAVE_POLYBLEP_TRI:
+ 710              		.loc 1 48 5 view .LVU258
+ 711 03bc 95E6     		b	.L14
+ 712              	.L86:
+ 713 03be 00BF     		.align	2
+ 714              	.L85:
+ 715 03c0 83F9223E 		.word	1042479491
+ 716 03c4 F4FD343F 		.word	1060437492
+ 717 03c8 DB0FC940 		.word	1086918619
+ 718 03cc DB0F4940 		.word	1078530011
+ 719 03d0 00000000 		.word	0
+ 720              	.LVL59:
+ 721              	.L17:
+  33:oscillator_lfo.cpp ****       last_out_ += interval_;
+ 722              		.loc 1 33 7 is_stmt 1 view .LVU259
+  34:oscillator_lfo.cpp ****       interval_ = rand() * kRandFrac * 2.0f - 1.0f - last_out_;
+ 723              		.loc 1 34 17 is_stmt 0 view .LVU260
+ 724 03d4 D0ED0A6A 		vldr.32	s13, [r0, #40]
+  33:oscillator_lfo.cpp ****       last_out_ += interval_;
+ 725              		.loc 1 33 14 view .LVU261
+ 726 03d8 78EE477A 		vsub.f32	s15, s16, s14
+  34:oscillator_lfo.cpp ****       interval_ = rand() * kRandFrac * 2.0f - 1.0f - last_out_;
+ 727              		.loc 1 34 17 view .LVU262
+ 728 03dc 90ED0D6A 		vldr.32	s12, [r0, #52]
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc8omCwe.s 			page 20
+
+
+ 729 03e0 36EE867A 		vadd.f32	s14, s13, s12
+  33:oscillator_lfo.cpp ****       last_out_ += interval_;
+ 730              		.loc 1 33 14 view .LVU263
+ 731 03e4 C0ED087A 		vstr.32	s15, [r0, #32]
+  34:oscillator_lfo.cpp ****       interval_ = rand() * kRandFrac * 2.0f - 1.0f - last_out_;
+ 732              		.loc 1 34 7 is_stmt 1 view .LVU264
+  34:oscillator_lfo.cpp ****       interval_ = rand() * kRandFrac * 2.0f - 1.0f - last_out_;
+ 733              		.loc 1 34 17 is_stmt 0 view .LVU265
+ 734 03e8 80ED0A7A 		vstr.32	s14, [r0, #40]
+  35:oscillator_lfo.cpp ****     }
+ 735              		.loc 1 35 7 is_stmt 1 view .LVU266
+  35:oscillator_lfo.cpp ****     }
+ 736              		.loc 1 35 23 is_stmt 0 view .LVU267
+ 737 03ec FFF7FEFF 		bl	rand
+ 738              	.LVL60:
+  35:oscillator_lfo.cpp ****     }
+ 739              		.loc 1 35 26 view .LVU268
+ 740 03f0 07EE900A 		vmov	s15, r0	@ int
+  35:oscillator_lfo.cpp ****     }
+ 741              		.loc 1 35 45 view .LVU269
+ 742 03f4 B0EE007A 		vmov.f32	s14, #2.0e+0
+  35:oscillator_lfo.cpp ****     }
+ 743              		.loc 1 35 54 view .LVU270
+ 744 03f8 94ED0A0A 		vldr.32	s0, [r4, #40]
+  35:oscillator_lfo.cpp ****     }
+ 745              		.loc 1 35 45 view .LVU271
+ 746 03fc FFEE006A 		vmov.f32	s13, #-1.0e+0
+  37:oscillator_lfo.cpp ****     out = last_out_ + interval_ * t;
+ 747              		.loc 1 37 9 view .LVU272
+ 748 0400 94ED088A 		vldr.32	s16, [r4, #32]
+  35:oscillator_lfo.cpp ****     }
+ 749              		.loc 1 35 26 view .LVU273
+ 750 0404 FAEEE07A 		vcvt.f32.s32	s15, s15, #31
+  35:oscillator_lfo.cpp ****     }
+ 751              		.loc 1 35 45 view .LVU274
+ 752 0408 E7EE876A 		vfma.f32	s13, s15, s14
+  35:oscillator_lfo.cpp ****     }
+ 753              		.loc 1 35 52 view .LVU275
+ 754 040c 76EEC06A 		vsub.f32	s13, s13, s0
+  35:oscillator_lfo.cpp ****     }
+ 755              		.loc 1 35 17 view .LVU276
+ 756 0410 C4ED0D6A 		vstr.32	s13, [r4, #52]
+ 757 0414 CEE6     		b	.L18
+ 758              	.LVL61:
+ 759              	.L83:
+ 760              	.LBB48:
+ 761              	.LBB38:
+ 101:oscillator_lfo.cpp ****         return t + t - t * t - 1.0f;
+ 762              		.loc 1 101 9 is_stmt 1 view .LVU277
+ 101:oscillator_lfo.cpp ****         return t + t - t * t - 1.0f;
+ 763              		.loc 1 101 11 is_stmt 0 view .LVU278
+ 764 0416 80EE087A 		vdiv.f32	s14, s0, s16
+ 765              	.LVL62:
+ 102:oscillator_lfo.cpp ****     }
+ 766              		.loc 1 102 9 is_stmt 1 view .LVU279
+ 102:oscillator_lfo.cpp ****     }
+ 767              		.loc 1 102 22 is_stmt 0 view .LVU280
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc8omCwe.s 			page 21
+
+
+ 768 041a B0EE006A 		vmov.f32	s12, #2.0e+0
+ 102:oscillator_lfo.cpp ****     }
+ 769              		.loc 1 102 32 view .LVU281
+ 770 041e F7EE006A 		vmov.f32	s13, #1.0e+0
+ 102:oscillator_lfo.cpp ****     }
+ 771              		.loc 1 102 22 view .LVU282
+ 772 0422 67EE477A 		vnmul.f32	s15, s14, s14
+ 773 0426 E7EE067A 		vfma.f32	s15, s14, s12
+ 102:oscillator_lfo.cpp ****     }
+ 774              		.loc 1 102 32 view .LVU283
+ 775 042a 77EEE67A 		vsub.f32	s15, s15, s13
+ 776              	.LBE38:
+ 777              	.LBE48:
+  53:oscillator_lfo.cpp ****     // Leaky Integrator:
+ 778              		.loc 1 53 9 view .LVU284
+ 779 042e 78EEE78A 		vsub.f32	s17, s17, s15
+ 780              	.LVL63:
+ 781              	.LBB49:
+ 782              	.LBB39:
+ 102:oscillator_lfo.cpp ****     }
+ 783              		.loc 1 102 32 view .LVU285
+ 784 0432 2DE7     		b	.L28
+ 785              	.LVL64:
+ 786              	.L84:
+ 102:oscillator_lfo.cpp ****     }
+ 787              		.loc 1 102 32 view .LVU286
+ 788              	.LBE39:
+ 789              	.LBE49:
+ 790              	.LBB50:
+ 791              	.LBB43:
+ 101:oscillator_lfo.cpp ****         return t + t - t * t - 1.0f;
+ 792              		.loc 1 101 9 is_stmt 1 view .LVU287
+ 101:oscillator_lfo.cpp ****         return t + t - t * t - 1.0f;
+ 793              		.loc 1 101 11 is_stmt 0 view .LVU288
+ 794 0434 C6EEA75A 		vdiv.f32	s11, s13, s15
+ 795              	.LVL65:
+ 102:oscillator_lfo.cpp ****     }
+ 796              		.loc 1 102 9 is_stmt 1 view .LVU289
+ 102:oscillator_lfo.cpp ****     }
+ 797              		.loc 1 102 32 is_stmt 0 view .LVU290
+ 798 0438 F7EE006A 		vmov.f32	s13, #1.0e+0
+ 799              	.LVL66:
+ 102:oscillator_lfo.cpp ****     }
+ 800              		.loc 1 102 22 view .LVU291
+ 801 043c 65EEE57A 		vnmul.f32	s15, s11, s11
+ 802              	.LVL67:
+ 102:oscillator_lfo.cpp ****     }
+ 803              		.loc 1 102 22 view .LVU292
+ 804 0440 E5EE867A 		vfma.f32	s15, s11, s12
+ 102:oscillator_lfo.cpp ****     }
+ 805              		.loc 1 102 32 view .LVU293
+ 806 0444 77EEE67A 		vsub.f32	s15, s15, s13
+ 807              	.LBE43:
+ 808              	.LBE50:
+  62:oscillator_lfo.cpp ****     out *= -1.0f;
+ 809              		.loc 1 62 9 view .LVU294
+ 810 0448 30EE670A 		vsub.f32	s0, s0, s15
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc8omCwe.s 			page 22
+
+
+ 811              	.LVL68:
+ 812              	.LBB51:
+ 813              	.LBB44:
+ 102:oscillator_lfo.cpp ****     }
+ 814              		.loc 1 102 32 view .LVU295
+ 815 044c 5EE7     		b	.L32
+ 816              	.LVL69:
+ 817              	.L80:
+ 102:oscillator_lfo.cpp ****     }
+ 818              		.loc 1 102 32 view .LVU296
+ 819              	.LBE44:
+ 820              	.LBE51:
+ 821              	.LBB52:
+ 822              	.LBB24:
+ 101:oscillator_lfo.cpp ****         return t + t - t * t - 1.0f;
+ 823              		.loc 1 101 9 is_stmt 1 view .LVU297
+ 101:oscillator_lfo.cpp ****         return t + t - t * t - 1.0f;
+ 824              		.loc 1 101 11 is_stmt 0 view .LVU298
+ 825 044e 80EE087A 		vdiv.f32	s14, s0, s16
+ 826              	.LVL70:
+ 102:oscillator_lfo.cpp ****     }
+ 827              		.loc 1 102 9 is_stmt 1 view .LVU299
+ 102:oscillator_lfo.cpp ****     }
+ 828              		.loc 1 102 22 is_stmt 0 view .LVU300
+ 829 0452 F0EE006A 		vmov.f32	s13, #2.0e+0
+ 830 0456 67EE477A 		vnmul.f32	s15, s14, s14
+ 831 045a E7EE267A 		vfma.f32	s15, s14, s13
+ 102:oscillator_lfo.cpp ****     }
+ 832              		.loc 1 102 32 view .LVU301
+ 833 045e 77EEC97A 		vsub.f32	s15, s15, s18
+ 834              	.LBE24:
+ 835              	.LBE52:
+  69:oscillator_lfo.cpp ****     out *= 0.707f; // ?
+ 836              		.loc 1 69 9 view .LVU302
+ 837 0462 78EEE78A 		vsub.f32	s17, s17, s15
+ 838              	.LVL71:
+ 839              	.LBB53:
+ 840              	.LBB25:
+ 102:oscillator_lfo.cpp ****     }
+ 841              		.loc 1 102 32 view .LVU303
+ 842 0466 2FE6     		b	.L41
+ 843              	.LVL72:
+ 844              	.L81:
+ 102:oscillator_lfo.cpp ****     }
+ 845              		.loc 1 102 32 view .LVU304
+ 846              	.LBE25:
+ 847              	.LBE53:
+ 848              	.LBB54:
+ 849              	.LBB32:
+ 101:oscillator_lfo.cpp ****         return t + t - t * t - 1.0f;
+ 850              		.loc 1 101 9 is_stmt 1 view .LVU305
+ 101:oscillator_lfo.cpp ****         return t + t - t * t - 1.0f;
+ 851              		.loc 1 101 11 is_stmt 0 view .LVU306
+ 852 0468 87EE886A 		vdiv.f32	s12, s15, s16
+ 853              	.LVL73:
+ 102:oscillator_lfo.cpp ****     }
+ 854              		.loc 1 102 9 is_stmt 1 view .LVU307
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc8omCwe.s 			page 23
+
+
+ 102:oscillator_lfo.cpp ****     }
+ 855              		.loc 1 102 22 is_stmt 0 view .LVU308
+ 856 046c F0EE005A 		vmov.f32	s11, #2.0e+0
+ 857 0470 66EE466A 		vnmul.f32	s13, s12, s12
+ 858 0474 E6EE256A 		vfma.f32	s13, s12, s11
+ 102:oscillator_lfo.cpp ****     }
+ 859              		.loc 1 102 32 view .LVU309
+ 860 0478 36EEC77A 		vsub.f32	s14, s13, s14
+ 861 047c E1E6     		b	.L24
+ 862              	.LVL74:
+ 863              	.L78:
+ 102:oscillator_lfo.cpp ****     }
+ 864              		.loc 1 102 32 view .LVU310
+ 865              	.LBE32:
+ 866              	.LBE54:
+ 867              	.LBB55:
+ 868              	.LBB18:
+ 101:oscillator_lfo.cpp ****         return t + t - t * t - 1.0f;
+ 869              		.loc 1 101 9 is_stmt 1 view .LVU311
+ 101:oscillator_lfo.cpp ****         return t + t - t * t - 1.0f;
+ 870              		.loc 1 101 11 is_stmt 0 view .LVU312
+ 871 047e C7EE886A 		vdiv.f32	s13, s15, s16
+ 872              	.LVL75:
+ 102:oscillator_lfo.cpp ****     }
+ 873              		.loc 1 102 9 is_stmt 1 view .LVU313
+ 102:oscillator_lfo.cpp ****     }
+ 874              		.loc 1 102 22 is_stmt 0 view .LVU314
+ 875 0482 B0EE006A 		vmov.f32	s12, #2.0e+0
+ 876 0486 26EEE60A 		vnmul.f32	s0, s13, s13
+ 877 048a A6EE860A 		vfma.f32	s0, s13, s12
+ 102:oscillator_lfo.cpp ****     }
+ 878              		.loc 1 102 32 view .LVU315
+ 879 048e 30EE470A 		vsub.f32	s0, s0, s14
+ 880 0492 F0E5     		b	.L37
+ 881              	.LVL76:
+ 882              	.L2:
+ 102:oscillator_lfo.cpp ****     }
+ 883              		.loc 1 102 32 view .LVU316
+ 884              	.LBE18:
+ 885              	.LBE55:
+  76:oscillator_lfo.cpp ****     if(phase_ > TWOPI_F)
+ 886              		.loc 1 76 12 view .LVU317
+ 887 0494 90ED088A 		vldr.32	s16, [r0, #32]
+  76:oscillator_lfo.cpp ****     if(phase_ > TWOPI_F)
+ 888              		.loc 1 76 15 view .LVU318
+ 889 0498 90ED097A 		vldr.32	s14, [r0, #36]
+  73:oscillator_lfo.cpp ****     break;
+ 890              		.loc 1 73 9 view .LVU319
+ 891 049c 1FED340A 		vldr.32	s0, .L85+16
+ 892 04a0 23E6     		b	.L14
+ 893              		.cfi_endproc
+ 894              	.LFE2804:
+ 896 04a2 00BF     		.section	.text._ZN7daisysp14Oscillator_lfo12CalcPhaseIncEf,"ax",%progbits
+ 897              		.align	1
+ 898              		.p2align 2,,3
+ 899              		.global	_ZN7daisysp14Oscillator_lfo12CalcPhaseIncEf
+ 900              		.syntax unified
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc8omCwe.s 			page 24
+
+
+ 901              		.thumb
+ 902              		.thumb_func
+ 903              		.fpu fpv5-d16
+ 905              	_ZN7daisysp14Oscillator_lfo12CalcPhaseIncEf:
+ 906              	.LVL77:
+ 907              	.LFB2805:
+  92:oscillator_lfo.cpp ****     return (TWOPI_F * f) * sr_recip_;
+ 908              		.loc 1 92 1 is_stmt 1 view -0
+ 909              		.cfi_startproc
+ 910              		@ args = 0, pretend = 0, frame = 0
+ 911              		@ frame_needed = 0, uses_anonymous_args = 0
+ 912              		@ link register save eliminated.
+  93:oscillator_lfo.cpp **** }
+ 913              		.loc 1 93 5 view .LVU321
+  93:oscillator_lfo.cpp **** }
+ 914              		.loc 1 93 21 is_stmt 0 view .LVU322
+ 915 0000 DFED047A 		vldr.32	s15, .L88
+ 916 0004 20EE270A 		vmul.f32	s0, s0, s15
+ 917              	.LVL78:
+  93:oscillator_lfo.cpp **** }
+ 918              		.loc 1 93 28 view .LVU323
+ 919 0008 D0ED077A 		vldr.32	s15, [r0, #28]
+  94:oscillator_lfo.cpp **** 
+ 920              		.loc 1 94 1 view .LVU324
+ 921 000c 20EE270A 		vmul.f32	s0, s0, s15
+ 922 0010 7047     		bx	lr
+ 923              	.L89:
+ 924 0012 00BF     		.align	2
+ 925              	.L88:
+ 926 0014 DB0FC940 		.word	1086918619
+ 927              		.cfi_endproc
+ 928              	.LFE2805:
+ 930              		.text
+ 931              	.Letext0:
+ 932              		.file 2 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\inc
+ 933              		.file 3 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\inc
+ 934              		.file 4 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\inc
+ 935              		.file 5 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\lib\\gcc\\arm-none
+ 936              		.file 6 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\inc
+ 937              		.file 7 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\inc
+ 938              		.file 8 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\inc
+ 939              		.file 9 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\inc
+ 940              		.file 10 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
+ 941              		.file 11 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
+ 942              		.file 12 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
+ 943              		.file 13 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
+ 944              		.file 14 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
+ 945              		.file 15 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
+ 946              		.file 16 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
+ 947              		.file 17 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
+ 948              		.file 18 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
+ 949              		.file 19 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
+ 950              		.file 20 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
+ 951              		.file 21 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
+ 952              		.file 22 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
+ 953              		.file 23 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
+ 954              		.file 24 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc8omCwe.s 			page 25
+
+
+ 955              		.file 25 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
+ 956              		.file 26 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
+ 957              		.file 27 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\lib\\gcc\\arm-non
+ 958              		.file 28 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
+ 959              		.file 29 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
+ 960              		.file 30 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
+ 961              		.file 31 "dsp.h"
+ 962              		.file 32 "oscillator_lfo.h"
+ 963              		.file 33 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
+ 964              		.file 34 "<built-in>"
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc8omCwe.s 			page 26
+
+
+DEFINED SYMBOLS
+                            *ABS*:00000000 oscillator_lfo.cpp
+C:\Users\tomoff\AppData\Local\Temp\cc8omCwe.s:17     .text._ZN7daisysp14Oscillator_lfo7ProcessEv:00000000 $t
+C:\Users\tomoff\AppData\Local\Temp\cc8omCwe.s:26     .text._ZN7daisysp14Oscillator_lfo7ProcessEv:00000000 _ZN7daisysp14Oscillator_lfo7ProcessEv
+C:\Users\tomoff\AppData\Local\Temp\cc8omCwe.s:54     .text._ZN7daisysp14Oscillator_lfo7ProcessEv:00000014 $d
+C:\Users\tomoff\AppData\Local\Temp\cc8omCwe.s:64     .text._ZN7daisysp14Oscillator_lfo7ProcessEv:00000028 $t
+C:\Users\tomoff\AppData\Local\Temp\cc8omCwe.s:715    .text._ZN7daisysp14Oscillator_lfo7ProcessEv:000003c0 $d
+C:\Users\tomoff\AppData\Local\Temp\cc8omCwe.s:724    .text._ZN7daisysp14Oscillator_lfo7ProcessEv:000003d4 $t
+C:\Users\tomoff\AppData\Local\Temp\cc8omCwe.s:897    .text._ZN7daisysp14Oscillator_lfo12CalcPhaseIncEf:00000000 $t
+C:\Users\tomoff\AppData\Local\Temp\cc8omCwe.s:905    .text._ZN7daisysp14Oscillator_lfo12CalcPhaseIncEf:00000000 _ZN7daisysp14Oscillator_lfo12CalcPhaseIncEf
+C:\Users\tomoff\AppData\Local\Temp\cc8omCwe.s:926    .text._ZN7daisysp14Oscillator_lfo12CalcPhaseIncEf:00000014 $d
+
+UNDEFINED SYMBOLS
+fmodf
+sinf
+rand
