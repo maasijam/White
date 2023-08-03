@@ -1,0 +1,455 @@
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccpAblwX.s 			page 1
+
+
+   1              		.cpu cortex-m7
+   2              		.eabi_attribute 28, 1
+   3              		.eabi_attribute 20, 1
+   4              		.eabi_attribute 21, 1
+   5              		.eabi_attribute 23, 3
+   6              		.eabi_attribute 24, 1
+   7              		.eabi_attribute 25, 1
+   8              		.eabi_attribute 26, 1
+   9              		.eabi_attribute 30, 2
+  10              		.eabi_attribute 34, 1
+  11              		.eabi_attribute 18, 4
+  12              		.file	"sample.cpp"
+  13              		.text
+  14              	.Ltext0:
+  15              		.cfi_sections	.debug_frame
+  16              		.section	.text._ZN6SampleC2Ev,"ax",%progbits
+  17              		.align	1
+  18              		.p2align 2,,3
+  19              		.global	_ZN6SampleC2Ev
+  20              		.arch armv7e-m
+  21              		.syntax unified
+  22              		.thumb
+  23              		.thumb_func
+  24              		.fpu fpv5-d16
+  26              	_ZN6SampleC2Ev:
+  27              	.LVL0:
+  28              	.LFB4824:
+  29              		.file 1 "sample.cpp"
+   1:sample.cpp    **** #include "sample.h"
+   2:sample.cpp    **** #include <string.h>
+   3:sample.cpp    **** #include "daisy_seed.h"
+   4:sample.cpp    **** 
+   5:sample.cpp    **** using namespace daisysp;
+   6:sample.cpp    **** 
+   7:sample.cpp    **** Sample::Sample(void) {
+  30              		.loc 1 7 1 view -0
+  31              		.cfi_startproc
+  32              		@ args = 0, pretend = 0, frame = 0
+  33              		@ frame_needed = 0, uses_anonymous_args = 0
+  34              		@ link register save eliminated.
+  35              	.LBB2:
+   8:sample.cpp    **** 
+   9:sample.cpp    ****     numSamples = 0;
+  36              		.loc 1 9 5 view .LVU1
+  37              		.loc 1 9 16 is_stmt 0 view .LVU2
+  38 0000 0022     		movs	r2, #0
+  10:sample.cpp    ****     pBuffer = nullptr;
+  39              		.loc 1 10 13 view .LVU3
+  40 0002 C0E90222 		strd	r2, r2, [r0, #8]
+  11:sample.cpp    ****     playing = false;
+  41              		.loc 1 11 5 is_stmt 1 view .LVU4
+  42              		.loc 1 11 13 is_stmt 0 view .LVU5
+  43 0006 4270     		strb	r2, [r0, #1]
+  44              	.LBE2:
+  12:sample.cpp    **** }
+  45              		.loc 1 12 1 view .LVU6
+  46 0008 7047     		bx	lr
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccpAblwX.s 			page 2
+
+
+  47              		.cfi_endproc
+  48              	.LFE4824:
+  50              		.global	_ZN6SampleC1Ev
+  51              		.thumb_set _ZN6SampleC1Ev,_ZN6SampleC2Ev
+  52 000a 00BF     		.section	.text._ZN6Sample4initEPfm,"ax",%progbits
+  53              		.align	1
+  54              		.p2align 2,,3
+  55              		.global	_ZN6Sample4initEPfm
+  56              		.syntax unified
+  57              		.thumb
+  58              		.thumb_func
+  59              		.fpu fpv5-d16
+  61              	_ZN6Sample4initEPfm:
+  62              	.LVL1:
+  63              	.LFB4826:
+  13:sample.cpp    **** 
+  14:sample.cpp    **** void Sample::init( float * pBuf, uint32_t size) {
+  64              		.loc 1 14 49 is_stmt 1 view -0
+  65              		.cfi_startproc
+  66              		@ args = 0, pretend = 0, frame = 0
+  67              		@ frame_needed = 0, uses_anonymous_args = 0
+  68              		@ link register save eliminated.
+  15:sample.cpp    **** 
+  16:sample.cpp    ****     pBuffer = pBuf;
+  69              		.loc 1 16 5 view .LVU8
+  14:sample.cpp    **** 
+  70              		.loc 1 14 49 is_stmt 0 view .LVU9
+  71 0000 10B4     		push	{r4}
+  72              		.cfi_def_cfa_offset 4
+  73              		.cfi_offset 4, -4
+  17:sample.cpp    ****     playing = false;
+  74              		.loc 1 17 13 view .LVU10
+  75 0002 0024     		movs	r4, #0
+  16:sample.cpp    ****     playing = false;
+  76              		.loc 1 16 13 view .LVU11
+  77 0004 C160     		str	r1, [r0, #12]
+  78              		.loc 1 17 5 is_stmt 1 view .LVU12
+  79              		.loc 1 17 13 is_stmt 0 view .LVU13
+  80 0006 4470     		strb	r4, [r0, #1]
+  18:sample.cpp    ****     loopFlag = false;
+  81              		.loc 1 18 5 is_stmt 1 view .LVU14
+  82              		.loc 1 18 14 is_stmt 0 view .LVU15
+  83 0008 8470     		strb	r4, [r0, #2]
+  19:sample.cpp    ****     readPtr = 0;
+  84              		.loc 1 19 5 is_stmt 1 view .LVU16
+  85              		.loc 1 19 13 is_stmt 0 view .LVU17
+  86 000a 4460     		str	r4, [r0, #4]
+  20:sample.cpp    ****     for (uint32_t s = 0; s < size; s++)
+  87              		.loc 1 20 5 is_stmt 1 view .LVU18
+  88              	.LVL2:
+  89              	.LBB3:
+  90              		.loc 1 20 28 view .LVU19
+  91 000c 3AB1     		cbz	r2, .L3
+  92 000e 0B46     		mov	r3, r1
+  21:sample.cpp    ****         pBuffer[s] = 0.0f;
+  93              		.loc 1 21 20 is_stmt 0 view .LVU20
+  94 0010 9200     		lsls	r2, r2, #2
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccpAblwX.s 			page 3
+
+
+  95              	.LVL3:
+  96              		.loc 1 21 20 view .LVU21
+  97 0012 2146     		mov	r1, r4
+  98              	.LVL4:
+  99              		.loc 1 21 20 view .LVU22
+ 100              	.LBE3:
+  22:sample.cpp    **** }
+ 101              		.loc 1 22 1 view .LVU23
+ 102 0014 5DF8044B 		ldr	r4, [sp], #4
+ 103              		.cfi_remember_state
+ 104              		.cfi_restore 4
+ 105              		.cfi_def_cfa_offset 0
+ 106              	.LBB4:
+  21:sample.cpp    ****         pBuffer[s] = 0.0f;
+ 107              		.loc 1 21 20 view .LVU24
+ 108 0018 1846     		mov	r0, r3
+ 109              	.LVL5:
+  21:sample.cpp    ****         pBuffer[s] = 0.0f;
+ 110              		.loc 1 21 20 view .LVU25
+ 111 001a FFF7FEBF 		b	memset
+ 112              	.LVL6:
+ 113              	.L3:
+ 114              		.cfi_restore_state
+  21:sample.cpp    ****         pBuffer[s] = 0.0f;
+ 115              		.loc 1 21 20 view .LVU26
+ 116              	.LBE4:
+ 117              		.loc 1 22 1 view .LVU27
+ 118 001e 5DF8044B 		ldr	r4, [sp], #4
+ 119              		.cfi_restore 4
+ 120              		.cfi_def_cfa_offset 0
+ 121 0022 7047     		bx	lr
+ 122              		.cfi_endproc
+ 123              	.LFE4826:
+ 125              		.section	.text._ZN6Sample5startEv,"ax",%progbits
+ 126              		.align	1
+ 127              		.p2align 2,,3
+ 128              		.global	_ZN6Sample5startEv
+ 129              		.syntax unified
+ 130              		.thumb
+ 131              		.thumb_func
+ 132              		.fpu fpv5-d16
+ 134              	_ZN6Sample5startEv:
+ 135              	.LVL7:
+ 136              	.LFB4827:
+  23:sample.cpp    **** 
+  24:sample.cpp    **** void Sample::start(void) {
+ 137              		.loc 1 24 26 is_stmt 1 view -0
+ 138              		.cfi_startproc
+ 139              		@ args = 0, pretend = 0, frame = 0
+ 140              		@ frame_needed = 0, uses_anonymous_args = 0
+ 141              		@ link register save eliminated.
+  25:sample.cpp    **** 
+  26:sample.cpp    ****     if (pBuffer != nullptr) {
+ 142              		.loc 1 26 5 view .LVU29
+ 143 0000 C368     		ldr	r3, [r0, #12]
+ 144 0002 1BB1     		cbz	r3, .L6
+  27:sample.cpp    ****         readPtr = 0;
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccpAblwX.s 			page 4
+
+
+ 145              		.loc 1 27 9 view .LVU30
+ 146              		.loc 1 27 17 is_stmt 0 view .LVU31
+ 147 0004 0022     		movs	r2, #0
+  28:sample.cpp    ****         playing = true;
+ 148              		.loc 1 28 17 view .LVU32
+ 149 0006 0123     		movs	r3, #1
+  27:sample.cpp    ****         readPtr = 0;
+ 150              		.loc 1 27 17 view .LVU33
+ 151 0008 4260     		str	r2, [r0, #4]
+ 152              		.loc 1 28 9 is_stmt 1 view .LVU34
+ 153              		.loc 1 28 17 is_stmt 0 view .LVU35
+ 154 000a 4370     		strb	r3, [r0, #1]
+ 155              	.L6:
+  29:sample.cpp    ****     }
+  30:sample.cpp    **** }
+ 156              		.loc 1 30 1 view .LVU36
+ 157 000c 7047     		bx	lr
+ 158              		.cfi_endproc
+ 159              	.LFE4827:
+ 161 000e 00BF     		.section	.text._ZN6Sample10getSamplesEPfm,"ax",%progbits
+ 162              		.align	1
+ 163              		.p2align 2,,3
+ 164              		.global	_ZN6Sample10getSamplesEPfm
+ 165              		.syntax unified
+ 166              		.thumb
+ 167              		.thumb_func
+ 168              		.fpu fpv5-d16
+ 170              	_ZN6Sample10getSamplesEPfm:
+ 171              	.LVL8:
+ 172              	.LFB4828:
+  31:sample.cpp    **** 
+  32:sample.cpp    **** bool Sample::getSamples(float * pDst, uint32_t n) {
+ 173              		.loc 1 32 51 is_stmt 1 view -0
+ 174              		.cfi_startproc
+ 175              		@ args = 0, pretend = 0, frame = 0
+ 176              		@ frame_needed = 0, uses_anonymous_args = 0
+  33:sample.cpp    **** 
+  34:sample.cpp    ****     float * destPtr = pDst;
+ 177              		.loc 1 34 5 view .LVU38
+  32:sample.cpp    **** 
+ 178              		.loc 1 32 51 is_stmt 0 view .LVU39
+ 179 0000 2DE9F041 		push	{r4, r5, r6, r7, r8, lr}
+ 180              		.cfi_def_cfa_offset 24
+ 181              		.cfi_offset 4, -24
+ 182              		.cfi_offset 5, -20
+ 183              		.cfi_offset 6, -16
+ 184              		.cfi_offset 7, -12
+ 185              		.cfi_offset 8, -8
+ 186              		.cfi_offset 14, -4
+  35:sample.cpp    ****     uint32_t remainingSamples = numSamples - readPtr;
+ 187              		.loc 1 35 46 view .LVU40
+ 188 0004 D0E90158 		ldrd	r5, r8, [r0, #4]
+  32:sample.cpp    **** 
+ 189              		.loc 1 32 51 view .LVU41
+ 190 0008 1646     		mov	r6, r2
+ 191 000a 0446     		mov	r4, r0
+ 192              		.loc 1 35 14 view .LVU42
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccpAblwX.s 			page 5
+
+
+ 193 000c A8EB0502 		sub	r2, r8, r5
+ 194              	.LVL9:
+  32:sample.cpp    **** 
+ 195              		.loc 1 32 51 view .LVU43
+ 196 0010 0B46     		mov	r3, r1
+ 197              	.LVL10:
+ 198              		.loc 1 35 5 is_stmt 1 view .LVU44
+  36:sample.cpp    ****     if (n <= remainingSamples) {
+ 199              		.loc 1 36 5 view .LVU45
+ 200 0012 B242     		cmp	r2, r6
+ 201 0014 1FD2     		bcs	.L16
+  37:sample.cpp    ****         memcpy(destPtr, (float *)&pBuffer[readPtr], n * sizeof(float));
+  38:sample.cpp    ****         readPtr += n;
+  39:sample.cpp    ****         return false;
+  40:sample.cpp    ****     }
+  41:sample.cpp    ****     else {
+  42:sample.cpp    ****         memcpy(destPtr, (float *)&pBuffer[readPtr], remainingSamples * sizeof(float));
+ 202              		.loc 1 42 9 view .LVU46
+ 203              		.loc 1 42 70 is_stmt 0 view .LVU47
+ 204 0016 9700     		lsls	r7, r2, #2
+ 205              		.loc 1 42 34 view .LVU48
+ 206 0018 C168     		ldr	r1, [r0, #12]
+ 207              	.LVL11:
+ 208              		.loc 1 42 15 view .LVU49
+ 209 001a 1846     		mov	r0, r3
+ 210              	.LVL12:
+ 211              		.loc 1 42 15 view .LVU50
+ 212 001c 3A46     		mov	r2, r7
+ 213              	.LVL13:
+ 214              		.loc 1 42 15 view .LVU51
+ 215 001e 01EB8501 		add	r1, r1, r5, lsl #2
+ 216 0022 FFF7FEFF 		bl	memcpy
+ 217              	.LVL14:
+  43:sample.cpp    ****         destPtr += remainingSamples;
+ 218              		.loc 1 43 9 is_stmt 1 view .LVU52
+ 219              		.loc 1 43 17 is_stmt 0 view .LVU53
+ 220 0026 3844     		add	r0, r0, r7
+ 221              	.LVL15:
+  44:sample.cpp    ****         if (loopFlag) {
+ 222              		.loc 1 44 9 is_stmt 1 view .LVU54
+ 223 0028 A778     		ldrb	r7, [r4, #2]	@ zero_extendqisi2
+  45:sample.cpp    ****             memcpy(destPtr, (float *)&pBuffer[0], (n - remainingSamples) * sizeof(float));
+ 224              		.loc 1 45 54 is_stmt 0 view .LVU55
+ 225 002a AA19     		adds	r2, r5, r6
+  44:sample.cpp    ****         if (loopFlag) {
+ 226              		.loc 1 44 9 view .LVU56
+ 227 002c 4FB9     		cbnz	r7, .L17
+  46:sample.cpp    ****             readPtr = n - remainingSamples;
+  47:sample.cpp    ****             return false;
+  48:sample.cpp    ****         }
+  49:sample.cpp    ****         else {
+  50:sample.cpp    ****             memset(destPtr, 0, (n - remainingSamples) * sizeof(float));
+ 228              		.loc 1 50 13 is_stmt 1 view .LVU57
+ 229              		.loc 1 50 35 is_stmt 0 view .LVU58
+ 230 002e A2EB0802 		sub	r2, r2, r8
+ 231              		.loc 1 50 19 view .LVU59
+ 232 0032 3946     		mov	r1, r7
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccpAblwX.s 			page 6
+
+
+ 233 0034 9200     		lsls	r2, r2, #2
+ 234 0036 FFF7FEFF 		bl	memset
+ 235              	.LVL16:
+  51:sample.cpp    ****             playing = false;
+ 236              		.loc 1 51 13 is_stmt 1 view .LVU60
+  52:sample.cpp    ****             return true;
+ 237              		.loc 1 52 20 is_stmt 0 view .LVU61
+ 238 003a 0120     		movs	r0, #1
+  51:sample.cpp    ****             playing = false;
+ 239              		.loc 1 51 21 view .LVU62
+ 240 003c 6770     		strb	r7, [r4, #1]
+ 241              		.loc 1 52 13 is_stmt 1 view .LVU63
+  53:sample.cpp    ****         }
+  54:sample.cpp    ****     }   
+  55:sample.cpp    **** }...
+ 242              		.loc 1 55 1 is_stmt 0 view .LVU64
+ 243 003e BDE8F081 		pop	{r4, r5, r6, r7, r8, pc}
+ 244              	.LVL17:
+ 245              	.L17:
+  45:sample.cpp    ****             memcpy(destPtr, (float *)&pBuffer[0], (n - remainingSamples) * sizeof(float));
+ 246              		.loc 1 45 13 is_stmt 1 view .LVU65
+  45:sample.cpp    ****             memcpy(destPtr, (float *)&pBuffer[0], (n - remainingSamples) * sizeof(float));
+ 247              		.loc 1 45 54 is_stmt 0 view .LVU66
+ 248 0042 A2EB0805 		sub	r5, r2, r8
+ 249              	.LVL18:
+  45:sample.cpp    ****             memcpy(destPtr, (float *)&pBuffer[0], (n - remainingSamples) * sizeof(float));
+ 250              		.loc 1 45 19 view .LVU67
+ 251 0046 E168     		ldr	r1, [r4, #12]
+ 252 0048 AA00     		lsls	r2, r5, #2
+ 253 004a FFF7FEFF 		bl	memcpy
+ 254              	.LVL19:
+  46:sample.cpp    ****             readPtr = n - remainingSamples;
+ 255              		.loc 1 46 13 is_stmt 1 view .LVU68
+  47:sample.cpp    ****             return false;
+ 256              		.loc 1 47 20 is_stmt 0 view .LVU69
+ 257 004e 0020     		movs	r0, #0
+  46:sample.cpp    ****             readPtr = n - remainingSamples;
+ 258              		.loc 1 46 21 view .LVU70
+ 259 0050 6560     		str	r5, [r4, #4]
+  47:sample.cpp    ****             return false;
+ 260              		.loc 1 47 13 is_stmt 1 view .LVU71
+ 261              		.loc 1 55 1 is_stmt 0 view .LVU72
+ 262 0052 BDE8F081 		pop	{r4, r5, r6, r7, r8, pc}
+ 263              	.LVL20:
+ 264              	.L16:
+  37:sample.cpp    ****         memcpy(destPtr, (float *)&pBuffer[readPtr], n * sizeof(float));
+ 265              		.loc 1 37 9 is_stmt 1 view .LVU73
+  37:sample.cpp    ****         memcpy(destPtr, (float *)&pBuffer[readPtr], n * sizeof(float));
+ 266              		.loc 1 37 34 is_stmt 0 view .LVU74
+ 267 0056 C168     		ldr	r1, [r0, #12]
+ 268              	.LVL21:
+  37:sample.cpp    ****         memcpy(destPtr, (float *)&pBuffer[readPtr], n * sizeof(float));
+ 269              		.loc 1 37 15 view .LVU75
+ 270 0058 B200     		lsls	r2, r6, #2
+ 271              	.LVL22:
+  37:sample.cpp    ****         memcpy(destPtr, (float *)&pBuffer[readPtr], n * sizeof(float));
+ 272              		.loc 1 37 15 view .LVU76
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccpAblwX.s 			page 7
+
+
+ 273 005a 1846     		mov	r0, r3
+ 274              	.LVL23:
+  37:sample.cpp    ****         memcpy(destPtr, (float *)&pBuffer[readPtr], n * sizeof(float));
+ 275              		.loc 1 37 15 view .LVU77
+ 276 005c 01EB8501 		add	r1, r1, r5, lsl #2
+ 277 0060 FFF7FEFF 		bl	memcpy
+ 278              	.LVL24:
+  38:sample.cpp    ****         readPtr += n;
+ 279              		.loc 1 38 9 is_stmt 1 view .LVU78
+  38:sample.cpp    ****         readPtr += n;
+ 280              		.loc 1 38 17 is_stmt 0 view .LVU79
+ 281 0064 6268     		ldr	r2, [r4, #4]
+  39:sample.cpp    ****         return false;
+ 282              		.loc 1 39 16 view .LVU80
+ 283 0066 0020     		movs	r0, #0
+  38:sample.cpp    ****         readPtr += n;
+ 284              		.loc 1 38 17 view .LVU81
+ 285 0068 3244     		add	r2, r2, r6
+ 286 006a 6260     		str	r2, [r4, #4]
+  39:sample.cpp    ****         return false;
+ 287              		.loc 1 39 9 is_stmt 1 view .LVU82
+ 288              		.loc 1 55 1 is_stmt 0 view .LVU83
+ 289 006c BDE8F081 		pop	{r4, r5, r6, r7, r8, pc}
+ 290              		.loc 1 55 1 view .LVU84
+ 291              		.cfi_endproc
+ 292              	.LFE4828:
+ 294              		.text
+ 295              	.Letext0:
+ 296              		.file 2 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\inc
+ 297              		.file 3 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\inc
+ 298              		.file 4 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\inc
+ 299              		.file 5 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\lib\\gcc\\arm-none
+ 300              		.file 6 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\inc
+ 301              		.file 7 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\inc
+ 302              		.file 8 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\inc
+ 303              		.file 9 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\inc
+ 304              		.file 10 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
+ 305              		.file 11 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
+ 306              		.file 12 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
+ 307              		.file 13 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
+ 308              		.file 14 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
+ 309              		.file 15 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
+ 310              		.file 16 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
+ 311              		.file 17 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
+ 312              		.file 18 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
+ 313              		.file 19 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
+ 314              		.file 20 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
+ 315              		.file 21 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
+ 316              		.file 22 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
+ 317              		.file 23 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
+ 318              		.file 24 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
+ 319              		.file 25 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
+ 320              		.file 26 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
+ 321              		.file 27 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
+ 322              		.file 28 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
+ 323              		.file 29 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
+ 324              		.file 30 "../../DaisySP/Source/Control/adenv.h"
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccpAblwX.s 			page 8
+
+
+ 325              		.file 31 "../../DaisySP/Source/Utility/dsp.h"
+ 326              		.file 32 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\lib\\gcc\\arm-non
+ 327              		.file 33 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
+ 328              		.file 34 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
+ 329              		.file 35 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
+ 330              		.file 36 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
+ 331              		.file 37 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
+ 332              		.file 38 "sample.h"
+ 333              		.file 39 "../../libdaisy/src/daisy_core.h"
+ 334              		.file 40 "../../libdaisy/src/util/wav_format.h"
+ 335              		.file 41 "../../libdaisy/src/dev/max11300.h"
+ 336              		.file 42 "../../libdaisy/src/daisy_seed.h"
+ 337              		.file 43 "<built-in>"
+ 338              		.file 44 "../../libdaisy/src/dev/sr_595.h"
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccpAblwX.s 			page 9
+
+
+DEFINED SYMBOLS
+                            *ABS*:00000000 sample.cpp
+C:\Users\tomoff\AppData\Local\Temp\ccpAblwX.s:17     .text._ZN6SampleC2Ev:00000000 $t
+C:\Users\tomoff\AppData\Local\Temp\ccpAblwX.s:26     .text._ZN6SampleC2Ev:00000000 _ZN6SampleC2Ev
+C:\Users\tomoff\AppData\Local\Temp\ccpAblwX.s:26     .text._ZN6SampleC2Ev:00000000 _ZN6SampleC1Ev
+C:\Users\tomoff\AppData\Local\Temp\ccpAblwX.s:53     .text._ZN6Sample4initEPfm:00000000 $t
+C:\Users\tomoff\AppData\Local\Temp\ccpAblwX.s:61     .text._ZN6Sample4initEPfm:00000000 _ZN6Sample4initEPfm
+C:\Users\tomoff\AppData\Local\Temp\ccpAblwX.s:126    .text._ZN6Sample5startEv:00000000 $t
+C:\Users\tomoff\AppData\Local\Temp\ccpAblwX.s:134    .text._ZN6Sample5startEv:00000000 _ZN6Sample5startEv
+C:\Users\tomoff\AppData\Local\Temp\ccpAblwX.s:162    .text._ZN6Sample10getSamplesEPfm:00000000 $t
+C:\Users\tomoff\AppData\Local\Temp\ccpAblwX.s:170    .text._ZN6Sample10getSamplesEPfm:00000000 _ZN6Sample10getSamplesEPfm
+
+UNDEFINED SYMBOLS
+memset
+memcpy
