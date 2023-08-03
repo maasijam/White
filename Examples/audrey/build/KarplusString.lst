@@ -1,0 +1,2201 @@
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccxGTjEK.s 			page 1
+
+
+   1              		.cpu cortex-m7
+   2              		.eabi_attribute 28, 1
+   3              		.eabi_attribute 20, 1
+   4              		.eabi_attribute 21, 1
+   5              		.eabi_attribute 23, 3
+   6              		.eabi_attribute 24, 1
+   7              		.eabi_attribute 25, 1
+   8              		.eabi_attribute 26, 1
+   9              		.eabi_attribute 30, 2
+  10              		.eabi_attribute 34, 1
+  11              		.eabi_attribute 18, 4
+  12              		.file	"KarplusString.cpp"
+  13              		.text
+  14              	.Ltext0:
+  15              		.cfi_sections	.debug_frame
+  16              		.section	.text._ZN10infrasonic13KarplusString5ResetEv,"ax",%progbits
+  17              		.align	1
+  18              		.p2align 2,,3
+  19              		.global	_ZN10infrasonic13KarplusString5ResetEv
+  20              		.arch armv7e-m
+  21              		.syntax unified
+  22              		.thumb
+  23              		.thumb_func
+  24              		.fpu fpv5-d16
+  26              	_ZN10infrasonic13KarplusString5ResetEv:
+  27              	.LVL0:
+  28              	.LFB3653:
+  29              		.file 1 "Source/KarplusString.cpp"
+   1:Source/KarplusString.cpp **** #include <cmath>
+   2:Source/KarplusString.cpp **** #include "KarplusString.h"
+   3:Source/KarplusString.cpp **** #include <stdlib.h>
+   4:Source/KarplusString.cpp **** 
+   5:Source/KarplusString.cpp **** using namespace infrasonic;
+   6:Source/KarplusString.cpp **** 
+   7:Source/KarplusString.cpp **** void KarplusString::Init(float sample_rate)
+   8:Source/KarplusString.cpp **** {
+   9:Source/KarplusString.cpp ****     sample_rate_ = sample_rate;
+  10:Source/KarplusString.cpp **** 
+  11:Source/KarplusString.cpp ****     SetFreq(440.f);
+  12:Source/KarplusString.cpp ****     brightness_           = .5f;
+  13:Source/KarplusString.cpp ****     damping_              = .5f;
+  14:Source/KarplusString.cpp **** 
+  15:Source/KarplusString.cpp ****     string_.Init();
+  16:Source/KarplusString.cpp ****     Reset();
+  17:Source/KarplusString.cpp **** 
+  18:Source/KarplusString.cpp ****     SetFreq(440.f);
+  19:Source/KarplusString.cpp ****     SetDamping(.8f);
+  20:Source/KarplusString.cpp ****     SetBrightness(.5f);
+  21:Source/KarplusString.cpp **** 
+  22:Source/KarplusString.cpp ****     crossfade_.Init();
+  23:Source/KarplusString.cpp **** }
+  24:Source/KarplusString.cpp **** 
+  25:Source/KarplusString.cpp **** void KarplusString::Reset()
+  26:Source/KarplusString.cpp **** {
+  30              		.loc 1 26 1 view -0
+  31              		.cfi_startproc
+  32              		@ args = 0, pretend = 0, frame = 0
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccxGTjEK.s 			page 2
+
+
+  33              		@ frame_needed = 0, uses_anonymous_args = 0
+  27:Source/KarplusString.cpp ****     string_.Reset();
+  34              		.loc 1 27 5 view .LVU1
+  26:Source/KarplusString.cpp ****     string_.Reset();
+  35              		.loc 1 26 1 is_stmt 0 view .LVU2
+  36 0000 70B5     		push	{r4, r5, r6, lr}
+  37              		.cfi_def_cfa_offset 16
+  38              		.cfi_offset 4, -16
+  39              		.cfi_offset 5, -12
+  40              		.cfi_offset 6, -8
+  41              		.cfi_offset 14, -4
+  26:Source/KarplusString.cpp ****     string_.Reset();
+  42              		.loc 1 26 1 view .LVU3
+  43 0002 0446     		mov	r4, r0
+  44              	.LVL1:
+  45              	.LBB89:
+  46              	.LBI89:
+  47              		.file 2 "../../DaisySP/Source/Utility/delayline.h"
+   1:../../DaisySP/Source/Utility/delayline.h **** #pragma once
+   2:../../DaisySP/Source/Utility/delayline.h **** #ifndef DSY_DELAY_H
+   3:../../DaisySP/Source/Utility/delayline.h **** #define DSY_DELAY_H
+   4:../../DaisySP/Source/Utility/delayline.h **** #include <stdlib.h>
+   5:../../DaisySP/Source/Utility/delayline.h **** #include <stdint.h>
+   6:../../DaisySP/Source/Utility/delayline.h **** namespace daisysp
+   7:../../DaisySP/Source/Utility/delayline.h **** {
+   8:../../DaisySP/Source/Utility/delayline.h **** /** Simple Delay line.
+   9:../../DaisySP/Source/Utility/delayline.h **** November 2019
+  10:../../DaisySP/Source/Utility/delayline.h **** 
+  11:../../DaisySP/Source/Utility/delayline.h **** Converted to Template December 2019
+  12:../../DaisySP/Source/Utility/delayline.h **** 
+  13:../../DaisySP/Source/Utility/delayline.h **** declaration example: (1 second of floats)
+  14:../../DaisySP/Source/Utility/delayline.h **** 
+  15:../../DaisySP/Source/Utility/delayline.h **** DelayLine<float, SAMPLE_RATE> del;
+  16:../../DaisySP/Source/Utility/delayline.h **** 
+  17:../../DaisySP/Source/Utility/delayline.h **** By: shensley
+  18:../../DaisySP/Source/Utility/delayline.h **** */
+  19:../../DaisySP/Source/Utility/delayline.h **** template <typename T, size_t max_size>
+  20:../../DaisySP/Source/Utility/delayline.h **** class DelayLine
+  21:../../DaisySP/Source/Utility/delayline.h **** {
+  22:../../DaisySP/Source/Utility/delayline.h ****   public:
+  23:../../DaisySP/Source/Utility/delayline.h ****     DelayLine() {}
+  24:../../DaisySP/Source/Utility/delayline.h ****     ~DelayLine() {}
+  25:../../DaisySP/Source/Utility/delayline.h ****     /** initializes the delay line by clearing the values within, and setting delay to 1 sample.
+  26:../../DaisySP/Source/Utility/delayline.h ****     */
+  27:../../DaisySP/Source/Utility/delayline.h ****     void Init() { Reset(); }
+  28:../../DaisySP/Source/Utility/delayline.h ****     /** clears buffer, sets write ptr to 0, and delay to 1 sample.
+  29:../../DaisySP/Source/Utility/delayline.h ****     */
+  30:../../DaisySP/Source/Utility/delayline.h ****     void Reset()
+  48              		.loc 2 30 10 is_stmt 1 view .LVU4
+  49              	.LBB90:
+  50              	.LBB91:
+  31:../../DaisySP/Source/Utility/delayline.h ****     {
+  32:../../DaisySP/Source/Utility/delayline.h ****         for(size_t i = 0; i < max_size; i++)
+  51              		.loc 2 32 29 view .LVU5
+  52              	.LBE91:
+  53              	.LBE90:
+  54              	.LBE89:
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccxGTjEK.s 			page 3
+
+
+  28:Source/KarplusString.cpp ****     iir_damping_filter_.Init(sample_rate_);
+  55              		.loc 1 28 29 is_stmt 0 view .LVU6
+  56 0004 48F21C06 		movw	r6, #32796
+  57              	.LBB98:
+  58              	.LBB94:
+  59              	.LBB92:
+  33:../../DaisySP/Source/Utility/delayline.h ****         {
+  34:../../DaisySP/Source/Utility/delayline.h ****             line_[i] = T(0);
+  60              		.loc 2 34 22 view .LVU7
+  61 0008 0021     		movs	r1, #0
+  62 000a 4FF40042 		mov	r2, #32768
+  63 000e 0C30     		adds	r0, r0, #12
+  64              	.LVL2:
+  65              		.loc 2 34 22 view .LVU8
+  66              	.LBE92:
+  67              	.LBE94:
+  68              	.LBE98:
+  69              		.loc 1 28 29 view .LVU9
+  70 0010 04F50045 		add	r5, r4, #32768
+  71              	.LBB99:
+  72              	.LBB95:
+  73              	.LBB93:
+  74              		.loc 2 34 22 view .LVU10
+  75 0014 FFF7FEFF 		bl	memset
+  76              	.LVL3:
+  77              		.loc 2 34 22 view .LVU11
+  78              	.LBE93:
+  79              	.LBE95:
+  80              	.LBE99:
+  81              		.loc 1 28 29 view .LVU12
+  82 0018 2644     		add	r6, r6, r4
+  83              	.LBB100:
+  84              	.LBB96:
+  35:../../DaisySP/Source/Utility/delayline.h ****         }
+  36:../../DaisySP/Source/Utility/delayline.h ****         write_ptr_ = 0;
+  85              		.loc 2 36 20 view .LVU13
+  86 001a 0022     		movs	r2, #0
+  37:../../DaisySP/Source/Utility/delayline.h ****         delay_     = 1;
+  87              		.loc 2 37 20 view .LVU14
+  88 001c 0123     		movs	r3, #1
+  89              	.LBE96:
+  90              	.LBE100:
+  91              		.loc 1 28 29 view .LVU15
+  92 001e 95ED060A 		vldr.32	s0, [r5, #24]
+  93 0022 3046     		mov	r0, r6
+  94              	.LBB101:
+  95              	.LBB97:
+  36:../../DaisySP/Source/Utility/delayline.h ****         delay_     = 1;
+  96              		.loc 2 36 20 view .LVU16
+  97 0024 6260     		str	r2, [r4, #4]
+  98              		.loc 2 37 20 view .LVU17
+  99 0026 A360     		str	r3, [r4, #8]
+ 100              	.LVL4:
+ 101              		.loc 2 37 20 view .LVU18
+ 102              	.LBE97:
+ 103              	.LBE101:
+ 104              		.loc 1 28 5 is_stmt 1 view .LVU19
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccxGTjEK.s 			page 4
+
+
+ 105              		.loc 1 28 29 is_stmt 0 view .LVU20
+ 106 0028 FFF7FEFF 		bl	_ZN7daisysp4Tone4InitEf
+ 107              	.LVL5:
+  29:Source/KarplusString.cpp ****     iir_damping_filter_.SetFreq(8000.0f);
+ 108              		.loc 1 29 5 is_stmt 1 view .LVU21
+ 109              	.LBB102:
+ 110              	.LBI102:
+ 111              		.file 3 "../../DaisySP/Source/Filters/tone.h"
+   1:../../DaisySP/Source/Filters/tone.h **** #pragma once
+   2:../../DaisySP/Source/Filters/tone.h **** #ifndef DSY_TONE_H
+   3:../../DaisySP/Source/Filters/tone.h **** #define DSY_TONE_H
+   4:../../DaisySP/Source/Filters/tone.h **** 
+   5:../../DaisySP/Source/Filters/tone.h **** #include <stdint.h>
+   6:../../DaisySP/Source/Filters/tone.h **** #ifdef __cplusplus
+   7:../../DaisySP/Source/Filters/tone.h **** 
+   8:../../DaisySP/Source/Filters/tone.h **** namespace daisysp
+   9:../../DaisySP/Source/Filters/tone.h **** {
+  10:../../DaisySP/Source/Filters/tone.h **** /** A first-order recursive low-pass filter with variable frequency response.
+  11:../../DaisySP/Source/Filters/tone.h **** */
+  12:../../DaisySP/Source/Filters/tone.h **** class Tone
+  13:../../DaisySP/Source/Filters/tone.h **** {
+  14:../../DaisySP/Source/Filters/tone.h ****   public:
+  15:../../DaisySP/Source/Filters/tone.h ****     Tone() {}
+  16:../../DaisySP/Source/Filters/tone.h ****     ~Tone() {}
+  17:../../DaisySP/Source/Filters/tone.h ****     /** Initializes the Tone module.
+  18:../../DaisySP/Source/Filters/tone.h ****         sample_rate - The sample rate of the audio engine being run. 
+  19:../../DaisySP/Source/Filters/tone.h ****     */
+  20:../../DaisySP/Source/Filters/tone.h ****     void Init(float sample_rate);
+  21:../../DaisySP/Source/Filters/tone.h **** 
+  22:../../DaisySP/Source/Filters/tone.h **** 
+  23:../../DaisySP/Source/Filters/tone.h ****     /** Processes one sample through the filter and returns one sample.
+  24:../../DaisySP/Source/Filters/tone.h ****         in - input signal 
+  25:../../DaisySP/Source/Filters/tone.h ****     */
+  26:../../DaisySP/Source/Filters/tone.h ****     float Process(float in);
+  27:../../DaisySP/Source/Filters/tone.h **** 
+  28:../../DaisySP/Source/Filters/tone.h ****     /** Sets the cutoff frequency or half-way point of the filter.
+  29:../../DaisySP/Source/Filters/tone.h **** 
+  30:../../DaisySP/Source/Filters/tone.h ****         \param freq - frequency value in Hz. Range: Any positive value.
+  31:../../DaisySP/Source/Filters/tone.h ****     */
+  32:../../DaisySP/Source/Filters/tone.h ****     inline void SetFreq(float freq)
+ 112              		.loc 3 32 17 view .LVU22
+ 113              	.LBB103:
+  33:../../DaisySP/Source/Filters/tone.h ****     {
+  34:../../DaisySP/Source/Filters/tone.h ****         freq_ = freq;
+ 114              		.loc 3 34 9 view .LVU23
+ 115              		.loc 3 34 15 is_stmt 0 view .LVU24
+ 116 002c 084B     		ldr	r3, .L4
+  35:../../DaisySP/Source/Filters/tone.h ****         CalculateCoefficients();
+ 117              		.loc 3 35 30 view .LVU25
+ 118 002e 3046     		mov	r0, r6
+  34:../../DaisySP/Source/Filters/tone.h ****         CalculateCoefficients();
+ 119              		.loc 3 34 15 view .LVU26
+ 120 0030 AB62     		str	r3, [r5, #40]	@ float
+ 121              		.loc 3 35 9 is_stmt 1 view .LVU27
+ 122              		.loc 3 35 30 is_stmt 0 view .LVU28
+ 123 0032 FFF7FEFF 		bl	_ZN7daisysp4Tone21CalculateCoefficientsEv
+ 124              	.LVL6:
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccxGTjEK.s 			page 5
+
+
+ 125              		.loc 3 35 30 view .LVU29
+ 126              	.LBE103:
+ 127              	.LBE102:
+  30:Source/KarplusString.cpp **** 
+  31:Source/KarplusString.cpp ****     dc_blocker_.Init(sample_rate_);
+ 128              		.loc 1 31 5 is_stmt 1 view .LVU30
+ 129              		.loc 1 31 21 is_stmt 0 view .LVU31
+ 130 0036 48F23800 		movw	r0, #32824
+ 131 003a 95ED060A 		vldr.32	s0, [r5, #24]
+ 132 003e 2044     		add	r0, r0, r4
+ 133 0040 FFF7FEFF 		bl	_ZN7daisysp7DcBlock4InitEf
+ 134              	.LVL7:
+  32:Source/KarplusString.cpp **** 
+  33:Source/KarplusString.cpp ****     out_sample_[0] = out_sample_[1] = 0.0f;
+ 135              		.loc 1 33 5 is_stmt 1 view .LVU32
+ 136              		.loc 1 33 37 is_stmt 0 view .LVU33
+ 137 0044 0023     		movs	r3, #0
+ 138 0046 6B65     		str	r3, [r5, #84]	@ float
+ 139              		.loc 1 33 20 view .LVU34
+ 140 0048 2B65     		str	r3, [r5, #80]	@ float
+  34:Source/KarplusString.cpp ****     src_phase_                      = 0.0f;
+ 141              		.loc 1 34 5 is_stmt 1 view .LVU35
+ 142              		.loc 1 34 37 is_stmt 0 view .LVU36
+ 143 004a EB64     		str	r3, [r5, #76]	@ float
+  35:Source/KarplusString.cpp **** }
+ 144              		.loc 1 35 1 view .LVU37
+ 145 004c 70BD     		pop	{r4, r5, r6, pc}
+ 146              	.LVL8:
+ 147              	.L5:
+ 148              		.loc 1 35 1 view .LVU38
+ 149 004e 00BF     		.align	2
+ 150              	.L4:
+ 151 0050 0000FA45 		.word	1174011904
+ 152              		.cfi_endproc
+ 153              	.LFE3653:
+ 155              		.section	.text._ZN10infrasonic13KarplusString4InitEf,"ax",%progbits
+ 156              		.align	1
+ 157              		.p2align 2,,3
+ 158              		.global	_ZN10infrasonic13KarplusString4InitEf
+ 159              		.syntax unified
+ 160              		.thumb
+ 161              		.thumb_func
+ 162              		.fpu fpv5-d16
+ 164              	_ZN10infrasonic13KarplusString4InitEf:
+ 165              	.LVL9:
+ 166              	.LFB3652:
+   8:Source/KarplusString.cpp ****     sample_rate_ = sample_rate;
+ 167              		.loc 1 8 1 is_stmt 1 view -0
+ 168              		.cfi_startproc
+ 169              		@ args = 0, pretend = 0, frame = 0
+ 170              		@ frame_needed = 0, uses_anonymous_args = 0
+   9:Source/KarplusString.cpp **** 
+ 171              		.loc 1 9 5 view .LVU40
+ 172              	.LBB104:
+ 173              	.LBB105:
+ 174              	.LBB106:
+ 175              	.LBB107:
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccxGTjEK.s 			page 6
+
+
+  34:../../DaisySP/Source/Utility/delayline.h ****         }
+ 176              		.loc 2 34 22 is_stmt 0 view .LVU41
+ 177 0000 4FF40042 		mov	r2, #32768
+ 178 0004 0021     		movs	r1, #0
+ 179              	.LBE107:
+ 180              	.LBE106:
+ 181              	.LBE105:
+ 182              	.LBE104:
+   8:Source/KarplusString.cpp ****     sample_rate_ = sample_rate;
+ 183              		.loc 1 8 1 view .LVU42
+ 184 0006 70B5     		push	{r4, r5, r6, lr}
+ 185              		.cfi_def_cfa_offset 16
+ 186              		.cfi_offset 4, -16
+ 187              		.cfi_offset 5, -12
+ 188              		.cfi_offset 6, -8
+ 189              		.cfi_offset 14, -4
+ 190 0008 2DED048B 		vpush.64	{d8, d9}
+ 191              		.cfi_def_cfa_offset 32
+ 192              		.cfi_offset 80, -32
+ 193              		.cfi_offset 81, -28
+ 194              		.cfi_offset 82, -24
+ 195              		.cfi_offset 83, -20
+  12:Source/KarplusString.cpp ****     damping_              = .5f;
+ 196              		.loc 1 12 27 view .LVU43
+ 197 000c B6EE008A 		vmov.f32	s16, #5.0e-1
+   9:Source/KarplusString.cpp **** 
+ 198              		.loc 1 9 18 view .LVU44
+ 199 0010 8418     		adds	r4, r0, r2
+ 200              	.LBB118:
+ 201              	.LBB119:
+  36:Source/KarplusString.cpp **** 
+  37:Source/KarplusString.cpp **** float KarplusString::Process(const float in)
+  38:Source/KarplusString.cpp **** {
+  39:Source/KarplusString.cpp ****     return ProcessInternal(in);
+  40:Source/KarplusString.cpp **** }
+  41:Source/KarplusString.cpp **** 
+  42:Source/KarplusString.cpp **** void KarplusString::SetFreq(float freq)
+  43:Source/KarplusString.cpp **** {
+  44:Source/KarplusString.cpp ****     freq /= sample_rate_;
+ 202              		.loc 1 44 10 view .LVU45
+ 203 0012 DFED209A 		vldr.32	s19, .L8
+ 204              	.LBB120:
+ 205              	.LBB121:
+ 206              	.LBB122:
+ 207              		.file 4 "../../DaisySP/Source/Utility/dsp.h"
+   1:../../DaisySP/Source/Utility/dsp.h **** /** Helpful defines, functions, and other utilities for use in/with daisysp modules.
+   2:../../DaisySP/Source/Utility/dsp.h **** */
+   3:../../DaisySP/Source/Utility/dsp.h **** #pragma once
+   4:../../DaisySP/Source/Utility/dsp.h **** #ifndef DSY_CORE_DSP
+   5:../../DaisySP/Source/Utility/dsp.h **** #define DSY_CORE_DSP
+   6:../../DaisySP/Source/Utility/dsp.h **** #include <cassert>
+   7:../../DaisySP/Source/Utility/dsp.h **** #include <cstdint>
+   8:../../DaisySP/Source/Utility/dsp.h **** #include <random>
+   9:../../DaisySP/Source/Utility/dsp.h **** #include <cmath>
+  10:../../DaisySP/Source/Utility/dsp.h **** 
+  11:../../DaisySP/Source/Utility/dsp.h **** /** PIs
+  12:../../DaisySP/Source/Utility/dsp.h **** */
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccxGTjEK.s 			page 7
+
+
+  13:../../DaisySP/Source/Utility/dsp.h **** #define PI_F 3.1415927410125732421875f
+  14:../../DaisySP/Source/Utility/dsp.h **** #define TWOPI_F (2.0f * PI_F)
+  15:../../DaisySP/Source/Utility/dsp.h **** #define HALFPI_F (PI_F * 0.5f)
+  16:../../DaisySP/Source/Utility/dsp.h **** #define DSY_MIN(in, mn) (in < mn ? in : mn)
+  17:../../DaisySP/Source/Utility/dsp.h **** #define DSY_MAX(in, mx) (in > mx ? in : mx)
+  18:../../DaisySP/Source/Utility/dsp.h **** #define DSY_CLAMP(in, mn, mx) (DSY_MIN(DSY_MAX(in, mn), mx))
+  19:../../DaisySP/Source/Utility/dsp.h **** #define DSY_COUNTOF(_arr) (sizeof(_arr) / sizeof(_arr[0]))
+  20:../../DaisySP/Source/Utility/dsp.h **** 
+  21:../../DaisySP/Source/Utility/dsp.h **** namespace daisysp
+  22:../../DaisySP/Source/Utility/dsp.h **** {
+  23:../../DaisySP/Source/Utility/dsp.h **** //Avoids division for random floats. e.g. rand() * kRandFrac
+  24:../../DaisySP/Source/Utility/dsp.h **** static constexpr float kRandFrac = 1.f / (float)RAND_MAX;
+  25:../../DaisySP/Source/Utility/dsp.h **** 
+  26:../../DaisySP/Source/Utility/dsp.h **** //Convert from semitones to other units. e.g. 2 ^ (kOneTwelfth * x)
+  27:../../DaisySP/Source/Utility/dsp.h **** static constexpr float kOneTwelfth = 1.f / 12.f;
+  28:../../DaisySP/Source/Utility/dsp.h **** 
+  29:../../DaisySP/Source/Utility/dsp.h **** /** efficient floating point min/max
+  30:../../DaisySP/Source/Utility/dsp.h **** c/o stephen mccaul
+  31:../../DaisySP/Source/Utility/dsp.h **** */
+  32:../../DaisySP/Source/Utility/dsp.h **** inline float fmax(float a, float b)
+  33:../../DaisySP/Source/Utility/dsp.h **** {
+  34:../../DaisySP/Source/Utility/dsp.h ****     float r;
+  35:../../DaisySP/Source/Utility/dsp.h **** #ifdef __arm__
+  36:../../DaisySP/Source/Utility/dsp.h ****     asm("vmaxnm.f32 %[d], %[n], %[m]" : [d] "=t"(r) : [n] "t"(a), [m] "t"(b) :);
+  37:../../DaisySP/Source/Utility/dsp.h **** #else
+  38:../../DaisySP/Source/Utility/dsp.h ****     r = (a > b) ? a : b;
+  39:../../DaisySP/Source/Utility/dsp.h **** #endif // __arm__
+  40:../../DaisySP/Source/Utility/dsp.h ****     return r;
+  41:../../DaisySP/Source/Utility/dsp.h **** }
+  42:../../DaisySP/Source/Utility/dsp.h **** 
+  43:../../DaisySP/Source/Utility/dsp.h **** inline float fmin(float a, float b)
+  44:../../DaisySP/Source/Utility/dsp.h **** {
+  45:../../DaisySP/Source/Utility/dsp.h ****     float r;
+  46:../../DaisySP/Source/Utility/dsp.h **** #ifdef __arm__
+  47:../../DaisySP/Source/Utility/dsp.h ****     asm("vminnm.f32 %[d], %[n], %[m]" : [d] "=t"(r) : [n] "t"(a), [m] "t"(b) :);
+ 208              		.loc 4 47 5 view .LVU46
+ 209 0016 B5EE009A 		vmov.f32	s18, #2.5e-1
+ 210              	.LBE122:
+ 211              	.LBE121:
+ 212              	.LBB124:
+ 213              	.LBB125:
+  36:../../DaisySP/Source/Utility/dsp.h **** #else
+ 214              		.loc 4 36 5 view .LVU47
+ 215 001a DFED1F8A 		vldr.32	s17, .L8+4
+ 216              	.LBE125:
+ 217              	.LBE124:
+ 218              	.LBE120:
+ 219              	.LBE119:
+ 220              	.LBE118:
+   8:Source/KarplusString.cpp ****     sample_rate_ = sample_rate;
+ 221              		.loc 1 8 1 view .LVU48
+ 222 001e 0546     		mov	r5, r0
+ 223              	.LBB139:
+ 224              	.LBB134:
+ 225              		.loc 1 44 10 view .LVU49
+ 226 0020 C9EE807A 		vdiv.f32	s15, s19, s0
+ 227              	.LBE134:
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccxGTjEK.s 			page 8
+
+
+ 228              	.LBE139:
+   9:Source/KarplusString.cpp **** 
+ 229              		.loc 1 9 18 view .LVU50
+ 230 0024 84ED060A 		vstr.32	s0, [r4, #24]
+ 231              	.LBB140:
+ 232              	.LBB135:
+ 233              	.LBB131:
+ 234              	.LBB128:
+ 235              	.LBB126:
+  36:../../DaisySP/Source/Utility/dsp.h **** #else
+ 236              		.loc 4 36 5 view .LVU51
+ 237              		.syntax unified
+ 238              	@ 36 "../../DaisySP/Source/Utility/dsp.h" 1
+ 239 0028 C7FEA87A 		vmaxnm.f32 s15, s15, s17
+ 240              	@ 0 "" 2
+ 241              		.thumb
+ 242              		.syntax unified
+ 243              	.LBE126:
+ 244              	.LBE128:
+ 245              	.LBE131:
+ 246              	.LBE135:
+ 247              	.LBE140:
+  12:Source/KarplusString.cpp ****     damping_              = .5f;
+ 248              		.loc 1 12 27 view .LVU52
+ 249 002c 84ED048A 		vstr.32	s16, [r4, #16]
+ 250              	.LBB141:
+ 251              	.LBB114:
+ 252              	.LBB110:
+ 253              	.LBB108:
+  34:../../DaisySP/Source/Utility/delayline.h ****         }
+ 254              		.loc 2 34 22 view .LVU53
+ 255 0030 0C30     		adds	r0, r0, #12
+ 256              	.LVL10:
+  34:../../DaisySP/Source/Utility/delayline.h ****         }
+ 257              		.loc 2 34 22 view .LVU54
+ 258              	.LBE108:
+ 259              	.LBE110:
+ 260              	.LBE114:
+ 261              	.LBE141:
+  11:Source/KarplusString.cpp ****     brightness_           = .5f;
+ 262              		.loc 1 11 5 is_stmt 1 view .LVU55
+ 263              	.LBB142:
+ 264              	.LBI118:
+  42:Source/KarplusString.cpp **** {
+ 265              		.loc 1 42 6 view .LVU56
+ 266              	.LBB136:
+ 267              		.loc 1 44 5 view .LVU57
+  45:Source/KarplusString.cpp ****     frequency_ = daisysp::fclamp(freq, 0.f, .25f);
+ 268              		.loc 1 45 5 view .LVU58
+ 269              	.LBB132:
+ 270              	.LBI120:
+  48:../../DaisySP/Source/Utility/dsp.h **** #else
+  49:../../DaisySP/Source/Utility/dsp.h ****     r = (a < b) ? a : b;
+  50:../../DaisySP/Source/Utility/dsp.h **** #endif // __arm__
+  51:../../DaisySP/Source/Utility/dsp.h ****     return r;
+  52:../../DaisySP/Source/Utility/dsp.h **** }
+  53:../../DaisySP/Source/Utility/dsp.h **** 
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccxGTjEK.s 			page 9
+
+
+  54:../../DaisySP/Source/Utility/dsp.h **** /** quick fp clamp
+  55:../../DaisySP/Source/Utility/dsp.h **** */
+  56:../../DaisySP/Source/Utility/dsp.h **** inline float fclamp(float in, float min, float max)
+ 271              		.loc 4 56 14 view .LVU59
+ 272              	.LBE132:
+ 273              	.LBE136:
+ 274              	.LBE142:
+  57:../../DaisySP/Source/Utility/dsp.h **** {
+  58:../../DaisySP/Source/Utility/dsp.h ****     return fmin(fmax(in, min), max);
+ 275              		.loc 4 58 5 view .LVU60
+ 276              	.LBB143:
+ 277              	.LBB137:
+ 278              	.LBB133:
+ 279              	.LBB129:
+ 280              	.LBI124:
+  32:../../DaisySP/Source/Utility/dsp.h **** {
+ 281              		.loc 4 32 14 view .LVU61
+ 282              	.LBB127:
+  34:../../DaisySP/Source/Utility/dsp.h **** #ifdef __arm__
+ 283              		.loc 4 34 5 view .LVU62
+  36:../../DaisySP/Source/Utility/dsp.h **** #else
+ 284              		.loc 4 36 5 view .LVU63
+  40:../../DaisySP/Source/Utility/dsp.h **** }
+ 285              		.loc 4 40 5 view .LVU64
+  40:../../DaisySP/Source/Utility/dsp.h **** }
+ 286              		.loc 4 40 5 is_stmt 0 view .LVU65
+ 287              	.LBE127:
+ 288              	.LBE129:
+ 289              	.LBB130:
+ 290              	.LBI121:
+  43:../../DaisySP/Source/Utility/dsp.h **** {
+ 291              		.loc 4 43 14 is_stmt 1 view .LVU66
+ 292              	.LBB123:
+  45:../../DaisySP/Source/Utility/dsp.h **** #ifdef __arm__
+ 293              		.loc 4 45 5 view .LVU67
+  47:../../DaisySP/Source/Utility/dsp.h **** #else
+ 294              		.loc 4 47 5 view .LVU68
+ 295              		.syntax unified
+ 296              	@ 47 "../../DaisySP/Source/Utility/dsp.h" 1
+ 297 0032 C7FEC97A 		vminnm.f32 s15, s15, s18
+ 298              	@ 0 "" 2
+ 299              	.LVL11:
+  51:../../DaisySP/Source/Utility/dsp.h **** }
+ 300              		.loc 4 51 5 view .LVU69
+  51:../../DaisySP/Source/Utility/dsp.h **** }
+ 301              		.loc 4 51 5 is_stmt 0 view .LVU70
+ 302              		.thumb
+ 303              		.syntax unified
+ 304              	.LBE123:
+ 305              	.LBE130:
+ 306              	.LBE133:
+ 307              	.LBE137:
+ 308              	.LBE143:
+  13:Source/KarplusString.cpp **** 
+ 309              		.loc 1 13 27 view .LVU71
+ 310 0036 84ED058A 		vstr.32	s16, [r4, #20]
+ 311              	.LBB144:
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccxGTjEK.s 			page 10
+
+
+ 312              	.LBB115:
+ 313              	.LBB111:
+  36:../../DaisySP/Source/Utility/delayline.h ****         delay_     = 1;
+ 314              		.loc 2 36 20 view .LVU72
+ 315 003a 0026     		movs	r6, #0
+ 316              	.LBE111:
+ 317              	.LBE115:
+ 318              	.LBE144:
+ 319              	.LBB145:
+ 320              	.LBB138:
+ 321              		.loc 1 45 16 view .LVU73
+ 322 003c C4ED037A 		vstr.32	s15, [r4, #12]
+ 323              	.LVL12:
+ 324              		.loc 1 45 16 view .LVU74
+ 325              	.LBE138:
+ 326              	.LBE145:
+  12:Source/KarplusString.cpp ****     damping_              = .5f;
+ 327              		.loc 1 12 5 is_stmt 1 view .LVU75
+  13:Source/KarplusString.cpp **** 
+ 328              		.loc 1 13 5 view .LVU76
+  15:Source/KarplusString.cpp ****     Reset();
+ 329              		.loc 1 15 5 view .LVU77
+ 330              	.LBB146:
+ 331              	.LBI104:
+  27:../../DaisySP/Source/Utility/delayline.h ****     /** clears buffer, sets write ptr to 0, and delay to 1 sample.
+ 332              		.loc 2 27 10 view .LVU78
+ 333              	.LBB116:
+ 334              	.LBB112:
+ 335              	.LBB109:
+  32:../../DaisySP/Source/Utility/delayline.h ****         {
+ 336              		.loc 2 32 29 view .LVU79
+  34:../../DaisySP/Source/Utility/delayline.h ****         }
+ 337              		.loc 2 34 22 is_stmt 0 view .LVU80
+ 338 0040 FFF7FEFF 		bl	memset
+ 339              	.LVL13:
+  34:../../DaisySP/Source/Utility/delayline.h ****         }
+ 340              		.loc 2 34 22 view .LVU81
+ 341              	.LBE109:
+ 342              		.loc 2 37 20 view .LVU82
+ 343 0044 0123     		movs	r3, #1
+ 344              	.LBE112:
+ 345              	.LBE116:
+ 346              	.LBE146:
+  16:Source/KarplusString.cpp **** 
+ 347              		.loc 1 16 10 view .LVU83
+ 348 0046 2846     		mov	r0, r5
+ 349              	.LBB147:
+ 350              	.LBB117:
+ 351              	.LBB113:
+ 352              		.loc 2 37 20 view .LVU84
+ 353 0048 C5E90163 		strd	r6, r3, [r5, #4]
+ 354              	.LVL14:
+ 355              		.loc 2 37 20 view .LVU85
+ 356              	.LBE113:
+ 357              	.LBE117:
+ 358              	.LBE147:
+  16:Source/KarplusString.cpp **** 
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccxGTjEK.s 			page 11
+
+
+ 359              		.loc 1 16 5 is_stmt 1 view .LVU86
+  16:Source/KarplusString.cpp **** 
+ 360              		.loc 1 16 10 is_stmt 0 view .LVU87
+ 361 004c FFF7FEFF 		bl	_ZN10infrasonic13KarplusString5ResetEv
+ 362              	.LVL15:
+  18:Source/KarplusString.cpp ****     SetDamping(.8f);
+ 363              		.loc 1 18 5 is_stmt 1 view .LVU88
+ 364              	.LBB148:
+ 365              	.LBI148:
+  42:Source/KarplusString.cpp **** {
+ 366              		.loc 1 42 6 view .LVU89
+ 367              	.LBB149:
+  44:Source/KarplusString.cpp ****     frequency_ = daisysp::fclamp(freq, 0.f, .25f);
+ 368              		.loc 1 44 5 view .LVU90
+ 369              		.loc 1 45 5 view .LVU91
+ 370              	.LBB150:
+ 371              	.LBI150:
+  56:../../DaisySP/Source/Utility/dsp.h **** {
+ 372              		.loc 4 56 14 view .LVU92
+ 373              	.LBE150:
+ 374              	.LBE149:
+ 375              	.LBE148:
+ 376              		.loc 4 58 5 view .LVU93
+ 377              	.LBB167:
+ 378              	.LBB162:
+ 379              	.LBB159:
+ 380              	.LBB151:
+ 381              	.LBI151:
+  32:../../DaisySP/Source/Utility/dsp.h **** {
+ 382              		.loc 4 32 14 view .LVU94
+ 383              	.LBB152:
+  34:../../DaisySP/Source/Utility/dsp.h **** #ifdef __arm__
+ 384              		.loc 4 34 5 view .LVU95
+  36:../../DaisySP/Source/Utility/dsp.h **** #else
+ 385              		.loc 4 36 5 view .LVU96
+ 386              	.LBE152:
+ 387              	.LBE151:
+ 388              	.LBE159:
+  44:Source/KarplusString.cpp ****     frequency_ = daisysp::fclamp(freq, 0.f, .25f);
+ 389              		.loc 1 44 10 is_stmt 0 view .LVU97
+ 390 0050 D4ED067A 		vldr.32	s15, [r4, #24]
+ 391              	.LBE162:
+ 392              	.LBE167:
+ 393              	.LBB168:
+ 394              	.LBB169:
+ 395              	.LBB170:
+ 396              	.LBB171:
+ 397              	.LBB172:
+  36:../../DaisySP/Source/Utility/dsp.h **** #else
+ 398              		.loc 4 36 5 view .LVU98
+ 399 0054 9FED117A 		vldr.32	s14, .L8+8
+ 400              	.LBE172:
+ 401              	.LBE171:
+ 402              	.LBB175:
+ 403              	.LBB176:
+  47:../../DaisySP/Source/Utility/dsp.h **** #else
+ 404              		.loc 4 47 5 view .LVU99
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccxGTjEK.s 			page 12
+
+
+ 405 0058 B7EE006A 		vmov.f32	s12, #1.0e+0
+ 406              	.LBE176:
+ 407              	.LBE175:
+ 408              	.LBE170:
+ 409              	.LBE169:
+ 410              	.LBE168:
+ 411              	.LBB191:
+ 412              	.LBB163:
+  44:Source/KarplusString.cpp ****     frequency_ = daisysp::fclamp(freq, 0.f, .25f);
+ 413              		.loc 1 44 10 view .LVU100
+ 414 005c C9EEA76A 		vdiv.f32	s13, s19, s15
+ 415              	.LBE163:
+ 416              	.LBE191:
+ 417              	.LBB192:
+ 418              	.LBB193:
+ 419              	.LBB194:
+ 420              		.file 5 "../../DaisySP/Source/Dynamics/crossfade.h"
+   1:../../DaisySP/Source/Dynamics/crossfade.h **** #pragma once
+   2:../../DaisySP/Source/Dynamics/crossfade.h **** #ifndef DSY_CROSSFADE_H
+   3:../../DaisySP/Source/Dynamics/crossfade.h **** #define DSY_CROSSFADE_H
+   4:../../DaisySP/Source/Dynamics/crossfade.h **** #include <stdint.h>
+   5:../../DaisySP/Source/Dynamics/crossfade.h **** #ifdef __cplusplus
+   6:../../DaisySP/Source/Dynamics/crossfade.h **** 
+   7:../../DaisySP/Source/Dynamics/crossfade.h **** namespace daisysp
+   8:../../DaisySP/Source/Dynamics/crossfade.h **** {
+   9:../../DaisySP/Source/Dynamics/crossfade.h **** /** Curve applied to the CrossFade
+  10:../../DaisySP/Source/Dynamics/crossfade.h **** - LIN = linear
+  11:../../DaisySP/Source/Dynamics/crossfade.h **** - CPOW = constant power
+  12:../../DaisySP/Source/Dynamics/crossfade.h **** - LOG = logarithmic
+  13:../../DaisySP/Source/Dynamics/crossfade.h **** - EXP  exponential
+  14:../../DaisySP/Source/Dynamics/crossfade.h **** - LAST = end of enum (used for array indexing)
+  15:../../DaisySP/Source/Dynamics/crossfade.h **** */
+  16:../../DaisySP/Source/Dynamics/crossfade.h **** enum
+  17:../../DaisySP/Source/Dynamics/crossfade.h **** {
+  18:../../DaisySP/Source/Dynamics/crossfade.h ****     CROSSFADE_LIN,
+  19:../../DaisySP/Source/Dynamics/crossfade.h ****     CROSSFADE_CPOW,
+  20:../../DaisySP/Source/Dynamics/crossfade.h ****     CROSSFADE_LOG,
+  21:../../DaisySP/Source/Dynamics/crossfade.h ****     CROSSFADE_EXP,
+  22:../../DaisySP/Source/Dynamics/crossfade.h ****     CROSSFADE_LAST,
+  23:../../DaisySP/Source/Dynamics/crossfade.h **** };
+  24:../../DaisySP/Source/Dynamics/crossfade.h **** 
+  25:../../DaisySP/Source/Dynamics/crossfade.h **** /** Performs a CrossFade between two signals
+  26:../../DaisySP/Source/Dynamics/crossfade.h **** 
+  27:../../DaisySP/Source/Dynamics/crossfade.h ****     Original author: Paul Batchelor
+  28:../../DaisySP/Source/Dynamics/crossfade.h **** 
+  29:../../DaisySP/Source/Dynamics/crossfade.h ****     Ported from Soundpipe by Andrew Ikenberry
+  30:../../DaisySP/Source/Dynamics/crossfade.h **** 
+  31:../../DaisySP/Source/Dynamics/crossfade.h ****     added curve option for constant power, etc.
+  32:../../DaisySP/Source/Dynamics/crossfade.h **** */
+  33:../../DaisySP/Source/Dynamics/crossfade.h **** class CrossFade
+  34:../../DaisySP/Source/Dynamics/crossfade.h **** {
+  35:../../DaisySP/Source/Dynamics/crossfade.h ****   public:
+  36:../../DaisySP/Source/Dynamics/crossfade.h ****     CrossFade() {}
+  37:../../DaisySP/Source/Dynamics/crossfade.h ****     ~CrossFade() {}
+  38:../../DaisySP/Source/Dynamics/crossfade.h ****     /** Initializes CrossFade module
+  39:../../DaisySP/Source/Dynamics/crossfade.h ****         Defaults
+  40:../../DaisySP/Source/Dynamics/crossfade.h ****         - current position = .5
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccxGTjEK.s 			page 13
+
+
+  41:../../DaisySP/Source/Dynamics/crossfade.h ****         - curve = linear
+  42:../../DaisySP/Source/Dynamics/crossfade.h ****     */
+  43:../../DaisySP/Source/Dynamics/crossfade.h ****     inline void Init(int curve)
+  44:../../DaisySP/Source/Dynamics/crossfade.h ****     {
+  45:../../DaisySP/Source/Dynamics/crossfade.h ****         pos_   = 0.5f;
+ 421              		.loc 5 45 16 view .LVU101
+ 422 0060 84ED118A 		vstr.32	s16, [r4, #68]
+ 423              	.LBE194:
+ 424              	.LBE193:
+ 425              	.LBE192:
+ 426              	.LBB199:
+ 427              	.LBB164:
+ 428              	.LBB160:
+ 429              	.LBB154:
+ 430              	.LBB153:
+  36:../../DaisySP/Source/Utility/dsp.h **** #else
+ 431              		.loc 4 36 5 view .LVU102
+ 432              		.syntax unified
+ 433              	@ 36 "../../DaisySP/Source/Utility/dsp.h" 1
+ 434 0064 C6FEA86A 		vmaxnm.f32 s13, s13, s17
+ 435              	@ 0 "" 2
+ 436              	.LVL16:
+  40:../../DaisySP/Source/Utility/dsp.h **** }
+ 437              		.loc 4 40 5 is_stmt 1 view .LVU103
+  40:../../DaisySP/Source/Utility/dsp.h **** }
+ 438              		.loc 4 40 5 is_stmt 0 view .LVU104
+ 439              		.thumb
+ 440              		.syntax unified
+ 441              	.LBE153:
+ 442              	.LBE154:
+ 443              	.LBB155:
+ 444              	.LBI155:
+  43:../../DaisySP/Source/Utility/dsp.h **** {
+ 445              		.loc 4 43 14 is_stmt 1 view .LVU105
+ 446              	.LBB156:
+  45:../../DaisySP/Source/Utility/dsp.h **** #ifdef __arm__
+ 447              		.loc 4 45 5 view .LVU106
+  47:../../DaisySP/Source/Utility/dsp.h **** #else
+ 448              		.loc 4 47 5 view .LVU107
+ 449              	.LBE156:
+ 450              	.LBE155:
+ 451              	.LBE160:
+ 452              	.LBE164:
+ 453              	.LBE199:
+ 454              	.LBB200:
+ 455              	.LBB187:
+ 456              	.LBB183:
+ 457              	.LBB179:
+ 458              	.LBB173:
+  36:../../DaisySP/Source/Utility/dsp.h **** #else
+ 459              		.loc 4 36 5 is_stmt 0 view .LVU108
+ 460              		.syntax unified
+ 461              	@ 36 "../../DaisySP/Source/Utility/dsp.h" 1
+ 462 0068 87FE287A 		vmaxnm.f32 s14, s14, s17
+ 463              	@ 0 "" 2
+ 464              		.thumb
+ 465              		.syntax unified
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccxGTjEK.s 			page 14
+
+
+ 466              	.LBE173:
+ 467              	.LBE179:
+ 468              	.LBE183:
+ 469              	.LBE187:
+ 470              	.LBE200:
+ 471              	.LBB201:
+ 472              	.LBB165:
+ 473              	.LBB161:
+ 474              	.LBB158:
+ 475              	.LBB157:
+  47:../../DaisySP/Source/Utility/dsp.h **** #else
+ 476              		.loc 4 47 5 view .LVU109
+ 477              		.syntax unified
+ 478              	@ 47 "../../DaisySP/Source/Utility/dsp.h" 1
+ 479 006c C6FEC96A 		vminnm.f32 s13, s13, s18
+ 480              	@ 0 "" 2
+ 481              	.LVL17:
+  51:../../DaisySP/Source/Utility/dsp.h **** }
+ 482              		.loc 4 51 5 is_stmt 1 view .LVU110
+  51:../../DaisySP/Source/Utility/dsp.h **** }
+ 483              		.loc 4 51 5 is_stmt 0 view .LVU111
+ 484              		.thumb
+ 485              		.syntax unified
+ 486              	.LBE157:
+ 487              	.LBE158:
+ 488              	.LBE161:
+ 489              	.LBE165:
+ 490              	.LBE201:
+ 491              	.LBB202:
+ 492              	.LBB203:
+ 493              	.LBB204:
+ 494              	.LBB205:
+ 495              	.LBB206:
+  36:../../DaisySP/Source/Utility/dsp.h **** #else
+ 496              		.loc 4 36 5 view .LVU112
+ 497              		.syntax unified
+ 498              	@ 36 "../../DaisySP/Source/Utility/dsp.h" 1
+ 499 0070 C8FE287A 		vmaxnm.f32 s15, s16, s17
+ 500              	@ 0 "" 2
+ 501              		.thumb
+ 502              		.syntax unified
+ 503              	.LBE206:
+ 504              	.LBE205:
+ 505              	.LBE204:
+ 506              	.LBE203:
+ 507              	.LBE202:
+ 508              	.LBB219:
+ 509              	.LBB197:
+ 510              	.LBB195:
+  46:../../DaisySP/Source/Dynamics/crossfade.h ****         curve_ = curve < CROSSFADE_LAST ? curve : CROSSFADE_LIN;
+ 511              		.loc 5 46 16 view .LVU113
+ 512 0074 84F84860 		strb	r6, [r4, #72]
+ 513              		.loc 5 46 16 view .LVU114
+ 514              	.LBE195:
+ 515              	.LBE197:
+ 516              	.LBE219:
+ 517              	.LBB220:
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccxGTjEK.s 			page 15
+
+
+ 518              	.LBB188:
+ 519              	.LBB184:
+ 520              	.LBB180:
+ 521              	.LBB177:
+  47:../../DaisySP/Source/Utility/dsp.h **** #else
+ 522              		.loc 4 47 5 view .LVU115
+ 523              		.syntax unified
+ 524              	@ 47 "../../DaisySP/Source/Utility/dsp.h" 1
+ 525 0078 87FE467A 		vminnm.f32 s14, s14, s12
+ 526              	@ 0 "" 2
+ 527              		.thumb
+ 528              		.syntax unified
+ 529              	.LBE177:
+ 530              	.LBE180:
+ 531              	.LBE184:
+ 532              	.LBE188:
+ 533              	.LBE220:
+  23:Source/KarplusString.cpp **** 
+ 534              		.loc 1 23 1 view .LVU116
+ 535 007c BDEC048B 		vldm	sp!, {d8-d9}
+ 536              		.cfi_restore 82
+ 537              		.cfi_restore 83
+ 538              		.cfi_restore 80
+ 539              		.cfi_restore 81
+ 540              		.cfi_def_cfa_offset 16
+ 541              	.LBB221:
+ 542              	.LBB216:
+ 543              	.LBB213:
+ 544              	.LBB208:
+ 545              	.LBB209:
+  47:../../DaisySP/Source/Utility/dsp.h **** #else
+ 546              		.loc 4 47 5 view .LVU117
+ 547              		.syntax unified
+ 548              	@ 47 "../../DaisySP/Source/Utility/dsp.h" 1
+ 549 0080 C7FEC67A 		vminnm.f32 s15, s15, s12
+ 550              	@ 0 "" 2
+ 551              		.thumb
+ 552              		.syntax unified
+ 553              	.LBE209:
+ 554              	.LBE208:
+ 555              	.LBE213:
+ 556              	.LBE216:
+ 557              	.LBE221:
+ 558              	.LBB222:
+ 559              	.LBB166:
+ 560              		.loc 1 45 16 view .LVU118
+ 561 0084 C4ED036A 		vstr.32	s13, [r4, #12]
+ 562              		.loc 1 45 16 view .LVU119
+ 563              	.LBE166:
+ 564              	.LBE222:
+  19:Source/KarplusString.cpp ****     SetBrightness(.5f);
+ 565              		.loc 1 19 5 is_stmt 1 view .LVU120
+ 566              	.LVL18:
+ 567              	.LBB223:
+ 568              	.LBI168:
+  46:Source/KarplusString.cpp **** }
+  47:Source/KarplusString.cpp **** 
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccxGTjEK.s 			page 16
+
+
+  48:Source/KarplusString.cpp **** void KarplusString::SetBrightness(float brightness)
+  49:Source/KarplusString.cpp **** {
+  50:Source/KarplusString.cpp ****     brightness_ = daisysp::fclamp(brightness, 0.f, 1.f);
+  51:Source/KarplusString.cpp **** }
+  52:Source/KarplusString.cpp **** 
+  53:Source/KarplusString.cpp **** void KarplusString::SetDamping(float damping)
+ 569              		.loc 1 53 6 view .LVU121
+ 570              	.LBB189:
+  54:Source/KarplusString.cpp **** {
+  55:Source/KarplusString.cpp ****     damping_ = daisysp::fclamp(damping, 0.f, 1.f);
+ 571              		.loc 1 55 5 view .LVU122
+ 572              	.LBB185:
+ 573              	.LBI170:
+  56:../../DaisySP/Source/Utility/dsp.h **** {
+ 574              		.loc 4 56 14 view .LVU123
+ 575              	.LBE185:
+ 576              	.LBE189:
+ 577              	.LBE223:
+ 578              		.loc 4 58 5 view .LVU124
+ 579              	.LBB224:
+ 580              	.LBB190:
+ 581              	.LBB186:
+ 582              	.LBB181:
+ 583              	.LBI171:
+  32:../../DaisySP/Source/Utility/dsp.h **** {
+ 584              		.loc 4 32 14 view .LVU125
+ 585              	.LBB174:
+  34:../../DaisySP/Source/Utility/dsp.h **** #ifdef __arm__
+ 586              		.loc 4 34 5 view .LVU126
+  36:../../DaisySP/Source/Utility/dsp.h **** #else
+ 587              		.loc 4 36 5 view .LVU127
+  40:../../DaisySP/Source/Utility/dsp.h **** }
+ 588              		.loc 4 40 5 view .LVU128
+  40:../../DaisySP/Source/Utility/dsp.h **** }
+ 589              		.loc 4 40 5 is_stmt 0 view .LVU129
+ 590              	.LBE174:
+ 591              	.LBE181:
+ 592              	.LBB182:
+ 593              	.LBI175:
+  43:../../DaisySP/Source/Utility/dsp.h **** {
+ 594              		.loc 4 43 14 is_stmt 1 view .LVU130
+ 595              	.LBB178:
+  45:../../DaisySP/Source/Utility/dsp.h **** #ifdef __arm__
+ 596              		.loc 4 45 5 view .LVU131
+  47:../../DaisySP/Source/Utility/dsp.h **** #else
+ 597              		.loc 4 47 5 view .LVU132
+  51:../../DaisySP/Source/Utility/dsp.h **** }
+ 598              		.loc 4 51 5 view .LVU133
+  51:../../DaisySP/Source/Utility/dsp.h **** }
+ 599              		.loc 4 51 5 is_stmt 0 view .LVU134
+ 600              	.LBE178:
+ 601              	.LBE182:
+ 602              	.LBE186:
+ 603              		.loc 1 55 14 view .LVU135
+ 604 0088 84ED057A 		vstr.32	s14, [r4, #20]
+ 605              	.LVL19:
+ 606              		.loc 1 55 14 view .LVU136
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccxGTjEK.s 			page 17
+
+
+ 607              	.LBE190:
+ 608              	.LBE224:
+  20:Source/KarplusString.cpp **** 
+ 609              		.loc 1 20 5 is_stmt 1 view .LVU137
+ 610              	.LBB225:
+ 611              	.LBI202:
+  48:Source/KarplusString.cpp **** {
+ 612              		.loc 1 48 6 view .LVU138
+ 613              	.LBB217:
+  50:Source/KarplusString.cpp **** }
+ 614              		.loc 1 50 5 view .LVU139
+ 615              	.LBB214:
+ 616              	.LBI204:
+  56:../../DaisySP/Source/Utility/dsp.h **** {
+ 617              		.loc 4 56 14 view .LVU140
+ 618              	.LBE214:
+ 619              	.LBE217:
+ 620              	.LBE225:
+ 621              		.loc 4 58 5 view .LVU141
+ 622              	.LBB226:
+ 623              	.LBB218:
+ 624              	.LBB215:
+ 625              	.LBB211:
+ 626              	.LBI205:
+  32:../../DaisySP/Source/Utility/dsp.h **** {
+ 627              		.loc 4 32 14 view .LVU142
+ 628              	.LBB207:
+  34:../../DaisySP/Source/Utility/dsp.h **** #ifdef __arm__
+ 629              		.loc 4 34 5 view .LVU143
+  36:../../DaisySP/Source/Utility/dsp.h **** #else
+ 630              		.loc 4 36 5 view .LVU144
+  40:../../DaisySP/Source/Utility/dsp.h **** }
+ 631              		.loc 4 40 5 view .LVU145
+  40:../../DaisySP/Source/Utility/dsp.h **** }
+ 632              		.loc 4 40 5 is_stmt 0 view .LVU146
+ 633              	.LBE207:
+ 634              	.LBE211:
+ 635              	.LBB212:
+ 636              	.LBI208:
+  43:../../DaisySP/Source/Utility/dsp.h **** {
+ 637              		.loc 4 43 14 is_stmt 1 view .LVU147
+ 638              	.LBB210:
+  45:../../DaisySP/Source/Utility/dsp.h **** #ifdef __arm__
+ 639              		.loc 4 45 5 view .LVU148
+  47:../../DaisySP/Source/Utility/dsp.h **** #else
+ 640              		.loc 4 47 5 view .LVU149
+  51:../../DaisySP/Source/Utility/dsp.h **** }
+ 641              		.loc 4 51 5 view .LVU150
+  51:../../DaisySP/Source/Utility/dsp.h **** }
+ 642              		.loc 4 51 5 is_stmt 0 view .LVU151
+ 643              	.LBE210:
+ 644              	.LBE212:
+ 645              	.LBE215:
+  50:Source/KarplusString.cpp **** }
+ 646              		.loc 1 50 17 view .LVU152
+ 647 008c C4ED047A 		vstr.32	s15, [r4, #16]
+ 648              	.LVL20:
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccxGTjEK.s 			page 18
+
+
+  50:Source/KarplusString.cpp **** }
+ 649              		.loc 1 50 17 view .LVU153
+ 650              	.LBE218:
+ 651              	.LBE226:
+  22:Source/KarplusString.cpp **** }
+ 652              		.loc 1 22 5 is_stmt 1 view .LVU154
+ 653              	.LBB227:
+ 654              	.LBI192:
+  47:../../DaisySP/Source/Dynamics/crossfade.h ****     }
+  48:../../DaisySP/Source/Dynamics/crossfade.h **** 
+  49:../../DaisySP/Source/Dynamics/crossfade.h ****     /** Initialize with default linear curve 
+  50:../../DaisySP/Source/Dynamics/crossfade.h ****     */
+  51:../../DaisySP/Source/Dynamics/crossfade.h ****     inline void Init() { Init(CROSSFADE_LIN); }
+ 655              		.loc 5 51 17 view .LVU155
+ 656              	.LBE227:
+ 657              		.loc 5 51 26 view .LVU156
+ 658              	.LBB228:
+ 659              	.LBB198:
+ 660              	.LBI193:
+  43:../../DaisySP/Source/Dynamics/crossfade.h ****     {
+ 661              		.loc 5 43 17 view .LVU157
+ 662              	.LBB196:
+  45:../../DaisySP/Source/Dynamics/crossfade.h ****         curve_ = curve < CROSSFADE_LAST ? curve : CROSSFADE_LIN;
+ 663              		.loc 5 45 9 view .LVU158
+  46:../../DaisySP/Source/Dynamics/crossfade.h ****     }
+ 664              		.loc 5 46 9 view .LVU159
+  46:../../DaisySP/Source/Dynamics/crossfade.h ****     }
+ 665              		.loc 5 46 9 is_stmt 0 view .LVU160
+ 666              	.LBE196:
+ 667              	.LBE198:
+ 668              	.LBE228:
+  23:Source/KarplusString.cpp **** 
+ 669              		.loc 1 23 1 view .LVU161
+ 670 0090 70BD     		pop	{r4, r5, r6, pc}
+ 671              	.LVL21:
+ 672              	.L9:
+  23:Source/KarplusString.cpp **** 
+ 673              		.loc 1 23 1 view .LVU162
+ 674 0092 00BF     		.align	2
+ 675              	.L8:
+ 676 0094 0000DC43 		.word	1138491392
+ 677 0098 00000000 		.word	0
+ 678 009c CDCC4C3F 		.word	1061997773
+ 679              		.cfi_endproc
+ 680              	.LFE3652:
+ 682              		.section	.text._ZN10infrasonic13KarplusString7SetFreqEf,"ax",%progbits
+ 683              		.align	1
+ 684              		.p2align 2,,3
+ 685              		.global	_ZN10infrasonic13KarplusString7SetFreqEf
+ 686              		.syntax unified
+ 687              		.thumb
+ 688              		.thumb_func
+ 689              		.fpu fpv5-d16
+ 691              	_ZN10infrasonic13KarplusString7SetFreqEf:
+ 692              	.LVL22:
+ 693              	.LFB3655:
+  43:Source/KarplusString.cpp ****     freq /= sample_rate_;
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccxGTjEK.s 			page 19
+
+
+ 694              		.loc 1 43 1 is_stmt 1 view -0
+ 695              		.cfi_startproc
+ 696              		@ args = 0, pretend = 0, frame = 0
+ 697              		@ frame_needed = 0, uses_anonymous_args = 0
+ 698              		@ link register save eliminated.
+  44:Source/KarplusString.cpp ****     frequency_ = daisysp::fclamp(freq, 0.f, .25f);
+ 699              		.loc 1 44 5 view .LVU164
+  45:Source/KarplusString.cpp **** }
+ 700              		.loc 1 45 5 view .LVU165
+ 701              	.LBB229:
+ 702              	.LBI229:
+  56:../../DaisySP/Source/Utility/dsp.h **** {
+ 703              		.loc 4 56 14 view .LVU166
+ 704              	.LBE229:
+ 705              		.loc 4 58 5 view .LVU167
+ 706              	.LBB240:
+ 707              	.LBB230:
+ 708              	.LBI230:
+  32:../../DaisySP/Source/Utility/dsp.h **** {
+ 709              		.loc 4 32 14 view .LVU168
+ 710              	.LBB231:
+  34:../../DaisySP/Source/Utility/dsp.h **** #ifdef __arm__
+ 711              		.loc 4 34 5 view .LVU169
+  36:../../DaisySP/Source/Utility/dsp.h **** #else
+ 712              		.loc 4 36 5 view .LVU170
+ 713              	.LBE231:
+ 714              	.LBE230:
+ 715              	.LBE240:
+  44:Source/KarplusString.cpp ****     frequency_ = daisysp::fclamp(freq, 0.f, .25f);
+ 716              		.loc 1 44 13 is_stmt 0 view .LVU171
+ 717 0000 00F50040 		add	r0, r0, #32768
+ 718              	.LVL23:
+ 719              	.LBB241:
+ 720              	.LBB234:
+ 721              	.LBB235:
+  47:../../DaisySP/Source/Utility/dsp.h **** #else
+ 722              		.loc 4 47 5 view .LVU172
+ 723 0004 B5EE007A 		vmov.f32	s14, #2.5e-1
+ 724              	.LBE235:
+ 725              	.LBE234:
+ 726              	.LBB237:
+ 727              	.LBB232:
+  36:../../DaisySP/Source/Utility/dsp.h **** #else
+ 728              		.loc 4 36 5 view .LVU173
+ 729 0008 DFED066A 		vldr.32	s13, .L11
+ 730              	.LBE232:
+ 731              	.LBE237:
+ 732              	.LBE241:
+  44:Source/KarplusString.cpp ****     frequency_ = daisysp::fclamp(freq, 0.f, .25f);
+ 733              		.loc 1 44 10 view .LVU174
+ 734 000c 90ED066A 		vldr.32	s12, [r0, #24]
+ 735 0010 C0EE067A 		vdiv.f32	s15, s0, s12
+ 736              	.LBB242:
+ 737              	.LBB238:
+ 738              	.LBB233:
+  36:../../DaisySP/Source/Utility/dsp.h **** #else
+ 739              		.loc 4 36 5 view .LVU175
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccxGTjEK.s 			page 20
+
+
+ 740              		.syntax unified
+ 741              	@ 36 "../../DaisySP/Source/Utility/dsp.h" 1
+ 742 0014 C7FEA67A 		vmaxnm.f32 s15, s15, s13
+ 743              	@ 0 "" 2
+ 744              	.LVL24:
+  40:../../DaisySP/Source/Utility/dsp.h **** }
+ 745              		.loc 4 40 5 is_stmt 1 view .LVU176
+  40:../../DaisySP/Source/Utility/dsp.h **** }
+ 746              		.loc 4 40 5 is_stmt 0 view .LVU177
+ 747              		.thumb
+ 748              		.syntax unified
+ 749              	.LBE233:
+ 750              	.LBE238:
+ 751              	.LBB239:
+ 752              	.LBI234:
+  43:../../DaisySP/Source/Utility/dsp.h **** {
+ 753              		.loc 4 43 14 is_stmt 1 view .LVU178
+ 754              	.LBB236:
+  45:../../DaisySP/Source/Utility/dsp.h **** #ifdef __arm__
+ 755              		.loc 4 45 5 view .LVU179
+  47:../../DaisySP/Source/Utility/dsp.h **** #else
+ 756              		.loc 4 47 5 view .LVU180
+ 757              		.syntax unified
+ 758              	@ 47 "../../DaisySP/Source/Utility/dsp.h" 1
+ 759 0018 C7FEC77A 		vminnm.f32 s15, s15, s14
+ 760              	@ 0 "" 2
+ 761              	.LVL25:
+  51:../../DaisySP/Source/Utility/dsp.h **** }
+ 762              		.loc 4 51 5 view .LVU181
+  51:../../DaisySP/Source/Utility/dsp.h **** }
+ 763              		.loc 4 51 5 is_stmt 0 view .LVU182
+ 764              		.thumb
+ 765              		.syntax unified
+ 766              	.LBE236:
+ 767              	.LBE239:
+ 768              	.LBE242:
+  45:Source/KarplusString.cpp **** }
+ 769              		.loc 1 45 16 view .LVU183
+ 770 001c C0ED037A 		vstr.32	s15, [r0, #12]
+  46:Source/KarplusString.cpp **** 
+ 771              		.loc 1 46 1 view .LVU184
+ 772 0020 7047     		bx	lr
+ 773              	.L12:
+ 774 0022 00BF     		.align	2
+ 775              	.L11:
+ 776 0024 00000000 		.word	0
+ 777              		.cfi_endproc
+ 778              	.LFE3655:
+ 780              		.section	.text._ZN10infrasonic13KarplusString13SetBrightnessEf,"ax",%progbits
+ 781              		.align	1
+ 782              		.p2align 2,,3
+ 783              		.global	_ZN10infrasonic13KarplusString13SetBrightnessEf
+ 784              		.syntax unified
+ 785              		.thumb
+ 786              		.thumb_func
+ 787              		.fpu fpv5-d16
+ 789              	_ZN10infrasonic13KarplusString13SetBrightnessEf:
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccxGTjEK.s 			page 21
+
+
+ 790              	.LVL26:
+ 791              	.LFB3656:
+  49:Source/KarplusString.cpp ****     brightness_ = daisysp::fclamp(brightness, 0.f, 1.f);
+ 792              		.loc 1 49 1 is_stmt 1 view -0
+ 793              		.cfi_startproc
+ 794              		@ args = 0, pretend = 0, frame = 0
+ 795              		@ frame_needed = 0, uses_anonymous_args = 0
+ 796              		@ link register save eliminated.
+  50:Source/KarplusString.cpp **** }
+ 797              		.loc 1 50 5 view .LVU186
+ 798              	.LBB243:
+ 799              	.LBI243:
+  56:../../DaisySP/Source/Utility/dsp.h **** {
+ 800              		.loc 4 56 14 view .LVU187
+ 801              	.LBE243:
+ 802              		.loc 4 58 5 view .LVU188
+ 803              	.LBB252:
+ 804              	.LBB244:
+ 805              	.LBI244:
+  32:../../DaisySP/Source/Utility/dsp.h **** {
+ 806              		.loc 4 32 14 view .LVU189
+ 807              	.LBB245:
+  34:../../DaisySP/Source/Utility/dsp.h **** #ifdef __arm__
+ 808              		.loc 4 34 5 view .LVU190
+  36:../../DaisySP/Source/Utility/dsp.h **** #else
+ 809              		.loc 4 36 5 view .LVU191
+ 810              	.LBE245:
+ 811              	.LBE244:
+ 812              	.LBE252:
+  50:Source/KarplusString.cpp **** }
+ 813              		.loc 1 50 17 is_stmt 0 view .LVU192
+ 814 0000 00F50040 		add	r0, r0, #32768
+ 815              	.LVL27:
+ 816              	.LBB253:
+ 817              	.LBB247:
+ 818              	.LBB248:
+  47:../../DaisySP/Source/Utility/dsp.h **** #else
+ 819              		.loc 4 47 5 view .LVU193
+ 820 0004 F7EE007A 		vmov.f32	s15, #1.0e+0
+ 821              	.LBE248:
+ 822              	.LBE247:
+ 823              	.LBB250:
+ 824              	.LBB246:
+  36:../../DaisySP/Source/Utility/dsp.h **** #else
+ 825              		.loc 4 36 5 view .LVU194
+ 826 0008 9FED047A 		vldr.32	s14, .L14
+ 827              		.syntax unified
+ 828              	@ 36 "../../DaisySP/Source/Utility/dsp.h" 1
+ 829 000c 80FE070A 		vmaxnm.f32 s0, s0, s14
+ 830              	@ 0 "" 2
+ 831              	.LVL28:
+  40:../../DaisySP/Source/Utility/dsp.h **** }
+ 832              		.loc 4 40 5 is_stmt 1 view .LVU195
+  40:../../DaisySP/Source/Utility/dsp.h **** }
+ 833              		.loc 4 40 5 is_stmt 0 view .LVU196
+ 834              		.thumb
+ 835              		.syntax unified
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccxGTjEK.s 			page 22
+
+
+ 836              	.LBE246:
+ 837              	.LBE250:
+ 838              	.LBB251:
+ 839              	.LBI247:
+  43:../../DaisySP/Source/Utility/dsp.h **** {
+ 840              		.loc 4 43 14 is_stmt 1 view .LVU197
+ 841              	.LBB249:
+  45:../../DaisySP/Source/Utility/dsp.h **** #ifdef __arm__
+ 842              		.loc 4 45 5 view .LVU198
+  47:../../DaisySP/Source/Utility/dsp.h **** #else
+ 843              		.loc 4 47 5 view .LVU199
+ 844              		.syntax unified
+ 845              	@ 47 "../../DaisySP/Source/Utility/dsp.h" 1
+ 846 0010 80FE670A 		vminnm.f32 s0, s0, s15
+ 847              	@ 0 "" 2
+ 848              	.LVL29:
+  51:../../DaisySP/Source/Utility/dsp.h **** }
+ 849              		.loc 4 51 5 view .LVU200
+  51:../../DaisySP/Source/Utility/dsp.h **** }
+ 850              		.loc 4 51 5 is_stmt 0 view .LVU201
+ 851              		.thumb
+ 852              		.syntax unified
+ 853              	.LBE249:
+ 854              	.LBE251:
+ 855              	.LBE253:
+  50:Source/KarplusString.cpp **** }
+ 856              		.loc 1 50 17 view .LVU202
+ 857 0014 80ED040A 		vstr.32	s0, [r0, #16]
+  51:Source/KarplusString.cpp **** 
+ 858              		.loc 1 51 1 view .LVU203
+ 859 0018 7047     		bx	lr
+ 860              	.L15:
+ 861 001a 00BF     		.align	2
+ 862              	.L14:
+ 863 001c 00000000 		.word	0
+ 864              		.cfi_endproc
+ 865              	.LFE3656:
+ 867              		.section	.text._ZN10infrasonic13KarplusString10SetDampingEf,"ax",%progbits
+ 868              		.align	1
+ 869              		.p2align 2,,3
+ 870              		.global	_ZN10infrasonic13KarplusString10SetDampingEf
+ 871              		.syntax unified
+ 872              		.thumb
+ 873              		.thumb_func
+ 874              		.fpu fpv5-d16
+ 876              	_ZN10infrasonic13KarplusString10SetDampingEf:
+ 877              	.LVL30:
+ 878              	.LFB3657:
+  54:Source/KarplusString.cpp ****     damping_ = daisysp::fclamp(damping, 0.f, 1.f);
+ 879              		.loc 1 54 1 is_stmt 1 view -0
+ 880              		.cfi_startproc
+ 881              		@ args = 0, pretend = 0, frame = 0
+ 882              		@ frame_needed = 0, uses_anonymous_args = 0
+ 883              		@ link register save eliminated.
+ 884              		.loc 1 55 5 view .LVU205
+ 885              	.LBB254:
+ 886              	.LBI254:
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccxGTjEK.s 			page 23
+
+
+  56:../../DaisySP/Source/Utility/dsp.h **** {
+ 887              		.loc 4 56 14 view .LVU206
+ 888              	.LBE254:
+ 889              		.loc 4 58 5 view .LVU207
+ 890              	.LBB263:
+ 891              	.LBB255:
+ 892              	.LBI255:
+  32:../../DaisySP/Source/Utility/dsp.h **** {
+ 893              		.loc 4 32 14 view .LVU208
+ 894              	.LBB256:
+  34:../../DaisySP/Source/Utility/dsp.h **** #ifdef __arm__
+ 895              		.loc 4 34 5 view .LVU209
+  36:../../DaisySP/Source/Utility/dsp.h **** #else
+ 896              		.loc 4 36 5 view .LVU210
+ 897              	.LBE256:
+ 898              	.LBE255:
+ 899              	.LBE263:
+ 900              		.loc 1 55 14 is_stmt 0 view .LVU211
+ 901 0000 00F50040 		add	r0, r0, #32768
+ 902              	.LVL31:
+ 903              	.LBB264:
+ 904              	.LBB258:
+ 905              	.LBB259:
+  47:../../DaisySP/Source/Utility/dsp.h **** #else
+ 906              		.loc 4 47 5 view .LVU212
+ 907 0004 F7EE007A 		vmov.f32	s15, #1.0e+0
+ 908              	.LBE259:
+ 909              	.LBE258:
+ 910              	.LBB261:
+ 911              	.LBB257:
+  36:../../DaisySP/Source/Utility/dsp.h **** #else
+ 912              		.loc 4 36 5 view .LVU213
+ 913 0008 9FED047A 		vldr.32	s14, .L17
+ 914              		.syntax unified
+ 915              	@ 36 "../../DaisySP/Source/Utility/dsp.h" 1
+ 916 000c 80FE070A 		vmaxnm.f32 s0, s0, s14
+ 917              	@ 0 "" 2
+ 918              	.LVL32:
+  40:../../DaisySP/Source/Utility/dsp.h **** }
+ 919              		.loc 4 40 5 is_stmt 1 view .LVU214
+  40:../../DaisySP/Source/Utility/dsp.h **** }
+ 920              		.loc 4 40 5 is_stmt 0 view .LVU215
+ 921              		.thumb
+ 922              		.syntax unified
+ 923              	.LBE257:
+ 924              	.LBE261:
+ 925              	.LBB262:
+ 926              	.LBI258:
+  43:../../DaisySP/Source/Utility/dsp.h **** {
+ 927              		.loc 4 43 14 is_stmt 1 view .LVU216
+ 928              	.LBB260:
+  45:../../DaisySP/Source/Utility/dsp.h **** #ifdef __arm__
+ 929              		.loc 4 45 5 view .LVU217
+  47:../../DaisySP/Source/Utility/dsp.h **** #else
+ 930              		.loc 4 47 5 view .LVU218
+ 931              		.syntax unified
+ 932              	@ 47 "../../DaisySP/Source/Utility/dsp.h" 1
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccxGTjEK.s 			page 24
+
+
+ 933 0010 80FE670A 		vminnm.f32 s0, s0, s15
+ 934              	@ 0 "" 2
+ 935              	.LVL33:
+  51:../../DaisySP/Source/Utility/dsp.h **** }
+ 936              		.loc 4 51 5 view .LVU219
+  51:../../DaisySP/Source/Utility/dsp.h **** }
+ 937              		.loc 4 51 5 is_stmt 0 view .LVU220
+ 938              		.thumb
+ 939              		.syntax unified
+ 940              	.LBE260:
+ 941              	.LBE262:
+ 942              	.LBE264:
+ 943              		.loc 1 55 14 view .LVU221
+ 944 0014 80ED050A 		vstr.32	s0, [r0, #20]
+  56:Source/KarplusString.cpp **** }
+ 945              		.loc 1 56 1 view .LVU222
+ 946 0018 7047     		bx	lr
+ 947              	.L18:
+ 948 001a 00BF     		.align	2
+ 949              	.L17:
+ 950 001c 00000000 		.word	0
+ 951              		.cfi_endproc
+ 952              	.LFE3657:
+ 954              		.section	.text._ZN10infrasonic13KarplusString15ProcessInternalEf,"ax",%progbits
+ 955              		.align	1
+ 956              		.p2align 2,,3
+ 957              		.global	_ZN10infrasonic13KarplusString15ProcessInternalEf
+ 958              		.syntax unified
+ 959              		.thumb
+ 960              		.thumb_func
+ 961              		.fpu fpv5-d16
+ 963              	_ZN10infrasonic13KarplusString15ProcessInternalEf:
+ 964              	.LVL34:
+ 965              	.LFB3658:
+  57:Source/KarplusString.cpp **** 
+  58:Source/KarplusString.cpp **** float KarplusString::ProcessInternal(const float in)
+  59:Source/KarplusString.cpp **** {
+ 966              		.loc 1 59 1 is_stmt 1 view -0
+ 967              		.cfi_startproc
+ 968              		@ args = 0, pretend = 0, frame = 0
+ 969              		@ frame_needed = 0, uses_anonymous_args = 0
+  60:Source/KarplusString.cpp ****     // float brightness = brightness_;
+  61:Source/KarplusString.cpp **** 
+  62:Source/KarplusString.cpp ****     float delay = 1.0f / frequency_;
+ 970              		.loc 1 62 5 view .LVU224
+  59:Source/KarplusString.cpp ****     // float brightness = brightness_;
+ 971              		.loc 1 59 1 is_stmt 0 view .LVU225
+ 972 0000 70B5     		push	{r4, r5, r6, lr}
+ 973              		.cfi_def_cfa_offset 16
+ 974              		.cfi_offset 4, -16
+ 975              		.cfi_offset 5, -12
+ 976              		.cfi_offset 6, -8
+ 977              		.cfi_offset 14, -4
+ 978              		.loc 1 62 26 view .LVU226
+ 979 0002 00F50045 		add	r5, r0, #32768
+ 980              		.loc 1 62 11 view .LVU227
+ 981 0006 F7EE006A 		vmov.f32	s13, #1.0e+0
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccxGTjEK.s 			page 25
+
+
+ 982              	.LBB283:
+ 983              	.LBB284:
+ 984              	.LBB285:
+  36:../../DaisySP/Source/Utility/dsp.h **** #else
+ 985              		.loc 4 36 5 view .LVU228
+ 986 000a B1EE005A 		vmov.f32	s10, #4.0e+0
+ 987              	.LBE285:
+ 988              	.LBE284:
+ 989              	.LBB288:
+ 990              	.LBB289:
+  47:../../DaisySP/Source/Utility/dsp.h **** #else
+ 991              		.loc 4 47 5 view .LVU229
+ 992 000e DFED4F5A 		vldr.32	s11, .L27
+ 993              	.LBE289:
+ 994              	.LBE288:
+ 995              	.LBE283:
+ 996              		.loc 1 62 26 view .LVU230
+ 997 0012 D5ED037A 		vldr.32	s15, [r5, #12]
+ 998              	.LVL35:
+  63:Source/KarplusString.cpp ****     delay       = daisysp::fclamp(delay, 4.f, kDelayLineSize - 4.0f);
+ 999              		.loc 1 63 5 is_stmt 1 view .LVU231
+ 1000              	.LBB294:
+ 1001              	.LBI283:
+  56:../../DaisySP/Source/Utility/dsp.h **** {
+ 1002              		.loc 4 56 14 view .LVU232
+ 1003              	.LBE294:
+ 1004              		.loc 4 58 5 view .LVU233
+ 1005              	.LBB295:
+ 1006              	.LBB291:
+ 1007              	.LBI284:
+  32:../../DaisySP/Source/Utility/dsp.h **** {
+ 1008              		.loc 4 32 14 view .LVU234
+ 1009              	.LBB286:
+  34:../../DaisySP/Source/Utility/dsp.h **** #ifdef __arm__
+ 1010              		.loc 4 34 5 view .LVU235
+  36:../../DaisySP/Source/Utility/dsp.h **** #else
+ 1011              		.loc 4 36 5 view .LVU236
+ 1012              	.LBE286:
+ 1013              	.LBE291:
+ 1014              	.LBE295:
+  59:Source/KarplusString.cpp ****     // float brightness = brightness_;
+ 1015              		.loc 1 59 1 is_stmt 0 view .LVU237
+ 1016 0016 0446     		mov	r4, r0
+  64:Source/KarplusString.cpp **** 
+  65:Source/KarplusString.cpp ****     // If there is not enough delay time in the delay line, we play at the
+  66:Source/KarplusString.cpp ****     // lowest possible note and we upsample on the fly with a shitty linear
+  67:Source/KarplusString.cpp ****     // interpolator. We don't care because it's a corner case (frequency_ < 11.7Hz)
+  68:Source/KarplusString.cpp ****     float src_ratio = delay * frequency_;
+  69:Source/KarplusString.cpp ****     if(src_ratio >= 0.9999f)
+ 1017              		.loc 1 69 5 view .LVU238
+ 1018 0018 9FED4D6A 		vldr.32	s12, .L27+4
+  62:Source/KarplusString.cpp ****     delay       = daisysp::fclamp(delay, 4.f, kDelayLineSize - 4.0f);
+ 1019              		.loc 1 62 11 view .LVU239
+ 1020 001c 86EEA77A 		vdiv.f32	s14, s13, s15
+ 1021              	.LVL36:
+ 1022              	.LBB296:
+ 1023              	.LBB292:
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccxGTjEK.s 			page 26
+
+
+ 1024              	.LBB287:
+  36:../../DaisySP/Source/Utility/dsp.h **** #else
+ 1025              		.loc 4 36 5 view .LVU240
+ 1026              		.syntax unified
+ 1027              	@ 36 "../../DaisySP/Source/Utility/dsp.h" 1
+ 1028 0020 87FE057A 		vmaxnm.f32 s14, s14, s10
+ 1029              	@ 0 "" 2
+ 1030              	.LVL37:
+  40:../../DaisySP/Source/Utility/dsp.h **** }
+ 1031              		.loc 4 40 5 is_stmt 1 view .LVU241
+  40:../../DaisySP/Source/Utility/dsp.h **** }
+ 1032              		.loc 4 40 5 is_stmt 0 view .LVU242
+ 1033              		.thumb
+ 1034              		.syntax unified
+ 1035              	.LBE287:
+ 1036              	.LBE292:
+ 1037              	.LBB293:
+ 1038              	.LBI288:
+  43:../../DaisySP/Source/Utility/dsp.h **** {
+ 1039              		.loc 4 43 14 is_stmt 1 view .LVU243
+ 1040              	.LBB290:
+  45:../../DaisySP/Source/Utility/dsp.h **** #ifdef __arm__
+ 1041              		.loc 4 45 5 view .LVU244
+  47:../../DaisySP/Source/Utility/dsp.h **** #else
+ 1042              		.loc 4 47 5 view .LVU245
+ 1043              		.syntax unified
+ 1044              	@ 47 "../../DaisySP/Source/Utility/dsp.h" 1
+ 1045 0024 87FE657A 		vminnm.f32 s14, s14, s11
+ 1046              	@ 0 "" 2
+ 1047              	.LVL38:
+  51:../../DaisySP/Source/Utility/dsp.h **** }
+ 1048              		.loc 4 51 5 view .LVU246
+  51:../../DaisySP/Source/Utility/dsp.h **** }
+ 1049              		.loc 4 51 5 is_stmt 0 view .LVU247
+ 1050              		.thumb
+ 1051              		.syntax unified
+ 1052              	.LBE290:
+ 1053              	.LBE293:
+ 1054              	.LBE296:
+  68:Source/KarplusString.cpp ****     if(src_ratio >= 0.9999f)
+ 1055              		.loc 1 68 5 is_stmt 1 view .LVU248
+  68:Source/KarplusString.cpp ****     if(src_ratio >= 0.9999f)
+ 1056              		.loc 1 68 11 is_stmt 0 view .LVU249
+ 1057 0028 67EE877A 		vmul.f32	s15, s15, s14
+ 1058              	.LVL39:
+ 1059              		.loc 1 69 5 is_stmt 1 view .LVU250
+ 1060 002c F4EEC67A 		vcmpe.f32	s15, s12
+ 1061 0030 F1EE10FA 		vmrs	APSR_nzcv, FPSCR
+ 1062 0034 7CDB     		blt	.L26
+ 1063              	.LVL40:
+ 1064              	.L20:
+ 1065              	.LBB297:
+ 1066              	.LBB298:
+  70:Source/KarplusString.cpp ****     {
+  71:Source/KarplusString.cpp ****         // When we are above 11.7 Hz, we make sure that the linear interpolator
+  72:Source/KarplusString.cpp ****         // does not get in the way.
+  73:Source/KarplusString.cpp ****         src_phase_ = 1.0f;
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccxGTjEK.s 			page 27
+
+
+  74:Source/KarplusString.cpp ****         src_ratio  = 1.0f;
+  75:Source/KarplusString.cpp ****     }
+  76:Source/KarplusString.cpp **** 
+  77:Source/KarplusString.cpp ****     // float damping_cutoff
+  78:Source/KarplusString.cpp ****         // = fmin(12.0f + damping_ * damping_ * 60.0f + brightness * 24.0f, 84.0f);
+  79:Source/KarplusString.cpp ****     // float damping_f
+  80:Source/KarplusString.cpp ****         // = fmin(frequency_ * powf(2.f, damping_cutoff * daisysp::kOneTwelfth), 0.499f);
+  81:Source/KarplusString.cpp **** 
+  82:Source/KarplusString.cpp ****     // Crossfade to infinite decay.
+  83:Source/KarplusString.cpp ****     // if(damping_ >= 0.95f)
+  84:Source/KarplusString.cpp ****     // {
+  85:Source/KarplusString.cpp ****     //     float to_infinite = 20.0f * (damping_ - 0.95f);
+  86:Source/KarplusString.cpp ****     //     brightness += to_infinite * (1.0f - brightness);
+  87:Source/KarplusString.cpp ****     //     damping_f += to_infinite * (0.4999f - damping_f);
+  88:Source/KarplusString.cpp ****     //     damping_cutoff += to_infinite * (128.0f - damping_cutoff);
+  89:Source/KarplusString.cpp ****     // }
+  90:Source/KarplusString.cpp **** 
+  91:Source/KarplusString.cpp ****     // float temp_f = damping_f * sample_rate_;
+  92:Source/KarplusString.cpp ****     // iir_damping_filter_.SetFreq(temp_f);
+  93:Source/KarplusString.cpp **** 
+  94:Source/KarplusString.cpp ****     // float ratio                = powf(2.f, damping_cutoff * daisysp::kOneTwelfth);
+  95:Source/KarplusString.cpp ****     // float damping_compensation = 1.f - 2.f * atanf(1.f / ratio) / (TWOPI_F);
+  96:Source/KarplusString.cpp **** 
+  97:Source/KarplusString.cpp ****     src_phase_ += src_ratio;
+  98:Source/KarplusString.cpp ****     if(src_phase_ > 1.0f)
+  99:Source/KarplusString.cpp ****     {
+ 100:Source/KarplusString.cpp ****         float s = 0.0f;
+ 1067              		.loc 1 100 9 view .LVU251
+ 101:Source/KarplusString.cpp ****         src_phase_ -= 1.0f;
+ 1068              		.loc 1 101 9 view .LVU252
+ 1069              	.LBB299:
+ 1070              	.LBB300:
+  38:../../DaisySP/Source/Utility/delayline.h ****     }
+  39:../../DaisySP/Source/Utility/delayline.h **** 
+  40:../../DaisySP/Source/Utility/delayline.h ****     /** sets the delay time in samples
+  41:../../DaisySP/Source/Utility/delayline.h ****         If a float is passed in, a fractional component will be calculated for interpolating the de
+  42:../../DaisySP/Source/Utility/delayline.h ****     */
+  43:../../DaisySP/Source/Utility/delayline.h ****     inline void SetDelay(size_t delay)
+  44:../../DaisySP/Source/Utility/delayline.h ****     {
+  45:../../DaisySP/Source/Utility/delayline.h ****         frac_  = 0.0f;
+  46:../../DaisySP/Source/Utility/delayline.h ****         delay_ = delay < max_size ? delay : max_size - 1;
+  47:../../DaisySP/Source/Utility/delayline.h ****     }
+  48:../../DaisySP/Source/Utility/delayline.h **** 
+  49:../../DaisySP/Source/Utility/delayline.h ****     /** sets the delay time in samples
+  50:../../DaisySP/Source/Utility/delayline.h ****         If a float is passed in, a fractional component will be calculated for interpolating the de
+  51:../../DaisySP/Source/Utility/delayline.h ****     */
+  52:../../DaisySP/Source/Utility/delayline.h ****     inline void SetDelay(float delay)
+  53:../../DaisySP/Source/Utility/delayline.h ****     {
+  54:../../DaisySP/Source/Utility/delayline.h ****         int32_t int_delay = static_cast<int32_t>(delay);
+  55:../../DaisySP/Source/Utility/delayline.h ****         frac_             = delay - static_cast<float>(int_delay);
+  56:../../DaisySP/Source/Utility/delayline.h ****         delay_ = static_cast<size_t>(int_delay) < max_size ? int_delay
+  57:../../DaisySP/Source/Utility/delayline.h ****                                                            : max_size - 1;
+  58:../../DaisySP/Source/Utility/delayline.h ****     }
+  59:../../DaisySP/Source/Utility/delayline.h **** 
+  60:../../DaisySP/Source/Utility/delayline.h ****     /** writes the sample of type T to the delay line, and advances the write ptr
+  61:../../DaisySP/Source/Utility/delayline.h ****     */
+  62:../../DaisySP/Source/Utility/delayline.h ****     inline void Write(const T sample)
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccxGTjEK.s 			page 28
+
+
+  63:../../DaisySP/Source/Utility/delayline.h ****     {
+  64:../../DaisySP/Source/Utility/delayline.h ****         line_[write_ptr_] = sample;
+  65:../../DaisySP/Source/Utility/delayline.h ****         write_ptr_        = (write_ptr_ - 1 + max_size) % max_size;
+  66:../../DaisySP/Source/Utility/delayline.h ****     }
+  67:../../DaisySP/Source/Utility/delayline.h **** 
+  68:../../DaisySP/Source/Utility/delayline.h ****     /** returns the next sample of type T in the delay line, interpolated if necessary.
+  69:../../DaisySP/Source/Utility/delayline.h ****     */
+  70:../../DaisySP/Source/Utility/delayline.h ****     inline const T Read() const
+  71:../../DaisySP/Source/Utility/delayline.h ****     {
+  72:../../DaisySP/Source/Utility/delayline.h ****         T a = line_[(write_ptr_ + delay_) % max_size];
+  73:../../DaisySP/Source/Utility/delayline.h ****         T b = line_[(write_ptr_ + delay_ + 1) % max_size];
+  74:../../DaisySP/Source/Utility/delayline.h ****         return a + (b - a) * frac_;
+  75:../../DaisySP/Source/Utility/delayline.h ****     }
+  76:../../DaisySP/Source/Utility/delayline.h **** 
+  77:../../DaisySP/Source/Utility/delayline.h ****     /** Read from a set location */
+  78:../../DaisySP/Source/Utility/delayline.h ****     inline const T Read(float delay) const
+  79:../../DaisySP/Source/Utility/delayline.h ****     {
+  80:../../DaisySP/Source/Utility/delayline.h ****         int32_t delay_integral   = static_cast<int32_t>(delay);
+  81:../../DaisySP/Source/Utility/delayline.h ****         float   delay_fractional = delay - static_cast<float>(delay_integral);
+  82:../../DaisySP/Source/Utility/delayline.h ****         const T a = line_[(write_ptr_ + delay_integral) % max_size];
+  83:../../DaisySP/Source/Utility/delayline.h ****         const T b = line_[(write_ptr_ + delay_integral + 1) % max_size];
+  84:../../DaisySP/Source/Utility/delayline.h ****         return a + (b - a) * delay_fractional;
+  85:../../DaisySP/Source/Utility/delayline.h ****     }
+  86:../../DaisySP/Source/Utility/delayline.h **** 
+  87:../../DaisySP/Source/Utility/delayline.h ****     inline const T ReadHermite(float delay) const
+  88:../../DaisySP/Source/Utility/delayline.h ****     {
+  89:../../DaisySP/Source/Utility/delayline.h ****         int32_t delay_integral   = static_cast<int32_t>(delay);
+ 1071              		.loc 2 89 17 is_stmt 0 view .LVU253
+ 1072 0036 FDEEC77A 		vcvt.s32.f32	s15, s14
+  90:../../DaisySP/Source/Utility/delayline.h ****         float   delay_fractional = delay - static_cast<float>(delay_integral);
+  91:../../DaisySP/Source/Utility/delayline.h **** 
+  92:../../DaisySP/Source/Utility/delayline.h ****         int32_t     t     = (write_ptr_ + delay_integral + max_size);
+ 1073              		.loc 2 92 41 view .LVU254
+ 1074 003a 6368     		ldr	r3, [r4, #4]
+  93:../../DaisySP/Source/Utility/delayline.h ****         const T     xm1   = line_[(t - 1) % max_size];
+  94:../../DaisySP/Source/Utility/delayline.h ****         const T     x0    = line_[(t) % max_size];
+ 1075              		.loc 2 94 21 view .LVU255
+ 1076 003c 41F6FF76 		movw	r6, #8191
+ 1077              	.LBE300:
+ 1078              	.LBE299:
+ 1079              		.loc 1 101 20 view .LVU256
+ 1080 0040 C5ED136A 		vstr.32	s13, [r5, #76]
+ 102:Source/KarplusString.cpp ****         // delay   = delay * damping_compensation;
+ 103:Source/KarplusString.cpp ****         s = string_.ReadHermite(delay);
+ 1081              		.loc 1 103 9 is_stmt 1 view .LVU257
+ 1082              	.LVL41:
+ 1083              	.LBB305:
+ 1084              	.LBI299:
+  87:../../DaisySP/Source/Utility/delayline.h ****     {
+ 1085              		.loc 2 87 20 view .LVU258
+ 1086              	.LBB301:
+  95:../../DaisySP/Source/Utility/delayline.h ****         const T     x1    = line_[(t + 1) % max_size];
+  96:../../DaisySP/Source/Utility/delayline.h ****         const T     x2    = line_[(t + 2) % max_size];
+  97:../../DaisySP/Source/Utility/delayline.h ****         const float c     = (x1 - xm1) * 0.5f;
+  98:../../DaisySP/Source/Utility/delayline.h ****         const float v     = x0 - x1;
+  99:../../DaisySP/Source/Utility/delayline.h ****         const float w     = c + v;
+ 1087              		.loc 2 99 21 is_stmt 0 view .LVU259
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccxGTjEK.s 			page 29
+
+
+ 1088 0044 B6EE005A 		vmov.f32	s10, #5.0e-1
+ 1089              	.LBE301:
+ 1090              	.LBE305:
+ 104:Source/KarplusString.cpp ****         s += in;
+ 105:Source/KarplusString.cpp ****         s = daisysp::fclamp(s, -20.f, +20.f);
+ 106:Source/KarplusString.cpp **** 
+ 107:Source/KarplusString.cpp ****         s = dc_blocker_.Process(s);
+ 1091              		.loc 1 107 32 view .LVU260
+ 1092 0048 48F23800 		movw	r0, #32824
+ 1093              	.LVL42:
+ 1094              	.LBB306:
+ 1095              	.LBB302:
+  92:../../DaisySP/Source/Utility/delayline.h ****         const T     xm1   = line_[(t - 1) % max_size];
+ 1096              		.loc 2 92 41 view .LVU261
+ 1097 004c 17EE902A 		vmov	r2, s15	@ int
+  90:../../DaisySP/Source/Utility/delayline.h **** 
+ 1098              		.loc 2 90 44 view .LVU262
+ 1099 0050 F8EEE77A 		vcvt.f32.s32	s15, s15
+ 1100              	.LVL43:
+  90:../../DaisySP/Source/Utility/delayline.h **** 
+ 1101              		.loc 2 90 44 view .LVU263
+ 1102              	.LBE302:
+ 1103              	.LBE306:
+ 1104              	.LBB307:
+ 1105              	.LBB308:
+ 1106              	.LBB309:
+  36:../../DaisySP/Source/Utility/dsp.h **** #else
+ 1107              		.loc 4 36 5 view .LVU264
+ 1108 0054 FBEE043A 		vmov.f32	s7, #-2.0e+1
+ 1109              	.LBE309:
+ 1110              	.LBE308:
+ 1111              	.LBE307:
+ 1112              		.loc 1 107 32 view .LVU265
+ 1113 0058 2044     		add	r0, r0, r4
+ 1114              	.LBB318:
+ 1115              	.LBB303:
+  92:../../DaisySP/Source/Utility/delayline.h ****         const T     xm1   = line_[(t - 1) % max_size];
+ 1116              		.loc 2 92 41 view .LVU266
+ 1117 005a 1344     		add	r3, r3, r2
+ 1118              	.LBE303:
+ 1119              	.LBE318:
+ 1120              	.LBB319:
+ 1121              	.LBB312:
+ 1122              	.LBB313:
+  47:../../DaisySP/Source/Utility/dsp.h **** #else
+ 1123              		.loc 4 47 5 view .LVU267
+ 1124 005c B3EE044A 		vmov.f32	s8, #2.0e+1
+ 1125              	.LBE313:
+ 1126              	.LBE312:
+ 1127              	.LBE319:
+ 1128              	.LBB320:
+ 1129              	.LBB304:
+  90:../../DaisySP/Source/Utility/delayline.h **** 
+ 1130              		.loc 2 90 17 view .LVU268
+ 1131 0060 37EE677A 		vsub.f32	s14, s14, s15
+ 1132              	.LVL44:
+  94:../../DaisySP/Source/Utility/delayline.h ****         const T     x1    = line_[(t + 1) % max_size];
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccxGTjEK.s 			page 30
+
+
+ 1133              		.loc 2 94 21 view .LVU269
+ 1134 0064 C3F30C02 		ubfx	r2, r3, #0, #13
+ 1135              	.LVL45:
+  94:../../DaisySP/Source/Utility/delayline.h ****         const T     x1    = line_[(t + 1) % max_size];
+ 1136              		.loc 2 94 21 view .LVU270
+ 1137 0068 04EB8202 		add	r2, r4, r2, lsl #2
+ 1138 006c 92ED036A 		vldr.32	s12, [r2, #12]
+ 1139              	.LVL46:
+  95:../../DaisySP/Source/Utility/delayline.h ****         const T     x2    = line_[(t + 2) % max_size];
+ 1140              		.loc 2 95 43 view .LVU271
+ 1141 0070 42F20102 		movw	r2, #8193
+ 1142 0074 1A44     		add	r2, r2, r3
+ 1143 0076 C2F30C02 		ubfx	r2, r2, #0, #13
+  95:../../DaisySP/Source/Utility/delayline.h ****         const T     x2    = line_[(t + 2) % max_size];
+ 1144              		.loc 2 95 21 view .LVU272
+ 1145 007a 04EB8202 		add	r2, r4, r2, lsl #2
+ 1146 007e D2ED035A 		vldr.32	s11, [r2, #12]
+ 1147              	.LVL47:
+  96:../../DaisySP/Source/Utility/delayline.h ****         const float c     = (x1 - xm1) * 0.5f;
+ 1148              		.loc 2 96 43 view .LVU273
+ 1149 0082 42F20202 		movw	r2, #8194
+ 1150 0086 1A44     		add	r2, r2, r3
+  93:../../DaisySP/Source/Utility/delayline.h ****         const T     x0    = line_[(t) % max_size];
+ 1151              		.loc 2 93 43 view .LVU274
+ 1152 0088 3344     		add	r3, r3, r6
+ 1153              	.LVL48:
+  98:../../DaisySP/Source/Utility/delayline.h ****         const float w     = c + v;
+ 1154              		.loc 2 98 21 view .LVU275
+ 1155 008a 76EE656A 		vsub.f32	s13, s12, s11
+  93:../../DaisySP/Source/Utility/delayline.h ****         const T     x0    = line_[(t) % max_size];
+ 1156              		.loc 2 93 43 view .LVU276
+ 1157 008e C3F30C03 		ubfx	r3, r3, #0, #13
+ 1158              	.LVL49:
+  96:../../DaisySP/Source/Utility/delayline.h ****         const float c     = (x1 - xm1) * 0.5f;
+ 1159              		.loc 2 96 43 view .LVU277
+ 1160 0092 C2F30C02 		ubfx	r2, r2, #0, #13
+  93:../../DaisySP/Source/Utility/delayline.h ****         const T     x0    = line_[(t) % max_size];
+ 1161              		.loc 2 93 21 view .LVU278
+ 1162 0096 04EB8303 		add	r3, r4, r3, lsl #2
+  96:../../DaisySP/Source/Utility/delayline.h ****         const float c     = (x1 - xm1) * 0.5f;
+ 1163              		.loc 2 96 21 view .LVU279
+ 1164 009a 04EB8202 		add	r2, r4, r2, lsl #2
+  97:../../DaisySP/Source/Utility/delayline.h ****         const float v     = x0 - x1;
+ 1165              		.loc 2 97 33 view .LVU280
+ 1166 009e D3ED037A 		vldr.32	s15, [r3, #12]
+  96:../../DaisySP/Source/Utility/delayline.h ****         const float c     = (x1 - xm1) * 0.5f;
+ 1167              		.loc 2 96 21 view .LVU281
+ 1168 00a2 D2ED034A 		vldr.32	s9, [r2, #12]
+ 1169              	.LVL50:
+  97:../../DaisySP/Source/Utility/delayline.h ****         const float v     = x0 - x1;
+ 1170              		.loc 2 97 33 view .LVU282
+ 1171 00a6 75EEE75A 		vsub.f32	s11, s11, s15
+ 1172              	.LVL51:
+ 1173              		.loc 2 99 21 view .LVU283
+ 1174 00aa F0EE667A 		vmov.f32	s15, s13
+ 100:../../DaisySP/Source/Utility/delayline.h ****         const float a     = w + v + (x2 - x0) * 0.5f;
+ 1175              		.loc 2 100 41 view .LVU284
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccxGTjEK.s 			page 31
+
+
+ 1176 00ae 74EEC64A 		vsub.f32	s9, s9, s12
+ 1177              	.LVL52:
+  99:../../DaisySP/Source/Utility/delayline.h ****         const float a     = w + v + (x2 - x0) * 0.5f;
+ 1178              		.loc 2 99 21 view .LVU285
+ 1179 00b2 E5EE857A 		vfma.f32	s15, s11, s10
+ 1180              	.LVL53:
+ 1181              		.loc 2 100 31 view .LVU286
+ 1182 00b6 76EEA76A 		vadd.f32	s13, s13, s15
+ 1183              	.LVL54:
+ 1184              		.loc 2 100 21 view .LVU287
+ 1185 00ba E4EE856A 		vfma.f32	s13, s9, s10
+ 1186              	.LVL55:
+ 101:../../DaisySP/Source/Utility/delayline.h ****         const float b_neg = w + a;
+ 1187              		.loc 2 101 21 view .LVU288
+ 1188 00be 77EEA67A 		vadd.f32	s15, s15, s13
+ 1189              	.LVL56:
+ 102:../../DaisySP/Source/Utility/delayline.h ****         const float f     = delay_fractional;
+ 103:../../DaisySP/Source/Utility/delayline.h ****         return (((a * f) - b_neg) * f + c) * f + x0;
+ 1190              		.loc 2 103 26 view .LVU289
+ 1191 00c2 D7EE267A 		vfnms.f32	s15, s14, s13
+ 1192              	.LVL57:
+ 1193              		.loc 2 103 35 view .LVU290
+ 1194 00c6 67EE277A 		vmul.f32	s15, s14, s15
+ 1195              		.loc 2 103 39 view .LVU291
+ 1196 00ca E5EE857A 		vfma.f32	s15, s11, s10
+ 1197              		.loc 2 103 50 view .LVU292
+ 1198 00ce A7EE276A 		vfma.f32	s12, s14, s15
+ 1199              	.LVL58:
+ 1200              		.loc 2 103 50 view .LVU293
+ 1201              	.LBE304:
+ 1202              	.LBE320:
+ 104:Source/KarplusString.cpp ****         s = daisysp::fclamp(s, -20.f, +20.f);
+ 1203              		.loc 1 104 9 is_stmt 1 view .LVU294
+ 105:Source/KarplusString.cpp **** 
+ 1204              		.loc 1 105 9 view .LVU295
+ 1205              	.LBB321:
+ 1206              	.LBI307:
+  56:../../DaisySP/Source/Utility/dsp.h **** {
+ 1207              		.loc 4 56 14 view .LVU296
+ 1208              	.LBE321:
+ 1209              	.LBE298:
+ 1210              	.LBE297:
+ 1211              		.loc 4 58 5 view .LVU297
+ 1212              	.LBB333:
+ 1213              	.LBB330:
+ 1214              	.LBB322:
+ 1215              	.LBB315:
+ 1216              	.LBI308:
+  32:../../DaisySP/Source/Utility/dsp.h **** {
+ 1217              		.loc 4 32 14 view .LVU298
+ 1218              	.LBB310:
+  34:../../DaisySP/Source/Utility/dsp.h **** #ifdef __arm__
+ 1219              		.loc 4 34 5 view .LVU299
+  36:../../DaisySP/Source/Utility/dsp.h **** #else
+ 1220              		.loc 4 36 5 view .LVU300
+ 1221              	.LBE310:
+ 1222              	.LBE315:
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccxGTjEK.s 			page 32
+
+
+ 1223              	.LBE322:
+ 104:Source/KarplusString.cpp ****         s = daisysp::fclamp(s, -20.f, +20.f);
+ 1224              		.loc 1 104 11 is_stmt 0 view .LVU301
+ 1225 00d2 30EE060A 		vadd.f32	s0, s0, s12
+ 1226              	.LVL59:
+ 1227              	.LBB323:
+ 1228              	.LBB316:
+ 1229              	.LBB311:
+  36:../../DaisySP/Source/Utility/dsp.h **** #else
+ 1230              		.loc 4 36 5 view .LVU302
+ 1231              		.syntax unified
+ 1232              	@ 36 "../../DaisySP/Source/Utility/dsp.h" 1
+ 1233 00d6 80FE230A 		vmaxnm.f32 s0, s0, s7
+ 1234              	@ 0 "" 2
+ 1235              	.LVL60:
+  40:../../DaisySP/Source/Utility/dsp.h **** }
+ 1236              		.loc 4 40 5 is_stmt 1 view .LVU303
+  40:../../DaisySP/Source/Utility/dsp.h **** }
+ 1237              		.loc 4 40 5 is_stmt 0 view .LVU304
+ 1238              		.thumb
+ 1239              		.syntax unified
+ 1240              	.LBE311:
+ 1241              	.LBE316:
+ 1242              	.LBB317:
+ 1243              	.LBI312:
+  43:../../DaisySP/Source/Utility/dsp.h **** {
+ 1244              		.loc 4 43 14 is_stmt 1 view .LVU305
+ 1245              	.LBB314:
+  45:../../DaisySP/Source/Utility/dsp.h **** #ifdef __arm__
+ 1246              		.loc 4 45 5 view .LVU306
+  47:../../DaisySP/Source/Utility/dsp.h **** #else
+ 1247              		.loc 4 47 5 view .LVU307
+ 1248              		.syntax unified
+ 1249              	@ 47 "../../DaisySP/Source/Utility/dsp.h" 1
+ 1250 00da 80FE440A 		vminnm.f32 s0, s0, s8
+ 1251              	@ 0 "" 2
+ 1252              	.LVL61:
+  51:../../DaisySP/Source/Utility/dsp.h **** }
+ 1253              		.loc 4 51 5 view .LVU308
+  51:../../DaisySP/Source/Utility/dsp.h **** }
+ 1254              		.loc 4 51 5 is_stmt 0 view .LVU309
+ 1255              		.thumb
+ 1256              		.syntax unified
+ 1257              	.LBE314:
+ 1258              	.LBE317:
+ 1259              	.LBE323:
+ 1260              		.loc 1 107 9 is_stmt 1 view .LVU310
+ 1261              		.loc 1 107 32 is_stmt 0 view .LVU311
+ 1262 00de FFF7FEFF 		bl	_ZN7daisysp7DcBlock7ProcessEf
+ 1263              	.LVL62:
+ 108:Source/KarplusString.cpp ****         s *= 0.8f;
+ 1264              		.loc 1 108 9 is_stmt 1 view .LVU312
+ 1265              		.loc 1 108 11 is_stmt 0 view .LVU313
+ 1266 00e2 DFED1C7A 		vldr.32	s15, .L27+8
+ 1267              	.LVL63:
+ 109:Source/KarplusString.cpp **** 
+ 110:Source/KarplusString.cpp ****         s = iir_damping_filter_.Process(s);
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccxGTjEK.s 			page 33
+
+
+ 1268              		.loc 1 110 9 is_stmt 1 view .LVU314
+ 1269              		.loc 1 110 40 is_stmt 0 view .LVU315
+ 1270 00e6 48F21C00 		movw	r0, #32796
+ 1271 00ea 20EE270A 		vmul.f32	s0, s0, s15
+ 1272              	.LVL64:
+ 1273              		.loc 1 110 40 view .LVU316
+ 1274 00ee 2044     		add	r0, r0, r4
+ 1275 00f0 FFF7FEFF 		bl	_ZN7daisysp4Tone7ProcessEf
+ 1276              	.LVL65:
+ 1277              	.LBB324:
+ 1278              	.LBB325:
+  64:../../DaisySP/Source/Utility/delayline.h ****         write_ptr_        = (write_ptr_ - 1 + max_size) % max_size;
+ 1279              		.loc 2 64 15 view .LVU317
+ 1280 00f4 6368     		ldr	r3, [r4, #4]
+ 1281              	.LBE325:
+ 1282              	.LBE324:
+ 1283              	.LBE330:
+ 1284              	.LBE333:
+ 111:Source/KarplusString.cpp ****         string_.Write(s);
+ 112:Source/KarplusString.cpp **** 
+ 113:Source/KarplusString.cpp ****         out_sample_[1] = out_sample_[0];
+ 114:Source/KarplusString.cpp ****         out_sample_[0] = s;
+ 115:Source/KarplusString.cpp ****     }
+ 116:Source/KarplusString.cpp **** 
+ 117:Source/KarplusString.cpp ****     crossfade_.SetPos(src_phase_);
+ 1285              		.loc 1 117 22 view .LVU318
+ 1286 00f6 D5ED137A 		vldr.32	s15, [r5, #76]
+ 1287              	.LVL66:
+ 1288              	.LBB334:
+ 1289              	.LBB331:
+ 111:Source/KarplusString.cpp ****         string_.Write(s);
+ 1290              		.loc 1 111 9 is_stmt 1 view .LVU319
+ 1291              	.LBB328:
+ 1292              	.LBI324:
+  62:../../DaisySP/Source/Utility/delayline.h ****     {
+ 1293              		.loc 2 62 17 view .LVU320
+ 1294              	.LBB326:
+  65:../../DaisySP/Source/Utility/delayline.h ****     }
+ 1295              		.loc 2 65 45 is_stmt 0 view .LVU321
+ 1296 00fa 1E44     		add	r6, r6, r3
+  64:../../DaisySP/Source/Utility/delayline.h ****         write_ptr_        = (write_ptr_ - 1 + max_size) % max_size;
+ 1297              		.loc 2 64 27 view .LVU322
+ 1298 00fc 04EB8303 		add	r3, r4, r3, lsl #2
+  65:../../DaisySP/Source/Utility/delayline.h ****     }
+ 1299              		.loc 2 65 57 view .LVU323
+ 1300 0100 C6F30C06 		ubfx	r6, r6, #0, #13
+  64:../../DaisySP/Source/Utility/delayline.h ****         write_ptr_        = (write_ptr_ - 1 + max_size) % max_size;
+ 1301              		.loc 2 64 27 view .LVU324
+ 1302 0104 83ED030A 		vstr.32	s0, [r3, #12]
+ 1303              	.LBE326:
+ 1304              	.LBE328:
+ 113:Source/KarplusString.cpp ****         out_sample_[0] = s;
+ 1305              		.loc 1 113 24 view .LVU325
+ 1306 0108 2B6D     		ldr	r3, [r5, #80]	@ float
+ 1307              	.LBB329:
+ 1308              	.LBB327:
+  65:../../DaisySP/Source/Utility/delayline.h ****     }
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccxGTjEK.s 			page 34
+
+
+ 1309              		.loc 2 65 27 view .LVU326
+ 1310 010a 6660     		str	r6, [r4, #4]
+ 1311              	.LVL67:
+  65:../../DaisySP/Source/Utility/delayline.h ****     }
+ 1312              		.loc 2 65 27 view .LVU327
+ 1313              	.LBE327:
+ 1314              	.LBE329:
+ 113:Source/KarplusString.cpp ****         out_sample_[0] = s;
+ 1315              		.loc 1 113 9 is_stmt 1 view .LVU328
+ 114:Source/KarplusString.cpp ****     }
+ 1316              		.loc 1 114 24 is_stmt 0 view .LVU329
+ 1317 010c 85ED140A 		vstr.32	s0, [r5, #80]
+ 113:Source/KarplusString.cpp ****         out_sample_[0] = s;
+ 1318              		.loc 1 113 24 view .LVU330
+ 1319 0110 6B65     		str	r3, [r5, #84]	@ float
+ 114:Source/KarplusString.cpp ****     }
+ 1320              		.loc 1 114 9 is_stmt 1 view .LVU331
+ 1321              	.LVL68:
+ 1322              	.L21:
+ 114:Source/KarplusString.cpp ****     }
+ 1323              		.loc 1 114 9 is_stmt 0 view .LVU332
+ 1324              	.LBE331:
+ 1325              	.LBE334:
+ 1326              		.loc 1 117 5 is_stmt 1 view .LVU333
+ 1327              	.LBB335:
+ 1328              	.LBI335:
+  52:../../DaisySP/Source/Dynamics/crossfade.h ****     /** processes CrossFade and returns single sample
+  53:../../DaisySP/Source/Dynamics/crossfade.h ****     */
+  54:../../DaisySP/Source/Dynamics/crossfade.h ****     float Process(float &in1, float &in2);
+  55:../../DaisySP/Source/Dynamics/crossfade.h **** 
+  56:../../DaisySP/Source/Dynamics/crossfade.h **** 
+  57:../../DaisySP/Source/Dynamics/crossfade.h ****     /** Sets position of CrossFade between two input signals
+  58:../../DaisySP/Source/Dynamics/crossfade.h ****         Input range: 0 to 1
+  59:../../DaisySP/Source/Dynamics/crossfade.h ****     */
+  60:../../DaisySP/Source/Dynamics/crossfade.h ****     inline void SetPos(float pos) { pos_ = pos; }
+ 1329              		.loc 5 60 17 view .LVU334
+ 1330              	.LBB336:
+ 1331              		.loc 5 60 37 view .LVU335
+ 1332              	.LBE336:
+ 1333              	.LBE335:
+ 118:Source/KarplusString.cpp ****     return crossfade_.Process(out_sample_[1], out_sample_[0]);
+ 1334              		.loc 1 118 30 is_stmt 0 view .LVU336
+ 1335 0112 48F25002 		movw	r2, #32848
+ 1336 0116 48F25401 		movw	r1, #32852
+ 1337 011a 48F24400 		movw	r0, #32836
+ 1338              	.LBB338:
+ 1339              	.LBB337:
+ 1340              		.loc 5 60 42 view .LVU337
+ 1341 011e C5ED117A 		vstr.32	s15, [r5, #68]
+ 1342              	.LVL69:
+ 1343              		.loc 5 60 42 view .LVU338
+ 1344              	.LBE337:
+ 1345              	.LBE338:
+ 1346              		.loc 1 118 5 is_stmt 1 view .LVU339
+ 1347              		.loc 1 118 30 is_stmt 0 view .LVU340
+ 1348 0122 2244     		add	r2, r2, r4
+ 1349 0124 2144     		add	r1, r1, r4
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccxGTjEK.s 			page 35
+
+
+ 1350 0126 2044     		add	r0, r0, r4
+ 119:Source/KarplusString.cpp **** }
+ 1351              		.loc 1 119 1 view .LVU341
+ 1352 0128 BDE87040 		pop	{r4, r5, r6, lr}
+ 1353              		.cfi_remember_state
+ 1354              		.cfi_restore 14
+ 1355              		.cfi_restore 6
+ 1356              		.cfi_restore 5
+ 1357              		.cfi_restore 4
+ 1358              		.cfi_def_cfa_offset 0
+ 1359              	.LVL70:
+ 118:Source/KarplusString.cpp ****     return crossfade_.Process(out_sample_[1], out_sample_[0]);
+ 1360              		.loc 1 118 30 view .LVU342
+ 1361 012c FFF7FEBF 		b	_ZN7daisysp9CrossFade7ProcessERfS1_
+ 1362              	.LVL71:
+ 1363              	.L26:
+ 1364              		.cfi_restore_state
+  97:Source/KarplusString.cpp ****     if(src_phase_ > 1.0f)
+ 1365              		.loc 1 97 5 is_stmt 1 view .LVU343
+  97:Source/KarplusString.cpp ****     if(src_phase_ > 1.0f)
+ 1366              		.loc 1 97 16 is_stmt 0 view .LVU344
+ 1367 0130 95ED136A 		vldr.32	s12, [r5, #76]
+ 1368 0134 77EE867A 		vadd.f32	s15, s15, s12
+ 1369              	.LVL72:
+ 1370              	.LBB339:
+  98:Source/KarplusString.cpp ****     {
+ 1371              		.loc 1 98 5 view .LVU345
+ 1372 0138 F4EEE67A 		vcmpe.f32	s15, s13
+ 1373              	.LBE339:
+  97:Source/KarplusString.cpp ****     if(src_phase_ > 1.0f)
+ 1374              		.loc 1 97 16 view .LVU346
+ 1375 013c C5ED137A 		vstr.32	s15, [r5, #76]
+  98:Source/KarplusString.cpp ****     {
+ 1376              		.loc 1 98 5 is_stmt 1 view .LVU347
+ 1377              	.LBB340:
+ 1378 0140 F1EE10FA 		vmrs	APSR_nzcv, FPSCR
+ 1379 0144 E5DD     		ble	.L21
+ 1380              	.LBB332:
+ 101:Source/KarplusString.cpp ****         // delay   = delay * damping_compensation;
+ 1381              		.loc 1 101 20 is_stmt 0 view .LVU348
+ 1382 0146 77EEE66A 		vsub.f32	s13, s15, s13
+ 1383 014a 74E7     		b	.L20
+ 1384              	.L28:
+ 1385              		.align	2
+ 1386              	.L27:
+ 1387 014c 00E0FF45 		.word	1174396928
+ 1388 0150 72F97F3F 		.word	1065351538
+ 1389 0154 CDCC4C3F 		.word	1061997773
+ 1390              	.LBE332:
+ 1391              	.LBE340:
+ 1392              		.cfi_endproc
+ 1393              	.LFE3658:
+ 1395              		.section	.text._ZN10infrasonic13KarplusString7ProcessEf,"ax",%progbits
+ 1396              		.align	1
+ 1397              		.p2align 2,,3
+ 1398              		.global	_ZN10infrasonic13KarplusString7ProcessEf
+ 1399              		.syntax unified
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccxGTjEK.s 			page 36
+
+
+ 1400              		.thumb
+ 1401              		.thumb_func
+ 1402              		.fpu fpv5-d16
+ 1404              	_ZN10infrasonic13KarplusString7ProcessEf:
+ 1405              	.LVL73:
+ 1406              	.LFB3654:
+  38:Source/KarplusString.cpp ****     return ProcessInternal(in);
+ 1407              		.loc 1 38 1 is_stmt 1 view -0
+ 1408              		.cfi_startproc
+ 1409              		@ args = 0, pretend = 0, frame = 0
+ 1410              		@ frame_needed = 0, uses_anonymous_args = 0
+ 1411              		@ link register save eliminated.
+  39:Source/KarplusString.cpp **** }
+ 1412              		.loc 1 39 5 view .LVU350
+  39:Source/KarplusString.cpp **** }
+ 1413              		.loc 1 39 27 is_stmt 0 view .LVU351
+ 1414 0000 FFF7FEBF 		b	_ZN10infrasonic13KarplusString15ProcessInternalEf
+ 1415              	.LVL74:
+  39:Source/KarplusString.cpp **** }
+ 1416              		.loc 1 39 27 view .LVU352
+ 1417              		.cfi_endproc
+ 1418              	.LFE3654:
+ 1420              		.text
+ 1421              	.Letext0:
+ 1422              		.file 6 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\inc
+ 1423              		.file 7 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\inc
+ 1424              		.file 8 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\inc
+ 1425              		.file 9 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\lib\\gcc\\arm-none
+ 1426              		.file 10 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
+ 1427              		.file 11 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
+ 1428              		.file 12 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
+ 1429              		.file 13 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
+ 1430              		.file 14 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
+ 1431              		.file 15 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
+ 1432              		.file 16 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
+ 1433              		.file 17 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
+ 1434              		.file 18 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
+ 1435              		.file 19 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
+ 1436              		.file 20 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
+ 1437              		.file 21 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
+ 1438              		.file 22 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
+ 1439              		.file 23 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
+ 1440              		.file 24 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
+ 1441              		.file 25 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
+ 1442              		.file 26 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
+ 1443              		.file 27 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
+ 1444              		.file 28 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
+ 1445              		.file 29 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
+ 1446              		.file 30 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
+ 1447              		.file 31 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
+ 1448              		.file 32 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
+ 1449              		.file 33 "../../DaisySP/Source/Control/adenv.h"
+ 1450              		.file 34 "../../DaisySP/Source/Utility/dcblock.h"
+ 1451              		.file 35 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\lib\\gcc\\arm-non
+ 1452              		.file 36 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
+ 1453              		.file 37 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
+ 1454              		.file 38 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccxGTjEK.s 			page 37
+
+
+ 1455              		.file 39 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
+ 1456              		.file 40 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
+ 1457              		.file 41 "Source/KarplusString.h"
+ 1458              		.file 42 "<built-in>"
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccxGTjEK.s 			page 38
+
+
+DEFINED SYMBOLS
+                            *ABS*:00000000 KarplusString.cpp
+C:\Users\tomoff\AppData\Local\Temp\ccxGTjEK.s:17     .text._ZN10infrasonic13KarplusString5ResetEv:00000000 $t
+C:\Users\tomoff\AppData\Local\Temp\ccxGTjEK.s:26     .text._ZN10infrasonic13KarplusString5ResetEv:00000000 _ZN10infrasonic13KarplusString5ResetEv
+C:\Users\tomoff\AppData\Local\Temp\ccxGTjEK.s:151    .text._ZN10infrasonic13KarplusString5ResetEv:00000050 $d
+C:\Users\tomoff\AppData\Local\Temp\ccxGTjEK.s:156    .text._ZN10infrasonic13KarplusString4InitEf:00000000 $t
+C:\Users\tomoff\AppData\Local\Temp\ccxGTjEK.s:164    .text._ZN10infrasonic13KarplusString4InitEf:00000000 _ZN10infrasonic13KarplusString4InitEf
+C:\Users\tomoff\AppData\Local\Temp\ccxGTjEK.s:676    .text._ZN10infrasonic13KarplusString4InitEf:00000094 $d
+C:\Users\tomoff\AppData\Local\Temp\ccxGTjEK.s:683    .text._ZN10infrasonic13KarplusString7SetFreqEf:00000000 $t
+C:\Users\tomoff\AppData\Local\Temp\ccxGTjEK.s:691    .text._ZN10infrasonic13KarplusString7SetFreqEf:00000000 _ZN10infrasonic13KarplusString7SetFreqEf
+C:\Users\tomoff\AppData\Local\Temp\ccxGTjEK.s:776    .text._ZN10infrasonic13KarplusString7SetFreqEf:00000024 $d
+C:\Users\tomoff\AppData\Local\Temp\ccxGTjEK.s:781    .text._ZN10infrasonic13KarplusString13SetBrightnessEf:00000000 $t
+C:\Users\tomoff\AppData\Local\Temp\ccxGTjEK.s:789    .text._ZN10infrasonic13KarplusString13SetBrightnessEf:00000000 _ZN10infrasonic13KarplusString13SetBrightnessEf
+C:\Users\tomoff\AppData\Local\Temp\ccxGTjEK.s:863    .text._ZN10infrasonic13KarplusString13SetBrightnessEf:0000001c $d
+C:\Users\tomoff\AppData\Local\Temp\ccxGTjEK.s:868    .text._ZN10infrasonic13KarplusString10SetDampingEf:00000000 $t
+C:\Users\tomoff\AppData\Local\Temp\ccxGTjEK.s:876    .text._ZN10infrasonic13KarplusString10SetDampingEf:00000000 _ZN10infrasonic13KarplusString10SetDampingEf
+C:\Users\tomoff\AppData\Local\Temp\ccxGTjEK.s:950    .text._ZN10infrasonic13KarplusString10SetDampingEf:0000001c $d
+C:\Users\tomoff\AppData\Local\Temp\ccxGTjEK.s:955    .text._ZN10infrasonic13KarplusString15ProcessInternalEf:00000000 $t
+C:\Users\tomoff\AppData\Local\Temp\ccxGTjEK.s:963    .text._ZN10infrasonic13KarplusString15ProcessInternalEf:00000000 _ZN10infrasonic13KarplusString15ProcessInternalEf
+C:\Users\tomoff\AppData\Local\Temp\ccxGTjEK.s:1387   .text._ZN10infrasonic13KarplusString15ProcessInternalEf:0000014c $d
+C:\Users\tomoff\AppData\Local\Temp\ccxGTjEK.s:1396   .text._ZN10infrasonic13KarplusString7ProcessEf:00000000 $t
+C:\Users\tomoff\AppData\Local\Temp\ccxGTjEK.s:1404   .text._ZN10infrasonic13KarplusString7ProcessEf:00000000 _ZN10infrasonic13KarplusString7ProcessEf
+
+UNDEFINED SYMBOLS
+memset
+_ZN7daisysp4Tone4InitEf
+_ZN7daisysp4Tone21CalculateCoefficientsEv
+_ZN7daisysp7DcBlock4InitEf
+_ZN7daisysp7DcBlock7ProcessEf
+_ZN7daisysp4Tone7ProcessEf
+_ZN7daisysp9CrossFade7ProcessERfS1_

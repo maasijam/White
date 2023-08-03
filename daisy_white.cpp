@@ -75,6 +75,8 @@ void DaisyWhite::Init(bool boost)
                              seed.GetPin(PIN_MUX_SEL_2));
     
     seed.adc.Init(adc_cfg,3,daisy::AdcHandle::OVS_128);
+
+   
  
     //seed.adc.Start();
 
