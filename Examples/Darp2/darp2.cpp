@@ -20,7 +20,7 @@
 // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 // THE SOFTWARE.
 // 
-// See http://creativecommons.org/licenses/MIT/ for more information.
+// See http://creativecommons.org/licenses/MIT/ for more information..
 
 #include "../../daisy_white.h"
 #include "daisysp.h"

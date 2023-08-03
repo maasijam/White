@@ -1,4 +1,4 @@
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccpalDi2.s 			page 1
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccLZzO80.s 			page 1
 
 
    1              		.cpu cortex-m7
@@ -58,7 +58,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccpalDi2.s 			page 1
   28:../../daisy_white.h ****         KNOB_6,   /**< */
   29:../../daisy_white.h ****         KNOB_7,   /**< */
   30:../../daisy_white.h ****         KNOB_8,   /**< */
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccpalDi2.s 			page 2
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccLZzO80.s 			page 2
 
 
   31:../../daisy_white.h ****         KNOB_9,   /**< */
@@ -118,7 +118,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccpalDi2.s 			page 1
   85:../../daisy_white.h ****       ORANGE,
   86:../../daisy_white.h ****       DARKGREEN,
   87:../../daisy_white.h ****       DARKBLUE,
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccpalDi2.s 			page 3
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccLZzO80.s 			page 3
 
 
   88:../../daisy_white.h ****       DARKRED,
@@ -178,7 +178,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccpalDi2.s 			page 1
  142:../../daisy_white.h ****     LED_GREEN_6,
  143:../../daisy_white.h ****     LED_GREEN_7,
  144:../../daisy_white.h ****     LED_GREEN_8,
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccpalDi2.s 			page 4
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccLZzO80.s 			page 4
 
 
  145:../../daisy_white.h ****     LED_GREEN_9,
@@ -238,7 +238,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccpalDi2.s 			page 1
   22:../../libDaisy/src/dev/sr_4021.h ****  ** - Q[6-8]             - 2, 12, 3
   23:../../libDaisy/src/dev/sr_4021.h ****  **
   24:../../libDaisy/src/dev/sr_4021.h ****  ** Driver has support for daisy chaining and running up to 2 same-sized 
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccpalDi2.s 			page 5
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccLZzO80.s 			page 5
 
 
   25:../../libDaisy/src/dev/sr_4021.h ****  ** chains in parallel from a single set of clk/latch pins to reduce 
@@ -298,7 +298,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccpalDi2.s 			page 1
   44              	.LBB346:
   45              	.LBI346:
   46              		.file 4 "../../libDaisy/src/sys/system.h"
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccpalDi2.s 			page 6
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccLZzO80.s 			page 6
 
 
    1:../../libDaisy/src/sys/system.h **** #ifndef DSY_SYSTEM_H
@@ -358,7 +358,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccpalDi2.s 			page 1
   55:../../libDaisy/src/sys/system.h ****         SysClkFreq cpu_freq;
   56:../../libDaisy/src/sys/system.h ****         bool       use_dcache;
   57:../../libDaisy/src/sys/system.h ****         bool       use_icache;
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccpalDi2.s 			page 7
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccLZzO80.s 			page 7
 
 
   58:../../libDaisy/src/sys/system.h ****         bool       skip_clocks;
@@ -418,7 +418,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccpalDi2.s 			page 1
   28:../../libDaisy/src/hid/usb.h ****     /** Specified which of the two USB Peripherals to initialize. */
   29:../../libDaisy/src/hid/usb.h ****     enum UsbPeriph
   30:../../libDaisy/src/hid/usb.h ****     {
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccpalDi2.s 			page 8
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccLZzO80.s 			page 8
 
 
   31:../../libDaisy/src/hid/usb.h ****         FS_INTERNAL, /**< Internal pin */
@@ -478,7 +478,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccpalDi2.s 			page 1
   37:../../libDaisy/src/per/adc.h ****         MUX_SEL_1,    /**< & */
   38:../../libDaisy/src/per/adc.h ****         MUX_SEL_2,    /**< & */
   39:../../libDaisy/src/per/adc.h ****         MUX_SEL_LAST, /**< & */
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccpalDi2.s 			page 9
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccLZzO80.s 			page 9
 
 
   40:../../libDaisy/src/per/adc.h ****     };
@@ -538,7 +538,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccpalDi2.s 			page 1
   59              		.loc 6 93 5 is_stmt 1 view .LVU8
   60              		.loc 6 93 5 is_stmt 0 view .LVU9
   61              	.LBE348:
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccpalDi2.s 			page 10
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccLZzO80.s 			page 10
 
 
   62              	.LBB349:
@@ -598,7 +598,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccpalDi2.s 			page 1
   52:../../libDaisy/src/hid/audio.h **** 
   53:../../libDaisy/src/hid/audio.h ****     enum class Result
   54:../../libDaisy/src/hid/audio.h ****     {
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccpalDi2.s 			page 11
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccLZzO80.s 			page 11
 
 
   55:../../libDaisy/src/hid/audio.h ****         OK,
@@ -658,7 +658,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccpalDi2.s 			page 1
   78              		.weak	_ZN6plaits8SettingsD2Ev
   79              		.syntax unified
   80              		.thumb
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccpalDi2.s 			page 12
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccLZzO80.s 			page 12
 
 
   81              		.thumb_func
@@ -718,7 +718,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccpalDi2.s 			page 1
   49:settings.h    ****   PATCHED_LAST
   50:settings.h    **** };
   51:settings.h    **** 
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccpalDi2.s 			page 13
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccLZzO80.s 			page 13
 
 
   52:settings.h    **** struct State {
@@ -778,7 +778,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccpalDi2.s 			page 1
  106:settings.h    ****             {
  107:settings.h    ****                 return false;
  108:settings.h    ****             }else
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccpalDi2.s 			page 14
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccLZzO80.s 			page 14
 
 
  109:settings.h    ****             {
@@ -838,7 +838,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccpalDi2.s 			page 1
  163:settings.h    ****     }
  164:settings.h    **** 
  165:settings.h    ****     /** @brief Not equal operator */
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccpalDi2.s 			page 15
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccLZzO80.s 			page 15
 
 
  166:settings.h    ****     bool operator!=(const CalibrationData &rhs) { return !operator==(rhs); }
@@ -898,7 +898,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccpalDi2.s 			page 1
   26:ui.h          **** //
   27:ui.h          **** // UI and CV processing ("controller" and "view")
   28:ui.h          **** 
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccpalDi2.s 			page 16
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccLZzO80.s 			page 16
 
 
   29:ui.h          **** #ifndef PLAITS_UI_H_
@@ -958,7 +958,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccpalDi2.s 			page 1
   83:ui.h          **** 
   84:ui.h          **** 
   85:ui.h          **** class Ui {
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccpalDi2.s 			page 17
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccLZzO80.s 			page 17
 
 
   86:ui.h          ****  public:
@@ -1018,7 +1018,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccpalDi2.s 			page 1
   10:../../stmlib/dsp/hysteresis_quantizer.h **** // furnished to do so, subject to the following conditions:
   11:../../stmlib/dsp/hysteresis_quantizer.h **** // 
   12:../../stmlib/dsp/hysteresis_quantizer.h **** // The above copyright notice and this permission notice shall be included in
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccpalDi2.s 			page 18
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccLZzO80.s 			page 18
 
 
   13:../../stmlib/dsp/hysteresis_quantizer.h **** // all copies or substantial portions of the Software.
@@ -1078,7 +1078,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccpalDi2.s 			page 1
   67:../../stmlib/dsp/hysteresis_quantizer.h ****   const T& Lookup(const T* array, float value, int num_steps) {
   68:../../stmlib/dsp/hysteresis_quantizer.h ****     return array[Process(value, num_steps)];
   69:../../stmlib/dsp/hysteresis_quantizer.h ****   }
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccpalDi2.s 			page 19
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccLZzO80.s 			page 19
 
 
   70:../../stmlib/dsp/hysteresis_quantizer.h **** 
@@ -1138,11 +1138,11 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccpalDi2.s 			page 1
   19:darp2.cpp     **** // LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
   20:darp2.cpp     **** // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
   21:darp2.cpp     **** // THE SOFTWARE.
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccpalDi2.s 			page 20
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccLZzO80.s 			page 20
 
 
   22:darp2.cpp     **** // 
-  23:darp2.cpp     **** // See http://creativecommons.org/licenses/MIT/ for more information.
+  23:darp2.cpp     **** // See http://creativecommons.org/licenses/MIT/ for more information..
   24:darp2.cpp     **** 
   25:darp2.cpp     **** #include "../../daisy_white.h"
   26:darp2.cpp     **** #include "daisysp.h"
@@ -1198,7 +1198,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccpalDi2.s 			page 1
   76:darp2.cpp     **** 
   77:darp2.cpp     **** 
   78:darp2.cpp     **** 
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccpalDi2.s 			page 21
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccLZzO80.s 			page 21
 
 
   79:darp2.cpp     **** void AudioCallback(AudioHandle::InputBuffer in, AudioHandle::OutputBuffer out, size_t size) {
@@ -1258,7 +1258,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccpalDi2.s 			page 1
   86:darp2.cpp     ****   ui.Poll();
  194              		.loc 12 86 27 view .LVU32
  195 0024 FFF7FEFF 		bl	_ZN5white10DaisyWhite21ProcessAnalogControlsEv
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccpalDi2.s 			page 22
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccLZzO80.s 			page 22
 
 
  196              	.LVL5:
@@ -1318,7 +1318,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccpalDi2.s 			page 1
  224              		.loc 12 97 43 is_stmt 0 view .LVU48
  225 0048 83ED068A 		vstr.32	s16, [r3, #24]
   99:darp2.cpp     ****     modulationsArr_[i]->frequency_patched = true;
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccpalDi2.s 			page 23
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccLZzO80.s 			page 23
 
 
  226              		.loc 12 99 5 is_stmt 1 view .LVU49
@@ -1378,7 +1378,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccpalDi2.s 			page 1
   11:../../libDaisy/src/hid/gatein.h ****    @date    March 2020
   12:../../libDaisy/src/hid/gatein.h ****    @ingroup controls
   13:../../libDaisy/src/hid/gatein.h **** */
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccpalDi2.s 			page 24
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccLZzO80.s 			page 24
 
 
   14:../../libDaisy/src/hid/gatein.h **** class GateIn
@@ -1438,7 +1438,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccpalDi2.s 			page 1
  270              	.LVL10:
  271              	.LBB376:
  272              	.LBI368:
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccpalDi2.s 			page 25
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccLZzO80.s 			page 25
 
 
  273              		.loc 13 57 17 view .LVU66
@@ -1498,7 +1498,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccpalDi2.s 			page 1
  320 00b6 0093     		str	r3, [sp]
  321 00b8 5D4B     		ldr	r3, .L28+20
  322 00ba 50F82700 		ldr	r0, [r0, r7, lsl #2]
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccpalDi2.s 			page 26
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccLZzO80.s 			page 26
 
 
  323 00be 03EB8713 		add	r3, r3, r7, lsl #6
@@ -1558,7 +1558,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccpalDi2.s 			page 1
  354 00e6 43D1     		bne	.L23
  125:darp2.cpp     ****       arpLaux = !ui.mute[0] ? (outputPlaits[0][i].aux / 32768.f) * ui.level[0] : 0.f;
  355              		.loc 12 125 55 discriminator 2 view .LVU92
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccpalDi2.s 			page 27
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccLZzO80.s 			page 27
 
 
  356 00e8 B2F90000 		ldrsh	r0, [r2]
@@ -1618,7 +1618,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccpalDi2.s 			page 1
  127:darp2.cpp     ****       arpRaux = !ui.mute[1] ? (outputPlaits[1][i].aux / 32768.f) * ui.level[1] : 0.f;
  394              		.loc 12 127 55 discriminator 2 view .LVU109
  395 0132 F8EEE66A 		vcvt.f32.s32	s13, s13
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccpalDi2.s 			page 28
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccLZzO80.s 			page 28
 
 
  128:darp2.cpp     **** 
@@ -1678,7 +1678,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccpalDi2.s 			page 1
  440 0168 61E7     		b	.L10
  441              	.LVL25:
  442              	.L6:
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccpalDi2.s 			page 29
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccLZzO80.s 			page 29
 
 
  443              	.LBB377:
@@ -1738,7 +1738,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccpalDi2.s 			page 1
  488 0198 E5EE257A 		vfma.f32	s15, s10, s11
  489              	.LVL33:
  139:darp2.cpp     ****         break;
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccpalDi2.s 			page 30
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccLZzO80.s 			page 30
 
 
  490              		.loc 12 139 9 is_stmt 1 view .LVU139
@@ -1798,7 +1798,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccpalDi2.s 			page 1
  518              		.loc 12 142 41 view .LVU152
  519 01ba 38EE666A 		vsub.f32	s12, s16, s13
  520              	.LVL37:
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccpalDi2.s 			page 31
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccLZzO80.s 			page 31
 
 
  143:darp2.cpp     ****         break;
@@ -1858,7 +1858,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccpalDi2.s 			page 1
  558              		.loc 12 150 7 view .LVU169
  151:darp2.cpp     ****       outR = arpLaux + arpRaux;
  559              		.loc 12 151 7 view .LVU170
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccpalDi2.s 			page 32
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccLZzO80.s 			page 32
 
 
  151:darp2.cpp     ****       outR = arpLaux + arpRaux;
@@ -1918,7 +1918,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccpalDi2.s 			page 1
   31:dsp/voice.h   **** 
   32:dsp/voice.h   **** #include "stmlib/stmlib.h"
   33:dsp/voice.h   **** 
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccpalDi2.s 			page 33
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccLZzO80.s 			page 33
 
 
   34:dsp/voice.h   **** #include "stmlib/dsp/filter.h"
@@ -1978,7 +1978,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccpalDi2.s 			page 1
   88:dsp/voice.h   ****       float low_pass_gate_gain,
   89:dsp/voice.h   ****       float low_pass_gate_frequency,
   90:dsp/voice.h   ****       float low_pass_gate_hf_bleed,
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccpalDi2.s 			page 34
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccLZzO80.s 			page 34
 
 
   91:dsp/voice.h   ****       float* in,
@@ -2038,7 +2038,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccpalDi2.s 			page 1
  145:dsp/voice.h   ****   float level;
  146:dsp/voice.h   ****   float decay;
  147:dsp/voice.h   **** 
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccpalDi2.s 			page 35
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccLZzO80.s 			page 35
 
 
  148:dsp/voice.h   ****   bool frequency_patched;
@@ -2098,7 +2098,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccpalDi2.s 			page 1
  595              		.loc 14 171 45 view .LVU183
  596 01f6 0A68     		ldr	r2, [r1]
  597 01f8 02F58052 		add	r2, r2, #4096
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccpalDi2.s 			page 36
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccLZzO80.s 			page 36
 
 
  598              	.LBE384:
@@ -2158,7 +2158,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccpalDi2.s 			page 1
  647              		.cfi_restore 81
  648              		.cfi_def_cfa_offset 36
  649 0218 BDE8F08F 		pop	{r4, r5, r6, r7, r8, r9, r10, fp, pc}
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccpalDi2.s 			page 37
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccLZzO80.s 			page 37
 
 
  650              	.LVL51:
@@ -2218,7 +2218,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccpalDi2.s 			page 1
  697              		.loc 12 167 13 view .LVU201
  698 0006 8CB0     		sub	sp, sp, #48
  699              		.cfi_def_cfa_offset 80
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccpalDi2.s 			page 38
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccLZzO80.s 			page 38
 
 
  700              		.loc 12 170 10 view .LVU202
@@ -2278,7 +2278,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccpalDi2.s 			page 1
  734              		.file 15 "../../stmlib/utils/buffer_allocator.h"
    1:../../stmlib/utils/buffer_allocator.h **** // Copyright 2014 Emilie Gillet.
    2:../../stmlib/utils/buffer_allocator.h **** //
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccpalDi2.s 			page 39
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccLZzO80.s 			page 39
 
 
    3:../../stmlib/utils/buffer_allocator.h **** // Author: Emilie Gillet (emilie.o.gillet@gmail.com)
@@ -2338,7 +2338,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccpalDi2.s 			page 1
  745 002c 2F4C     		ldr	r4, .L35+4
  746              		.loc 15 46 13 is_stmt 0 view .LVU218
  747 002e 304A     		ldr	r2, .L35+8
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccpalDi2.s 			page 40
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccLZzO80.s 			page 40
 
 
   47:../../stmlib/utils/buffer_allocator.h ****     size_ = size;
@@ -2398,7 +2398,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccpalDi2.s 			page 1
  776              	.LBE441:
  777              	.LBB450:
  778              	.LBB439:
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccpalDi2.s 			page 41
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccLZzO80.s 			page 41
 
 
  779              	.LBB438:
@@ -2458,7 +2458,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccpalDi2.s 			page 1
  820              	.LVL59:
  821              	.LBB445:
  822              	.LBI445:
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccpalDi2.s 			page 42
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccLZzO80.s 			page 42
 
 
   69:../../stmlib/utils/buffer_allocator.h ****     next_ = buffer_;
@@ -2518,7 +2518,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccpalDi2.s 			page 1
  871              	.LVL64:
  183:darp2.cpp     ****     voiceArr_[i] = new Voice();
  872              		.loc 12 183 30 view .LVU260
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccpalDi2.s 			page 43
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccLZzO80.s 			page 43
 
 
  873 0074 41F2F820 		movw	r0, #4856
@@ -2578,7 +2578,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccpalDi2.s 			page 1
   40:dsp/engine/virtual_analog_engine.h **** class VirtualAnalogEngine : public Engine {
   41:dsp/engine/virtual_analog_engine.h ****  public:
   42:dsp/engine/virtual_analog_engine.h ****   VirtualAnalogEngine() { }
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccpalDi2.s 			page 44
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccLZzO80.s 			page 44
 
 
  886              		.loc 16 42 3 view .LVU265
@@ -2638,7 +2638,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccpalDi2.s 			page 1
   50:dsp/engine/engine.h **** };
   51:dsp/engine/engine.h **** 
   52:dsp/engine/engine.h **** struct EngineParameters {
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccpalDi2.s 			page 45
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccLZzO80.s 			page 45
 
 
   53:dsp/engine/engine.h ****   int trigger;
@@ -2698,7 +2698,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccpalDi2.s 			page 1
    7:dsp/engine/../oscillator/variable_shape_oscillator.h **** // in the Software without restriction, including without limitation the rights
    8:dsp/engine/../oscillator/variable_shape_oscillator.h **** // to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
    9:dsp/engine/../oscillator/variable_shape_oscillator.h **** // copies of the Software, and to permit persons to whom the Software is
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccpalDi2.s 			page 46
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccLZzO80.s 			page 46
 
 
   10:dsp/engine/../oscillator/variable_shape_oscillator.h **** // furnished to do so, subject to the following conditions:
@@ -2758,7 +2758,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccpalDi2.s 			page 1
  924              	.LBI406:
  925              		.file 19 "dsp/engine/../oscillator/variable_saw_oscillator.h"
    1:dsp/engine/../oscillator/variable_saw_oscillator.h **** // Copyright 2016 Emilie Gillet.
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccpalDi2.s 			page 47
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccLZzO80.s 			page 47
 
 
    2:dsp/engine/../oscillator/variable_saw_oscillator.h **** //
@@ -2818,7 +2818,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccpalDi2.s 			page 1
    2:dsp/engine2/six_op_engine.h **** //
    3:dsp/engine2/six_op_engine.h **** // Author: Emilie Gillet (emilie.o.gillet@gmail.com)
    4:dsp/engine2/six_op_engine.h **** //
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccpalDi2.s 			page 48
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccLZzO80.s 			page 48
 
 
    5:dsp/engine2/six_op_engine.h **** // Permission is hereby granted, free of charge, to any person obtaining a copy
@@ -2878,7 +2878,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccpalDi2.s 			page 1
   59:dsp/engine2/six_op_engine.h ****     return patch_;
   60:dsp/engine2/six_op_engine.h ****   }
   61:dsp/engine2/six_op_engine.h ****   
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccpalDi2.s 			page 49
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccLZzO80.s 			page 49
 
 
   62:dsp/engine2/six_op_engine.h ****   inline fm::Voice<6>::Parameters* mutable_parameters() {
@@ -2938,7 +2938,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccpalDi2.s 			page 1
    5:dsp/engine2/../fm/algorithms.h **** // Permission is hereby granted, free of charge, to any person obtaining a copy
    6:dsp/engine2/../fm/algorithms.h **** // of this software and associated documentation files (the "Software"), to deal
    7:dsp/engine2/../fm/algorithms.h **** // in the Software without restriction, including without limitation the rights
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccpalDi2.s 			page 50
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccLZzO80.s 			page 50
 
 
    8:dsp/engine2/../fm/algorithms.h **** // to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
@@ -2998,7 +2998,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccpalDi2.s 			page 1
   62:dsp/engine2/../fm/algorithms.h **** // a renderer rendering in a single pass a "tower" of 4 operators).
   63:dsp/engine2/../fm/algorithms.h **** template<int num_operators>
   64:dsp/engine2/../fm/algorithms.h **** class Algorithms {
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccpalDi2.s 			page 51
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccLZzO80.s 			page 51
 
 
   65:dsp/engine2/../fm/algorithms.h ****  public:
@@ -3058,7 +3058,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccpalDi2.s 			page 1
   36:dsp/envelope.h **** class LPGEnvelope {
   37:dsp/envelope.h ****  public:
   38:dsp/envelope.h ****   LPGEnvelope() { }
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccpalDi2.s 			page 52
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccLZzO80.s 			page 52
 
 
   39:dsp/envelope.h ****   ~LPGEnvelope() { }
@@ -3118,7 +3118,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccpalDi2.s 			page 1
   93:dsp/envelope.h ****  private:
   94:dsp/envelope.h ****   float vactrol_state_;
   95:dsp/envelope.h ****   float gain_;
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccpalDi2.s 			page 53
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccLZzO80.s 			page 53
 
 
   96:dsp/envelope.h ****   float frequency_;
@@ -3178,7 +3178,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccpalDi2.s 			page 1
   32:dsp/engine/../physical_modelling/delay_line.h **** #include <algorithm>
   33:dsp/engine/../physical_modelling/delay_line.h **** 
   34:dsp/engine/../physical_modelling/delay_line.h **** #include "stmlib/dsp/dsp.h"
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccpalDi2.s 			page 54
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccLZzO80.s 			page 54
 
 
   35:dsp/engine/../physical_modelling/delay_line.h **** 
@@ -3238,7 +3238,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccpalDi2.s 			page 1
   38:../../stmlib/dsp/limiter.h **** 
   39:../../stmlib/dsp/limiter.h **** namespace stmlib {
   40:../../stmlib/dsp/limiter.h **** 
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccpalDi2.s 			page 55
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccLZzO80.s 			page 55
 
 
   41:../../stmlib/dsp/limiter.h **** class Limiter {
@@ -3298,7 +3298,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccpalDi2.s 			page 1
  997              		.file 26 "../../stmlib/dsp/filter.h"
    1:../../stmlib/dsp/filter.h **** // Copyright 2014 Emilie Gillet.
    2:../../stmlib/dsp/filter.h **** //
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccpalDi2.s 			page 56
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccLZzO80.s 			page 56
 
 
    3:../../stmlib/dsp/filter.h **** // Author: Emilie Gillet (emilie.o.gillet@gmail.com)
@@ -3358,7 +3358,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccpalDi2.s 			page 1
   57:../../stmlib/dsp/filter.h **** #define M_PI_POW_5 M_PI_POW_3 * M_PI_POW_2
   58:../../stmlib/dsp/filter.h **** #define M_PI_POW_7 M_PI_POW_5 * M_PI_POW_2
   59:../../stmlib/dsp/filter.h **** #define M_PI_POW_9 M_PI_POW_7 * M_PI_POW_2
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccpalDi2.s 			page 57
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccLZzO80.s 			page 57
 
 
   60:../../stmlib/dsp/filter.h **** #define M_PI_POW_11 M_PI_POW_9 * M_PI_POW_2
@@ -3418,7 +3418,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccpalDi2.s 			page 1
  114:../../stmlib/dsp/filter.h ****       const float a = 3.736e-01f * M_PI_POW_3;
  115:../../stmlib/dsp/filter.h ****       return f * (M_PI_F + a * f * f);
  116:../../stmlib/dsp/filter.h ****     } else if (approximation == FREQUENCY_FAST) {
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccpalDi2.s 			page 58
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccLZzO80.s 			page 58
 
 
  117:../../stmlib/dsp/filter.h ****       // The usual tangent approximation uses 3.1755e-01 and 2.033e-01, but
@@ -3478,7 +3478,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccpalDi2.s 			page 1
  171:../../stmlib/dsp/filter.h ****   
  172:../../stmlib/dsp/filter.h ****   DISALLOW_COPY_AND_ASSIGN(OnePole);
  173:../../stmlib/dsp/filter.h **** };
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccpalDi2.s 			page 59
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccLZzO80.s 			page 59
 
 
  174:../../stmlib/dsp/filter.h **** 
@@ -3538,7 +3538,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccpalDi2.s 			page 1
  1027              		.loc 12 184 5 is_stmt 1 view .LVU311
  1028              		.loc 12 184 34 is_stmt 0 view .LVU312
  1029 008c 4820     		movs	r0, #72
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccpalDi2.s 			page 60
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccLZzO80.s 			page 60
 
 
  1030 008e FFF7FEFF 		bl	_Znwj
@@ -3598,7 +3598,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccpalDi2.s 			page 1
   50:arp.h         ****     bool slotChange;
   51:arp.h         ****     int engine;
   52:arp.h         **** };
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccpalDi2.s 			page 61
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccLZzO80.s 			page 61
 
 
   53:arp.h         **** 
@@ -3658,7 +3658,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccpalDi2.s 			page 1
  1073 00bc 1349     		ldr	r1, .L35+36
  1074 00be 1448     		ldr	r0, .L35+40
  1075 00c0 CDF80080 		str	r8, [sp]
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccpalDi2.s 			page 62
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccLZzO80.s 			page 62
 
 
  1076 00c4 CDE90154 		strd	r5, r4, [sp, #4]
@@ -3718,7 +3718,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccpalDi2.s 			page 1
  1116              	.L33:
  186:darp2.cpp     ****     arpeggiatorArr_[i]->Init();
  1117              		.loc 12 186 23 view .LVU340
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccpalDi2.s 			page 63
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccLZzO80.s 			page 63
 
 
  1118 00e4 04A9     		add	r1, sp, #16
@@ -3778,7 +3778,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccpalDi2.s 			page 1
  1168 000a 0446     		mov	r4, r0
  1169              	.LVL81:
  1170              	.L38:
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccpalDi2.s 			page 64
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccLZzO80.s 			page 64
 
 
  209:darp2.cpp     **** 
@@ -3838,7 +3838,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccpalDi2.s 			page 1
  1211              	.LVL87:
  222:darp2.cpp     ****             settings.RestoreCal();
  1212              		.loc 12 222 13 is_stmt 1 view .LVU364
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccpalDi2.s 			page 65
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccLZzO80.s 			page 65
 
 
  1213              		.loc 12 222 32 is_stmt 0 view .LVU365
@@ -3898,7 +3898,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccpalDi2.s 			page 1
  1237              		.loc 12 226 13 is_stmt 1 view .LVU373
  1238              		.loc 12 226 23 is_stmt 0 view .LVU374
  1239 0048 0148     		ldr	r0, .L51
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccpalDi2.s 			page 66
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccLZzO80.s 			page 66
 
 
  1240 004a FFF7FEFF 		bl	_ZN6plaits2Ui7SaveCalEv
@@ -3958,7 +3958,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccpalDi2.s 			page 1
   11:../../libDaisy/src/per/qspi.h ****         ".qspiflash_text"))) /**< used for reading memory in memory_mapped mode. */
   12:../../libDaisy/src/per/qspi.h **** #define DSY_QSPI_DATA       \
   13:../../libDaisy/src/per/qspi.h ****     __attribute__((section( \
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccpalDi2.s 			page 67
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccLZzO80.s 			page 67
 
 
   14:../../libDaisy/src/per/qspi.h ****         ".qspiflash_data"))) /**< used for reading memory in memory_mapped mode. */
@@ -4018,7 +4018,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccpalDi2.s 			page 1
   68:../../libDaisy/src/per/qspi.h ****         Modes of operation.
   69:../../libDaisy/src/per/qspi.h ****         Memory Mapped mode: QSPI configured so that the QSPI can be
   70:../../libDaisy/src/per/qspi.h ****         read from starting address 0x90000000. Writing is not
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccpalDi2.s 			page 68
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccLZzO80.s 			page 68
 
 
   71:../../libDaisy/src/per/qspi.h ****         possible in this mode. \n 
@@ -4078,7 +4078,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccpalDi2.s 			page 1
  125:../../libDaisy/src/per/qspi.h ****     /** 
  126:../../libDaisy/src/per/qspi.h ****         Writes data in buffer to to the QSPI. Starting at address to address+size 
  127:../../libDaisy/src/per/qspi.h ****         \param address Address to write to
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccpalDi2.s 			page 69
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccLZzO80.s 			page 69
 
 
  128:../../libDaisy/src/per/qspi.h ****         \param size Buffer size
@@ -4138,7 +4138,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccpalDi2.s 			page 1
  1295              		.cfi_offset 7, -16
  1296              		.cfi_offset 8, -12
  1297              		.cfi_offset 9, -8
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccpalDi2.s 			page 70
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccLZzO80.s 			page 70
 
 
  1298              		.cfi_offset 14, -4
@@ -4198,7 +4198,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccpalDi2.s 			page 1
  1320 0008 434D     		ldr	r5, .L54+4
  1321 000a 4FF40072 		mov	r2, #512
  1322              	.LBE559:
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccpalDi2.s 			page 71
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccLZzO80.s 			page 71
 
 
  1323              	.LBE558:
@@ -4258,7 +4258,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccpalDi2.s 			page 1
    4:../../libDaisy/src/per/dac.h **** 
    5:../../libDaisy/src/per/dac.h **** #include "daisy_core.h"
    6:../../libDaisy/src/per/dac.h **** 
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccpalDi2.s 			page 72
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccLZzO80.s 			page 72
 
 
    7:../../libDaisy/src/per/dac.h **** namespace daisy
@@ -4318,7 +4318,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccpalDi2.s 			page 1
   61:../../libDaisy/src/per/dac.h **** 
   62:../../libDaisy/src/per/dac.h ****     /** Sets whether the DAC output is buffered for higher drive ability. */
   63:../../libDaisy/src/per/dac.h ****     enum class BufferState
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccpalDi2.s 			page 73
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccLZzO80.s 			page 73
 
 
   64:../../libDaisy/src/per/dac.h ****     {
@@ -4378,7 +4378,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccpalDi2.s 			page 1
    7:../../libDaisy/src/per/sai.h **** namespace daisy
    8:../../libDaisy/src/per/sai.h **** {
    9:../../libDaisy/src/per/sai.h **** /** 
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccpalDi2.s 			page 74
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccLZzO80.s 			page 74
 
 
   10:../../libDaisy/src/per/sai.h ****  * Support for I2S Audio Protocol with different bit-depth, samplerate options
@@ -4438,7 +4438,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccpalDi2.s 			page 1
   64:../../libDaisy/src/per/sai.h **** 
   65:../../libDaisy/src/per/sai.h ****         /** Bit Depth that the hardware expects to be transferred to/from the device. */
   66:../../libDaisy/src/per/sai.h ****         enum class BitDepth
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccpalDi2.s 			page 75
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccLZzO80.s 			page 75
 
 
   67:../../libDaisy/src/per/sai.h ****         {
@@ -4498,7 +4498,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccpalDi2.s 			page 1
  1403              		.loc 8 128 117 is_stmt 0 view .LVU399
  1404 001a 4FF00009 		mov	r9, #0
  1405              	.LBE609:
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccpalDi2.s 			page 76
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccLZzO80.s 			page 76
 
 
  1406              	.LBE608:
@@ -4558,7 +4558,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccpalDi2.s 			page 1
   16:../../libDaisy/src/per/i2c.h ****  *      i2c_conf.pin_config.scl  = {DSY_GPIOB, 8};
   17:../../libDaisy/src/per/i2c.h ****  *      i2c_conf.pin_config.sda  = {DSY_GPIOB, 9};
   18:../../libDaisy/src/per/i2c.h ****  *      // initialise the peripheral
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccpalDi2.s 			page 77
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccLZzO80.s 			page 77
 
 
   19:../../libDaisy/src/per/i2c.h ****  *      I2CHandle i2c;
@@ -4618,7 +4618,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccpalDi2.s 			page 1
   73:../../libDaisy/src/per/i2c.h ****         ERR /**< & */
   74:../../libDaisy/src/per/i2c.h ****     };
   75:../../libDaisy/src/per/i2c.h **** 
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccpalDi2.s 			page 78
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccLZzO80.s 			page 78
 
 
   76:../../libDaisy/src/per/i2c.h ****     enum class Direction
@@ -4678,7 +4678,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccpalDi2.s 			page 1
   14:../../libDaisy/src/per/gpio.h ****  *  Button Input (with internal Pullup resistor)
   15:../../libDaisy/src/per/gpio.h ****  *  @include GPIO_Input.cpp 
   16:../../libDaisy/src/per/gpio.h ****  * 
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccpalDi2.s 			page 79
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccLZzO80.s 			page 79
 
 
   17:../../libDaisy/src/per/gpio.h ****  *  Output Example (perfect for blinking an LED)
@@ -4738,7 +4738,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccpalDi2.s 			page 1
   71:../../libDaisy/src/per/gpio.h ****         }
   72:../../libDaisy/src/per/gpio.h ****     };
   73:../../libDaisy/src/per/gpio.h **** 
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccpalDi2.s 			page 80
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccLZzO80.s 			page 80
 
 
   74:../../libDaisy/src/per/gpio.h ****     GPIO() {}
@@ -4798,7 +4798,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccpalDi2.s 			page 1
   43:../../libDaisy/src/daisy_core.h **** #define S24SIGN 0x800000              /**< 2 ** 23 */
   44:../../libDaisy/src/daisy_core.h **** #define S322F_SCALE 4.6566129e-10f    /**< 1 / (2** 31) */
   45:../../libDaisy/src/daisy_core.h **** #define F2S32_SCALE 2147483647.f      /**< (2 ** 31) - 1 */
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccpalDi2.s 			page 81
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccLZzO80.s 			page 81
 
 
   46:../../libDaisy/src/daisy_core.h **** 
@@ -4858,7 +4858,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccpalDi2.s 			page 1
  100:../../libDaisy/src/daisy_core.h **** FORCE_INLINE float s82f(int8_t x)
  101:../../libDaisy/src/daisy_core.h **** {
  102:../../libDaisy/src/daisy_core.h ****     return (float)x * S82F_SCALE;
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccpalDi2.s 			page 82
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccLZzO80.s 			page 82
 
 
  103:../../libDaisy/src/daisy_core.h **** }
@@ -4918,7 +4918,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccpalDi2.s 			page 1
  157:../../libDaisy/src/daisy_core.h **** {
  158:../../libDaisy/src/daisy_core.h ****     return (float)x * S322F_SCALE;
  159:../../libDaisy/src/daisy_core.h **** }
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccpalDi2.s 			page 83
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccLZzO80.s 			page 83
 
 
  160:../../libDaisy/src/daisy_core.h **** /**
@@ -4978,7 +4978,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccpalDi2.s 			page 1
  214:../../libDaisy/src/daisy_core.h ****  * 
  215:../../libDaisy/src/daisy_core.h ****  *  Please use Pin struct instead.
  216:../../libDaisy/src/daisy_core.h **** */
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccpalDi2.s 			page 84
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccLZzO80.s 			page 84
 
 
  217:../../libDaisy/src/daisy_core.h **** FORCE_INLINE dsy_gpio_pin dsy_pin(dsy_gpio_port port, uint8_t pin)
@@ -5038,7 +5038,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccpalDi2.s 			page 1
  271:../../libDaisy/src/daisy_core.h ****     /** @brief Basic Constructor creates an invalid Pin object */
  272:../../libDaisy/src/daisy_core.h ****     constexpr Pin() : port(PORTX), pin(255) {}
  1485              		.loc 34 272 15 view .LVU414
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccpalDi2.s 			page 85
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccLZzO80.s 			page 85
 
 
  1486              		.loc 34 272 15 is_stmt 0 view .LVU415
@@ -5098,7 +5098,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccpalDi2.s 			page 1
  1534              	.LBE587:
  1535              	.LBE590:
  1536              	.LBE593:
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccpalDi2.s 			page 86
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccLZzO80.s 			page 86
 
 
  1537              	.LBE601:
@@ -5158,7 +5158,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccpalDi2.s 			page 1
  1582              	.LBB690:
  1583              	.LBB655:
  1584              	.LBB603:
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccpalDi2.s 			page 87
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccLZzO80.s 			page 87
 
 
  1585              	.LBB595:
@@ -5218,7 +5218,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccpalDi2.s 			page 1
  1631              	.LBE658:
  1632              	.LBB682:
  1633              	.LBB648:
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccpalDi2.s 			page 88
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccLZzO80.s 			page 88
 
 
  1634              	.LBB636:
@@ -5278,7 +5278,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccpalDi2.s 			page 1
  1683 00a2 A6F85030 		strh	r3, [r6, #80]	@ unaligned
  1684              	.LVL102:
   63:settings.h    **** 
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccpalDi2.s 			page 89
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccLZzO80.s 			page 89
 
 
  1685              		.loc 8 63 14 view .LVU447
@@ -5338,7 +5338,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccpalDi2.s 			page 1
  1732              	.LBE619:
  1733              	.LBE645:
  1734              	.LBE648:
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccpalDi2.s 			page 90
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccLZzO80.s 			page 90
 
 
  1735              	.LBE682:
@@ -5398,7 +5398,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccpalDi2.s 			page 1
  1781              	.LBE668:
  1782              	.LBB669:
  1783              	.LBI661:
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccpalDi2.s 			page 91
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccLZzO80.s 			page 91
 
 
   21:../../libDaisy/src/util/VoctCalibration.h **** 
@@ -5458,7 +5458,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccpalDi2.s 			page 1
   21:../../libDaisy/src/util/VoctCalibration.h **** 
  1830              		.loc 10 21 62 view .LVU471
  1831              	.LBE674:
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccpalDi2.s 			page 92
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccLZzO80.s 			page 92
 
 
  1832              	.LBE673:
@@ -5518,7 +5518,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccpalDi2.s 			page 1
  1885              		.global	patchArr_
  1886              		.global	hw
  1887              		.section	.rodata
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccpalDi2.s 			page 93
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccLZzO80.s 			page 93
 
 
  1888              		.align	2
@@ -5578,7 +5578,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccpalDi2.s 			page 1
  1942 0066 2D00     		.short	45
  1943 0068 3000     		.short	48
  1944 006a 3200     		.short	50
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccpalDi2.s 			page 94
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccLZzO80.s 			page 94
 
 
  1945 006c 3500     		.short	53
@@ -5638,7 +5638,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccpalDi2.s 			page 1
  1999 00d8 7101     		.short	369
  2000 00da 7B01     		.short	379
  2001 00dc 8501     		.short	389
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccpalDi2.s 			page 95
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccLZzO80.s 			page 95
 
 
  2002 00de 8F01     		.short	399
@@ -5698,7 +5698,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccpalDi2.s 			page 1
  2056 014a BA04     		.short	1210
  2057 014c CF04     		.short	1231
  2058 014e E404     		.short	1252
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccpalDi2.s 			page 96
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccLZzO80.s 			page 96
 
 
  2059 0150 F904     		.short	1273
@@ -5758,7 +5758,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccpalDi2.s 			page 1
  2113 01bc DA0A     		.short	2778
  2114 01be FD0A     		.short	2813
  2115 01c0 210B     		.short	2849
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccpalDi2.s 			page 97
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccLZzO80.s 			page 97
 
 
  2116 01c2 440B     		.short	2884
@@ -5818,7 +5818,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccpalDi2.s 			page 1
  2170 0230 9A99193F 		.word	1058642330
  2171 0234 00007042 		.word	1114636288
  2172 0238 0000803F 		.word	1065353216
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccpalDi2.s 			page 98
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccLZzO80.s 			page 98
 
 
  2173 023c CDCCCC3F 		.word	1070386381
@@ -5878,7 +5878,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccpalDi2.s 			page 1
  2222      00000000 
  2223              		.section	.bss.shared_buffer2,"aw",%nobits
  2226              	shared_buffer2:
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccpalDi2.s 			page 99
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccLZzO80.s 			page 99
 
 
  2227 0000 00000000 		.space	16384
@@ -5938,7 +5938,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccpalDi2.s 			page 1
  2276              		.file 67 "../../libDaisy/src/hid/led.h"
  2277              		.file 68 "../../libDaisy/src/dev/max11300.h"
  2278              		.file 69 "../../libDaisy/src/dev/sdram.h"
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccpalDi2.s 			page 100
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccLZzO80.s 			page 100
 
 
  2279              		.file 70 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\lib\\gcc\\arm-non
@@ -5966,57 +5966,57 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccpalDi2.s 			page 1
  2301              		.file 92 "scales_chords.h"
  2302              		.file 93 "<built-in>"
  2303              		.file 94 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccpalDi2.s 			page 101
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccLZzO80.s 			page 101
 
 
 DEFINED SYMBOLS
                             *ABS*:00000000 darp2.cpp
-C:\Users\tomoff\AppData\Local\Temp\ccpalDi2.s:17     .text._ZN5white10DaisyWhiteD2Ev:00000000 $t
-C:\Users\tomoff\AppData\Local\Temp\ccpalDi2.s:25     .text._ZN5white10DaisyWhiteD2Ev:00000000 _ZN5white10DaisyWhiteD2Ev
-C:\Users\tomoff\AppData\Local\Temp\ccpalDi2.s:25     .text._ZN5white10DaisyWhiteD2Ev:00000000 _ZN5white10DaisyWhiteD1Ev
-C:\Users\tomoff\AppData\Local\Temp\ccpalDi2.s:77     .text._ZN6plaits8SettingsD2Ev:00000000 $t
-C:\Users\tomoff\AppData\Local\Temp\ccpalDi2.s:84     .text._ZN6plaits8SettingsD2Ev:00000000 _ZN6plaits8SettingsD2Ev
-C:\Users\tomoff\AppData\Local\Temp\ccpalDi2.s:84     .text._ZN6plaits8SettingsD2Ev:00000000 _ZN6plaits8SettingsD1Ev
-C:\Users\tomoff\AppData\Local\Temp\ccpalDi2.s:101    .text._ZN6plaits2UiD2Ev:00000000 $t
-C:\Users\tomoff\AppData\Local\Temp\ccpalDi2.s:108    .text._ZN6plaits2UiD2Ev:00000000 _ZN6plaits2UiD2Ev
-C:\Users\tomoff\AppData\Local\Temp\ccpalDi2.s:108    .text._ZN6plaits2UiD2Ev:00000000 _ZN6plaits2UiD1Ev
-C:\Users\tomoff\AppData\Local\Temp\ccpalDi2.s:142    .text._Z13AudioCallbackPKPKfPPfj:00000000 $t
-C:\Users\tomoff\AppData\Local\Temp\ccpalDi2.s:149    .text._Z13AudioCallbackPKPKfPPfj:00000000 _Z13AudioCallbackPKPKfPPfj
-C:\Users\tomoff\AppData\Local\Temp\ccpalDi2.s:424    .text._Z13AudioCallbackPKPKfPPfj:0000015e $d
-C:\Users\tomoff\AppData\Local\Temp\ccpalDi2.s:655    .text._Z13AudioCallbackPKPKfPPfj:0000021c $d
-C:\Users\tomoff\AppData\Local\Temp\ccpalDi2.s:670    .text._Z4Initv:00000000 $t
-C:\Users\tomoff\AppData\Local\Temp\ccpalDi2.s:677    .text._Z4Initv:00000000 _Z4Initv
-C:\Users\tomoff\AppData\Local\Temp\ccpalDi2.s:1123   .text._Z4Initv:000000e8 $d
-C:\Users\tomoff\AppData\Local\Temp\ccpalDi2.s:2221   .bss.shared_buffer1:00000000 shared_buffer1
-C:\Users\tomoff\AppData\Local\Temp\ccpalDi2.s:2226   .bss.shared_buffer2:00000000 shared_buffer2
-C:\Users\tomoff\AppData\Local\Temp\ccpalDi2.s:1140   .text.startup.main:00000000 $t
-C:\Users\tomoff\AppData\Local\Temp\ccpalDi2.s:1147   .text.startup.main:00000000 main
-C:\Users\tomoff\AppData\Local\Temp\ccpalDi2.s:1246   .text.startup.main:00000050 $d
-C:\Users\tomoff\AppData\Local\Temp\ccpalDi2.s:1252   .text.startup._GLOBAL__sub_I_hw:00000000 $t
-C:\Users\tomoff\AppData\Local\Temp\ccpalDi2.s:1258   .text.startup._GLOBAL__sub_I_hw:00000000 _GLOBAL__sub_I_hw
-C:\Users\tomoff\AppData\Local\Temp\ccpalDi2.s:1860   .text.startup._GLOBAL__sub_I_hw:00000114 $d
-C:\Users\tomoff\AppData\Local\Temp\ccpalDi2.s:1875   .init_array:00000000 $d
-C:\Users\tomoff\AppData\Local\Temp\ccpalDi2.s:2202   .bss.outputPlaits:00000000 outputPlaits
-C:\Users\tomoff\AppData\Local\Temp\ccpalDi2.s:2233   .bss.ui:00000000 ui
-C:\Users\tomoff\AppData\Local\Temp\ccpalDi2.s:2216   .bss.settings:00000000 settings
-C:\Users\tomoff\AppData\Local\Temp\ccpalDi2.s:2181   .bss.arpeggiatorArr_:00000000 arpeggiatorArr_
-C:\Users\tomoff\AppData\Local\Temp\ccpalDi2.s:2240   .bss.voiceArr_:00000000 voiceArr_
-C:\Users\tomoff\AppData\Local\Temp\ccpalDi2.s:2195   .bss.modulationsArr_:00000000 modulationsArr_
-C:\Users\tomoff\AppData\Local\Temp\ccpalDi2.s:2209   .bss.patchArr_:00000000 patchArr_
-C:\Users\tomoff\AppData\Local\Temp\ccpalDi2.s:2188   .bss.hw:00000000 hw
-C:\Users\tomoff\AppData\Local\Temp\ccpalDi2.s:1888   .rodata:00000000 $d
-C:\Users\tomoff\AppData\Local\Temp\ccpalDi2.s:2177   .bss.arpeggiatorArr_:00000000 $d
-C:\Users\tomoff\AppData\Local\Temp\ccpalDi2.s:2184   .bss.hw:00000000 $d
-C:\Users\tomoff\AppData\Local\Temp\ccpalDi2.s:2191   .bss.modulationsArr_:00000000 $d
-C:\Users\tomoff\AppData\Local\Temp\ccpalDi2.s:2198   .bss.outputPlaits:00000000 $d
-C:\Users\tomoff\AppData\Local\Temp\ccpalDi2.s:2205   .bss.patchArr_:00000000 $d
-C:\Users\tomoff\AppData\Local\Temp\ccpalDi2.s:2212   .bss.settings:00000000 $d
-C:\Users\tomoff\AppData\Local\Temp\ccpalDi2.s:2222   .bss.shared_buffer1:00000000 $d
-C:\Users\tomoff\AppData\Local\Temp\ccpalDi2.s:2227   .bss.shared_buffer2:00000000 $d
-C:\Users\tomoff\AppData\Local\Temp\ccpalDi2.s:2229   .bss.ui:00000000 $d
-C:\Users\tomoff\AppData\Local\Temp\ccpalDi2.s:2236   .bss.voiceArr_:00000000 $d
-C:\Users\tomoff\AppData\Local\Temp\ccpalDi2.s:432    .text._Z13AudioCallbackPKPKfPPfj:00000165 $d
-C:\Users\tomoff\AppData\Local\Temp\ccpalDi2.s:432    .text._Z13AudioCallbackPKPKfPPfj:00000166 $t
+C:\Users\tomoff\AppData\Local\Temp\ccLZzO80.s:17     .text._ZN5white10DaisyWhiteD2Ev:00000000 $t
+C:\Users\tomoff\AppData\Local\Temp\ccLZzO80.s:25     .text._ZN5white10DaisyWhiteD2Ev:00000000 _ZN5white10DaisyWhiteD2Ev
+C:\Users\tomoff\AppData\Local\Temp\ccLZzO80.s:25     .text._ZN5white10DaisyWhiteD2Ev:00000000 _ZN5white10DaisyWhiteD1Ev
+C:\Users\tomoff\AppData\Local\Temp\ccLZzO80.s:77     .text._ZN6plaits8SettingsD2Ev:00000000 $t
+C:\Users\tomoff\AppData\Local\Temp\ccLZzO80.s:84     .text._ZN6plaits8SettingsD2Ev:00000000 _ZN6plaits8SettingsD2Ev
+C:\Users\tomoff\AppData\Local\Temp\ccLZzO80.s:84     .text._ZN6plaits8SettingsD2Ev:00000000 _ZN6plaits8SettingsD1Ev
+C:\Users\tomoff\AppData\Local\Temp\ccLZzO80.s:101    .text._ZN6plaits2UiD2Ev:00000000 $t
+C:\Users\tomoff\AppData\Local\Temp\ccLZzO80.s:108    .text._ZN6plaits2UiD2Ev:00000000 _ZN6plaits2UiD2Ev
+C:\Users\tomoff\AppData\Local\Temp\ccLZzO80.s:108    .text._ZN6plaits2UiD2Ev:00000000 _ZN6plaits2UiD1Ev
+C:\Users\tomoff\AppData\Local\Temp\ccLZzO80.s:142    .text._Z13AudioCallbackPKPKfPPfj:00000000 $t
+C:\Users\tomoff\AppData\Local\Temp\ccLZzO80.s:149    .text._Z13AudioCallbackPKPKfPPfj:00000000 _Z13AudioCallbackPKPKfPPfj
+C:\Users\tomoff\AppData\Local\Temp\ccLZzO80.s:424    .text._Z13AudioCallbackPKPKfPPfj:0000015e $d
+C:\Users\tomoff\AppData\Local\Temp\ccLZzO80.s:655    .text._Z13AudioCallbackPKPKfPPfj:0000021c $d
+C:\Users\tomoff\AppData\Local\Temp\ccLZzO80.s:670    .text._Z4Initv:00000000 $t
+C:\Users\tomoff\AppData\Local\Temp\ccLZzO80.s:677    .text._Z4Initv:00000000 _Z4Initv
+C:\Users\tomoff\AppData\Local\Temp\ccLZzO80.s:1123   .text._Z4Initv:000000e8 $d
+C:\Users\tomoff\AppData\Local\Temp\ccLZzO80.s:2221   .bss.shared_buffer1:00000000 shared_buffer1
+C:\Users\tomoff\AppData\Local\Temp\ccLZzO80.s:2226   .bss.shared_buffer2:00000000 shared_buffer2
+C:\Users\tomoff\AppData\Local\Temp\ccLZzO80.s:1140   .text.startup.main:00000000 $t
+C:\Users\tomoff\AppData\Local\Temp\ccLZzO80.s:1147   .text.startup.main:00000000 main
+C:\Users\tomoff\AppData\Local\Temp\ccLZzO80.s:1246   .text.startup.main:00000050 $d
+C:\Users\tomoff\AppData\Local\Temp\ccLZzO80.s:1252   .text.startup._GLOBAL__sub_I_hw:00000000 $t
+C:\Users\tomoff\AppData\Local\Temp\ccLZzO80.s:1258   .text.startup._GLOBAL__sub_I_hw:00000000 _GLOBAL__sub_I_hw
+C:\Users\tomoff\AppData\Local\Temp\ccLZzO80.s:1860   .text.startup._GLOBAL__sub_I_hw:00000114 $d
+C:\Users\tomoff\AppData\Local\Temp\ccLZzO80.s:1875   .init_array:00000000 $d
+C:\Users\tomoff\AppData\Local\Temp\ccLZzO80.s:2202   .bss.outputPlaits:00000000 outputPlaits
+C:\Users\tomoff\AppData\Local\Temp\ccLZzO80.s:2233   .bss.ui:00000000 ui
+C:\Users\tomoff\AppData\Local\Temp\ccLZzO80.s:2216   .bss.settings:00000000 settings
+C:\Users\tomoff\AppData\Local\Temp\ccLZzO80.s:2181   .bss.arpeggiatorArr_:00000000 arpeggiatorArr_
+C:\Users\tomoff\AppData\Local\Temp\ccLZzO80.s:2240   .bss.voiceArr_:00000000 voiceArr_
+C:\Users\tomoff\AppData\Local\Temp\ccLZzO80.s:2195   .bss.modulationsArr_:00000000 modulationsArr_
+C:\Users\tomoff\AppData\Local\Temp\ccLZzO80.s:2209   .bss.patchArr_:00000000 patchArr_
+C:\Users\tomoff\AppData\Local\Temp\ccLZzO80.s:2188   .bss.hw:00000000 hw
+C:\Users\tomoff\AppData\Local\Temp\ccLZzO80.s:1888   .rodata:00000000 $d
+C:\Users\tomoff\AppData\Local\Temp\ccLZzO80.s:2177   .bss.arpeggiatorArr_:00000000 $d
+C:\Users\tomoff\AppData\Local\Temp\ccLZzO80.s:2184   .bss.hw:00000000 $d
+C:\Users\tomoff\AppData\Local\Temp\ccLZzO80.s:2191   .bss.modulationsArr_:00000000 $d
+C:\Users\tomoff\AppData\Local\Temp\ccLZzO80.s:2198   .bss.outputPlaits:00000000 $d
+C:\Users\tomoff\AppData\Local\Temp\ccLZzO80.s:2205   .bss.patchArr_:00000000 $d
+C:\Users\tomoff\AppData\Local\Temp\ccLZzO80.s:2212   .bss.settings:00000000 $d
+C:\Users\tomoff\AppData\Local\Temp\ccLZzO80.s:2222   .bss.shared_buffer1:00000000 $d
+C:\Users\tomoff\AppData\Local\Temp\ccLZzO80.s:2227   .bss.shared_buffer2:00000000 $d
+C:\Users\tomoff\AppData\Local\Temp\ccLZzO80.s:2229   .bss.ui:00000000 $d
+C:\Users\tomoff\AppData\Local\Temp\ccLZzO80.s:2236   .bss.voiceArr_:00000000 $d
+C:\Users\tomoff\AppData\Local\Temp\ccLZzO80.s:432    .text._Z13AudioCallbackPKPKfPPfj:00000165 $d
+C:\Users\tomoff\AppData\Local\Temp\ccLZzO80.s:432    .text._Z13AudioCallbackPKPKfPPfj:00000166 $t
                            .group:00000000 _ZN5white10DaisyWhiteD5Ev
                            .group:00000000 _ZN6plaits8SettingsD5Ev
                            .group:00000000 _ZN6plaits2UiD5Ev
@@ -6026,7 +6026,7 @@ _ZN5white10DaisyWhite21ProcessAnalogControlsEv
 _ZN6plaits2Ui4PollEv
 _ZN5daisy6GateIn4TrigEv
 _ZN3arp3Arp4TrigEv
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccpalDi2.s 			page 102
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccLZzO80.s 			page 102
 
 
 _ZN3arp3Arp10GetArpNoteEf

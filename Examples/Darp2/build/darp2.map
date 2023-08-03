@@ -7376,13 +7376,13 @@ LOAD c:/program files (x86)/gnu arm embedded toolchain/10 2020-q4-major/bin/../l
 .debug_str      0x00000000    0x1fcd9
  .debug_str     0x00000000      0x214 build/startup_stm32h750xx.o
                                 0x270 (size before relaxing)
- .debug_str     0x00000214     0x9777 build/darp2.o
+ .debug_str     0x00000214     0x974e build/darp2.o
                                0xa19e (size before relaxing)
- .debug_str     0x0000998b      0x359 build/daisy_white.o
+ .debug_str     0x00009962      0x359 build/daisy_white.o
                                0x581d (size before relaxing)
- .debug_str     0x00009ce4       0x88 build/arp.o
+ .debug_str     0x00009cbb       0x88 build/arp.o
                                 0xf5d (size before relaxing)
- .debug_str     0x00009d6c      0x9fd build/voice.o
+ .debug_str     0x00009d43      0xa26 build/voice.o
                                0x3cf1 (size before relaxing)
  .debug_str     0x0000a769      0xef5 build/bass_drum_engine.o
                                0x2d51 (size before relaxing)
