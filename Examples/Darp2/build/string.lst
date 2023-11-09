@@ -1,4 +1,4 @@
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccI8ZmPh.s 			page 1
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccp1zXuz.s 			page 1
 
 
    1              		.cpu cortex-m7
@@ -58,7 +58,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccI8ZmPh.s 			page 1
   28:../../stmlib/dsp/filter.h **** // Naive SVF.
   29:../../stmlib/dsp/filter.h **** 
   30:../../stmlib/dsp/filter.h **** #ifndef STMLIB_DSP_FILTER_H_
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccI8ZmPh.s 			page 2
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccp1zXuz.s 			page 2
 
 
   31:../../stmlib/dsp/filter.h **** #define STMLIB_DSP_FILTER_H_
@@ -118,7 +118,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccI8ZmPh.s 			page 1
   38              		.loc 1 75 5 is_stmt 1 view .LVU3
   39              		.loc 1 75 11 is_stmt 0 view .LVU4
   40 0004 D0ED027A 		vldr.32	s15, [r0, #8]
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccI8ZmPh.s 			page 3
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccp1zXuz.s 			page 3
 
 
   41              	.LVL2:
@@ -178,7 +178,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccI8ZmPh.s 			page 1
   84:../../stmlib/dsp/filter.h ****   }
   85              		.loc 1 84 3 view .LVU24
   86 0032 7047     		bx	lr
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccI8ZmPh.s 			page 4
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccp1zXuz.s 			page 4
 
 
   87              		.cfi_endproc
@@ -238,7 +238,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccI8ZmPh.s 			page 1
   42:../../stmlib/dsp/dsp.h **** 
   43:../../stmlib/dsp/dsp.h **** inline float Interpolate(const float* table, float index, float size) {
  102              		.loc 2 43 71 is_stmt 1 view -0
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccI8ZmPh.s 			page 5
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccp1zXuz.s 			page 5
 
 
  103              		.cfi_startproc
@@ -298,7 +298,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccI8ZmPh.s 			page 1
  151              	_ZN6stmlib16SemitonesToRatioEf:
  152              	.LVL19:
  153              	.LFB1519:
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccI8ZmPh.s 			page 6
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccp1zXuz.s 			page 6
 
 
  154              		.file 3 "../../stmlib/dsp/units.h"
@@ -358,7 +358,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccI8ZmPh.s 			page 1
  163              		.loc 3 45 74 view .LVU44
  164 0004 0E4A     		ldr	r2, .L7+4
   41:../../stmlib/dsp/units.h ****   float pitch = semitones + 128.0f;
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccI8ZmPh.s 			page 7
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccp1zXuz.s 			page 7
 
 
  165              		.loc 3 41 9 view .LVU45
@@ -418,7 +418,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccI8ZmPh.s 			page 1
  213              	_ZN6plaits9DelayLineIfLj1024EE5ResetEv:
  214              	.LVL25:
  215              	.LFB1549:
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccI8ZmPh.s 			page 8
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccp1zXuz.s 			page 8
 
 
  216              		.file 4 "dsp/physical_modelling/delay_line.h"
@@ -478,7 +478,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccI8ZmPh.s 			page 1
  221              	.LBB71:
  222              	.LBI71:
  223              		.file 5 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\inc
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccI8ZmPh.s 			page 9
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccp1zXuz.s 			page 9
 
 
    1:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** // Core algorithmic facilities -*- C++ -*-
@@ -538,7 +538,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccI8ZmPh.s 			page 1
   55:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** 
   56:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** #ifndef _STL_ALGOBASE_H
   57:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** #define _STL_ALGOBASE_H 1
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccI8ZmPh.s 			page 10
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccp1zXuz.s 			page 10
 
 
   58:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** 
@@ -598,7 +598,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccI8ZmPh.s 			page 1
  112:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****   template<bool _BoolType>
  113:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****     struct __iter_swap
  114:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****     {
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccI8ZmPh.s 			page 11
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccp1zXuz.s 			page 11
 
 
  115:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****       template<typename _ForwardIterator1, typename _ForwardIterator2>
@@ -658,7 +658,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccI8ZmPh.s 			page 1
  169:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** 				  _ValueType1>)
  170:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** 
  171:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****       typedef typename iterator_traits<_ForwardIterator1>::reference
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccI8ZmPh.s 			page 12
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccp1zXuz.s 			page 12
 
 
  172:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** 	_ReferenceType1;
@@ -718,7 +718,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccI8ZmPh.s 			page 1
  226:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****   */
  227:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****   template<typename _Tp>
  228:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****     _GLIBCXX14_CONSTEXPR
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccI8ZmPh.s 			page 13
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccp1zXuz.s 			page 13
 
 
  229:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****     inline const _Tp&
@@ -778,7 +778,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccI8ZmPh.s 			page 1
  283:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****       return __a;
  284:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****     }
  285:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** 
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccI8ZmPh.s 			page 14
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccp1zXuz.s 			page 14
 
 
  286:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****   /**
@@ -838,7 +838,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccI8ZmPh.s 			page 1
  340:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****     struct __copy_move
  341:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****     {
  342:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****       template<typename _II, typename _OI>
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccI8ZmPh.s 			page 15
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccp1zXuz.s 			page 15
 
 
  343:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** 	_GLIBCXX20_CONSTEXPR
@@ -898,7 +898,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccI8ZmPh.s 			page 1
  397:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** 	  typedef typename iterator_traits<_II>::difference_type _Distance;
  398:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** 	  for(_Distance __n = __last - __first; __n > 0; --__n)
  399:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** 	    {
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccI8ZmPh.s 			page 16
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccp1zXuz.s 			page 16
 
 
  400:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** 	      *__result = std::move(*__first);
@@ -958,7 +958,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccI8ZmPh.s 			page 1
  454:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****   template<bool _IsMove, typename _CharT>
  455:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****     typename __gnu_cxx::__enable_if<__is_char<_CharT>::__value,
  456:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** 				    _CharT*>::__type
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccI8ZmPh.s 			page 17
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccp1zXuz.s 			page 17
 
 
  457:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****     __copy_move_a2(istreambuf_iterator<_CharT, char_traits<_CharT> >,
@@ -1018,7 +1018,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccI8ZmPh.s 			page 1
  511:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****     __copy_move_a(_II __first, _II __last, _OI __result)
  512:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****     {
  513:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****       return std::__niter_wrap(__result,
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccI8ZmPh.s 			page 18
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccp1zXuz.s 			page 18
 
 
  514:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** 		std::__copy_move_a1<_IsMove>(std::__niter_base(__first),
@@ -1078,7 +1078,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccI8ZmPh.s 			page 1
  568:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****       return std::__copy_move_a<__is_move_iterator<_II>::__value>
  569:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** 	     (std::__miter_base(__first), std::__miter_base(__last), __result);
  570:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****     }
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccI8ZmPh.s 			page 19
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccp1zXuz.s 			page 19
 
 
  571:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** 
@@ -1138,7 +1138,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccI8ZmPh.s 			page 1
  625:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****   template<typename _Category>
  626:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****     struct __copy_move_backward<true, false, _Category>
  627:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****     {
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccI8ZmPh.s 			page 20
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccp1zXuz.s 			page 20
 
 
  628:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****       template<typename _BI1, typename _BI2>
@@ -1198,7 +1198,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccI8ZmPh.s 			page 1
  682:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** #if __cplusplus >= 201103L
  683:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** 	  using __assignable = conditional<_IsMove,
  684:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** 					   is_move_assignable<_Tp>,
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccI8ZmPh.s 			page 21
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccp1zXuz.s 			page 21
 
 
  685:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** 					   is_copy_assignable<_Tp>>;
@@ -1258,7 +1258,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccI8ZmPh.s 			page 1
  739:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****     __copy_move_backward_a1(_II, _II,
  740:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** 			    _GLIBCXX_STD_C::_Deque_iterator<_Tp, _Tp&, _Tp*>);
  741:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** 
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccI8ZmPh.s 			page 22
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccp1zXuz.s 			page 22
 
 
  742:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****   template<bool _IsMove, typename _II, typename _OI>
@@ -1318,7 +1318,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccI8ZmPh.s 			page 1
  796:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****     inline _BI2
  797:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****     copy_backward(_BI1 __first, _BI1 __last, _BI2 __result)
  798:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****     {
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccI8ZmPh.s 			page 23
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccp1zXuz.s 			page 23
 
 
  799:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****       // concept requirements
@@ -1378,7 +1378,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccI8ZmPh.s 			page 1
  853:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****   template<typename _ForwardIterator, typename _Tp>
  854:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****     _GLIBCXX20_CONSTEXPR
  855:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****     inline typename
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccI8ZmPh.s 			page 24
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccp1zXuz.s 			page 24
 
 
  856:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****     __gnu_cxx::__enable_if<!__is_scalar<_Tp>::__value, void>::__type
@@ -1438,7 +1438,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccI8ZmPh.s 			page 1
  910:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****   template<typename _FIte, typename _Tp>
  911:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****     _GLIBCXX20_CONSTEXPR
  912:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****     inline void
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccI8ZmPh.s 			page 25
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccp1zXuz.s 			page 25
 
 
  913:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****     __fill_a(_FIte __first, _FIte __last, const _Tp& __value)
@@ -1498,7 +1498,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccI8ZmPh.s 			page 1
  249              	.LBE80:
  250              		.loc 4 49 8 view .LVU64
  251 0006 0446     		mov	r4, r0
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccI8ZmPh.s 			page 26
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccp1zXuz.s 			page 26
 
 
  252              	.LBB81:
@@ -1558,7 +1558,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccI8ZmPh.s 			page 1
  868:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** 	      const _Tp& __value)
  300              		.loc 5 868 5 view .LVU74
  868:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** 	      const _Tp& __value)
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccI8ZmPh.s 			page 27
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccp1zXuz.s 			page 27
 
 
  301              		.loc 5 868 5 is_stmt 0 view .LVU75
@@ -1618,7 +1618,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccI8ZmPh.s 			page 1
  349              		.global	_ZN6plaits6String5ResetEv
  350              		.syntax unified
  351              		.thumb
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccI8ZmPh.s 			page 28
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccp1zXuz.s 			page 28
 
 
  352              		.thumb_func
@@ -1678,7 +1678,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccI8ZmPh.s 			page 1
   49:dsp/physical_modelling/string.cc ****   delay_ = 100.0f;
   50:dsp/physical_modelling/string.cc ****   Reset();
   51:dsp/physical_modelling/string.cc **** }
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccI8ZmPh.s 			page 29
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccp1zXuz.s 			page 29
 
 
   52:dsp/physical_modelling/string.cc **** 
@@ -1738,7 +1738,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccI8ZmPh.s 			page 1
  109:../../stmlib/dsp/filter.h ****       // Clip coefficient to about 100.
  110:../../stmlib/dsp/filter.h ****       f = f < 0.497f ? f : 0.497f;
  111:../../stmlib/dsp/filter.h ****       return tanf(M_PI_F * f);
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccI8ZmPh.s 			page 30
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccp1zXuz.s 			page 30
 
 
  112:../../stmlib/dsp/filter.h ****     } else if (approximation == FREQUENCY_DIRTY) {
@@ -1798,7 +1798,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccI8ZmPh.s 			page 1
  166:../../stmlib/dsp/filter.h ****   
  167:../../stmlib/dsp/filter.h ****  private:
  168:../../stmlib/dsp/filter.h ****   float g_;
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccI8ZmPh.s 			page 31
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccp1zXuz.s 			page 31
 
 
  169:../../stmlib/dsp/filter.h ****   float gi_;
@@ -1858,7 +1858,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccI8ZmPh.s 			page 1
  217:../../stmlib/dsp/filter.h ****     h_ = 1.0f / (1.0f + r_ * g_ + g_ * g_);
  218:../../stmlib/dsp/filter.h ****   }
  219:../../stmlib/dsp/filter.h **** 
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccI8ZmPh.s 			page 32
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccp1zXuz.s 			page 32
 
 
  220:../../stmlib/dsp/filter.h ****   // Set frequency and resonance from true units. Various approximations
@@ -1918,7 +1918,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccI8ZmPh.s 			page 1
  432              	.LBB116:
  433              	.LBI116:
  187:../../stmlib/dsp/filter.h ****     state_1_ = state_2_ = 0.0f;
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccI8ZmPh.s 			page 33
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccp1zXuz.s 			page 33
 
 
  434              		.loc 1 187 8 view .LVU105
@@ -1978,7 +1978,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccI8ZmPh.s 			page 1
  473 0030 2364     		str	r3, [r4, #64]	@ float
   61:dsp/physical_modelling/string.cc ****   src_phase_ = 0.0f;
  474              		.loc 6 61 3 is_stmt 1 view .LVU125
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccI8ZmPh.s 			page 34
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccp1zXuz.s 			page 34
 
 
  475              		.loc 6 61 14 is_stmt 0 view .LVU126
@@ -2038,7 +2038,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccI8ZmPh.s 			page 1
   19:../../stmlib/utils/buffer_allocator.h **** // LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
   20:../../stmlib/utils/buffer_allocator.h **** // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
   21:../../stmlib/utils/buffer_allocator.h **** // THE SOFTWARE.
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccI8ZmPh.s 			page 35
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccp1zXuz.s 			page 35
 
 
   22:../../stmlib/utils/buffer_allocator.h **** // 
@@ -2098,7 +2098,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccI8ZmPh.s 			page 1
  525              	.LBE142:
  526              	.LBE141:
  527              	.LBE149:
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccI8ZmPh.s 			page 36
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccp1zXuz.s 			page 36
 
 
   46:dsp/physical_modelling/string.cc ****   string_.Init(allocator->Allocate<float>(kDelayLineSize));
@@ -2158,7 +2158,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccI8ZmPh.s 			page 1
  570              	.LBE148:
  571              	.LBE153:
  572              	.LBB154:
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccI8ZmPh.s 			page 37
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccp1zXuz.s 			page 37
 
 
  573              	.LBB152:
@@ -2218,7 +2218,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccI8ZmPh.s 			page 1
  617              	.LBI165:
   44:dsp/physical_modelling/delay_line.h ****     line_ = buffer;
  618              		.loc 4 44 8 is_stmt 1 view .LVU158
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccI8ZmPh.s 			page 38
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccp1zXuz.s 			page 38
 
 
  619              	.LBE165:
@@ -2278,7 +2278,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccI8ZmPh.s 			page 1
   50:dsp/physical_modelling/string.cc **** }
  661              		.loc 6 50 8 view .LVU171
  662 0054 FFF7FEBF 		b	_ZN6plaits6String5ResetEv
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccI8ZmPh.s 			page 39
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccp1zXuz.s 			page 39
 
 
  663              	.LVL48:
@@ -2338,7 +2338,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccI8ZmPh.s 			page 1
  711 0020 20EE270A 		vmul.f32	s0, s0, s15
  712              	.LVL52:
  123:../../stmlib/dsp/filter.h ****     } else if (approximation == FREQUENCY_ACCURATE) {
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccI8ZmPh.s 			page 40
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccp1zXuz.s 			page 40
 
 
  713              		.loc 1 123 45 view .LVU180
@@ -2398,7 +2398,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccI8ZmPh.s 			page 1
   67:dsp/physical_modelling/delay_line.h ****     Write(sample);
   68:dsp/physical_modelling/delay_line.h ****     return Read(delay);
   69:dsp/physical_modelling/delay_line.h ****   }
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccI8ZmPh.s 			page 41
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccp1zXuz.s 			page 41
 
 
   70:dsp/physical_modelling/delay_line.h ****   
@@ -2458,7 +2458,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccI8ZmPh.s 			page 1
   82:dsp/physical_modelling/delay_line.h ****     const T x1 = line_[(t + 1) % max_delay];
  781              		.loc 4 82 13 view .LVU200
  782 0020 02EB8101 		add	r1, r2, r1, lsl #2
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccI8ZmPh.s 			page 42
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccp1zXuz.s 			page 42
 
 
  783 0024 91ED000A 		vldr.32	s0, [r1]
@@ -2518,7 +2518,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccI8ZmPh.s 			page 1
  823              		.loc 4 87 13 view .LVU215
  824 0068 E6EE257A 		vfma.f32	s15, s12, s11
  825              	.LVL67:
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccI8ZmPh.s 			page 43
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccp1zXuz.s 			page 43
 
 
  826              		.loc 4 88 19 view .LVU216
@@ -2578,7 +2578,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccI8ZmPh.s 			page 1
  873 000c 90ED040A 		vldr.32	s0, [r0, #16]
  874              	.LVL74:
  875              		.loc 1 232 14 view .LVU229
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccI8ZmPh.s 			page 44
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccp1zXuz.s 			page 44
 
 
  876 0010 E6EEC77A 		vfms.f32	s15, s13, s14
@@ -2638,7 +2638,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccI8ZmPh.s 			page 1
  914              		.align	1
  915              		.weak	_ZN6plaits6String15ProcessInternalILNS_18StringNonLinearityE0EEEvffffPKfPfj
  916              		.syntax unified
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccI8ZmPh.s 			page 45
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccp1zXuz.s 			page 45
 
 
  917              		.thumb
@@ -2698,7 +2698,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccI8ZmPh.s 			page 1
   88:dsp/physical_modelling/string.cc ****     float* out,
   89:dsp/physical_modelling/string.cc ****     size_t size) {
   90:dsp/physical_modelling/string.cc ****   float delay = 1.0f / f0;
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccI8ZmPh.s 			page 46
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccp1zXuz.s 			page 46
 
 
  947              		.loc 6 90 9 view .LVU245
@@ -2758,7 +2758,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccI8ZmPh.s 			page 1
  104:dsp/physical_modelling/string.cc ****   float damping_cutoff = min(
  105:dsp/physical_modelling/string.cc ****       12.0f + damping * damping * 60.0f + brightness * 24.0f,
  983              		.loc 6 105 23 view .LVU256
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccI8ZmPh.s 			page 47
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccp1zXuz.s 			page 47
 
 
  984 004e 28EEA87A 		vmul.f32	s14, s17, s17
@@ -2818,7 +2818,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccI8ZmPh.s 			page 1
  1028              	.LVL91:
  1029              	.LBB203:
  1030              	.LBI203:
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccI8ZmPh.s 			page 48
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccp1zXuz.s 			page 48
 
 
  230:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****     {
@@ -2878,7 +2878,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccI8ZmPh.s 			page 1
  1073 00be 77EEC07A 		vsub.f32	s15, s15, s0
  111:dsp/physical_modelling/string.cc ****     float to_infinite = 20.0f * (damping - 0.95f);
  1074              		.loc 6 111 11 view .LVU284
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccI8ZmPh.s 			page 49
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccp1zXuz.s 			page 49
 
 
  1075 00c2 68EEA18A 		vmul.f32	s17, s17, s3
@@ -2938,7 +2938,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccI8ZmPh.s 			page 1
   19:../../stmlib/dsp/parameter_interpolator.h **** // LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
   20:../../stmlib/dsp/parameter_interpolator.h **** // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
   21:../../stmlib/dsp/parameter_interpolator.h **** // THE SOFTWARE.
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccI8ZmPh.s 			page 50
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccp1zXuz.s 			page 50
 
 
   22:../../stmlib/dsp/parameter_interpolator.h **** // 
@@ -2998,7 +2998,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccI8ZmPh.s 			page 1
  120:dsp/physical_modelling/string.cc ****   
  121:dsp/physical_modelling/string.cc ****   // Linearly interpolate delay time.
  122:dsp/physical_modelling/string.cc ****   ParameterInterpolator delay_modulation(
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccI8ZmPh.s 			page 51
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccp1zXuz.s 			page 51
 
 
  123:dsp/physical_modelling/string.cc ****       &delay_, delay * damping_compensation, size);
@@ -3058,7 +3058,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccI8ZmPh.s 			page 1
  1160              		.loc 6 140 3 is_stmt 1 view .LVU307
  1161              		.loc 6 140 3 is_stmt 0 view .LVU308
  1162 0116 002D     		cmp	r5, #0
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccI8ZmPh.s 			page 52
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccp1zXuz.s 			page 52
 
 
  1163 0118 7ED0     		beq	.L35
@@ -3118,7 +3118,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccI8ZmPh.s 			page 1
  180:dsp/physical_modelling/string.cc ****       string_.Write(s);
  181:dsp/physical_modelling/string.cc **** 
  182:dsp/physical_modelling/string.cc ****       out_sample_[1] = out_sample_[0];
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccI8ZmPh.s 			page 53
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccp1zXuz.s 			page 53
 
 
  183:dsp/physical_modelling/string.cc ****       out_sample_[0] = s;
@@ -3178,7 +3178,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccI8ZmPh.s 			page 1
   96:../../stmlib/dsp/dsp.h **** 
   97:../../stmlib/dsp/dsp.h **** inline float Crossfade(float a, float b, float fade) {
  1182              		.loc 2 97 14 is_stmt 1 view .LVU313
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccI8ZmPh.s 			page 54
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccp1zXuz.s 			page 54
 
 
  1183              	.LBB242:
@@ -3238,7 +3238,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccI8ZmPh.s 			page 1
  146:dsp/physical_modelling/string.cc ****       
  1229              		.loc 6 146 13 view .LVU327
  1230 0160 0023     		movs	r3, #0
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccI8ZmPh.s 			page 55
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccp1zXuz.s 			page 55
 
 
  1231              	.LBB229:
@@ -3298,7 +3298,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccI8ZmPh.s 			page 1
  166:dsp/physical_modelling/string.cc ****       }
  1272              		.loc 6 166 32 view .LVU341
  1273 017e FFF7FEFF 		bl	_ZNK6plaits9DelayLineIfLj1024EE11ReadHermiteEf
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccI8ZmPh.s 			page 56
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccp1zXuz.s 			page 56
 
 
  1274              	.LVL114:
@@ -3358,7 +3358,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccI8ZmPh.s 			page 1
  178:dsp/physical_modelling/string.cc ****       s = iir_damping_filter_.Process<FILTER_MODE_LOW_PASS>(s);
  1314              		.loc 6 178 26 view .LVU356
  1315 01cc 0122     		movs	r2, #1
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccI8ZmPh.s 			page 57
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccp1zXuz.s 			page 57
 
 
  1316 01ce 01A9     		add	r1, sp, #4
@@ -3418,7 +3418,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccI8ZmPh.s 			page 1
  1357              		.loc 6 175 9 discriminator 2 view .LVU369
  1358 0206 B4EEE70A 		vcmpe.f32	s0, s15
  1359 020a F1EE10FA 		vmrs	APSR_nzcv, FPSCR
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccI8ZmPh.s 			page 58
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccp1zXuz.s 			page 58
 
 
  1360 020e 37FE800A 		vselgt.f32	s0, s15, s0
@@ -3478,7 +3478,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccI8ZmPh.s 			page 1
  1407 023c 3333733F 		.word	1064514355
  1408 0240 E5F2FF3E 		.word	1056961253
  1409 0244 00000043 		.word	1124073472
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccI8ZmPh.s 			page 59
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccp1zXuz.s 			page 59
 
 
  1410 0248 00000000 		.word	_ZN6plaits13lut_svf_shiftE
@@ -3538,7 +3538,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccI8ZmPh.s 			page 1
   82:dsp/physical_modelling/string.cc ****     float f0,
  1461              		.loc 6 82 6 view .LVU383
  1462 0012 0446     		mov	r4, r0
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccI8ZmPh.s 			page 60
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccp1zXuz.s 			page 60
 
 
  1463 0014 F0EE40BA 		vmov.f32	s23, s0
@@ -3598,7 +3598,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccI8ZmPh.s 			page 1
  1504 006e A4BF     		itt	ge
  1505 0070 C4ED0FCA 		vstrge.32	s25, [r4, #60]
  1506              	.LVL129:
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccI8ZmPh.s 			page 61
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccp1zXuz.s 			page 61
 
 
  101:dsp/physical_modelling/string.cc ****   }
@@ -3658,7 +3658,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccI8ZmPh.s 			page 1
  1549              	.LBB287:
  236:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****       return __a;
  1550              		.loc 5 236 9 view .LVU409
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccI8ZmPh.s 			page 62
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccp1zXuz.s 			page 62
 
 
  1551 00a0 B4EE670A 		vcmp.f32	s0, s15
@@ -3718,7 +3718,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccI8ZmPh.s 			page 1
  1593 00da 77EEE87A 		vsub.f32	s15, s15, s17
  114:dsp/physical_modelling/string.cc ****   }
  1594              		.loc 6 114 20 view .LVU422
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccI8ZmPh.s 			page 63
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccp1zXuz.s 			page 63
 
 
  1595 00de E7EE898A 		vfma.f32	s17, s15, s18
@@ -3778,7 +3778,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccI8ZmPh.s 			page 1
   56:../../stmlib/dsp/parameter_interpolator.h ****   }
  1638              		.loc 8 56 41 view .LVU434
  1639 0106 07EE905A 		vmov	s15, r5	@ int
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccI8ZmPh.s 			page 64
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccp1zXuz.s 			page 64
 
 
   56:../../stmlib/dsp/parameter_interpolator.h ****   }
@@ -3838,7 +3838,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccI8ZmPh.s 			page 1
  1683 0140 B4EE67BA 		vcmp.f32	s22, s15
  1684 0144 F1EE10FA 		vmrs	APSR_nzcv, FPSCR
  1685 0148 37FE8BBA 		vselgt.f32	s22, s15, s22
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccI8ZmPh.s 			page 65
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccp1zXuz.s 			page 65
 
 
  1686              	.LVL149:
@@ -3898,7 +3898,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccI8ZmPh.s 			page 1
  1726 0192 38EE208A 		vadd.f32	s16, s16, s1
  138:dsp/physical_modelling/string.cc ****   
  1727              		.loc 6 138 9 view .LVU460
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccI8ZmPh.s 			page 66
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccp1zXuz.s 			page 66
 
 
  1728 0196 C7EE88AA 		vdiv.f32	s21, s15, s16
@@ -3958,7 +3958,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccI8ZmPh.s 			page 1
  1774              		.loc 2 98 24 view .LVU474
  1775              	.LBE370:
  1776              	.LBE371:
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccI8ZmPh.s 			page 67
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccp1zXuz.s 			page 67
 
 
  185:dsp/physical_modelling/string.cc ****     in++;
@@ -4018,7 +4018,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccI8ZmPh.s 			page 1
   11:../../stmlib/utils/random.h **** // 
   12:../../stmlib/utils/random.h **** // The above copyright notice and this permission notice shall be included in
   13:../../stmlib/utils/random.h **** // all copies or substantial portions of the Software.
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccI8ZmPh.s 			page 68
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccp1zXuz.s 			page 68
 
 
   14:../../stmlib/utils/random.h **** // 
@@ -4078,7 +4078,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccI8ZmPh.s 			page 1
  1834              	.LBE329:
  149:dsp/physical_modelling/string.cc ****         ONE_POLE(dispersion_noise_, noise, noise_filter)
  1835              		.loc 6 149 15 view .LVU487
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccI8ZmPh.s 			page 69
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccp1zXuz.s 			page 69
 
 
  1836 01f4 BEEE007A 		vmov.f32	s14, #-5.0e-1
@@ -4138,7 +4138,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccI8ZmPh.s 			page 1
   52:../../stmlib/utils/random.h **** 
   53:../../stmlib/utils/random.h ****   static inline float GetFloat() {
  1877              		.loc 9 53 23 is_stmt 1 view .LVU498
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccI8ZmPh.s 			page 70
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccp1zXuz.s 			page 70
 
 
  1878              	.LBB326:
@@ -4198,7 +4198,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccI8ZmPh.s 			page 1
  1923              	.LVL169:
  150:dsp/physical_modelling/string.cc ****         delay *= 1.0f + dispersion_noise_ * noise_amount;
  1924              		.loc 6 150 9 view .LVU510
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccI8ZmPh.s 			page 71
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccp1zXuz.s 			page 71
 
 
  1925 021e D4ED0D7A 		vldr.32	s15, [r4, #52]
@@ -4258,7 +4258,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccI8ZmPh.s 			page 1
   71:dsp/physical_modelling/delay_line.h ****     MAKE_INTEGRAL_FRACTIONAL(delay)
  1966              		.loc 4 71 18 is_stmt 1 view .LVU524
  1967              	.LBB344:
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccI8ZmPh.s 			page 72
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccp1zXuz.s 			page 72
 
 
   72:dsp/physical_modelling/delay_line.h ****     const T a = line_[(write_ptr_ + delay_integral) % max_delay];
@@ -4318,7 +4318,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccI8ZmPh.s 			page 1
   74:dsp/physical_modelling/delay_line.h ****     return a + (b - a) * T(delay_fractional);
  2008              		.loc 4 74 13 view .LVU539
  2009 0292 02EB8303 		add	r3, r2, r3, lsl #2
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccI8ZmPh.s 			page 73
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccp1zXuz.s 			page 73
 
 
   73:dsp/physical_modelling/delay_line.h ****     const T b = line_[(write_ptr_ + delay_integral + 1) % max_delay];
@@ -4378,7 +4378,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccI8ZmPh.s 			page 1
  2052 02ba D0ED006A 		vldr.32	s13, [r0]
  2053              	.LVL184:
  2054              	.LBB352:
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccI8ZmPh.s 			page 74
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccp1zXuz.s 			page 74
 
 
  2055              	.LBB353:
@@ -4438,7 +4438,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccI8ZmPh.s 			page 1
  2097 02dc D6ED007A 		vldr.32	s15, [r6]
  2098 02e0 77EE877A 		vadd.f32	s15, s15, s14
  176:dsp/physical_modelling/string.cc ****       
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccI8ZmPh.s 			page 75
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccp1zXuz.s 			page 75
 
 
  2099              		.loc 6 176 7 view .LVU564
@@ -4498,7 +4498,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccI8ZmPh.s 			page 1
  182:dsp/physical_modelling/string.cc ****       out_sample_[0] = s;
  2141              		.loc 6 182 22 view .LVU577
  2142 0328 6364     		str	r3, [r4, #68]	@ float
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccI8ZmPh.s 			page 76
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccp1zXuz.s 			page 76
 
 
  2143              	.LBE366:
@@ -4558,7 +4558,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccI8ZmPh.s 			page 1
  2187              		@ sp needed
  2188 0354 BDEC0C8B 		vldm	sp!, {d8-d13}
  2189              		.cfi_restore 90
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccI8ZmPh.s 			page 77
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccp1zXuz.s 			page 77
 
 
  2190              		.cfi_restore 91
@@ -4618,7 +4618,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccI8ZmPh.s 			page 1
  2246              	.LVL199:
  2247              	.LFB1529:
   71:dsp/physical_modelling/string.cc ****   if (non_linearity_amount <= 0.0f) {
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccI8ZmPh.s 			page 78
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccp1zXuz.s 			page 78
 
 
  2248              		.loc 6 71 18 is_stmt 1 view -0
@@ -4678,7 +4678,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccI8ZmPh.s 			page 1
  2293              		.file 18 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
  2294              		.file 19 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
  2295              		.file 20 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccI8ZmPh.s 			page 79
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccp1zXuz.s 			page 79
 
 
  2296              		.file 21 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
@@ -4691,43 +4691,43 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccI8ZmPh.s 			page 1
  2303              		.file 28 "dsp/physical_modelling/../dsp.h"
  2304              		.file 29 "dsp/physical_modelling/../../resources.h"
  2305              		.file 30 "<built-in>"
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccI8ZmPh.s 			page 80
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccp1zXuz.s 			page 80
 
 
 DEFINED SYMBOLS
                             *ABS*:00000000 string.cc
-C:\Users\tomoff\AppData\Local\Temp\ccI8ZmPh.s:17     .text._ZN6stmlib9DCBlocker7ProcessEPfj:00000000 $t
-C:\Users\tomoff\AppData\Local\Temp\ccI8ZmPh.s:25     .text._ZN6stmlib9DCBlocker7ProcessEPfj:00000000 _ZN6stmlib9DCBlocker7ProcessEPfj
-C:\Users\tomoff\AppData\Local\Temp\ccI8ZmPh.s:91     .text._ZN6stmlib11InterpolateEPKfff:00000000 $t
-C:\Users\tomoff\AppData\Local\Temp\ccI8ZmPh.s:98     .text._ZN6stmlib11InterpolateEPKfff:00000000 _ZN6stmlib11InterpolateEPKfff
-C:\Users\tomoff\AppData\Local\Temp\ccI8ZmPh.s:144    .text._ZN6stmlib16SemitonesToRatioEf:00000000 $t
-C:\Users\tomoff\AppData\Local\Temp\ccI8ZmPh.s:151    .text._ZN6stmlib16SemitonesToRatioEf:00000000 _ZN6stmlib16SemitonesToRatioEf
-C:\Users\tomoff\AppData\Local\Temp\ccI8ZmPh.s:199    .text._ZN6stmlib16SemitonesToRatioEf:0000003c $d
-C:\Users\tomoff\AppData\Local\Temp\ccI8ZmPh.s:206    .text._ZN6plaits9DelayLineIfLj1024EE5ResetEv:00000000 $t
-C:\Users\tomoff\AppData\Local\Temp\ccI8ZmPh.s:213    .text._ZN6plaits9DelayLineIfLj1024EE5ResetEv:00000000 _ZN6plaits9DelayLineIfLj1024EE5ResetEv
-C:\Users\tomoff\AppData\Local\Temp\ccI8ZmPh.s:278    .text._ZN6plaits9DelayLineIfLj256EE5ResetEv:00000000 $t
-C:\Users\tomoff\AppData\Local\Temp\ccI8ZmPh.s:285    .text._ZN6plaits9DelayLineIfLj256EE5ResetEv:00000000 _ZN6plaits9DelayLineIfLj256EE5ResetEv
-C:\Users\tomoff\AppData\Local\Temp\ccI8ZmPh.s:348    .text._ZN6plaits6String5ResetEv:00000000 $t
-C:\Users\tomoff\AppData\Local\Temp\ccI8ZmPh.s:355    .text._ZN6plaits6String5ResetEv:00000000 _ZN6plaits6String5ResetEv
-C:\Users\tomoff\AppData\Local\Temp\ccI8ZmPh.s:484    .text._ZN6plaits6String5ResetEv:00000038 $d
-C:\Users\tomoff\AppData\Local\Temp\ccI8ZmPh.s:492    .text._ZN6plaits6String4InitEPN6stmlib15BufferAllocatorE:00000000 $t
-C:\Users\tomoff\AppData\Local\Temp\ccI8ZmPh.s:499    .text._ZN6plaits6String4InitEPN6stmlib15BufferAllocatorE:00000000 _ZN6plaits6String4InitEPN6stmlib15BufferAllocatorE
-C:\Users\tomoff\AppData\Local\Temp\ccI8ZmPh.s:668    .text._ZN6plaits6String4InitEPN6stmlib15BufferAllocatorE:00000058 $d
-C:\Users\tomoff\AppData\Local\Temp\ccI8ZmPh.s:673    .text._ZN6stmlib3Svf7set_f_qILNS_22FrequencyApproximationE2EEEvff:00000000 $t
-C:\Users\tomoff\AppData\Local\Temp\ccI8ZmPh.s:680    .text._ZN6stmlib3Svf7set_f_qILNS_22FrequencyApproximationE2EEEvff:00000000 _ZN6stmlib3Svf7set_f_qILNS_22FrequencyApproximationE2EEEvff
-C:\Users\tomoff\AppData\Local\Temp\ccI8ZmPh.s:735    .text._ZN6stmlib3Svf7set_f_qILNS_22FrequencyApproximationE2EEEvff:00000044 $d
-C:\Users\tomoff\AppData\Local\Temp\ccI8ZmPh.s:742    .text._ZNK6plaits9DelayLineIfLj1024EE11ReadHermiteEf:00000000 $t
-C:\Users\tomoff\AppData\Local\Temp\ccI8ZmPh.s:749    .text._ZNK6plaits9DelayLineIfLj1024EE11ReadHermiteEf:00000000 _ZNK6plaits9DelayLineIfLj1024EE11ReadHermiteEf
-C:\Users\tomoff\AppData\Local\Temp\ccI8ZmPh.s:851    .text._ZN6stmlib3Svf7ProcessILNS_10FilterModeE0EEEff:00000000 $t
-C:\Users\tomoff\AppData\Local\Temp\ccI8ZmPh.s:858    .text._ZN6stmlib3Svf7ProcessILNS_10FilterModeE0EEEff:00000000 _ZN6stmlib3Svf7ProcessILNS_10FilterModeE0EEEff
-C:\Users\tomoff\AppData\Local\Temp\ccI8ZmPh.s:914    .text._ZN6plaits6String15ProcessInternalILNS_18StringNonLinearityE0EEEvffffPKfPfj:00000000 $t
-C:\Users\tomoff\AppData\Local\Temp\ccI8ZmPh.s:921    .text._ZN6plaits6String15ProcessInternalILNS_18StringNonLinearityE0EEEvffffPKfPfj:00000000 _ZN6plaits6String15ProcessInternalILNS_18StringNonLinearityE0EEEvffffPKfPfj
-C:\Users\tomoff\AppData\Local\Temp\ccI8ZmPh.s:1402   .text._ZN6plaits6String15ProcessInternalILNS_18StringNonLinearityE0EEEvffffPKfPfj:00000228 $d
-C:\Users\tomoff\AppData\Local\Temp\ccI8ZmPh.s:1417   .text._ZN6plaits6String15ProcessInternalILNS_18StringNonLinearityE1EEEvffffPKfPfj:00000000 $t
-C:\Users\tomoff\AppData\Local\Temp\ccI8ZmPh.s:1424   .text._ZN6plaits6String15ProcessInternalILNS_18StringNonLinearityE1EEEvffffPKfPfj:00000000 _ZN6plaits6String15ProcessInternalILNS_18StringNonLinearityE1EEEvffffPKfPfj
-C:\Users\tomoff\AppData\Local\Temp\ccI8ZmPh.s:2210   .text._ZN6plaits6String15ProcessInternalILNS_18StringNonLinearityE1EEEvffffPKfPfj:0000035c $d
-C:\Users\tomoff\AppData\Local\Temp\ccI8ZmPh.s:2238   .text._ZN6plaits6String7ProcessEffffPKfPfj:00000000 $t
-C:\Users\tomoff\AppData\Local\Temp\ccI8ZmPh.s:2245   .text._ZN6plaits6String7ProcessEffffPKfPfj:00000000 _ZN6plaits6String7ProcessEffffPKfPfj
+C:\Users\tomoff\AppData\Local\Temp\ccp1zXuz.s:17     .text._ZN6stmlib9DCBlocker7ProcessEPfj:00000000 $t
+C:\Users\tomoff\AppData\Local\Temp\ccp1zXuz.s:25     .text._ZN6stmlib9DCBlocker7ProcessEPfj:00000000 _ZN6stmlib9DCBlocker7ProcessEPfj
+C:\Users\tomoff\AppData\Local\Temp\ccp1zXuz.s:91     .text._ZN6stmlib11InterpolateEPKfff:00000000 $t
+C:\Users\tomoff\AppData\Local\Temp\ccp1zXuz.s:98     .text._ZN6stmlib11InterpolateEPKfff:00000000 _ZN6stmlib11InterpolateEPKfff
+C:\Users\tomoff\AppData\Local\Temp\ccp1zXuz.s:144    .text._ZN6stmlib16SemitonesToRatioEf:00000000 $t
+C:\Users\tomoff\AppData\Local\Temp\ccp1zXuz.s:151    .text._ZN6stmlib16SemitonesToRatioEf:00000000 _ZN6stmlib16SemitonesToRatioEf
+C:\Users\tomoff\AppData\Local\Temp\ccp1zXuz.s:199    .text._ZN6stmlib16SemitonesToRatioEf:0000003c $d
+C:\Users\tomoff\AppData\Local\Temp\ccp1zXuz.s:206    .text._ZN6plaits9DelayLineIfLj1024EE5ResetEv:00000000 $t
+C:\Users\tomoff\AppData\Local\Temp\ccp1zXuz.s:213    .text._ZN6plaits9DelayLineIfLj1024EE5ResetEv:00000000 _ZN6plaits9DelayLineIfLj1024EE5ResetEv
+C:\Users\tomoff\AppData\Local\Temp\ccp1zXuz.s:278    .text._ZN6plaits9DelayLineIfLj256EE5ResetEv:00000000 $t
+C:\Users\tomoff\AppData\Local\Temp\ccp1zXuz.s:285    .text._ZN6plaits9DelayLineIfLj256EE5ResetEv:00000000 _ZN6plaits9DelayLineIfLj256EE5ResetEv
+C:\Users\tomoff\AppData\Local\Temp\ccp1zXuz.s:348    .text._ZN6plaits6String5ResetEv:00000000 $t
+C:\Users\tomoff\AppData\Local\Temp\ccp1zXuz.s:355    .text._ZN6plaits6String5ResetEv:00000000 _ZN6plaits6String5ResetEv
+C:\Users\tomoff\AppData\Local\Temp\ccp1zXuz.s:484    .text._ZN6plaits6String5ResetEv:00000038 $d
+C:\Users\tomoff\AppData\Local\Temp\ccp1zXuz.s:492    .text._ZN6plaits6String4InitEPN6stmlib15BufferAllocatorE:00000000 $t
+C:\Users\tomoff\AppData\Local\Temp\ccp1zXuz.s:499    .text._ZN6plaits6String4InitEPN6stmlib15BufferAllocatorE:00000000 _ZN6plaits6String4InitEPN6stmlib15BufferAllocatorE
+C:\Users\tomoff\AppData\Local\Temp\ccp1zXuz.s:668    .text._ZN6plaits6String4InitEPN6stmlib15BufferAllocatorE:00000058 $d
+C:\Users\tomoff\AppData\Local\Temp\ccp1zXuz.s:673    .text._ZN6stmlib3Svf7set_f_qILNS_22FrequencyApproximationE2EEEvff:00000000 $t
+C:\Users\tomoff\AppData\Local\Temp\ccp1zXuz.s:680    .text._ZN6stmlib3Svf7set_f_qILNS_22FrequencyApproximationE2EEEvff:00000000 _ZN6stmlib3Svf7set_f_qILNS_22FrequencyApproximationE2EEEvff
+C:\Users\tomoff\AppData\Local\Temp\ccp1zXuz.s:735    .text._ZN6stmlib3Svf7set_f_qILNS_22FrequencyApproximationE2EEEvff:00000044 $d
+C:\Users\tomoff\AppData\Local\Temp\ccp1zXuz.s:742    .text._ZNK6plaits9DelayLineIfLj1024EE11ReadHermiteEf:00000000 $t
+C:\Users\tomoff\AppData\Local\Temp\ccp1zXuz.s:749    .text._ZNK6plaits9DelayLineIfLj1024EE11ReadHermiteEf:00000000 _ZNK6plaits9DelayLineIfLj1024EE11ReadHermiteEf
+C:\Users\tomoff\AppData\Local\Temp\ccp1zXuz.s:851    .text._ZN6stmlib3Svf7ProcessILNS_10FilterModeE0EEEff:00000000 $t
+C:\Users\tomoff\AppData\Local\Temp\ccp1zXuz.s:858    .text._ZN6stmlib3Svf7ProcessILNS_10FilterModeE0EEEff:00000000 _ZN6stmlib3Svf7ProcessILNS_10FilterModeE0EEEff
+C:\Users\tomoff\AppData\Local\Temp\ccp1zXuz.s:914    .text._ZN6plaits6String15ProcessInternalILNS_18StringNonLinearityE0EEEvffffPKfPfj:00000000 $t
+C:\Users\tomoff\AppData\Local\Temp\ccp1zXuz.s:921    .text._ZN6plaits6String15ProcessInternalILNS_18StringNonLinearityE0EEEvffffPKfPfj:00000000 _ZN6plaits6String15ProcessInternalILNS_18StringNonLinearityE0EEEvffffPKfPfj
+C:\Users\tomoff\AppData\Local\Temp\ccp1zXuz.s:1402   .text._ZN6plaits6String15ProcessInternalILNS_18StringNonLinearityE0EEEvffffPKfPfj:00000228 $d
+C:\Users\tomoff\AppData\Local\Temp\ccp1zXuz.s:1417   .text._ZN6plaits6String15ProcessInternalILNS_18StringNonLinearityE1EEEvffffPKfPfj:00000000 $t
+C:\Users\tomoff\AppData\Local\Temp\ccp1zXuz.s:1424   .text._ZN6plaits6String15ProcessInternalILNS_18StringNonLinearityE1EEEvffffPKfPfj:00000000 _ZN6plaits6String15ProcessInternalILNS_18StringNonLinearityE1EEEvffffPKfPfj
+C:\Users\tomoff\AppData\Local\Temp\ccp1zXuz.s:2210   .text._ZN6plaits6String15ProcessInternalILNS_18StringNonLinearityE1EEEvffffPKfPfj:0000035c $d
+C:\Users\tomoff\AppData\Local\Temp\ccp1zXuz.s:2238   .text._ZN6plaits6String7ProcessEffffPKfPfj:00000000 $t
+C:\Users\tomoff\AppData\Local\Temp\ccp1zXuz.s:2245   .text._ZN6plaits6String7ProcessEffffPKfPfj:00000000 _ZN6plaits6String7ProcessEffffPKfPfj
 
 UNDEFINED SYMBOLS
 _ZN6stmlib19lut_pitch_ratio_lowE

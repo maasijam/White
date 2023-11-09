@@ -1,4 +1,4 @@
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc3NZRAH.s 			page 1
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccpGh9V9.s 			page 1
 
 
    1              		.cpu cortex-m7
@@ -58,7 +58,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc3NZRAH.s 			page 1
   57              		.section	.rodata._ZN6plaits2fm13lut_cube_rootE,"a"
   58              		.align	2
   61              	_ZN6plaits2fm13lut_cube_rootE:
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc3NZRAH.s 			page 2
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccpGh9V9.s 			page 2
 
 
   62 0000 00000000 		.word	0
@@ -117,18 +117,18 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc3NZRAH.s 			page 1
  119              		.file 17 "<built-in>"
  120              		.file 18 "dsp/fm/dx_units.h"
  121              		.file 19 "dsp/fm/dx_units.cc"
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc3NZRAH.s 			page 3
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccpGh9V9.s 			page 3
 
 
 DEFINED SYMBOLS
                             *ABS*:00000000 dx_units.cc
-C:\Users\tomoff\AppData\Local\Temp\cc3NZRAH.s:61     .rodata._ZN6plaits2fm13lut_cube_rootE:00000000 _ZN6plaits2fm13lut_cube_rootE
-C:\Users\tomoff\AppData\Local\Temp\cc3NZRAH.s:92     .rodata._ZN6plaits2fm25lut_pitch_mod_sensitivityE:00000000 _ZN6plaits2fm25lut_pitch_mod_sensitivityE
-C:\Users\tomoff\AppData\Local\Temp\cc3NZRAH.s:83     .rodata._ZN6plaits2fm23lut_amp_mod_sensitivityE:00000000 _ZN6plaits2fm23lut_amp_mod_sensitivityE
-C:\Users\tomoff\AppData\Local\Temp\cc3NZRAH.s:24     .rodata._ZN6plaits2fm10lut_coarseE:00000000 _ZN6plaits2fm10lut_coarseE
-C:\Users\tomoff\AppData\Local\Temp\cc3NZRAH.s:21     .rodata._ZN6plaits2fm10lut_coarseE:00000000 $d
-C:\Users\tomoff\AppData\Local\Temp\cc3NZRAH.s:58     .rodata._ZN6plaits2fm13lut_cube_rootE:00000000 $d
-C:\Users\tomoff\AppData\Local\Temp\cc3NZRAH.s:80     .rodata._ZN6plaits2fm23lut_amp_mod_sensitivityE:00000000 $d
-C:\Users\tomoff\AppData\Local\Temp\cc3NZRAH.s:89     .rodata._ZN6plaits2fm25lut_pitch_mod_sensitivityE:00000000 $d
+C:\Users\tomoff\AppData\Local\Temp\ccpGh9V9.s:61     .rodata._ZN6plaits2fm13lut_cube_rootE:00000000 _ZN6plaits2fm13lut_cube_rootE
+C:\Users\tomoff\AppData\Local\Temp\ccpGh9V9.s:92     .rodata._ZN6plaits2fm25lut_pitch_mod_sensitivityE:00000000 _ZN6plaits2fm25lut_pitch_mod_sensitivityE
+C:\Users\tomoff\AppData\Local\Temp\ccpGh9V9.s:83     .rodata._ZN6plaits2fm23lut_amp_mod_sensitivityE:00000000 _ZN6plaits2fm23lut_amp_mod_sensitivityE
+C:\Users\tomoff\AppData\Local\Temp\ccpGh9V9.s:24     .rodata._ZN6plaits2fm10lut_coarseE:00000000 _ZN6plaits2fm10lut_coarseE
+C:\Users\tomoff\AppData\Local\Temp\ccpGh9V9.s:21     .rodata._ZN6plaits2fm10lut_coarseE:00000000 $d
+C:\Users\tomoff\AppData\Local\Temp\ccpGh9V9.s:58     .rodata._ZN6plaits2fm13lut_cube_rootE:00000000 $d
+C:\Users\tomoff\AppData\Local\Temp\ccpGh9V9.s:80     .rodata._ZN6plaits2fm23lut_amp_mod_sensitivityE:00000000 $d
+C:\Users\tomoff\AppData\Local\Temp\ccpGh9V9.s:89     .rodata._ZN6plaits2fm25lut_pitch_mod_sensitivityE:00000000 $d
 
 NO UNDEFINED SYMBOLS

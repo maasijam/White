@@ -1,4 +1,4 @@
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cck3mPQ9.s 			page 1
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccJMmsJt.s 			page 1
 
 
    1              		.cpu cortex-m7
@@ -58,7 +58,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cck3mPQ9.s 			page 1
   28:dsp/fm/../oscillator/sine_oscillator.h **** //
   29:dsp/fm/../oscillator/sine_oscillator.h **** // The fast implementation might glitch a bit under heavy modulations of the
   30:dsp/fm/../oscillator/sine_oscillator.h **** // frequency.
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cck3mPQ9.s 			page 2
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccJMmsJt.s 			page 2
 
 
   31:dsp/fm/../oscillator/sine_oscillator.h **** 
@@ -118,7 +118,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cck3mPQ9.s 			page 1
   45              	.LVL1:
   64:dsp/fm/../oscillator/sine_oscillator.h ****   
   46              		.loc 1 64 48 view .LVU9
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cck3mPQ9.s 			page 3
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccJMmsJt.s 			page 3
 
 
   47 000c DFED107A 		vldr.32	s15, .L2+8
@@ -178,7 +178,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cck3mPQ9.s 			page 1
   88              	.L3:
   89              		.align	2
   90              	.L2:
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cck3mPQ9.s 			page 4
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccJMmsJt.s 			page 4
 
 
   91 0048 00000042 		.word	1107296256
@@ -238,7 +238,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cck3mPQ9.s 			page 1
   38:dsp/fm/operator.h **** namespace plaits {
   39:dsp/fm/operator.h **** 
   40:dsp/fm/operator.h **** namespace fm {
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cck3mPQ9.s 			page 5
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccJMmsJt.s 			page 5
 
 
   41:dsp/fm/operator.h **** 
@@ -298,7 +298,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cck3mPQ9.s 			page 1
   72:dsp/fm/operator.h ****     const float* a,
   73:dsp/fm/operator.h ****     float* fb_state,
   74:dsp/fm/operator.h ****     int fb_amount,
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cck3mPQ9.s 			page 6
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccJMmsJt.s 			page 6
 
 
   75:dsp/fm/operator.h ****     const float* modulation,
@@ -358,7 +358,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cck3mPQ9.s 			page 1
  159              	.LVL11:
  160              	.LBB80:
   91:dsp/fm/operator.h ****     frequency[i] = static_cast<uint32_t>(std::min(f[i], 0.5f) * 4294967296.0f);
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cck3mPQ9.s 			page 7
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccJMmsJt.s 			page 7
 
 
  161              		.loc 2 91 21 is_stmt 1 view .LVU41
@@ -418,7 +418,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cck3mPQ9.s 			page 1
   51:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** /** @file bits/stl_algobase.h
   52:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****  *  This is an internal header file, included by other library headers.
   53:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****  *  Do not attempt to use it directly. @headername{algorithm}
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cck3mPQ9.s 			page 8
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccJMmsJt.s 			page 8
 
 
   54:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****  */
@@ -478,7 +478,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cck3mPQ9.s 			page 1
  108:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** #if __cplusplus < 201103L
  109:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****   // See http://gcc.gnu.org/ml/libstdc++/2004-08/msg00167.html: in a
  110:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****   // nutshell, we are partially implementing the resolution of DR 187,
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cck3mPQ9.s 			page 9
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccJMmsJt.s 			page 9
 
 
  111:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****   // when it's safe, i.e., the value_types are equal.
@@ -538,7 +538,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cck3mPQ9.s 			page 1
  165:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** 
  166:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****       __glibcxx_function_requires(_ConvertibleConcept<_ValueType1,
  167:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** 				  _ValueType2>)
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cck3mPQ9.s 			page 10
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccJMmsJt.s 			page 10
 
 
  168:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****       __glibcxx_function_requires(_ConvertibleConcept<_ValueType2,
@@ -598,7 +598,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cck3mPQ9.s 			page 1
  222:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****    *
  223:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****    *  This is the simple classic generic implementation.  It will work on
  224:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****    *  temporary expressions, since they are only evaluated once, unlike a
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cck3mPQ9.s 			page 11
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccJMmsJt.s 			page 11
 
 
  225:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****    *  preprocessor macro.
@@ -658,7 +658,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cck3mPQ9.s 			page 1
  201 0052 67EE867A 		vmul.f32	s15, s15, s12
  202              	.LBB74:
  203              	.LBB75:
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cck3mPQ9.s 			page 12
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccJMmsJt.s 			page 12
 
 
  235:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** 	return __b;
@@ -718,7 +718,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cck3mPQ9.s 			page 1
  247              		.loc 2 98 46 discriminator 1 view .LVU67
  248 0084 0122     		movs	r2, #1
  249 0086 02FA03F3 		lsl	r3, r2, r3
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cck3mPQ9.s 			page 13
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccJMmsJt.s 			page 13
 
 
  250 008a 08EE103A 		vmov	s16, r3	@ int
@@ -778,7 +778,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cck3mPQ9.s 			page 1
  124:dsp/fm/operator.h ****     ops[i].phase = phase[i];
  275              		.loc 2 124 18 is_stmt 0 view .LVU78
  276 00a6 03FB0474 		mla	r4, r3, r4, r7
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cck3mPQ9.s 			page 14
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccJMmsJt.s 			page 14
 
 
  277              	.LVL22:
@@ -838,7 +838,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cck3mPQ9.s 			page 1
  319              	.LBB86:
  320              	.LBB84:
  107:dsp/fm/operator.h ****       phase[i] += frequency[i];
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cck3mPQ9.s 			page 15
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccJMmsJt.s 			page 15
 
 
  321              		.loc 2 107 23 is_stmt 1 view .LVU88
@@ -898,7 +898,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cck3mPQ9.s 			page 1
  360              	.LBE88:
  100:dsp/fm/operator.h ****     float pm = 0.0f;
  361              		.loc 2 100 3 view .LVU104
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cck3mPQ9.s 			page 16
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccJMmsJt.s 			page 16
 
 
  362 00f4 D1E7     		b	.L11
@@ -958,7 +958,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cck3mPQ9.s 			page 1
   90:dsp/fm/operator.h ****   for (int i = 0; i < n; ++i) {
  413              		.loc 2 90 30 view .LVU110
  414 0014 DDED117A 		vldr.32	s15, [sp, #68]	@ int
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cck3mPQ9.s 			page 17
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccJMmsJt.s 			page 17
 
 
   69:dsp/fm/operator.h ****     Operator* ops,
@@ -1018,7 +1018,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cck3mPQ9.s 			page 1
  456              	.LBE95:
   92:dsp/fm/operator.h ****     phase[i] = ops[i].phase;
  457              		.loc 2 92 63 is_stmt 0 view .LVU124
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cck3mPQ9.s 			page 18
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccJMmsJt.s 			page 18
 
 
  458 0042 9FED2B6A 		vldr.32	s12, .L30
@@ -1078,7 +1078,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cck3mPQ9.s 			page 1
  503              	.LVL43:
  504              		.loc 3 236 9 view .LVU137
  505              	.LBE100:
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cck3mPQ9.s 			page 19
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccJMmsJt.s 			page 19
 
 
  506              	.LBE102:
@@ -1138,7 +1138,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cck3mPQ9.s 			page 1
  123:dsp/fm/operator.h ****     ops[i].phase = phase[i];
  545              		.loc 2 123 21 view .LVU153
  124:dsp/fm/operator.h ****     ops[i].amplitude = amplitude[i];
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cck3mPQ9.s 			page 20
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccJMmsJt.s 			page 20
 
 
  546              		.loc 2 124 18 is_stmt 0 view .LVU154
@@ -1198,7 +1198,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cck3mPQ9.s 			page 1
  592              		.loc 2 107 23 is_stmt 1 view .LVU164
  107:dsp/fm/operator.h ****       phase[i] += frequency[i];
  593              		.loc 2 107 23 is_stmt 0 view .LVU165
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cck3mPQ9.s 			page 21
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccJMmsJt.s 			page 21
 
 
  594 00ce A144     		add	r9, r9, r4
@@ -1258,7 +1258,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cck3mPQ9.s 			page 1
  635              		.cfi_endproc
  636              	.LFE1460:
  638              		.section	.text._ZN6plaits2fm15RenderOperatorsILi1ELin1ELb1EEEvPNS0_8OperatorEPKfS5_PfiS5_S6_j,"axG
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cck3mPQ9.s 			page 22
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccJMmsJt.s 			page 22
 
 
  639              		.align	1
@@ -1318,7 +1318,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cck3mPQ9.s 			page 1
  685              		.loc 2 69 6 view .LVU187
  686 001e DDF83880 		ldr	r8, [sp, #56]
  687              	.LBB127:
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cck3mPQ9.s 			page 23
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccJMmsJt.s 			page 23
 
 
   95:dsp/fm/operator.h ****   }
@@ -1378,7 +1378,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cck3mPQ9.s 			page 1
  731 0046 D1ED007A 		vldr.32	s15, [r1]
  732 004a 67EEA67A 		vmul.f32	s15, s15, s13
  733              	.LBB120:
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cck3mPQ9.s 			page 24
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccJMmsJt.s 			page 24
 
 
  734              	.LBB121:
@@ -1438,7 +1438,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cck3mPQ9.s 			page 1
   91:dsp/fm/operator.h ****     frequency[i] = static_cast<uint32_t>(std::min(f[i], 0.5f) * 4294967296.0f);
  777              		.loc 2 91 21 is_stmt 0 view .LVU214
  778              	.LBE128:
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cck3mPQ9.s 			page 25
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccJMmsJt.s 			page 25
 
 
  100:dsp/fm/operator.h ****     float pm = 0.0f;
@@ -1498,7 +1498,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cck3mPQ9.s 			page 1
  100:dsp/fm/operator.h ****     float pm = 0.0f;
  819              		.loc 2 100 3 view .LVU229
  820 00a2 EBE7     		b	.L38
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cck3mPQ9.s 			page 26
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccJMmsJt.s 			page 26
 
 
  821              	.LVL74:
@@ -1558,7 +1558,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cck3mPQ9.s 			page 1
   69:dsp/fm/operator.h ****     Operator* ops,
  870              		.loc 2 69 6 is_stmt 0 view .LVU239
  871 0000 2DE9F043 		push	{r4, r5, r6, r7, r8, r9, lr}
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cck3mPQ9.s 			page 27
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccJMmsJt.s 			page 27
 
 
  872              		.cfi_def_cfa_offset 28
@@ -1618,7 +1618,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cck3mPQ9.s 			page 1
  915              		.loc 3 235 7 is_stmt 0 view .LVU250
  916 002a D1ED006A 		vldr.32	s13, [r1]
  917              	.LBE137:
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cck3mPQ9.s 			page 28
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccJMmsJt.s 			page 28
 
 
  918              	.LBE136:
@@ -1678,7 +1678,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cck3mPQ9.s 			page 1
  962 005e A719     		adds	r7, r4, r6
  963              	.LBB147:
  964              	.LBB145:
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cck3mPQ9.s 			page 29
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccJMmsJt.s 			page 29
 
 
  235:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** 	return __b;
@@ -1738,7 +1738,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cck3mPQ9.s 			page 1
  109:dsp/fm/operator.h ****       amplitude[i] += amplitude_increment[i];
  1007              		.loc 2 109 10 view .LVU277
  1008 008c 20EE080A 		vmul.f32	s0, s0, s16
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cck3mPQ9.s 			page 30
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccJMmsJt.s 			page 30
 
 
  1009              	.LBE153:
@@ -1798,7 +1798,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cck3mPQ9.s 			page 1
  1047 00aa 2C60     		str	r4, [r5]
  1048              	.LBE156:
  1049              		.loc 2 132 1 view .LVU294
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cck3mPQ9.s 			page 31
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccJMmsJt.s 			page 31
 
 
  1050 00ac 03B0     		add	sp, sp, #12
@@ -1858,7 +1858,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cck3mPQ9.s 			page 1
   94:dsp/fm/operator.h ****     amplitude_increment[i] = (std::min(a[i], 4.0f) - amplitude[i]) * scale;
  1103              		.loc 2 94 27 view .LVU299
  1104 000e 90ED018A 		vldr.32	s16, [r0, #4]
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cck3mPQ9.s 			page 32
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccJMmsJt.s 			page 32
 
 
  1105              	.LBE157:
@@ -1918,7 +1918,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cck3mPQ9.s 			page 1
  1146              		.loc 3 230 5 is_stmt 1 view .LVU312
  1147              	.LBE163:
   92:dsp/fm/operator.h ****     phase[i] = ops[i].phase;
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cck3mPQ9.s 			page 33
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccJMmsJt.s 			page 33
 
 
  1148              		.loc 2 92 63 is_stmt 0 view .LVU313
@@ -1978,7 +1978,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cck3mPQ9.s 			page 1
  1193 006c C8BF     		it	gt
  1194 006e 01AA     		addgt	r2, sp, #4
  1195              	.LVL99:
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cck3mPQ9.s 			page 34
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccJMmsJt.s 			page 34
 
 
  1196              		.loc 3 236 9 view .LVU326
@@ -2038,7 +2038,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cck3mPQ9.s 			page 1
  1237 0094 BDE8F087 		pop	{r4, r5, r6, r7, r8, r9, r10, pc}
  1238              	.LVL103:
  1239              	.L59:
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cck3mPQ9.s 			page 35
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccJMmsJt.s 			page 35
 
 
  1240              		.cfi_restore_state
@@ -2098,7 +2098,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cck3mPQ9.s 			page 1
  1280 00b8 E0E7     		b	.L60
  1281              	.L65:
  1282 00ba 00BF     		.align	2
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cck3mPQ9.s 			page 36
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccJMmsJt.s 			page 36
 
 
  1283              	.L64:
@@ -2158,7 +2158,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cck3mPQ9.s 			page 1
  1332 0018 0668     		ldr	r6, [r0]
  1333              	.LBE194:
   90:dsp/fm/operator.h ****   for (int i = 0; i < n; ++i) {
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cck3mPQ9.s 			page 37
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccJMmsJt.s 			page 37
 
 
  1334              		.loc 2 90 30 view .LVU362
@@ -2218,7 +2218,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cck3mPQ9.s 			page 1
  1377              	.LVL113:
  1378              		.loc 3 236 9 view .LVU375
  1379              	.LBE184:
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cck3mPQ9.s 			page 38
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccJMmsJt.s 			page 38
 
 
  1380              	.LBE187:
@@ -2278,7 +2278,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cck3mPQ9.s 			page 1
  1424              	.LVL117:
   91:dsp/fm/operator.h ****     frequency[i] = static_cast<uint32_t>(std::min(f[i], 0.5f) * 4294967296.0f);
  1425              		.loc 2 91 3 is_stmt 1 view .LVU388
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cck3mPQ9.s 			page 39
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccJMmsJt.s 			page 39
 
 
   91:dsp/fm/operator.h ****     frequency[i] = static_cast<uint32_t>(std::min(f[i], 0.5f) * 4294967296.0f);
@@ -2338,7 +2338,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cck3mPQ9.s 			page 1
  1468 009e FFF7FEFF 		bl	_ZN6plaits6SinePMEmf
  1469              	.LVL122:
  109:dsp/fm/operator.h ****       amplitude[i] += amplitude_increment[i];
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cck3mPQ9.s 			page 40
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccJMmsJt.s 			page 40
 
 
  1470              		.loc 2 109 10 view .LVU402
@@ -2398,7 +2398,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cck3mPQ9.s 			page 1
  1515              		.loc 2 69 6 is_stmt 1 view -0
  1516              		.cfi_startproc
  1517              		@ args = 16, pretend = 0, frame = 40
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cck3mPQ9.s 			page 41
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccJMmsJt.s 			page 41
 
 
  1518              		@ frame_needed = 0, uses_anonymous_args = 0
@@ -2458,7 +2458,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cck3mPQ9.s 			page 1
  1564 0036 07EE107A 		vmov	s14, r7	@ int
  1565 003a B8EE477A 		vcvt.f32.u32	s14, s14
   90:dsp/fm/operator.h ****   for (int i = 0; i < n; ++i) {
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cck3mPQ9.s 			page 42
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccJMmsJt.s 			page 42
 
 
  1566              		.loc 2 90 15 view .LVU422
@@ -2518,7 +2518,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cck3mPQ9.s 			page 1
  1610              	.LBE209:
   92:dsp/fm/operator.h ****     phase[i] = ops[i].phase;
  1611              		.loc 2 92 63 discriminator 2 view .LVU435
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cck3mPQ9.s 			page 43
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccJMmsJt.s 			page 43
 
 
  1612 0064 90ED007A 		vldr.32	s14, [r0]
@@ -2578,7 +2578,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cck3mPQ9.s 			page 1
  1652 0098 F1EE10FA 		vmrs	APSR_nzcv, FPSCR
  1653              		.loc 3 236 9 discriminator 2 view .LVU450
  1654 009c C8BF     		it	gt
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cck3mPQ9.s 			page 44
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccJMmsJt.s 			page 44
 
 
  1655 009e 01A8     		addgt	r0, sp, #4
@@ -2638,7 +2638,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cck3mPQ9.s 			page 1
  1695              		.loc 2 110 42 discriminator 4 view .LVU465
  1696              	.LBE217:
  1697              	.LBE216:
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cck3mPQ9.s 			page 45
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccJMmsJt.s 			page 45
 
 
  100:dsp/fm/operator.h ****     float pm = 0.0f;
@@ -2698,7 +2698,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cck3mPQ9.s 			page 1
  1735              		.loc 2 129 17 is_stmt 0 view .LVU482
  1736 00f2 85ED009A 		vstr.32	s18, [r5]
  130:dsp/fm/operator.h ****   }
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cck3mPQ9.s 			page 46
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccJMmsJt.s 			page 46
 
 
  1737              		.loc 2 130 17 view .LVU483
@@ -2758,7 +2758,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cck3mPQ9.s 			page 1
  1783              	.LVL146:
  110:dsp/fm/operator.h ****       if (i == modulation_source) {
  1784              		.loc 2 110 20 view .LVU494
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cck3mPQ9.s 			page 47
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccJMmsJt.s 			page 47
 
 
  1785 0126 CDED067A 		vstr.32	s15, [sp, #24]
@@ -2818,7 +2818,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cck3mPQ9.s 			page 1
  1823              		.loc 2 100 3 view .LVU510
  1824 0150 C0E7     		b	.L86
  1825              	.L93:
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cck3mPQ9.s 			page 48
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccJMmsJt.s 			page 48
 
 
  1826 0152 00BF     		.align	2
@@ -2878,7 +2878,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cck3mPQ9.s 			page 1
  1876 0014 93ED019A 		vldr.32	s18, [r3, #4]
  1877              	.LVL155:
   69:dsp/fm/operator.h ****     Operator* ops,
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cck3mPQ9.s 			page 49
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccJMmsJt.s 			page 49
 
 
  1878              		.loc 2 69 6 view .LVU517
@@ -2938,7 +2938,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cck3mPQ9.s 			page 1
  1921              	.LBB232:
  1922              	.LBI227:
  230:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****     {
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cck3mPQ9.s 			page 50
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccJMmsJt.s 			page 50
 
 
  1923              		.loc 3 230 5 is_stmt 1 discriminator 2 view .LVU529
@@ -2998,7 +2998,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cck3mPQ9.s 			page 1
  1964 008a F1EE007A 		vmov.f32	s15, #4.0e+0
  1965              	.LBB238:
  1966              	.LBB236:
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cck3mPQ9.s 			page 51
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccJMmsJt.s 			page 51
 
 
  235:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** 	return __b;
@@ -3058,7 +3058,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cck3mPQ9.s 			page 1
  2008 00c2 BAEEEB8A 		vcvt.f32.s32	s16, s16, #9
  2009              	.LVL162:
  2010              	.L104:
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cck3mPQ9.s 			page 52
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccJMmsJt.s 			page 52
 
 
  100:dsp/fm/operator.h ****     float pm = 0.0f;
@@ -3118,7 +3118,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cck3mPQ9.s 			page 1
  2051 00fe 06F10106 		add	r6, r6, #1
  2052              	.LVL167:
  109:dsp/fm/operator.h ****       amplitude[i] += amplitude_increment[i];
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cck3mPQ9.s 			page 53
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccJMmsJt.s 			page 53
 
 
  2053              		.loc 2 109 10 view .LVU574
@@ -3178,7 +3178,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cck3mPQ9.s 			page 1
  2093              	.L101:
  2094              	.LBB243:
  124:dsp/fm/operator.h ****     ops[i].amplitude = amplitude[i];
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cck3mPQ9.s 			page 54
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccJMmsJt.s 			page 54
 
 
  2095              		.loc 2 124 18 view .LVU589
@@ -3238,7 +3238,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cck3mPQ9.s 			page 1
  2136              		.cfi_def_cfa_offset 36
  2137              	.LVL179:
  2138              		.loc 2 132 1 view .LVU604
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cck3mPQ9.s 			page 55
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccJMmsJt.s 			page 55
 
 
  2139 0156 BDE8F08F 		pop	{r4, r5, r6, r7, r8, r9, r10, fp, pc}
@@ -3298,7 +3298,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cck3mPQ9.s 			page 1
  2198 0000 71111114 		.ascii	"q\021\021\024"
  2199 0004 71051114 		.ascii	"q\005\021\024"
  2200 0008 71022514 		.ascii	"q\002%\024"
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cck3mPQ9.s 			page 56
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccJMmsJt.s 			page 56
 
 
  2201 000c 71110514 		.ascii	"q\021\005\024"
@@ -3358,7 +3358,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cck3mPQ9.s 			page 1
  2259              	_ZN6plaits2fm10AlgorithmsILi6EE8opcodes_E:
  2260 0000 71111114 		.ascii	"q\021\021\024\001\024"
  2260      0114
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cck3mPQ9.s 			page 57
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccJMmsJt.s 			page 57
 
 
  2261 0006 01111114 		.ascii	"\001\021\021\024q\024"
@@ -3418,7 +3418,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cck3mPQ9.s 			page 1
  2288 00a8 71140114 		.ascii	"q\024\001\024\004\004"
  2288      0404
  2289 00ae 04711114 		.ascii	"\004q\021\024\004\004"
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cck3mPQ9.s 			page 58
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccJMmsJt.s 			page 58
 
 
  2289      0404
@@ -3449,44 +3449,44 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cck3mPQ9.s 			page 1
  2312              		.file 22 "dsp/fm/algorithms.h"
  2313              		.file 23 "dsp/fm/algorithms.cc"
  2314              		.file 24 "<built-in>"
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cck3mPQ9.s 			page 59
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccJMmsJt.s 			page 59
 
 
 DEFINED SYMBOLS
                             *ABS*:00000000 algorithms.cc
-C:\Users\tomoff\AppData\Local\Temp\cck3mPQ9.s:17     .text._ZN6plaits6SinePMEmf:00000000 $t
-C:\Users\tomoff\AppData\Local\Temp\cck3mPQ9.s:25     .text._ZN6plaits6SinePMEmf:00000000 _ZN6plaits6SinePMEmf
-C:\Users\tomoff\AppData\Local\Temp\cck3mPQ9.s:91     .text._ZN6plaits6SinePMEmf:00000048 $d
-C:\Users\tomoff\AppData\Local\Temp\cck3mPQ9.s:99     .text._ZN6plaits2fm15RenderOperatorsILi1ELi0ELb1EEEvPNS0_8OperatorEPKfS5_PfiS5_S6_j:00000000 $t
-C:\Users\tomoff\AppData\Local\Temp\cck3mPQ9.s:106    .text._ZN6plaits2fm15RenderOperatorsILi1ELi0ELb1EEEvPNS0_8OperatorEPKfS5_PfiS5_S6_j:00000000 _ZN6plaits2fm15RenderOperatorsILi1ELi0ELb1EEEvPNS0_8OperatorEPKfS5_PfiS5_S6_j
-C:\Users\tomoff\AppData\Local\Temp\cck3mPQ9.s:366    .text._ZN6plaits2fm15RenderOperatorsILi1ELi0ELb1EEEvPNS0_8OperatorEPKfS5_PfiS5_S6_j:000000f8 $d
-C:\Users\tomoff\AppData\Local\Temp\cck3mPQ9.s:372    .text._ZN6plaits2fm15RenderOperatorsILi1ELi0ELb0EEEvPNS0_8OperatorEPKfS5_PfiS5_S6_j:00000000 $t
-C:\Users\tomoff\AppData\Local\Temp\cck3mPQ9.s:379    .text._ZN6plaits2fm15RenderOperatorsILi1ELi0ELb0EEEvPNS0_8OperatorEPKfS5_PfiS5_S6_j:00000000 _ZN6plaits2fm15RenderOperatorsILi1ELi0ELb0EEEvPNS0_8OperatorEPKfS5_PfiS5_S6_j
-C:\Users\tomoff\AppData\Local\Temp\cck3mPQ9.s:633    .text._ZN6plaits2fm15RenderOperatorsILi1ELi0ELb0EEEvPNS0_8OperatorEPKfS5_PfiS5_S6_j:000000f0 $d
-C:\Users\tomoff\AppData\Local\Temp\cck3mPQ9.s:639    .text._ZN6plaits2fm15RenderOperatorsILi1ELin1ELb1EEEvPNS0_8OperatorEPKfS5_PfiS5_S6_j:00000000 $t
-C:\Users\tomoff\AppData\Local\Temp\cck3mPQ9.s:646    .text._ZN6plaits2fm15RenderOperatorsILi1ELin1ELb1EEEvPNS0_8OperatorEPKfS5_PfiS5_S6_j:00000000 _ZN6plaits2fm15RenderOperatorsILi1ELin1ELb1EEEvPNS0_8OperatorEPKfS5_PfiS5_S6_j
-C:\Users\tomoff\AppData\Local\Temp\cck3mPQ9.s:850    .text._ZN6plaits2fm15RenderOperatorsILi1ELin1ELb1EEEvPNS0_8OperatorEPKfS5_PfiS5_S6_j:000000bc $d
-C:\Users\tomoff\AppData\Local\Temp\cck3mPQ9.s:856    .text._ZN6plaits2fm15RenderOperatorsILi1ELin1ELb0EEEvPNS0_8OperatorEPKfS5_PfiS5_S6_j:00000000 $t
-C:\Users\tomoff\AppData\Local\Temp\cck3mPQ9.s:863    .text._ZN6plaits2fm15RenderOperatorsILi1ELin1ELb0EEEvPNS0_8OperatorEPKfS5_PfiS5_S6_j:00000000 _ZN6plaits2fm15RenderOperatorsILi1ELin1ELb0EEEvPNS0_8OperatorEPKfS5_PfiS5_S6_j
-C:\Users\tomoff\AppData\Local\Temp\cck3mPQ9.s:1063   .text._ZN6plaits2fm15RenderOperatorsILi1ELin1ELb0EEEvPNS0_8OperatorEPKfS5_PfiS5_S6_j:000000b8 $d
-C:\Users\tomoff\AppData\Local\Temp\cck3mPQ9.s:1069   .text._ZN6plaits2fm15RenderOperatorsILi1ELin2ELb1EEEvPNS0_8OperatorEPKfS5_PfiS5_S6_j:00000000 $t
-C:\Users\tomoff\AppData\Local\Temp\cck3mPQ9.s:1076   .text._ZN6plaits2fm15RenderOperatorsILi1ELin2ELb1EEEvPNS0_8OperatorEPKfS5_PfiS5_S6_j:00000000 _ZN6plaits2fm15RenderOperatorsILi1ELin2ELb1EEEvPNS0_8OperatorEPKfS5_PfiS5_S6_j
-C:\Users\tomoff\AppData\Local\Temp\cck3mPQ9.s:1284   .text._ZN6plaits2fm15RenderOperatorsILi1ELin2ELb1EEEvPNS0_8OperatorEPKfS5_PfiS5_S6_j:000000bc $d
-C:\Users\tomoff\AppData\Local\Temp\cck3mPQ9.s:1289   .text._ZN6plaits2fm15RenderOperatorsILi1ELin2ELb0EEEvPNS0_8OperatorEPKfS5_PfiS5_S6_j:00000000 $t
-C:\Users\tomoff\AppData\Local\Temp\cck3mPQ9.s:1296   .text._ZN6plaits2fm15RenderOperatorsILi1ELin2ELb0EEEvPNS0_8OperatorEPKfS5_PfiS5_S6_j:00000000 _ZN6plaits2fm15RenderOperatorsILi1ELin2ELb0EEEvPNS0_8OperatorEPKfS5_PfiS5_S6_j
-C:\Users\tomoff\AppData\Local\Temp\cck3mPQ9.s:1500   .text._ZN6plaits2fm15RenderOperatorsILi1ELin2ELb0EEEvPNS0_8OperatorEPKfS5_PfiS5_S6_j:000000b8 $d
-C:\Users\tomoff\AppData\Local\Temp\cck3mPQ9.s:1505   .text._ZN6plaits2fm15RenderOperatorsILi2ELi1ELb1EEEvPNS0_8OperatorEPKfS5_PfiS5_S6_j:00000000 $t
-C:\Users\tomoff\AppData\Local\Temp\cck3mPQ9.s:1512   .text._ZN6plaits2fm15RenderOperatorsILi2ELi1ELb1EEEvPNS0_8OperatorEPKfS5_PfiS5_S6_j:00000000 _ZN6plaits2fm15RenderOperatorsILi2ELi1ELb1EEEvPNS0_8OperatorEPKfS5_PfiS5_S6_j
-C:\Users\tomoff\AppData\Local\Temp\cck3mPQ9.s:1828   .text._ZN6plaits2fm15RenderOperatorsILi2ELi1ELb1EEEvPNS0_8OperatorEPKfS5_PfiS5_S6_j:00000154 $d
-C:\Users\tomoff\AppData\Local\Temp\cck3mPQ9.s:1834   .text._ZN6plaits2fm15RenderOperatorsILi3ELi2ELb1EEEvPNS0_8OperatorEPKfS5_PfiS5_S6_j:00000000 $t
-C:\Users\tomoff\AppData\Local\Temp\cck3mPQ9.s:1841   .text._ZN6plaits2fm15RenderOperatorsILi3ELi2ELb1EEEvPNS0_8OperatorEPKfS5_PfiS5_S6_j:00000000 _ZN6plaits2fm15RenderOperatorsILi3ELi2ELb1EEEvPNS0_8OperatorEPKfS5_PfiS5_S6_j
-C:\Users\tomoff\AppData\Local\Temp\cck3mPQ9.s:2145   .text._ZN6plaits2fm15RenderOperatorsILi3ELi2ELb1EEEvPNS0_8OperatorEPKfS5_PfiS5_S6_j:0000015c $d
-C:\Users\tomoff\AppData\Local\Temp\cck3mPQ9.s:2210   .rodata._ZN6plaits2fm10AlgorithmsILi6EE10renderers_E:00000000 _ZN6plaits2fm10AlgorithmsILi6EE10renderers_E
-C:\Users\tomoff\AppData\Local\Temp\cck3mPQ9.s:2158   .rodata._ZN6plaits2fm10AlgorithmsILi4EE10renderers_E:00000000 _ZN6plaits2fm10AlgorithmsILi4EE10renderers_E
-C:\Users\tomoff\AppData\Local\Temp\cck3mPQ9.s:2259   .rodata._ZN6plaits2fm10AlgorithmsILi6EE8opcodes_E:00000000 _ZN6plaits2fm10AlgorithmsILi6EE8opcodes_E
-C:\Users\tomoff\AppData\Local\Temp\cck3mPQ9.s:2197   .rodata._ZN6plaits2fm10AlgorithmsILi4EE8opcodes_E:00000000 _ZN6plaits2fm10AlgorithmsILi4EE8opcodes_E
-C:\Users\tomoff\AppData\Local\Temp\cck3mPQ9.s:2155   .rodata._ZN6plaits2fm10AlgorithmsILi4EE10renderers_E:00000000 $d
-C:\Users\tomoff\AppData\Local\Temp\cck3mPQ9.s:2207   .rodata._ZN6plaits2fm10AlgorithmsILi6EE10renderers_E:00000000 $d
+C:\Users\tomoff\AppData\Local\Temp\ccJMmsJt.s:17     .text._ZN6plaits6SinePMEmf:00000000 $t
+C:\Users\tomoff\AppData\Local\Temp\ccJMmsJt.s:25     .text._ZN6plaits6SinePMEmf:00000000 _ZN6plaits6SinePMEmf
+C:\Users\tomoff\AppData\Local\Temp\ccJMmsJt.s:91     .text._ZN6plaits6SinePMEmf:00000048 $d
+C:\Users\tomoff\AppData\Local\Temp\ccJMmsJt.s:99     .text._ZN6plaits2fm15RenderOperatorsILi1ELi0ELb1EEEvPNS0_8OperatorEPKfS5_PfiS5_S6_j:00000000 $t
+C:\Users\tomoff\AppData\Local\Temp\ccJMmsJt.s:106    .text._ZN6plaits2fm15RenderOperatorsILi1ELi0ELb1EEEvPNS0_8OperatorEPKfS5_PfiS5_S6_j:00000000 _ZN6plaits2fm15RenderOperatorsILi1ELi0ELb1EEEvPNS0_8OperatorEPKfS5_PfiS5_S6_j
+C:\Users\tomoff\AppData\Local\Temp\ccJMmsJt.s:366    .text._ZN6plaits2fm15RenderOperatorsILi1ELi0ELb1EEEvPNS0_8OperatorEPKfS5_PfiS5_S6_j:000000f8 $d
+C:\Users\tomoff\AppData\Local\Temp\ccJMmsJt.s:372    .text._ZN6plaits2fm15RenderOperatorsILi1ELi0ELb0EEEvPNS0_8OperatorEPKfS5_PfiS5_S6_j:00000000 $t
+C:\Users\tomoff\AppData\Local\Temp\ccJMmsJt.s:379    .text._ZN6plaits2fm15RenderOperatorsILi1ELi0ELb0EEEvPNS0_8OperatorEPKfS5_PfiS5_S6_j:00000000 _ZN6plaits2fm15RenderOperatorsILi1ELi0ELb0EEEvPNS0_8OperatorEPKfS5_PfiS5_S6_j
+C:\Users\tomoff\AppData\Local\Temp\ccJMmsJt.s:633    .text._ZN6plaits2fm15RenderOperatorsILi1ELi0ELb0EEEvPNS0_8OperatorEPKfS5_PfiS5_S6_j:000000f0 $d
+C:\Users\tomoff\AppData\Local\Temp\ccJMmsJt.s:639    .text._ZN6plaits2fm15RenderOperatorsILi1ELin1ELb1EEEvPNS0_8OperatorEPKfS5_PfiS5_S6_j:00000000 $t
+C:\Users\tomoff\AppData\Local\Temp\ccJMmsJt.s:646    .text._ZN6plaits2fm15RenderOperatorsILi1ELin1ELb1EEEvPNS0_8OperatorEPKfS5_PfiS5_S6_j:00000000 _ZN6plaits2fm15RenderOperatorsILi1ELin1ELb1EEEvPNS0_8OperatorEPKfS5_PfiS5_S6_j
+C:\Users\tomoff\AppData\Local\Temp\ccJMmsJt.s:850    .text._ZN6plaits2fm15RenderOperatorsILi1ELin1ELb1EEEvPNS0_8OperatorEPKfS5_PfiS5_S6_j:000000bc $d
+C:\Users\tomoff\AppData\Local\Temp\ccJMmsJt.s:856    .text._ZN6plaits2fm15RenderOperatorsILi1ELin1ELb0EEEvPNS0_8OperatorEPKfS5_PfiS5_S6_j:00000000 $t
+C:\Users\tomoff\AppData\Local\Temp\ccJMmsJt.s:863    .text._ZN6plaits2fm15RenderOperatorsILi1ELin1ELb0EEEvPNS0_8OperatorEPKfS5_PfiS5_S6_j:00000000 _ZN6plaits2fm15RenderOperatorsILi1ELin1ELb0EEEvPNS0_8OperatorEPKfS5_PfiS5_S6_j
+C:\Users\tomoff\AppData\Local\Temp\ccJMmsJt.s:1063   .text._ZN6plaits2fm15RenderOperatorsILi1ELin1ELb0EEEvPNS0_8OperatorEPKfS5_PfiS5_S6_j:000000b8 $d
+C:\Users\tomoff\AppData\Local\Temp\ccJMmsJt.s:1069   .text._ZN6plaits2fm15RenderOperatorsILi1ELin2ELb1EEEvPNS0_8OperatorEPKfS5_PfiS5_S6_j:00000000 $t
+C:\Users\tomoff\AppData\Local\Temp\ccJMmsJt.s:1076   .text._ZN6plaits2fm15RenderOperatorsILi1ELin2ELb1EEEvPNS0_8OperatorEPKfS5_PfiS5_S6_j:00000000 _ZN6plaits2fm15RenderOperatorsILi1ELin2ELb1EEEvPNS0_8OperatorEPKfS5_PfiS5_S6_j
+C:\Users\tomoff\AppData\Local\Temp\ccJMmsJt.s:1284   .text._ZN6plaits2fm15RenderOperatorsILi1ELin2ELb1EEEvPNS0_8OperatorEPKfS5_PfiS5_S6_j:000000bc $d
+C:\Users\tomoff\AppData\Local\Temp\ccJMmsJt.s:1289   .text._ZN6plaits2fm15RenderOperatorsILi1ELin2ELb0EEEvPNS0_8OperatorEPKfS5_PfiS5_S6_j:00000000 $t
+C:\Users\tomoff\AppData\Local\Temp\ccJMmsJt.s:1296   .text._ZN6plaits2fm15RenderOperatorsILi1ELin2ELb0EEEvPNS0_8OperatorEPKfS5_PfiS5_S6_j:00000000 _ZN6plaits2fm15RenderOperatorsILi1ELin2ELb0EEEvPNS0_8OperatorEPKfS5_PfiS5_S6_j
+C:\Users\tomoff\AppData\Local\Temp\ccJMmsJt.s:1500   .text._ZN6plaits2fm15RenderOperatorsILi1ELin2ELb0EEEvPNS0_8OperatorEPKfS5_PfiS5_S6_j:000000b8 $d
+C:\Users\tomoff\AppData\Local\Temp\ccJMmsJt.s:1505   .text._ZN6plaits2fm15RenderOperatorsILi2ELi1ELb1EEEvPNS0_8OperatorEPKfS5_PfiS5_S6_j:00000000 $t
+C:\Users\tomoff\AppData\Local\Temp\ccJMmsJt.s:1512   .text._ZN6plaits2fm15RenderOperatorsILi2ELi1ELb1EEEvPNS0_8OperatorEPKfS5_PfiS5_S6_j:00000000 _ZN6plaits2fm15RenderOperatorsILi2ELi1ELb1EEEvPNS0_8OperatorEPKfS5_PfiS5_S6_j
+C:\Users\tomoff\AppData\Local\Temp\ccJMmsJt.s:1828   .text._ZN6plaits2fm15RenderOperatorsILi2ELi1ELb1EEEvPNS0_8OperatorEPKfS5_PfiS5_S6_j:00000154 $d
+C:\Users\tomoff\AppData\Local\Temp\ccJMmsJt.s:1834   .text._ZN6plaits2fm15RenderOperatorsILi3ELi2ELb1EEEvPNS0_8OperatorEPKfS5_PfiS5_S6_j:00000000 $t
+C:\Users\tomoff\AppData\Local\Temp\ccJMmsJt.s:1841   .text._ZN6plaits2fm15RenderOperatorsILi3ELi2ELb1EEEvPNS0_8OperatorEPKfS5_PfiS5_S6_j:00000000 _ZN6plaits2fm15RenderOperatorsILi3ELi2ELb1EEEvPNS0_8OperatorEPKfS5_PfiS5_S6_j
+C:\Users\tomoff\AppData\Local\Temp\ccJMmsJt.s:2145   .text._ZN6plaits2fm15RenderOperatorsILi3ELi2ELb1EEEvPNS0_8OperatorEPKfS5_PfiS5_S6_j:0000015c $d
+C:\Users\tomoff\AppData\Local\Temp\ccJMmsJt.s:2210   .rodata._ZN6plaits2fm10AlgorithmsILi6EE10renderers_E:00000000 _ZN6plaits2fm10AlgorithmsILi6EE10renderers_E
+C:\Users\tomoff\AppData\Local\Temp\ccJMmsJt.s:2158   .rodata._ZN6plaits2fm10AlgorithmsILi4EE10renderers_E:00000000 _ZN6plaits2fm10AlgorithmsILi4EE10renderers_E
+C:\Users\tomoff\AppData\Local\Temp\ccJMmsJt.s:2259   .rodata._ZN6plaits2fm10AlgorithmsILi6EE8opcodes_E:00000000 _ZN6plaits2fm10AlgorithmsILi6EE8opcodes_E
+C:\Users\tomoff\AppData\Local\Temp\ccJMmsJt.s:2197   .rodata._ZN6plaits2fm10AlgorithmsILi4EE8opcodes_E:00000000 _ZN6plaits2fm10AlgorithmsILi4EE8opcodes_E
+C:\Users\tomoff\AppData\Local\Temp\ccJMmsJt.s:2155   .rodata._ZN6plaits2fm10AlgorithmsILi4EE10renderers_E:00000000 $d
+C:\Users\tomoff\AppData\Local\Temp\ccJMmsJt.s:2207   .rodata._ZN6plaits2fm10AlgorithmsILi6EE10renderers_E:00000000 $d
 
 UNDEFINED SYMBOLS
 _ZN6plaits8lut_sineE

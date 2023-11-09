@@ -1,4 +1,4 @@
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccY7xf5h.s 			page 1
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccDqlaub.s 			page 1
 
 
    1              		.cpu cortex-m7
@@ -58,7 +58,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccY7xf5h.s 			page 1
   28:dsp/engine2/phase_distortion_engine.h **** // modulator.
   29:dsp/engine2/phase_distortion_engine.h **** 
   30:dsp/engine2/phase_distortion_engine.h **** #ifndef PLAITS_DSP_ENGINE_PHASE_DISTORTION_ENGINE_H_
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccY7xf5h.s 			page 2
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccDqlaub.s 			page 2
 
 
   31:dsp/engine2/phase_distortion_engine.h **** #define PLAITS_DSP_ENGINE_PHASE_DISTORTION_ENGINE_H_
@@ -118,7 +118,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccY7xf5h.s 			page 1
   20:dsp/engine2/phase_distortion_engine.cc **** // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
   21:dsp/engine2/phase_distortion_engine.cc **** // THE SOFTWARE.
   22:dsp/engine2/phase_distortion_engine.cc **** // 
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccY7xf5h.s 			page 3
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccDqlaub.s 			page 3
 
 
   23:dsp/engine2/phase_distortion_engine.cc **** // See http://creativecommons.org/licenses/MIT/ for more information.
@@ -178,7 +178,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccY7xf5h.s 			page 1
   45:dsp/engine2/phase_distortion_engine.cc ****   shaper_.Init();
   76              		.loc 2 45 3 view .LVU5
   77              	.LBB140:
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccY7xf5h.s 			page 4
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccDqlaub.s 			page 4
 
 
   78              	.LBI140:
@@ -238,7 +238,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccY7xf5h.s 			page 1
   80              		.loc 3 52 8 view .LVU6
   81              	.LBB141:
   53:dsp/engine2/../oscillator/variable_shape_oscillator.h ****     master_phase_ = 0.0f;
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccY7xf5h.s 			page 5
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccDqlaub.s 			page 5
 
 
   82              		.loc 3 53 5 view .LVU7
@@ -298,7 +298,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccY7xf5h.s 			page 1
    6:../../stmlib/utils/buffer_allocator.h **** // of this software and associated documentation files (the "Software"), to deal
    7:../../stmlib/utils/buffer_allocator.h **** // in the Software without restriction, including without limitation the rights
    8:../../stmlib/utils/buffer_allocator.h **** // to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccY7xf5h.s 			page 6
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccDqlaub.s 			page 6
 
 
    9:../../stmlib/utils/buffer_allocator.h **** // copies of the Software, and to permit persons to whom the Software is
@@ -358,7 +358,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccY7xf5h.s 			page 1
  122              	.LBE155:
  123              	.LBE154:
  124              	.LBB171:
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccY7xf5h.s 			page 7
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccDqlaub.s 			page 7
 
 
  125              	.LBB143:
@@ -418,7 +418,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccY7xf5h.s 			page 1
   63:dsp/engine2/../oscillator/variable_shape_oscillator.h ****     phase_modulation_ = 0.0f;
  167              		.loc 3 63 23 view .LVU29
  168 002a C365     		str	r3, [r0, #92]	@ float
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccY7xf5h.s 			page 8
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccDqlaub.s 			page 8
 
 
  169              	.LBE145:
@@ -478,7 +478,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccY7xf5h.s 			page 1
  210              		.loc 3 57 11 is_stmt 0 view .LVU41
  211 0042 80F82020 		strb	r2, [r0, #32]
  212              	.LBE152:
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccY7xf5h.s 			page 9
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccDqlaub.s 			page 9
 
 
  213              	.LBE179:
@@ -538,7 +538,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccY7xf5h.s 			page 1
  251              		.loc 3 62 5 view .LVU59
  252              		.loc 3 63 5 view .LVU60
  253              	.LVL4:
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccY7xf5h.s 			page 10
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccDqlaub.s 			page 10
 
 
  254              		.loc 3 63 5 is_stmt 0 view .LVU61
@@ -598,7 +598,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccY7xf5h.s 			page 1
    9:../../stmlib/dsp/units.h **** // copies of the Software, and to permit persons to whom the Software is
   10:../../stmlib/dsp/units.h **** // furnished to do so, subject to the following conditions:
   11:../../stmlib/dsp/units.h **** // 
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccY7xf5h.s 			page 11
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccDqlaub.s 			page 11
 
 
   12:../../stmlib/dsp/units.h **** // The above copyright notice and this permission notice shall be included in
@@ -658,7 +658,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccY7xf5h.s 			page 1
   44:../../stmlib/dsp/units.h ****       lut_pitch_ratio_low[static_cast<int32_t>(pitch_fractional * 256.0f)];
  313              		.loc 5 44 3 view .LVU75
   42:../../stmlib/dsp/units.h ****   MAKE_INTEGRAL_FRACTIONAL(pitch)
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccY7xf5h.s 			page 12
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccDqlaub.s 			page 12
 
 
  314              		.loc 5 42 3 is_stmt 0 view .LVU76
@@ -718,7 +718,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccY7xf5h.s 			page 1
    9:../../stmlib/dsp/parameter_interpolator.h **** // copies of the Software, and to permit persons to whom the Software is
   10:../../stmlib/dsp/parameter_interpolator.h **** // furnished to do so, subject to the following conditions:
   11:../../stmlib/dsp/parameter_interpolator.h **** // 
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccY7xf5h.s 			page 13
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccDqlaub.s 			page 13
 
 
   12:../../stmlib/dsp/parameter_interpolator.h **** // The above copyright notice and this permission notice shall be included in
@@ -778,7 +778,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccY7xf5h.s 			page 1
  367 0002 0160     		str	r1, [r0]
  368              		.loc 6 55 5 is_stmt 1 view .LVU88
  369              		.loc 6 55 12 is_stmt 0 view .LVU89
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccY7xf5h.s 			page 14
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccDqlaub.s 			page 14
 
 
  370 0004 4360     		str	r3, [r0, #4]	@ float
@@ -838,7 +838,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccY7xf5h.s 			page 1
   25:../../stmlib/dsp/polyblep.h **** // -----------------------------------------------------------------------------
   26:../../stmlib/dsp/polyblep.h **** //
   27:../../stmlib/dsp/polyblep.h **** // Polynomial approximation of band-limited step for band-limited waveform
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccY7xf5h.s 			page 15
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccDqlaub.s 			page 15
 
 
   28:../../stmlib/dsp/polyblep.h **** // synthesis.
@@ -898,7 +898,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccY7xf5h.s 			page 1
  428 0020 7047     		bx	lr
  429              		.cfi_endproc
  430              	.LFE603:
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccY7xf5h.s 			page 16
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccDqlaub.s 			page 16
 
 
  432              		.section	.text._ZN6plaits4SineEf,"axG",%progbits,_ZN6plaits4SineEf,comdat
@@ -958,7 +958,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccY7xf5h.s 			page 1
   44:dsp/engine2/../oscillator/sine_oscillator.h **** const size_t kSineLUTQuadrature = 128;
   45:dsp/engine2/../oscillator/sine_oscillator.h **** const size_t kSineLUTBits = 9;
   46:dsp/engine2/../oscillator/sine_oscillator.h **** 
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccY7xf5h.s 			page 17
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccDqlaub.s 			page 17
 
 
   47:dsp/engine2/../oscillator/sine_oscillator.h **** // Safe for phase >= 0.0f, will wrap.
@@ -1018,7 +1018,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccY7xf5h.s 			page 1
   43:../../stmlib/dsp/dsp.h **** inline float Interpolate(const float* table, float index, float size) {
   44:../../stmlib/dsp/dsp.h ****   index *= size;
   45:../../stmlib/dsp/dsp.h ****   MAKE_INTEGRAL_FRACTIONAL(index)
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccY7xf5h.s 			page 18
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccDqlaub.s 			page 18
 
 
   46:../../stmlib/dsp/dsp.h ****   float a = table[index_integral];
@@ -1078,7 +1078,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccY7xf5h.s 			page 1
  474              		.loc 9 71 3 view .LVU119
  475              		.loc 9 72 3 view .LVU120
   71:../../stmlib/dsp/dsp.h ****   float a = table[index_integral];
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccY7xf5h.s 			page 19
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccDqlaub.s 			page 19
 
 
  476              		.loc 9 71 3 is_stmt 0 view .LVU121
@@ -1138,7 +1138,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccY7xf5h.s 			page 1
   77:dsp/engine2/../oscillator/variable_shape_oscillator.h ****       float frequency,
   78:dsp/engine2/../oscillator/variable_shape_oscillator.h ****       float pw,
   79:dsp/engine2/../oscillator/variable_shape_oscillator.h ****       float waveshape,
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccY7xf5h.s 			page 20
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccDqlaub.s 			page 20
 
 
   80:dsp/engine2/../oscillator/variable_shape_oscillator.h ****       float* out,
@@ -1198,7 +1198,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccY7xf5h.s 			page 1
  542              	.LVL25:
   92:dsp/engine2/../oscillator/variable_shape_oscillator.h ****       float master_frequency,
  543              		.loc 3 92 8 view .LVU137
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccY7xf5h.s 			page 21
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccDqlaub.s 			page 21
 
 
  544 001e 2DED108B 		vpush.64	{d8, d9, d10, d11, d12, d13, d14, d15}
@@ -1258,7 +1258,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccY7xf5h.s 			page 1
   39:../../stmlib/dsp/parameter_interpolator.h ****     Init(state, new_value, size);
  589              		.loc 6 39 3 is_stmt 1 view .LVU144
  590              	.LBB259:
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccY7xf5h.s 			page 22
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccDqlaub.s 			page 22
 
 
  591              	.LBB260:
@@ -1318,7 +1318,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccY7xf5h.s 			page 1
  632              		.loc 6 39 3 is_stmt 1 view .LVU157
  633              	.LBB265:
  634              	.LBB266:
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccY7xf5h.s 			page 23
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccDqlaub.s 			page 23
 
 
   40:../../stmlib/dsp/parameter_interpolator.h ****   }
@@ -1378,7 +1378,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccY7xf5h.s 			page 1
   40:../../stmlib/dsp/parameter_interpolator.h ****   }
  677              		.loc 6 40 5 view .LVU170
   40:../../stmlib/dsp/parameter_interpolator.h ****   }
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccY7xf5h.s 			page 24
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccDqlaub.s 			page 24
 
 
  678              		.loc 6 40 9 is_stmt 0 view .LVU171
@@ -1438,7 +1438,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccY7xf5h.s 			page 1
  714              	.LBE284:
  715              	.LBE283:
  716              	.LBB289:
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccY7xf5h.s 			page 25
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccDqlaub.s 			page 25
 
 
  717              	.LBB290:
@@ -1498,7 +1498,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccY7xf5h.s 			page 1
  129:dsp/engine2/../oscillator/variable_shape_oscillator.h ****       float this_sample = next_sample;
  130:dsp/engine2/../oscillator/variable_shape_oscillator.h ****       next_sample = 0.0f;
  131:dsp/engine2/../oscillator/variable_shape_oscillator.h ****     
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccY7xf5h.s 			page 26
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccDqlaub.s 			page 26
 
 
  132:dsp/engine2/../oscillator/variable_shape_oscillator.h ****       const float master_frequency = master_fm.Next();
@@ -1558,7 +1558,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccY7xf5h.s 			page 1
  811              	.LBE333:
  812              	.LBB334:
  813              	.LBB286:
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccY7xf5h.s 			page 27
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccDqlaub.s 			page 27
 
 
  814 0102 DDED065A 		vldr.32	s11, [sp, #24]
@@ -1618,7 +1618,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccY7xf5h.s 			page 1
    8:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** // Free Software Foundation; either version 3, or (at your option)
    9:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** // any later version.
   10:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** 
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccY7xf5h.s 			page 28
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccDqlaub.s 			page 28
 
 
   11:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** // This library is distributed in the hope that it will be useful,
@@ -1678,7 +1678,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccY7xf5h.s 			page 1
   65:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** #include <bits/stl_iterator_base_types.h>
   66:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** #include <bits/stl_iterator_base_funcs.h>
   67:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** #include <bits/stl_iterator.h>
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccY7xf5h.s 			page 29
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccDqlaub.s 			page 29
 
 
   68:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** #include <bits/concept_check.h>
@@ -1738,7 +1738,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccY7xf5h.s 			page 1
  122:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** 	  *__a = *__b;
  123:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** 	  *__b = __tmp;
  124:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** 	}
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccY7xf5h.s 			page 30
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccDqlaub.s 			page 30
 
 
  125:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****     };
@@ -1798,7 +1798,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccY7xf5h.s 			page 1
  179:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** #else
  180:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****       // _GLIBCXX_RESOLVE_LIB_DEFECTS
  181:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****       // 187. iter_swap underspecified
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccY7xf5h.s 			page 31
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccDqlaub.s 			page 31
 
 
  182:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****       swap(*__a, *__b);
@@ -1858,7 +1858,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccY7xf5h.s 			page 1
  236:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** 	return __b;
  237:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****       return __a;
  238:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****     }
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccY7xf5h.s 			page 32
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccDqlaub.s 			page 32
 
 
  239:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** 
@@ -1918,7 +1918,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccY7xf5h.s 			page 1
  876              	.LBE281:
  877              	.LBE360:
  878              	.LBB361:
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccY7xf5h.s 			page 33
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccDqlaub.s 			page 33
 
 
  879              	.LBI289:
@@ -1978,7 +1978,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccY7xf5h.s 			page 1
  925              		.loc 3 137 19 view .LVU220
  926 0140 37EEA7EA 		vadd.f32	s28, s15, s15
  927              	.LVL49:
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccY7xf5h.s 			page 34
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccDqlaub.s 			page 34
 
 
  928              	.LBB370:
@@ -2038,7 +2038,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccY7xf5h.s 			page 1
  966 0170 87EEA5CA 		vdiv.f32	s24, s15, s11
  967              	.LVL52:
  146:dsp/engine2/../oscillator/variable_shape_oscillator.h ****           reset_time = master_phase_ / master_frequency;
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccY7xf5h.s 			page 35
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccDqlaub.s 			page 35
 
 
  968              		.loc 3 146 25 view .LVU233
@@ -2098,7 +2098,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccY7xf5h.s 			page 1
  165:dsp/engine2/../oscillator/variable_shape_oscillator.h ****               square_amount);
  166:dsp/engine2/../oscillator/variable_shape_oscillator.h ****           this_sample -= value * stmlib::ThisBlepSample(reset_time);
  167:dsp/engine2/../oscillator/variable_shape_oscillator.h ****           next_sample -= value * stmlib::NextBlepSample(reset_time);
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccY7xf5h.s 			page 36
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccDqlaub.s 			page 36
 
 
  168:dsp/engine2/../oscillator/variable_shape_oscillator.h ****         }
@@ -2158,7 +2158,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccY7xf5h.s 			page 1
  222:dsp/engine2/../oscillator/variable_shape_oscillator.h ****       previous_pw_ = pw;
  223:dsp/engine2/../oscillator/variable_shape_oscillator.h ****       
  224:dsp/engine2/../oscillator/variable_shape_oscillator.h ****       if (output_phase) {
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccY7xf5h.s 			page 37
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccDqlaub.s 			page 37
 
 
  225:dsp/engine2/../oscillator/variable_shape_oscillator.h ****         float phasor = master_phase_;
@@ -2218,7 +2218,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccY7xf5h.s 			page 1
  1024 01b2 37EECD4A 		vsubpl.f32	s8, s15, s26
  1025 01b6 9FED874A 		vldrmi.32	s8, .L65
  1026              	.LVL59:
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccY7xf5h.s 			page 38
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccDqlaub.s 			page 38
 
 
  258:dsp/engine2/../oscillator/variable_shape_oscillator.h ****     float triangle = phase < pw
@@ -2278,7 +2278,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccY7xf5h.s 			page 1
   42:../../stmlib/dsp/polyblep.h ****   return -0.5f * t * t;
  1070              		.loc 7 42 3 view .LVU266
   43:../../stmlib/dsp/polyblep.h **** }
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccY7xf5h.s 			page 39
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccDqlaub.s 			page 39
 
 
  1071              		.loc 7 43 3 view .LVU267
@@ -2338,7 +2338,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccY7xf5h.s 			page 1
  1113              		.loc 3 182 57 view .LVU279
  1114 021a D4ED037A 		vldr.32	s15, [r4, #12]
  182:dsp/engine2/../oscillator/variable_shape_oscillator.h ****           float triangle_step = (slope_up + slope_down) * slave_frequency;
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccY7xf5h.s 			page 40
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccDqlaub.s 			page 40
 
 
  1115              		.loc 3 182 35 view .LVU280
@@ -2398,7 +2398,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccY7xf5h.s 			page 1
   41:../../stmlib/dsp/polyblep.h ****   t = 1.0f - t;
  1157              		.loc 7 41 14 is_stmt 1 view .LVU293
  1158              	.LBB381:
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccY7xf5h.s 			page 41
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccDqlaub.s 			page 41
 
 
   42:../../stmlib/dsp/polyblep.h ****   return -0.5f * t * t;
@@ -2458,7 +2458,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccY7xf5h.s 			page 1
  1198              		.loc 3 189 23 view .LVU309
  1199 027c E0EE6E6A 		vfms.f32	s13, s0, s29
  1200              	.LVL75:
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccY7xf5h.s 			page 42
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccDqlaub.s 			page 42
 
 
  190:dsp/engine2/../oscillator/variable_shape_oscillator.h ****         }
@@ -2518,7 +2518,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccY7xf5h.s 			page 1
  1243              	.LBB317:
  225:dsp/engine2/../oscillator/variable_shape_oscillator.h ****         if (enable_sync) {
  1244              		.loc 3 225 15 is_stmt 0 view .LVU322
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccY7xf5h.s 			page 43
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccDqlaub.s 			page 43
 
 
  1245 02a2 94ED007A 		vldr.32	s14, [r4]
@@ -2578,7 +2578,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccY7xf5h.s 			page 1
  1288              	.LBE411:
  1289              	.LBB412:
  1290              	.LBB404:
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccY7xf5h.s 			page 44
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccDqlaub.s 			page 44
 
 
  261:dsp/engine2/../oscillator/variable_shape_oscillator.h ****     saw += (triangle - saw) * triangle_amount;
@@ -2638,7 +2638,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccY7xf5h.s 			page 1
  262:dsp/engine2/../oscillator/variable_shape_oscillator.h ****     return saw;
  1334              		.loc 3 262 22 view .LVU345
  1335 02f4 7BEEE7BA 		vsub.f32	s23, s23, s15
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccY7xf5h.s 			page 45
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccDqlaub.s 			page 45
 
 
  1336              	.LVL86:
@@ -2698,7 +2698,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccY7xf5h.s 			page 1
  1380 0318 8DED126A 		vstr.32	s12, [sp, #72]
  1381              	.LBE307:
  1382              	.LBE314:
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccY7xf5h.s 			page 46
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccDqlaub.s 			page 46
 
 
  1383              	.LBB315:
@@ -2758,7 +2758,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccY7xf5h.s 			page 1
  1424              		.loc 3 108 10 view .LVU372
  1425 0336 B6EE008A 		vmov.f32	s16, #5.0e-1
  1426 033a 8FE6     		b	.L19
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccY7xf5h.s 			page 47
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccDqlaub.s 			page 47
 
 
  1427              	.LVL97:
@@ -2818,7 +2818,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccY7xf5h.s 			page 1
  1467              	.LBE390:
  1468              	.LBE389:
  1469              	.LBB392:
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccY7xf5h.s 			page 48
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccDqlaub.s 			page 48
 
 
  1470              	.LBB393:
@@ -2878,7 +2878,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccY7xf5h.s 			page 1
  1513              	.LBE397:
  204:dsp/engine2/../oscillator/variable_shape_oscillator.h ****           next_sample += triangle_step * stmlib::NextIntegratedBlepSample(t);
  1514              		.loc 3 204 23 view .LVU401
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccY7xf5h.s 			page 49
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccDqlaub.s 			page 49
 
 
  1515 038e ECEE80DA 		vfma.f32	s27, s25, s0
@@ -2938,7 +2938,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccY7xf5h.s 			page 1
  1557              	.LBE428:
  1558              	.LBB429:
  1559              	.LBI429:
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccY7xf5h.s 			page 50
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccDqlaub.s 			page 50
 
 
   49:../../stmlib/dsp/parameter_interpolator.h ****     *state_ = value_;
@@ -2998,7 +2998,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccY7xf5h.s 			page 1
   50:../../stmlib/dsp/parameter_interpolator.h ****   }
  1601              		.loc 6 50 5 view .LVU427
   50:../../stmlib/dsp/parameter_interpolator.h ****   }
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccY7xf5h.s 			page 51
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccDqlaub.s 			page 51
 
 
  1602              		.loc 6 50 13 is_stmt 0 view .LVU428
@@ -3058,7 +3058,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccY7xf5h.s 			page 1
  1654              		.cfi_startproc
  1655              		@ args = 0, pretend = 0, frame = 72
  1656              		@ frame_needed = 0, uses_anonymous_args = 0
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccY7xf5h.s 			page 52
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccDqlaub.s 			page 52
 
 
  100:dsp/engine2/../oscillator/variable_shape_oscillator.h ****       master_frequency = kMaxFrequency;
@@ -3118,7 +3118,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccY7xf5h.s 			page 1
  1701 0024 92B0     		sub	sp, sp, #72
  1702              		.cfi_def_cfa_offset 152
   92:dsp/engine2/../oscillator/variable_shape_oscillator.h ****       float master_frequency,
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccY7xf5h.s 			page 53
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccDqlaub.s 			page 53
 
 
  1703              		.loc 3 92 8 view .LVU443
@@ -3178,7 +3178,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccY7xf5h.s 			page 1
   39:../../stmlib/dsp/parameter_interpolator.h ****     Init(state, new_value, size);
  1747              		.loc 6 39 3 is_stmt 1 view .LVU454
  1748              	.LBB502:
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccY7xf5h.s 			page 54
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccDqlaub.s 			page 54
 
 
  1749              	.LBB503:
@@ -3238,7 +3238,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccY7xf5h.s 			page 1
  1791              	.LBB509:
   40:../../stmlib/dsp/parameter_interpolator.h ****   }
  1792              		.loc 6 40 5 view .LVU467
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccY7xf5h.s 			page 55
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccDqlaub.s 			page 55
 
 
   40:../../stmlib/dsp/parameter_interpolator.h ****   }
@@ -3298,7 +3298,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccY7xf5h.s 			page 1
  1835              		.loc 6 60 15 view .LVU479
  1836 00aa 9DED05AA 		vldr.32	s20, [sp, #20]
  1837              	.LBE515:
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccY7xf5h.s 			page 56
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccDqlaub.s 			page 56
 
 
  1838              	.LBE514:
@@ -3358,7 +3358,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccY7xf5h.s 			page 1
  138:dsp/engine2/../oscillator/variable_shape_oscillator.h ****       
  1885              		.loc 3 138 51 is_stmt 0 view .LVU487
  1886 00c4 B7EE00BA 		vmov.f32	s22, #1.0e+0
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccY7xf5h.s 			page 57
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccDqlaub.s 			page 57
 
 
  1887              	.LBB552:
@@ -3418,7 +3418,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccY7xf5h.s 			page 1
  1933 00f0 77EE6FCA 		vsub.f32	s25, s14, s31
  138:dsp/engine2/../oscillator/variable_shape_oscillator.h ****       
  1934              		.loc 3 138 51 view .LVU496
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccY7xf5h.s 			page 58
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccDqlaub.s 			page 58
 
 
  1935 00f4 A7EE66EA 		vfms.f32	s28, s14, s13
@@ -3478,7 +3478,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccY7xf5h.s 			page 1
  259:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** 	return __b;
  1980              		.loc 10 259 7 is_stmt 0 view .LVU508
  1981 0114 F1EE10FA 		vmrs	APSR_nzcv, FPSCR
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccY7xf5h.s 			page 59
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccDqlaub.s 			page 59
 
 
  1982              	.LBE562:
@@ -3538,7 +3538,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccY7xf5h.s 			page 1
  2028              	.LBE573:
  2029              	.LBE578:
  137:dsp/engine2/../oscillator/variable_shape_oscillator.h ****       const float triangle_amount = std::max(1.0f - waveshape * 2.0f, 0.0f);
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccY7xf5h.s 			page 60
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccDqlaub.s 			page 60
 
 
  2030              		.loc 3 137 19 view .LVU519
@@ -3598,7 +3598,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccY7xf5h.s 			page 1
  172:dsp/engine2/../oscillator/variable_shape_oscillator.h ****         }
  2074              		.loc 3 172 25 view .LVU536
  2075 014c A8BF     		it	ge
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccY7xf5h.s 			page 61
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccDqlaub.s 			page 61
 
 
  2076 014e 77EECB7A 		vsubge.f32	s15, s15, s22
@@ -3658,7 +3658,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccY7xf5h.s 			page 1
  2116              	.LVL146:
  2117              	.LBB588:
  2118              	.LBI588:
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccY7xf5h.s 			page 62
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccDqlaub.s 			page 62
 
 
   37:../../stmlib/dsp/polyblep.h ****   return 0.5f * t * t;
@@ -3718,7 +3718,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccY7xf5h.s 			page 1
  2160              	.LVL149:
  2161              	.LBB596:
  2162              	.LBI596:
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccY7xf5h.s 			page 63
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccDqlaub.s 			page 63
 
 
   53:../../stmlib/dsp/polyblep.h ****   return NextIntegratedBlepSample(1.0f - t);
@@ -3778,7 +3778,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccY7xf5h.s 			page 1
  2206              	.LBI612:
  249:dsp/engine2/../oscillator/variable_shape_oscillator.h ****       float phase,
  2207              		.loc 3 249 16 is_stmt 1 view .LVU578
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccY7xf5h.s 			page 64
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccDqlaub.s 			page 64
 
 
  2208              	.LBB613:
@@ -3838,7 +3838,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccY7xf5h.s 			page 1
  2251              	.LBE545:
  235:dsp/engine2/../oscillator/variable_shape_oscillator.h ****       } else {
  2252              		.loc 3 235 25 view .LVU590
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccY7xf5h.s 			page 65
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccDqlaub.s 			page 65
 
 
  2253 0210 EBEEA76A 		vfma.f32	s13, s23, s15
@@ -3898,7 +3898,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccY7xf5h.s 			page 1
  2298              	.L86:
  215:dsp/engine2/../oscillator/variable_shape_oscillator.h ****           slave_phase_,
  2299              		.loc 3 215 19 view .LVU604
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccY7xf5h.s 			page 66
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccDqlaub.s 			page 66
 
 
  2300              	.LBE622:
@@ -3958,7 +3958,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccY7xf5h.s 			page 1
  2341 0254 3BEE6D0A 		vsub.f32	s0, s22, s27
  2342              	.LBE605:
  2343              	.LBE604:
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccY7xf5h.s 			page 67
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccDqlaub.s 			page 67
 
 
  2344              	.LBB607:
@@ -4018,7 +4018,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccY7xf5h.s 			page 1
  2386              		.loc 3 205 74 view .LVU632
  2387 027c B0EE6D0A 		vmov.f32	s0, s27
  2388 0280 FFF7FEFF 		bl	_ZN6stmlib24NextIntegratedBlepSampleEf
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccY7xf5h.s 			page 68
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccDqlaub.s 			page 68
 
 
  2389              	.LVL173:
@@ -4078,7 +4078,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccY7xf5h.s 			page 1
  2431              	.LBB630:
  2432              	.LBI627:
   49:../../stmlib/dsp/parameter_interpolator.h ****     *state_ = value_;
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccY7xf5h.s 			page 69
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccDqlaub.s 			page 69
 
 
  2433              		.loc 6 49 3 is_stmt 1 view .LVU645
@@ -4138,7 +4138,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccY7xf5h.s 			page 1
  2473              		.loc 6 50 13 is_stmt 0 view .LVU659
  2474 02b6 079A     		ldr	r2, [sp, #28]	@ float
  2475 02b8 069B     		ldr	r3, [sp, #24]
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccY7xf5h.s 			page 70
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccDqlaub.s 			page 70
 
 
  2476 02ba 1A60     		str	r2, [r3]	@ float
@@ -4198,7 +4198,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccY7xf5h.s 			page 1
  2523              		.cfi_endproc
  2524              	.LFE1518:
  2526              		.section	.text._ZN6plaits21PhaseDistortionEngine6RenderERKNS_16EngineParametersEPfS4_jPb,"ax",%pro
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccY7xf5h.s 			page 71
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccDqlaub.s 			page 71
 
 
  2527              		.align	1
@@ -4258,7 +4258,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccY7xf5h.s 			page 1
   30:dsp/engine2/../engine/engine.h **** #define PLAITS_DSP_ENGINE_ENGINE_H_
   31:dsp/engine2/../engine/engine.h **** 
   32:dsp/engine2/../engine/engine.h **** #include "../dsp.h"
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccY7xf5h.s 			page 72
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccDqlaub.s 			page 72
 
 
   33:dsp/engine2/../engine/engine.h **** 
@@ -4318,7 +4318,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccY7xf5h.s 			page 1
  2587              		.cfi_offset 81, -40
  2588              		.cfi_offset 82, -36
  2589              		.cfi_offset 83, -32
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccY7xf5h.s 			page 73
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccDqlaub.s 			page 73
 
 
  2590              	.LBB657:
@@ -4378,7 +4378,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccY7xf5h.s 			page 1
  2639              	.LBE666:
  2640              	.LBE665:
  2641              	.LBB670:
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccY7xf5h.s 			page 74
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccDqlaub.s 			page 74
 
 
  2642              	.LBB661:
@@ -4438,7 +4438,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccY7xf5h.s 			page 1
  2683 007a 91ED000A 		vldr.32	s0, [r1]
  2684              	.LVL191:
   47:../../stmlib/dsp/dsp.h ****   return a + (b - a) * index_fractional;
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccY7xf5h.s 			page 75
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccDqlaub.s 			page 75
 
 
  2685              		.loc 9 47 3 is_stmt 1 view .LVU706
@@ -4498,7 +4498,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccY7xf5h.s 			page 1
  2721              		.loc 2 67 13 view .LVU718
  2722 00b0 9FED3C7A 		vldr.32	s14, .L105+24
  2723              		.loc 2 72 29 view .LVU719
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccY7xf5h.s 			page 76
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccDqlaub.s 			page 76
 
 
  2724 00b4 B0EE680A 		vmov.f32	s0, s17
@@ -4558,7 +4558,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccY7xf5h.s 			page 1
  2766              		.loc 2 66 15 view .LVU735
  2767 00f2 27EE822A 		vmul.f32	s4, s15, s4
  2768              	.LVL196:
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccY7xf5h.s 			page 77
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccDqlaub.s 			page 77
 
 
   70:dsp/engine2/phase_distortion_engine.cc ****   float* free_running = &temp_buffer_[2 * size];
@@ -4618,7 +4618,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccY7xf5h.s 			page 1
  2813 0142 30EE290A 		vadd.f32	s0, s0, s19
  2814 0146 FFF7FEFF 		bl	_ZN6plaits4SineEf
  2815              	.LVL203:
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccY7xf5h.s 			page 78
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccDqlaub.s 			page 78
 
 
  2816              		.loc 2 80 12 discriminator 2 view .LVU751
@@ -4678,7 +4678,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccY7xf5h.s 			page 1
  2860 0184 BDEC048B 		vldm	sp!, {d8-d9}
  2861              		.cfi_restore 82
  2862              		.cfi_restore 83
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccY7xf5h.s 			page 79
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccDqlaub.s 			page 79
 
 
  2863              		.cfi_restore 80
@@ -4733,39 +4733,39 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccY7xf5h.s 			page 1
  2915              		.file 30 "dsp/engine2/../oscillator/oscillator.h"
  2916              		.file 31 "dsp/engine2/../oscillator/../../resources.h"
  2917              		.file 32 "<built-in>"
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccY7xf5h.s 			page 80
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccDqlaub.s 			page 80
 
 
 DEFINED SYMBOLS
                             *ABS*:00000000 phase_distortion_engine.cc
-C:\Users\tomoff\AppData\Local\Temp\ccY7xf5h.s:17     .text._ZN6plaits21PhaseDistortionEngine12LoadUserDataEPKh:00000000 $t
-C:\Users\tomoff\AppData\Local\Temp\ccY7xf5h.s:25     .text._ZN6plaits21PhaseDistortionEngine12LoadUserDataEPKh:00000000 _ZN6plaits21PhaseDistortionEngine12LoadUserDataEPKh
-C:\Users\tomoff\AppData\Local\Temp\ccY7xf5h.s:40     .text._ZN6plaits21PhaseDistortionEngine5ResetEv:00000000 $t
-C:\Users\tomoff\AppData\Local\Temp\ccY7xf5h.s:47     .text._ZN6plaits21PhaseDistortionEngine5ResetEv:00000000 _ZN6plaits21PhaseDistortionEngine5ResetEv
-C:\Users\tomoff\AppData\Local\Temp\ccY7xf5h.s:62     .text._ZN6plaits21PhaseDistortionEngine4InitEPN6stmlib15BufferAllocatorE:00000000 $t
-C:\Users\tomoff\AppData\Local\Temp\ccY7xf5h.s:69     .text._ZN6plaits21PhaseDistortionEngine4InitEPN6stmlib15BufferAllocatorE:00000000 _ZN6plaits21PhaseDistortionEngine4InitEPN6stmlib15BufferAllocatorE
-C:\Users\tomoff\AppData\Local\Temp\ccY7xf5h.s:280    .text._ZN6plaits21PhaseDistortionEngine4InitEPN6stmlib15BufferAllocatorE:0000005c $d
-C:\Users\tomoff\AppData\Local\Temp\ccY7xf5h.s:285    .text._ZN6stmlib16SemitonesToRatioEf:00000000 $t
-C:\Users\tomoff\AppData\Local\Temp\ccY7xf5h.s:292    .text._ZN6stmlib16SemitonesToRatioEf:00000000 _ZN6stmlib16SemitonesToRatioEf
-C:\Users\tomoff\AppData\Local\Temp\ccY7xf5h.s:340    .text._ZN6stmlib16SemitonesToRatioEf:0000003c $d
-C:\Users\tomoff\AppData\Local\Temp\ccY7xf5h.s:347    .text._ZN6stmlib21ParameterInterpolator4InitEPffj:00000000 $t
-C:\Users\tomoff\AppData\Local\Temp\ccY7xf5h.s:354    .text._ZN6stmlib21ParameterInterpolator4InitEPffj:00000000 _ZN6stmlib21ParameterInterpolator4InitEPffj
-C:\Users\tomoff\AppData\Local\Temp\ccY7xf5h.s:389    .text._ZN6stmlib24NextIntegratedBlepSampleEf:00000000 $t
-C:\Users\tomoff\AppData\Local\Temp\ccY7xf5h.s:396    .text._ZN6stmlib24NextIntegratedBlepSampleEf:00000000 _ZN6stmlib24NextIntegratedBlepSampleEf
-C:\Users\tomoff\AppData\Local\Temp\ccY7xf5h.s:433    .text._ZN6plaits4SineEf:00000000 $t
-C:\Users\tomoff\AppData\Local\Temp\ccY7xf5h.s:440    .text._ZN6plaits4SineEf:00000000 _ZN6plaits4SineEf
-C:\Users\tomoff\AppData\Local\Temp\ccY7xf5h.s:499    .text._ZN6plaits4SineEf:0000003c $d
-C:\Users\tomoff\AppData\Local\Temp\ccY7xf5h.s:505    .text._ZN6plaits23VariableShapeOscillator6RenderILb1ELb1EEEvfffffPfj:00000000 $t
-C:\Users\tomoff\AppData\Local\Temp\ccY7xf5h.s:512    .text._ZN6plaits23VariableShapeOscillator6RenderILb1ELb1EEEvfffffPfj:00000000 _ZN6plaits23VariableShapeOscillator6RenderILb1ELb1EEEvfffffPfj
-C:\Users\tomoff\AppData\Local\Temp\ccY7xf5h.s:1638   .text._ZN6plaits23VariableShapeOscillator6RenderILb1ELb1EEEvfffffPfj:000003d4 $d
-C:\Users\tomoff\AppData\Local\Temp\ccY7xf5h.s:1643   .text._ZN6plaits23VariableShapeOscillator6RenderILb0ELb1EEEvfffffPfj:00000000 $t
-C:\Users\tomoff\AppData\Local\Temp\ccY7xf5h.s:1650   .text._ZN6plaits23VariableShapeOscillator6RenderILb0ELb1EEEvfffffPfj:00000000 _ZN6plaits23VariableShapeOscillator6RenderILb0ELb1EEEvfffffPfj
-C:\Users\tomoff\AppData\Local\Temp\ccY7xf5h.s:2522   .text._ZN6plaits23VariableShapeOscillator6RenderILb0ELb1EEEvfffffPfj:000002cc $d
-C:\Users\tomoff\AppData\Local\Temp\ccY7xf5h.s:2527   .text._ZN6plaits21PhaseDistortionEngine6RenderERKNS_16EngineParametersEPfS4_jPb:00000000 $t
-C:\Users\tomoff\AppData\Local\Temp\ccY7xf5h.s:2534   .text._ZN6plaits21PhaseDistortionEngine6RenderERKNS_16EngineParametersEPfS4_jPb:00000000 _ZN6plaits21PhaseDistortionEngine6RenderERKNS_16EngineParametersEPfS4_jPb
-C:\Users\tomoff\AppData\Local\Temp\ccY7xf5h.s:2872   .text._ZN6plaits21PhaseDistortionEngine6RenderERKNS_16EngineParametersEPfS4_jPb:0000018c $d
-C:\Users\tomoff\AppData\Local\Temp\ccY7xf5h.s:2888   .rodata._ZTVN6plaits21PhaseDistortionEngineE:00000000 _ZTVN6plaits21PhaseDistortionEngineE
-C:\Users\tomoff\AppData\Local\Temp\ccY7xf5h.s:2885   .rodata._ZTVN6plaits21PhaseDistortionEngineE:00000000 $d
+C:\Users\tomoff\AppData\Local\Temp\ccDqlaub.s:17     .text._ZN6plaits21PhaseDistortionEngine12LoadUserDataEPKh:00000000 $t
+C:\Users\tomoff\AppData\Local\Temp\ccDqlaub.s:25     .text._ZN6plaits21PhaseDistortionEngine12LoadUserDataEPKh:00000000 _ZN6plaits21PhaseDistortionEngine12LoadUserDataEPKh
+C:\Users\tomoff\AppData\Local\Temp\ccDqlaub.s:40     .text._ZN6plaits21PhaseDistortionEngine5ResetEv:00000000 $t
+C:\Users\tomoff\AppData\Local\Temp\ccDqlaub.s:47     .text._ZN6plaits21PhaseDistortionEngine5ResetEv:00000000 _ZN6plaits21PhaseDistortionEngine5ResetEv
+C:\Users\tomoff\AppData\Local\Temp\ccDqlaub.s:62     .text._ZN6plaits21PhaseDistortionEngine4InitEPN6stmlib15BufferAllocatorE:00000000 $t
+C:\Users\tomoff\AppData\Local\Temp\ccDqlaub.s:69     .text._ZN6plaits21PhaseDistortionEngine4InitEPN6stmlib15BufferAllocatorE:00000000 _ZN6plaits21PhaseDistortionEngine4InitEPN6stmlib15BufferAllocatorE
+C:\Users\tomoff\AppData\Local\Temp\ccDqlaub.s:280    .text._ZN6plaits21PhaseDistortionEngine4InitEPN6stmlib15BufferAllocatorE:0000005c $d
+C:\Users\tomoff\AppData\Local\Temp\ccDqlaub.s:285    .text._ZN6stmlib16SemitonesToRatioEf:00000000 $t
+C:\Users\tomoff\AppData\Local\Temp\ccDqlaub.s:292    .text._ZN6stmlib16SemitonesToRatioEf:00000000 _ZN6stmlib16SemitonesToRatioEf
+C:\Users\tomoff\AppData\Local\Temp\ccDqlaub.s:340    .text._ZN6stmlib16SemitonesToRatioEf:0000003c $d
+C:\Users\tomoff\AppData\Local\Temp\ccDqlaub.s:347    .text._ZN6stmlib21ParameterInterpolator4InitEPffj:00000000 $t
+C:\Users\tomoff\AppData\Local\Temp\ccDqlaub.s:354    .text._ZN6stmlib21ParameterInterpolator4InitEPffj:00000000 _ZN6stmlib21ParameterInterpolator4InitEPffj
+C:\Users\tomoff\AppData\Local\Temp\ccDqlaub.s:389    .text._ZN6stmlib24NextIntegratedBlepSampleEf:00000000 $t
+C:\Users\tomoff\AppData\Local\Temp\ccDqlaub.s:396    .text._ZN6stmlib24NextIntegratedBlepSampleEf:00000000 _ZN6stmlib24NextIntegratedBlepSampleEf
+C:\Users\tomoff\AppData\Local\Temp\ccDqlaub.s:433    .text._ZN6plaits4SineEf:00000000 $t
+C:\Users\tomoff\AppData\Local\Temp\ccDqlaub.s:440    .text._ZN6plaits4SineEf:00000000 _ZN6plaits4SineEf
+C:\Users\tomoff\AppData\Local\Temp\ccDqlaub.s:499    .text._ZN6plaits4SineEf:0000003c $d
+C:\Users\tomoff\AppData\Local\Temp\ccDqlaub.s:505    .text._ZN6plaits23VariableShapeOscillator6RenderILb1ELb1EEEvfffffPfj:00000000 $t
+C:\Users\tomoff\AppData\Local\Temp\ccDqlaub.s:512    .text._ZN6plaits23VariableShapeOscillator6RenderILb1ELb1EEEvfffffPfj:00000000 _ZN6plaits23VariableShapeOscillator6RenderILb1ELb1EEEvfffffPfj
+C:\Users\tomoff\AppData\Local\Temp\ccDqlaub.s:1638   .text._ZN6plaits23VariableShapeOscillator6RenderILb1ELb1EEEvfffffPfj:000003d4 $d
+C:\Users\tomoff\AppData\Local\Temp\ccDqlaub.s:1643   .text._ZN6plaits23VariableShapeOscillator6RenderILb0ELb1EEEvfffffPfj:00000000 $t
+C:\Users\tomoff\AppData\Local\Temp\ccDqlaub.s:1650   .text._ZN6plaits23VariableShapeOscillator6RenderILb0ELb1EEEvfffffPfj:00000000 _ZN6plaits23VariableShapeOscillator6RenderILb0ELb1EEEvfffffPfj
+C:\Users\tomoff\AppData\Local\Temp\ccDqlaub.s:2522   .text._ZN6plaits23VariableShapeOscillator6RenderILb0ELb1EEEvfffffPfj:000002cc $d
+C:\Users\tomoff\AppData\Local\Temp\ccDqlaub.s:2527   .text._ZN6plaits21PhaseDistortionEngine6RenderERKNS_16EngineParametersEPfS4_jPb:00000000 $t
+C:\Users\tomoff\AppData\Local\Temp\ccDqlaub.s:2534   .text._ZN6plaits21PhaseDistortionEngine6RenderERKNS_16EngineParametersEPfS4_jPb:00000000 _ZN6plaits21PhaseDistortionEngine6RenderERKNS_16EngineParametersEPfS4_jPb
+C:\Users\tomoff\AppData\Local\Temp\ccDqlaub.s:2872   .text._ZN6plaits21PhaseDistortionEngine6RenderERKNS_16EngineParametersEPfS4_jPb:0000018c $d
+C:\Users\tomoff\AppData\Local\Temp\ccDqlaub.s:2888   .rodata._ZTVN6plaits21PhaseDistortionEngineE:00000000 _ZTVN6plaits21PhaseDistortionEngineE
+C:\Users\tomoff\AppData\Local\Temp\ccDqlaub.s:2885   .rodata._ZTVN6plaits21PhaseDistortionEngineE:00000000 $d
 
 UNDEFINED SYMBOLS
 _ZN6stmlib19lut_pitch_ratio_lowE

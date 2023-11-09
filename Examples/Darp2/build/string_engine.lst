@@ -1,4 +1,4 @@
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccsOpk7i.s 			page 1
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccyXowRo.s 			page 1
 
 
    1              		.cpu cortex-m7
@@ -58,7 +58,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccsOpk7i.s 			page 1
   28:dsp/engine/string_engine.cc **** 
   29:dsp/engine/string_engine.cc **** #include "string_engine.h"
   30:dsp/engine/string_engine.cc **** 
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccsOpk7i.s 			page 2
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccyXowRo.s 			page 2
 
 
   31:dsp/engine/string_engine.cc **** #include <algorithm>
@@ -118,7 +118,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccsOpk7i.s 			page 1
   51              		.loc 1 61 26 view .LVU3
   52 000c 3368     		ldr	r3, [r6]
   53              	.LVL1:
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccsOpk7i.s 			page 3
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccyXowRo.s 			page 3
 
 
   60:dsp/engine/string_engine.cc ****   if (parameters.trigger & TRIGGER_RISING_EDGE) {
@@ -178,7 +178,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccsOpk7i.s 			page 1
   49:dsp/engine/../physical_modelling/delay_line.h ****   void Reset() {
   50:dsp/engine/../physical_modelling/delay_line.h ****     std::fill(&line_[0], &line_[max_delay], T(0));
   51:dsp/engine/../physical_modelling/delay_line.h ****     write_ptr_ = 0;
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccsOpk7i.s 			page 4
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccyXowRo.s 			page 4
 
 
   52:dsp/engine/../physical_modelling/delay_line.h ****   }
@@ -238,7 +238,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccsOpk7i.s 			page 1
   63:dsp/engine/string_engine.cc ****     // 05.01.18: mic.w: problem with microbrute.
   64:dsp/engine/string_engine.cc ****     f0_[active_string_] = f0_delay_.Read(14);
   87              		.loc 1 64 9 view .LVU13
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccsOpk7i.s 			page 5
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccyXowRo.s 			page 5
 
 
   88 0028 D4F84431 		ldr	r3, [r4, #324]
@@ -298,7 +298,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccsOpk7i.s 			page 1
   67:dsp/engine/string_engine.cc ****   
   68:dsp/engine/string_engine.cc ****   const float f0 = NoteToFrequency(parameters.note);
  135              		.loc 1 68 3 is_stmt 1 view .LVU29
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccsOpk7i.s 			page 6
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccyXowRo.s 			page 6
 
 
  136              	.LVL11:
@@ -358,7 +358,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccsOpk7i.s 			page 1
  149 006e 9FED407A 		vldr.32	s14, .L16+4
  150 0072 F4EEC77A 		vcmpe.f32	s15, s14
  151 0076 F1EE10FA 		vmrs	APSR_nzcv, FPSCR
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccsOpk7i.s 			page 7
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccyXowRo.s 			page 7
 
 
  152 007a 73D4     		bmi	.L8
@@ -418,7 +418,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccsOpk7i.s 			page 1
  165              		.loc 4 40 14 view .LVU37
  166              	.LBB52:
   41:../../stmlib/dsp/units.h ****   float pitch = semitones + 128.0f;
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccsOpk7i.s 			page 8
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccyXowRo.s 			page 8
 
 
  167              		.loc 4 41 3 view .LVU38
@@ -478,7 +478,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccsOpk7i.s 			page 1
  208 00be 304B     		ldr	r3, .L16+20
  209 00c0 03EB8703 		add	r3, r3, r7, lsl #2
  210              		.loc 4 45 74 view .LVU52
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccsOpk7i.s 			page 9
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccyXowRo.s 			page 9
 
 
  211 00c4 D2ED007A 		vldr.32	s15, [r2]
@@ -538,7 +538,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccsOpk7i.s 			page 1
   69:dsp/engine/string_engine.cc ****   f0_[active_string_] = f0;
  255              		.loc 1 69 23 is_stmt 0 view .LVU62
  256 00e2 C3ED4C7A 		vstr.32	s15, [r3, #304]
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccsOpk7i.s 			page 10
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccyXowRo.s 			page 10
 
 
   70:dsp/engine/string_engine.cc ****   
@@ -598,7 +598,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccsOpk7i.s 			page 1
   32:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****  * provided that the above copyright notice appear in all copies and
   33:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****  * that both that copyright notice and this permission notice appear
   34:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****  * in supporting documentation.  Hewlett-Packard Company makes no
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccsOpk7i.s 			page 11
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccyXowRo.s 			page 11
 
 
   35:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****  * representations about the suitability of this software for any
@@ -658,7 +658,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccsOpk7i.s 			page 1
   89:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****     inline int
   90:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****     __memcmp(const _Tp* __first1, const _Up* __first2, size_t __num)
   91:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****     {
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccsOpk7i.s 			page 12
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccyXowRo.s 			page 12
 
 
   92:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** #if __cplusplus >= 201103L
@@ -718,7 +718,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccsOpk7i.s 			page 1
  146:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****    *  This function swaps the values pointed to by two iterators, not the
  147:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****    *  iterators themselves.
  148:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****   */
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccsOpk7i.s 			page 13
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccyXowRo.s 			page 13
 
 
  149:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****   template<typename _ForwardIterator1, typename _ForwardIterator2>
@@ -778,7 +778,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccsOpk7i.s 			page 1
  203:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****     {
  204:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****       // concept requirements
  205:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****       __glibcxx_function_requires(_Mutable_ForwardIteratorConcept<
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccsOpk7i.s 			page 14
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccyXowRo.s 			page 14
 
 
  206:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** 				  _ForwardIterator1>)
@@ -838,7 +838,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccsOpk7i.s 			page 1
  260:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** 	return __b;
  261:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****       return __a;
  262:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****     }
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccsOpk7i.s 			page 15
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccyXowRo.s 			page 15
 
 
  263:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** 
@@ -898,7 +898,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccsOpk7i.s 			page 1
  317:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****   // Reverse the __niter_base transformation to get a
  318:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****   // __normal_iterator back again (this assumes that __normal_iterator
  319:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****   // is only used to wrap random access iterators, like pointers).
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccsOpk7i.s 			page 16
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccyXowRo.s 			page 16
 
 
  320:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****   template<typename _From, typename _To>
@@ -958,7 +958,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccsOpk7i.s 			page 1
  374:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** 	static _OI
  375:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** 	__copy_m(_II __first, _II __last, _OI __result)
  376:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** 	{
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccsOpk7i.s 			page 17
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccyXowRo.s 			page 17
 
 
  377:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** 	  typedef typename iterator_traits<_II>::difference_type _Distance;
@@ -1018,7 +1018,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccsOpk7i.s 			page 1
  431:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****   // Helpers for streambuf iterators (either istream or ostream).
  432:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****   // NB: avoid including <iosfwd>, relatively large.
  433:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****   template<typename _CharT>
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccsOpk7i.s 			page 18
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccyXowRo.s 			page 18
 
 
  434:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****     struct char_traits;
@@ -1078,7 +1078,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccsOpk7i.s 			page 1
  488:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** 
  489:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****   template<bool _IsMove,
  490:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** 	   typename _ITp, typename _IRef, typename _IPtr, typename _OTp>
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccsOpk7i.s 			page 19
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccyXowRo.s 			page 19
 
 
  491:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****     _GLIBCXX_STD_C::_Deque_iterator<_OTp, _OTp&, _OTp*>
@@ -1138,7 +1138,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccsOpk7i.s 			page 1
  545:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****    *  @param  __result An output iterator.
  546:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****    *  @return   result + (last - first)
  547:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****    *
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccsOpk7i.s 			page 20
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccyXowRo.s 			page 20
 
 
  548:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****    *  This inline function will boil down to a call to @c memmove whenever
@@ -1198,7 +1198,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccsOpk7i.s 			page 1
  602:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** 				      std::__miter_base(__last), __result);
  603:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****     }
  604:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** 
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccsOpk7i.s 			page 21
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccyXowRo.s 			page 21
 
 
  605:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** #define _GLIBCXX_MOVE3(_Tp, _Up, _Vp) std::move(_Tp, _Up, _Vp)
@@ -1258,7 +1258,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccsOpk7i.s 			page 1
  659:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****     {
  660:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****       template<typename _BI1, typename _BI2>
  661:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** 	_GLIBCXX20_CONSTEXPR
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccsOpk7i.s 			page 22
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccyXowRo.s 			page 22
 
 
  662:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** 	static _BI2
@@ -1318,7 +1318,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccsOpk7i.s 			page 1
  716:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****     inline _BI2
  717:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****     __copy_move_backward_a1(_BI1 __first, _BI1 __last, _BI2 __result)
  718:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****     { return std::__copy_move_backward_a2<_IsMove>(__first, __last, __result); }
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccsOpk7i.s 			page 23
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccyXowRo.s 			page 23
 
 
  719:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** 
@@ -1378,7 +1378,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccsOpk7i.s 			page 1
  773:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** 		const ::__gnu_debug::_Safe_iterator<_IIte, _ISeq, _ICat>&,
  774:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** 		const ::__gnu_debug::_Safe_iterator<_OIte, _OSeq, _OCat>&);
  775:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** 
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccsOpk7i.s 			page 24
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccyXowRo.s 			page 24
 
 
  776:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****   /**
@@ -1438,7 +1438,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccsOpk7i.s 			page 1
  830:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****   template<typename _BI1, typename _BI2>
  831:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****     _GLIBCXX20_CONSTEXPR
  832:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****     inline _BI2
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccsOpk7i.s 			page 25
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccyXowRo.s 			page 25
 
 
  833:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****     move_backward(_BI1 __first, _BI1 __last, _BI2 __result)
@@ -1498,7 +1498,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccsOpk7i.s 			page 1
  287 00f0 C4F83C01 		str	r0, [r4, #316]
  288              	.LVL18:
   56:dsp/engine/../physical_modelling/delay_line.h ****   }
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccsOpk7i.s 			page 26
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccyXowRo.s 			page 26
 
 
  289              		.loc 2 56 16 view .LVU70
@@ -1558,7 +1558,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccsOpk7i.s 			page 1
  921:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** 
  922:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****   /**
  923:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****    *  @brief Fills the range [first,last) with copies of value.
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccsOpk7i.s 			page 27
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccyXowRo.s 			page 27
 
 
  924:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****    *  @ingroup mutating_algorithms
@@ -1618,7 +1618,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccsOpk7i.s 			page 1
  327 0100 4846     		mov	r0, r9
  328 0102 FFF7FEFF 		bl	memset
  329              	.LVL20:
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccsOpk7i.s 			page 28
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccyXowRo.s 			page 28
 
 
  330              	.L7:
@@ -1678,7 +1678,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccsOpk7i.s 			page 1
  368              		.loc 1 75 21 discriminator 2 view .LVU93
  369 0136 0AF1600A 		add	r10, r10, #96
   76:dsp/engine/string_engine.cc ****         parameters.trigger & TRIGGER_UNPATCHED && i == active_string_,
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccsOpk7i.s 			page 29
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccyXowRo.s 			page 29
 
 
  370              		.loc 1 76 21 discriminator 2 view .LVU94
@@ -1738,7 +1738,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccsOpk7i.s 			page 1
  413              		.cfi_endproc
  414              	.LFE1534:
  416              		.section	.text._ZN6plaits9DelayLineIfLj16EE5ResetEv,"axG",%progbits,_ZN6plaits9DelayLineIfLj16EE5R
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccsOpk7i.s 			page 30
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccyXowRo.s 			page 30
 
 
  417              		.align	1
@@ -1798,7 +1798,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccsOpk7i.s 			page 1
  873:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****     }
  465              		.loc 5 873 11 view .LVU108
  466 0006 0021     		movs	r1, #0
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccsOpk7i.s 			page 31
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccyXowRo.s 			page 31
 
 
  467 0008 4068     		ldr	r0, [r0, #4]
@@ -1858,7 +1858,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccsOpk7i.s 			page 1
   12:../../stmlib/utils/buffer_allocator.h **** // The above copyright notice and this permission notice shall be included in
   13:../../stmlib/utils/buffer_allocator.h **** // all copies or substantial portions of the Software.
   14:../../stmlib/utils/buffer_allocator.h **** // 
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccsOpk7i.s 			page 32
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccyXowRo.s 			page 32
 
 
   15:../../stmlib/utils/buffer_allocator.h **** // THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
@@ -1918,7 +1918,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccsOpk7i.s 			page 1
  513              		.loc 6 60 10 view .LVU119
  514 0004 8ABF     		itet	hi
  515 0006 0A68     		ldrhi	r2, [r1]
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccsOpk7i.s 			page 33
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccyXowRo.s 			page 33
 
 
  516              	.LVL29:
@@ -1978,7 +1978,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccsOpk7i.s 			page 1
  558              	.LBB129:
  559              	.LBB126:
  560              	.LBB123:
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccsOpk7i.s 			page 34
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccyXowRo.s 			page 34
 
 
   61:../../stmlib/utils/buffer_allocator.h ****       free_ -= size_bytes;
@@ -2038,7 +2038,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccsOpk7i.s 			page 1
   42:dsp/engine/string_engine.cc ****   }
  603              		.loc 1 42 12 view .LVU141
  604 0036 C5F83061 		str	r6, [r5, #304]	@ float
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccsOpk7i.s 			page 35
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccyXowRo.s 			page 35
 
 
   40:dsp/engine/string_engine.cc ****     voice_[i].Init(allocator);
@@ -2098,7 +2098,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccsOpk7i.s 			page 1
  640 0056 C5F84431 		str	r3, [r5, #324]
   45:dsp/engine/string_engine.cc **** }
  641              		.loc 1 45 3 is_stmt 1 view .LVU161
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccsOpk7i.s 			page 36
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccyXowRo.s 			page 36
 
 
  642              	.LVL40:
@@ -2158,7 +2158,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccsOpk7i.s 			page 1
  687              	.LBB147:
   45:dsp/engine/../physical_modelling/delay_line.h ****     Reset();
  688              		.loc 2 45 11 view .LVU173
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccsOpk7i.s 			page 37
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccyXowRo.s 			page 37
 
 
  689 0070 C5F84021 		str	r2, [r5, #320]
@@ -2218,7 +2218,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccsOpk7i.s 			page 1
  735              	.LVL47:
   50:dsp/engine/string_engine.cc ****     voice_[i].Reset();
  736              		.loc 1 50 3 is_stmt 1 view .LVU184
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccsOpk7i.s 			page 38
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccyXowRo.s 			page 38
 
 
  737              	.LBB150:
@@ -2278,7 +2278,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccsOpk7i.s 			page 1
  780 0008 00000000 		.word	_ZN6plaits12StringEngine4InitEPN6stmlib15BufferAllocatorE
  781 000c 00000000 		.word	_ZN6plaits12StringEngine5ResetEv
  782 0010 00000000 		.word	__cxa_pure_virtual
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccsOpk7i.s 			page 39
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccyXowRo.s 			page 39
 
 
  783 0014 00000000 		.word	_ZN6plaits12StringEngine6RenderERKNS_16EngineParametersEPfS4_jPb
@@ -2307,23 +2307,23 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccsOpk7i.s 			page 1
  806              		.file 27 "dsp/engine/../physical_modelling/string_voice.h"
  807              		.file 28 "dsp/engine/string_engine.h"
  808              		.file 29 "<built-in>"
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccsOpk7i.s 			page 40
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccyXowRo.s 			page 40
 
 
 DEFINED SYMBOLS
                             *ABS*:00000000 string_engine.cc
-C:\Users\tomoff\AppData\Local\Temp\ccsOpk7i.s:17     .text._ZN6plaits12StringEngine6RenderERKNS_16EngineParametersEPfS4_jPb:00000000 $t
-C:\Users\tomoff\AppData\Local\Temp\ccsOpk7i.s:25     .text._ZN6plaits12StringEngine6RenderERKNS_16EngineParametersEPfS4_jPb:00000000 _ZN6plaits12StringEngine6RenderERKNS_16EngineParametersEPfS4_jPb
-C:\Users\tomoff\AppData\Local\Temp\ccsOpk7i.s:404    .text._ZN6plaits12StringEngine6RenderERKNS_16EngineParametersEPfS4_jPb:0000016c $d
-C:\Users\tomoff\AppData\Local\Temp\ccsOpk7i.s:417    .text._ZN6plaits9DelayLineIfLj16EE5ResetEv:00000000 $t
-C:\Users\tomoff\AppData\Local\Temp\ccsOpk7i.s:424    .text._ZN6plaits9DelayLineIfLj16EE5ResetEv:00000000 _ZN6plaits9DelayLineIfLj16EE5ResetEv
-C:\Users\tomoff\AppData\Local\Temp\ccsOpk7i.s:487    .text._ZN6plaits12StringEngine4InitEPN6stmlib15BufferAllocatorE:00000000 $t
-C:\Users\tomoff\AppData\Local\Temp\ccsOpk7i.s:494    .text._ZN6plaits12StringEngine4InitEPN6stmlib15BufferAllocatorE:00000000 _ZN6plaits12StringEngine4InitEPN6stmlib15BufferAllocatorE
-C:\Users\tomoff\AppData\Local\Temp\ccsOpk7i.s:703    .text._ZN6plaits12StringEngine4InitEPN6stmlib15BufferAllocatorE:0000007c $d
-C:\Users\tomoff\AppData\Local\Temp\ccsOpk7i.s:708    .text._ZN6plaits12StringEngine5ResetEv:00000000 $t
-C:\Users\tomoff\AppData\Local\Temp\ccsOpk7i.s:715    .text._ZN6plaits12StringEngine5ResetEv:00000000 _ZN6plaits12StringEngine5ResetEv
-C:\Users\tomoff\AppData\Local\Temp\ccsOpk7i.s:777    .rodata._ZTVN6plaits12StringEngineE:00000000 _ZTVN6plaits12StringEngineE
-C:\Users\tomoff\AppData\Local\Temp\ccsOpk7i.s:774    .rodata._ZTVN6plaits12StringEngineE:00000000 $d
+C:\Users\tomoff\AppData\Local\Temp\ccyXowRo.s:17     .text._ZN6plaits12StringEngine6RenderERKNS_16EngineParametersEPfS4_jPb:00000000 $t
+C:\Users\tomoff\AppData\Local\Temp\ccyXowRo.s:25     .text._ZN6plaits12StringEngine6RenderERKNS_16EngineParametersEPfS4_jPb:00000000 _ZN6plaits12StringEngine6RenderERKNS_16EngineParametersEPfS4_jPb
+C:\Users\tomoff\AppData\Local\Temp\ccyXowRo.s:404    .text._ZN6plaits12StringEngine6RenderERKNS_16EngineParametersEPfS4_jPb:0000016c $d
+C:\Users\tomoff\AppData\Local\Temp\ccyXowRo.s:417    .text._ZN6plaits9DelayLineIfLj16EE5ResetEv:00000000 $t
+C:\Users\tomoff\AppData\Local\Temp\ccyXowRo.s:424    .text._ZN6plaits9DelayLineIfLj16EE5ResetEv:00000000 _ZN6plaits9DelayLineIfLj16EE5ResetEv
+C:\Users\tomoff\AppData\Local\Temp\ccyXowRo.s:487    .text._ZN6plaits12StringEngine4InitEPN6stmlib15BufferAllocatorE:00000000 $t
+C:\Users\tomoff\AppData\Local\Temp\ccyXowRo.s:494    .text._ZN6plaits12StringEngine4InitEPN6stmlib15BufferAllocatorE:00000000 _ZN6plaits12StringEngine4InitEPN6stmlib15BufferAllocatorE
+C:\Users\tomoff\AppData\Local\Temp\ccyXowRo.s:703    .text._ZN6plaits12StringEngine4InitEPN6stmlib15BufferAllocatorE:0000007c $d
+C:\Users\tomoff\AppData\Local\Temp\ccyXowRo.s:708    .text._ZN6plaits12StringEngine5ResetEv:00000000 $t
+C:\Users\tomoff\AppData\Local\Temp\ccyXowRo.s:715    .text._ZN6plaits12StringEngine5ResetEv:00000000 _ZN6plaits12StringEngine5ResetEv
+C:\Users\tomoff\AppData\Local\Temp\ccyXowRo.s:777    .rodata._ZTVN6plaits12StringEngineE:00000000 _ZTVN6plaits12StringEngineE
+C:\Users\tomoff\AppData\Local\Temp\ccyXowRo.s:774    .rodata._ZTVN6plaits12StringEngineE:00000000 $d
 
 UNDEFINED SYMBOLS
 memset
