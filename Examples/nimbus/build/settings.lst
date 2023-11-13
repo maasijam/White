@@ -1,0 +1,2230 @@
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc3HyeyF.s 			page 1
+
+
+   1              		.cpu cortex-m7
+   2              		.eabi_attribute 28, 1
+   3              		.eabi_attribute 20, 1
+   4              		.eabi_attribute 21, 1
+   5              		.eabi_attribute 23, 3
+   6              		.eabi_attribute 24, 1
+   7              		.eabi_attribute 25, 1
+   8              		.eabi_attribute 26, 1
+   9              		.eabi_attribute 30, 4
+  10              		.eabi_attribute 34, 1
+  11              		.eabi_attribute 18, 4
+  12              		.file	"settings.cpp"
+  13              		.text
+  14              	.Ltext0:
+  15              		.cfi_sections	.debug_frame
+  16              		.section	.text._ZN5daisy17PersistentStorageIN6nimbus5StateEE22StoreSettingsIfChangedEv,"axG",%prog
+  17              		.align	1
+  18              		.weak	_ZN5daisy17PersistentStorageIN6nimbus5StateEE22StoreSettingsIfChangedEv
+  19              		.arch armv7e-m
+  20              		.syntax unified
+  21              		.thumb
+  22              		.thumb_func
+  23              		.fpu fpv5-d16
+  25              	_ZN5daisy17PersistentStorageIN6nimbus5StateEE22StoreSettingsIfChangedEv:
+  26              	.LVL0:
+  27              	.LFB2635:
+  28              		.file 1 "../../libDaisy/src/util/PersistentStorage.h"
+   1:../../libDaisy/src/util/PersistentStorage.h **** #pragma once
+   2:../../libDaisy/src/util/PersistentStorage.h **** 
+   3:../../libDaisy/src/util/PersistentStorage.h **** #include "daisy_core.h"
+   4:../../libDaisy/src/util/PersistentStorage.h **** #include "per/qspi.h"
+   5:../../libDaisy/src/util/PersistentStorage.h **** #include "sys/dma.h"
+   6:../../libDaisy/src/util/PersistentStorage.h **** 
+   7:../../libDaisy/src/util/PersistentStorage.h **** namespace daisy
+   8:../../libDaisy/src/util/PersistentStorage.h **** {
+   9:../../libDaisy/src/util/PersistentStorage.h **** /** @brief Non Volatile storage class for persistent settings on an external flash device.
+  10:../../libDaisy/src/util/PersistentStorage.h ****  *  @author shensley
+  11:../../libDaisy/src/util/PersistentStorage.h ****  * 
+  12:../../libDaisy/src/util/PersistentStorage.h ****  *  Storage occupied by the struct will be one word larger than 
+  13:../../libDaisy/src/util/PersistentStorage.h ****  *  the SettingStruct used. The extra word is used to store the
+  14:../../libDaisy/src/util/PersistentStorage.h ****  *  state of the data, and whether it's been overwritten or not.
+  15:../../libDaisy/src/util/PersistentStorage.h ****  * 
+  16:../../libDaisy/src/util/PersistentStorage.h ****  *  \todo - Make Save() non-blocking
+  17:../../libDaisy/src/util/PersistentStorage.h ****  *  \todo - Add wear leveling
+  18:../../libDaisy/src/util/PersistentStorage.h ****  * 
+  19:../../libDaisy/src/util/PersistentStorage.h ****  **/
+  20:../../libDaisy/src/util/PersistentStorage.h **** template <typename SettingStruct>
+  21:../../libDaisy/src/util/PersistentStorage.h **** class PersistentStorage
+  22:../../libDaisy/src/util/PersistentStorage.h **** {
+  23:../../libDaisy/src/util/PersistentStorage.h ****   public:
+  24:../../libDaisy/src/util/PersistentStorage.h ****     /** State of the storage. 
+  25:../../libDaisy/src/util/PersistentStorage.h ****      *  When created, prior to initialiation, the state will be Unknown
+  26:../../libDaisy/src/util/PersistentStorage.h ****      *  
+  27:../../libDaisy/src/util/PersistentStorage.h ****      *  During initialization, the state will be changed to either FACTORY,
+  28:../../libDaisy/src/util/PersistentStorage.h ****      *  or USER. 
+  29:../../libDaisy/src/util/PersistentStorage.h ****      * 
+  30:../../libDaisy/src/util/PersistentStorage.h ****      *  If this is the first time these settings are being written to the
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc3HyeyF.s 			page 2
+
+
+  31:../../libDaisy/src/util/PersistentStorage.h ****      *  target address, the defaults will be written to that location,
+  32:../../libDaisy/src/util/PersistentStorage.h ****      *  and the state will be set to FACTORY.
+  33:../../libDaisy/src/util/PersistentStorage.h ****      * 
+  34:../../libDaisy/src/util/PersistentStorage.h ****      *  Once the first user-trigger save has been made, the state will be 
+  35:../../libDaisy/src/util/PersistentStorage.h ****      *  updated to USER to indicate that the defaults have overwritten.
+  36:../../libDaisy/src/util/PersistentStorage.h ****      */
+  37:../../libDaisy/src/util/PersistentStorage.h ****     enum class State
+  38:../../libDaisy/src/util/PersistentStorage.h ****     {
+  39:../../libDaisy/src/util/PersistentStorage.h ****         UNKNOWN = 0,
+  40:../../libDaisy/src/util/PersistentStorage.h ****         FACTORY = 1,
+  41:../../libDaisy/src/util/PersistentStorage.h ****         USER    = 2,
+  42:../../libDaisy/src/util/PersistentStorage.h ****     };
+  43:../../libDaisy/src/util/PersistentStorage.h **** 
+  44:../../libDaisy/src/util/PersistentStorage.h ****     /** Constructor for storage class 
+  45:../../libDaisy/src/util/PersistentStorage.h ****      *  \param qspi reference to the hardware qspi peripheral.
+  46:../../libDaisy/src/util/PersistentStorage.h ****      */
+  47:../../libDaisy/src/util/PersistentStorage.h ****     PersistentStorage(QSPIHandle &qspi)
+  48:../../libDaisy/src/util/PersistentStorage.h ****     : qspi_(qspi),
+  49:../../libDaisy/src/util/PersistentStorage.h ****       address_offset_(0),
+  50:../../libDaisy/src/util/PersistentStorage.h ****       default_settings_(),
+  51:../../libDaisy/src/util/PersistentStorage.h ****       settings_(),
+  52:../../libDaisy/src/util/PersistentStorage.h ****       state_(State::UNKNOWN)
+  53:../../libDaisy/src/util/PersistentStorage.h ****     {
+  54:../../libDaisy/src/util/PersistentStorage.h ****     }
+  55:../../libDaisy/src/util/PersistentStorage.h **** 
+  56:../../libDaisy/src/util/PersistentStorage.h ****     /** Initialize Storage class
+  57:../../libDaisy/src/util/PersistentStorage.h ****      *
+  58:../../libDaisy/src/util/PersistentStorage.h ****      *  The values in this class will be stored as the default
+  59:../../libDaisy/src/util/PersistentStorage.h ****      *  for restoration to 'factory' settings.
+  60:../../libDaisy/src/util/PersistentStorage.h ****      *
+  61:../../libDaisy/src/util/PersistentStorage.h ****      *  \param defaults should be a setting structure containing the default values.
+  62:../../libDaisy/src/util/PersistentStorage.h ****      *      this will be updated to contain the stored data.
+  63:../../libDaisy/src/util/PersistentStorage.h ****      *  \param address_offset offset for location on the QSPI chip (offset to base address of devic
+  64:../../libDaisy/src/util/PersistentStorage.h ****      *      This defaults to the first address on the chip, and will be masked to the nearest multi
+  65:../../libDaisy/src/util/PersistentStorage.h ****      **/
+  66:../../libDaisy/src/util/PersistentStorage.h ****     void Init(const SettingStruct &defaults, uint32_t address_offset = 0)
+  67:../../libDaisy/src/util/PersistentStorage.h ****     {
+  68:../../libDaisy/src/util/PersistentStorage.h ****         default_settings_ = defaults;
+  69:../../libDaisy/src/util/PersistentStorage.h ****         settings_         = defaults;
+  70:../../libDaisy/src/util/PersistentStorage.h ****         address_offset_   = address_offset & (uint32_t)(~0xff);
+  71:../../libDaisy/src/util/PersistentStorage.h ****         auto storage_data
+  72:../../libDaisy/src/util/PersistentStorage.h ****             = reinterpret_cast<SaveStruct *>(qspi_.GetData(address_offset_));
+  73:../../libDaisy/src/util/PersistentStorage.h **** 
+  74:../../libDaisy/src/util/PersistentStorage.h ****         // check to see if the state is already in use.
+  75:../../libDaisy/src/util/PersistentStorage.h ****         State cur_state = storage_data->storage_state;
+  76:../../libDaisy/src/util/PersistentStorage.h ****         if(cur_state != State::FACTORY && cur_state != State::USER)
+  77:../../libDaisy/src/util/PersistentStorage.h ****         {
+  78:../../libDaisy/src/util/PersistentStorage.h ****             // Initialize the Data store State::FACTORY, and the DefaultSettings
+  79:../../libDaisy/src/util/PersistentStorage.h ****             state_ = State::FACTORY;
+  80:../../libDaisy/src/util/PersistentStorage.h ****             StoreSettingsIfChanged();
+  81:../../libDaisy/src/util/PersistentStorage.h ****         }
+  82:../../libDaisy/src/util/PersistentStorage.h ****         else
+  83:../../libDaisy/src/util/PersistentStorage.h ****         {
+  84:../../libDaisy/src/util/PersistentStorage.h ****             state_    = cur_state;
+  85:../../libDaisy/src/util/PersistentStorage.h ****             settings_ = storage_data->user_data;
+  86:../../libDaisy/src/util/PersistentStorage.h ****         }
+  87:../../libDaisy/src/util/PersistentStorage.h ****     }
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc3HyeyF.s 			page 3
+
+
+  88:../../libDaisy/src/util/PersistentStorage.h **** 
+  89:../../libDaisy/src/util/PersistentStorage.h ****     /** Returns the state of the Persistent Data */
+  90:../../libDaisy/src/util/PersistentStorage.h ****     State GetState() const { return state_; }
+  91:../../libDaisy/src/util/PersistentStorage.h **** 
+  92:../../libDaisy/src/util/PersistentStorage.h ****     /** Returns a reference to the setting struct */
+  93:../../libDaisy/src/util/PersistentStorage.h ****     SettingStruct &GetSettings() { return settings_; }
+  94:../../libDaisy/src/util/PersistentStorage.h **** 
+  95:../../libDaisy/src/util/PersistentStorage.h ****     /** Performs the save operation, storing the storage */
+  96:../../libDaisy/src/util/PersistentStorage.h ****     void Save()
+  97:../../libDaisy/src/util/PersistentStorage.h ****     {
+  98:../../libDaisy/src/util/PersistentStorage.h ****         state_ = State::USER;
+  99:../../libDaisy/src/util/PersistentStorage.h ****         StoreSettingsIfChanged();
+ 100:../../libDaisy/src/util/PersistentStorage.h ****     }
+ 101:../../libDaisy/src/util/PersistentStorage.h **** 
+ 102:../../libDaisy/src/util/PersistentStorage.h ****     /** Restores the settings stored in the QSPI */
+ 103:../../libDaisy/src/util/PersistentStorage.h ****     void RestoreDefaults()
+ 104:../../libDaisy/src/util/PersistentStorage.h ****     {
+ 105:../../libDaisy/src/util/PersistentStorage.h ****         settings_ = default_settings_;
+ 106:../../libDaisy/src/util/PersistentStorage.h ****         state_    = State::FACTORY;
+ 107:../../libDaisy/src/util/PersistentStorage.h ****         StoreSettingsIfChanged();
+ 108:../../libDaisy/src/util/PersistentStorage.h ****     }
+ 109:../../libDaisy/src/util/PersistentStorage.h **** 
+ 110:../../libDaisy/src/util/PersistentStorage.h ****   private:
+ 111:../../libDaisy/src/util/PersistentStorage.h ****     struct SaveStruct
+ 112:../../libDaisy/src/util/PersistentStorage.h ****     {
+ 113:../../libDaisy/src/util/PersistentStorage.h ****         State         storage_state;
+ 114:../../libDaisy/src/util/PersistentStorage.h ****         SettingStruct user_data;
+ 115:../../libDaisy/src/util/PersistentStorage.h ****     };
+ 116:../../libDaisy/src/util/PersistentStorage.h **** 
+ 117:../../libDaisy/src/util/PersistentStorage.h ****     void StoreSettingsIfChanged()
+  29              		.loc 1 117 10 view -0
+  30              		.cfi_startproc
+  31              		@ args = 0, pretend = 0, frame = 16
+  32              		@ frame_needed = 0, uses_anonymous_args = 0
+  33              		.loc 1 117 10 is_stmt 0 view .LVU1
+  34 0000 30B5     		push	{r4, r5, lr}
+  35              		.cfi_def_cfa_offset 12
+  36              		.cfi_offset 4, -12
+  37              		.cfi_offset 5, -8
+  38              		.cfi_offset 14, -4
+ 118:../../libDaisy/src/util/PersistentStorage.h ****     {
+ 119:../../libDaisy/src/util/PersistentStorage.h ****         SaveStruct s;
+ 120:../../libDaisy/src/util/PersistentStorage.h ****         s.storage_state = state_;
+  39              		.loc 1 120 25 view .LVU2
+  40 0002 8369     		ldr	r3, [r0, #24]
+ 117:../../libDaisy/src/util/PersistentStorage.h ****     {
+  41              		.loc 1 117 10 view .LVU3
+  42 0004 85B0     		sub	sp, sp, #20
+  43              		.cfi_def_cfa_offset 32
+  44              	.LVL1:
+  45              	.LBB85:
+  46              	.LBI85:
+ 111:../../libDaisy/src/util/PersistentStorage.h ****     {
+  47              		.loc 1 111 12 is_stmt 1 view .LVU4
+  48              	.LBB86:
+  49              	.LBI86:
+  50              		.file 2 "settings.h"
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc3HyeyF.s 			page 4
+
+
+   1:settings.h    **** #ifndef NIMBUS_SETTINGS_H_
+   2:settings.h    **** #define NIMBUS_SETTINGS_H_
+   3:settings.h    **** 
+   4:settings.h    **** 
+   5:settings.h    **** #include "../../daisy_white.h"
+   6:settings.h    **** 
+   7:settings.h    **** namespace nimbus {
+   8:settings.h    **** 
+   9:settings.h    **** using namespace daisy;
+  10:settings.h    **** using namespace white;
+  11:settings.h    **** 
+  12:settings.h    **** #define FLASH_BLOCK 4096
+  13:settings.h    **** 
+  14:settings.h    **** 
+  15:settings.h    **** 
+  16:settings.h    **** 
+  17:settings.h    **** struct State {
+  18:settings.h    **** 
+  19:settings.h    ****   State() : 
+  51              		.loc 2 19 3 view .LVU5
+  52              		.loc 2 19 3 is_stmt 0 view .LVU6
+  53              	.LBE86:
+  54              	.LBE85:
+ 117:../../libDaisy/src/util/PersistentStorage.h ****     {
+  55              		.loc 1 117 10 view .LVU7
+  56 0006 0446     		mov	r4, r0
+  57              		.loc 1 120 25 view .LVU8
+  58 0008 0193     		str	r3, [sp, #4]
+ 121:../../libDaisy/src/util/PersistentStorage.h ****         s.user_data     = settings_;
+  59              		.loc 1 121 9 view .LVU9
+  60 000a 04AB     		add	r3, sp, #16
+  61 000c D0E90401 		ldrd	r0, r1, [r0, #16]
+  62              	.LVL2:
+  63              		.loc 1 121 9 view .LVU10
+  64 0010 03E90300 		stmdb	r3, {r0, r1}
+ 122:../../libDaisy/src/util/PersistentStorage.h **** 
+ 123:../../libDaisy/src/util/PersistentStorage.h ****         void *data_ptr = qspi_.GetData(address_offset_);
+  65              		.loc 1 123 39 view .LVU11
+  66 0014 D4E90001 		ldrd	r0, r1, [r4]
+  67 0018 FFF7FEFF 		bl	_ZN5daisy10QSPIHandle7GetDataEm
+  68              	.LVL3:
+  69 001c 0546     		mov	r5, r0
+  70              	.LVL4:
+ 124:../../libDaisy/src/util/PersistentStorage.h **** 
+ 125:../../libDaisy/src/util/PersistentStorage.h **** #if !UNIT_TEST
+ 126:../../libDaisy/src/util/PersistentStorage.h ****         // Caching behavior is different when running programs outside internal flash
+ 127:../../libDaisy/src/util/PersistentStorage.h ****         // so we need to explicitly invalidate the QSPI mapped memory to ensure we are
+ 128:../../libDaisy/src/util/PersistentStorage.h ****         // comparing the local settings with the most recently persisted settings.
+ 129:../../libDaisy/src/util/PersistentStorage.h ****         if(System::GetProgramMemoryRegion()
+  71              		.loc 1 129 42 view .LVU12
+  72 001e FFF7FEFF 		bl	_ZN5daisy6System22GetProgramMemoryRegionEv
+  73              	.LVL5:
+  74              		.loc 1 129 9 view .LVU13
+  75 0022 18B1     		cbz	r0, .L2
+ 130:../../libDaisy/src/util/PersistentStorage.h ****            != System::MemoryRegion::INTERNAL_FLASH)
+ 131:../../libDaisy/src/util/PersistentStorage.h ****         {
+ 132:../../libDaisy/src/util/PersistentStorage.h ****             dsy_dma_invalidate_cache_for_buffer((uint8_t *)data_ptr, sizeof(s));
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc3HyeyF.s 			page 5
+
+
+  76              		.loc 1 132 48 view .LVU14
+  77 0024 0C21     		movs	r1, #12
+  78 0026 2846     		mov	r0, r5
+  79 0028 FFF7FEFF 		bl	dsy_dma_invalidate_cache_for_buffer
+  80              	.LVL6:
+  81              	.L2:
+  82              	.LBB87:
+  83              	.LBI87:
+  20:settings.h    ****   playback(0),
+  21:settings.h    ****   quality(0)  {}
+  22:settings.h    **** 
+  23:settings.h    ****   
+  24:settings.h    ****   int playback;
+  25:settings.h    ****   int quality;
+  26:settings.h    ****   
+  27:settings.h    **** 
+  28:settings.h    **** 
+  29:settings.h    ****   /**@brief checks sameness */
+  30:settings.h    ****     bool operator==(const State &rhs)
+  31:settings.h    ****     {
+  32:settings.h    ****         
+  33:settings.h    ****             if(playback != rhs.playback)
+  34:settings.h    ****             {
+  35:settings.h    ****                 return false;
+  36:settings.h    ****             } else if(quality != rhs.quality)
+  37:settings.h    ****             {
+  38:settings.h    ****                 return false;
+  39:settings.h    ****             } 
+  40:settings.h    ****         return true;
+  41:settings.h    ****     }
+  42:settings.h    **** 
+  43:settings.h    ****     /** @brief Not equal operator */
+  44:settings.h    ****     bool operator!=(const State &rhs) { return !operator==(rhs); }
+  84              		.loc 2 44 10 is_stmt 1 view .LVU15
+  85              	.LBE87:
+  86              		.loc 2 44 41 view .LVU16
+  87              	.LBB90:
+  88              	.LBB88:
+  89              	.LBI88:
+  30:settings.h    ****     {
+  90              		.loc 2 30 10 view .LVU17
+  91              	.LBB89:
+  33:settings.h    ****             {
+  92              		.loc 2 33 13 view .LVU18
+  93 002c 2269     		ldr	r2, [r4, #16]
+  94 002e 6B68     		ldr	r3, [r5, #4]
+  95 0030 9A42     		cmp	r2, r3
+  96 0032 03D1     		bne	.L3
+  36:settings.h    ****             {
+  97              		.loc 2 36 20 view .LVU19
+  98 0034 6269     		ldr	r2, [r4, #20]
+  99 0036 AB68     		ldr	r3, [r5, #8]
+ 100 0038 9A42     		cmp	r2, r3
+ 101 003a 0BD0     		beq	.L1
+ 102              	.L3:
+ 103              	.LVL7:
+  36:settings.h    ****             {
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc3HyeyF.s 			page 6
+
+
+ 104              		.loc 2 36 20 is_stmt 0 view .LVU20
+ 105              	.LBE89:
+ 106              	.LBE88:
+ 107              	.LBE90:
+ 133:../../libDaisy/src/util/PersistentStorage.h ****         }
+ 134:../../libDaisy/src/util/PersistentStorage.h **** #endif
+ 135:../../libDaisy/src/util/PersistentStorage.h **** 
+ 136:../../libDaisy/src/util/PersistentStorage.h ****         // Only actually save if the new data is different
+ 137:../../libDaisy/src/util/PersistentStorage.h ****         // Use the `==operator` in custom SettingStruct to fine tune
+ 138:../../libDaisy/src/util/PersistentStorage.h ****         // what may or may not trigger the erase/save.
+ 139:../../libDaisy/src/util/PersistentStorage.h ****         auto storage_data = reinterpret_cast<SaveStruct *>(data_ptr);
+ 140:../../libDaisy/src/util/PersistentStorage.h ****         if(settings_ != storage_data->user_data)
+ 141:../../libDaisy/src/util/PersistentStorage.h ****         {
+ 142:../../libDaisy/src/util/PersistentStorage.h ****             qspi_.Erase(address_offset_, address_offset_ + sizeof(s));
+ 108              		.loc 1 142 24 view .LVU21
+ 109 003c 6168     		ldr	r1, [r4, #4]
+ 110 003e 2068     		ldr	r0, [r4]
+ 111 0040 01F10C02 		add	r2, r1, #12
+ 112 0044 FFF7FEFF 		bl	_ZN5daisy10QSPIHandle5EraseEmm
+ 113              	.LVL8:
+ 143:../../libDaisy/src/util/PersistentStorage.h ****             qspi_.Write(address_offset_, sizeof(s), (uint8_t *)&s);
+ 114              		.loc 1 143 24 view .LVU22
+ 115 0048 01AB     		add	r3, sp, #4
+ 116 004a 0C22     		movs	r2, #12
+ 117 004c D4E90001 		ldrd	r0, r1, [r4]
+ 118 0050 FFF7FEFF 		bl	_ZN5daisy10QSPIHandle5WriteEmmPh
+ 119              	.LVL9:
+ 120              	.L1:
+ 144:../../libDaisy/src/util/PersistentStorage.h ****         }
+ 145:../../libDaisy/src/util/PersistentStorage.h ****     }
+ 121              		.loc 1 145 5 view .LVU23
+ 122 0054 05B0     		add	sp, sp, #20
+ 123              		.cfi_def_cfa_offset 12
+ 124              		@ sp needed
+ 125 0056 30BD     		pop	{r4, r5, pc}
+ 126              		.loc 1 145 5 view .LVU24
+ 127              		.cfi_endproc
+ 128              	.LFE2635:
+ 130              		.section	.text._ZN5daisy17PersistentStorageIN6nimbus5StateEE4InitERKS2_m,"axG",%progbits,_ZN5daisy
+ 131              		.align	1
+ 132              		.weak	_ZN5daisy17PersistentStorageIN6nimbus5StateEE4InitERKS2_m
+ 133              		.syntax unified
+ 134              		.thumb
+ 135              		.thumb_func
+ 136              		.fpu fpv5-d16
+ 138              	_ZN5daisy17PersistentStorageIN6nimbus5StateEE4InitERKS2_m:
+ 139              	.LVL10:
+ 140              	.LFB2620:
+  66:../../libDaisy/src/util/PersistentStorage.h ****     {
+ 141              		.loc 1 66 10 is_stmt 1 view -0
+ 142              		.cfi_startproc
+ 143              		@ args = 0, pretend = 0, frame = 0
+ 144              		@ frame_needed = 0, uses_anonymous_args = 0
+  66:../../libDaisy/src/util/PersistentStorage.h ****     {
+ 145              		.loc 1 66 10 is_stmt 0 view .LVU26
+ 146 0000 38B5     		push	{r3, r4, r5, lr}
+ 147              		.cfi_def_cfa_offset 16
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc3HyeyF.s 			page 7
+
+
+ 148              		.cfi_offset 3, -16
+ 149              		.cfi_offset 4, -12
+ 150              		.cfi_offset 5, -8
+ 151              		.cfi_offset 14, -4
+  66:../../libDaisy/src/util/PersistentStorage.h ****     {
+ 152              		.loc 1 66 10 view .LVU27
+ 153 0002 0446     		mov	r4, r0
+ 154 0004 0B46     		mov	r3, r1
+  68:../../libDaisy/src/util/PersistentStorage.h ****         settings_         = defaults;
+ 155              		.loc 1 68 9 view .LVU28
+ 156 0006 00F10805 		add	r5, r0, #8
+ 157 000a D1E90001 		ldrd	r0, r1, [r1]
+ 158              	.LVL11:
+  68:../../libDaisy/src/util/PersistentStorage.h ****         settings_         = defaults;
+ 159              		.loc 1 68 9 view .LVU29
+ 160 000e 85E80300 		stm	r5, {r0, r1}
+  69:../../libDaisy/src/util/PersistentStorage.h ****         address_offset_   = address_offset & (uint32_t)(~0xff);
+ 161              		.loc 1 69 9 view .LVU30
+ 162 0012 04F11005 		add	r5, r4, #16
+ 163 0016 93E80300 		ldm	r3, {r0, r1}
+ 164 001a 85E80300 		stm	r5, {r0, r1}
+  70:../../libDaisy/src/util/PersistentStorage.h ****         auto storage_data
+ 165              		.loc 1 70 44 view .LVU31
+ 166 001e 22F0FF01 		bic	r1, r2, #255
+  72:../../libDaisy/src/util/PersistentStorage.h **** 
+ 167              		.loc 1 72 59 view .LVU32
+ 168 0022 2068     		ldr	r0, [r4]
+  70:../../libDaisy/src/util/PersistentStorage.h ****         auto storage_data
+ 169              		.loc 1 70 27 view .LVU33
+ 170 0024 6160     		str	r1, [r4, #4]
+  72:../../libDaisy/src/util/PersistentStorage.h **** 
+ 171              		.loc 1 72 59 view .LVU34
+ 172 0026 FFF7FEFF 		bl	_ZN5daisy10QSPIHandle7GetDataEm
+ 173              	.LVL12:
+  75:../../libDaisy/src/util/PersistentStorage.h ****         if(cur_state != State::FACTORY && cur_state != State::USER)
+ 174              		.loc 1 75 15 view .LVU35
+ 175 002a 0368     		ldr	r3, [r0]
+ 176              	.LVL13:
+  76:../../libDaisy/src/util/PersistentStorage.h ****         {
+ 177              		.loc 1 76 40 view .LVU36
+ 178 002c 5A1E     		subs	r2, r3, #1
+  76:../../libDaisy/src/util/PersistentStorage.h ****         {
+ 179              		.loc 1 76 9 view .LVU37
+ 180 002e 012A     		cmp	r2, #1
+ 181 0030 05D9     		bls	.L9
+  79:../../libDaisy/src/util/PersistentStorage.h ****             StoreSettingsIfChanged();
+ 182              		.loc 1 79 20 view .LVU38
+ 183 0032 0123     		movs	r3, #1
+ 184              	.LVL14:
+  80:../../libDaisy/src/util/PersistentStorage.h ****         }
+ 185              		.loc 1 80 35 view .LVU39
+ 186 0034 2046     		mov	r0, r4
+ 187              	.LVL15:
+  79:../../libDaisy/src/util/PersistentStorage.h ****             StoreSettingsIfChanged();
+ 188              		.loc 1 79 20 view .LVU40
+ 189 0036 A361     		str	r3, [r4, #24]
+  80:../../libDaisy/src/util/PersistentStorage.h ****         }
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc3HyeyF.s 			page 8
+
+
+ 190              		.loc 1 80 35 view .LVU41
+ 191 0038 FFF7FEFF 		bl	_ZN5daisy17PersistentStorageIN6nimbus5StateEE22StoreSettingsIfChangedEv
+ 192              	.LVL16:
+ 193              	.L8:
+  87:../../libDaisy/src/util/PersistentStorage.h **** 
+ 194              		.loc 1 87 5 view .LVU42
+ 195 003c 38BD     		pop	{r3, r4, r5, pc}
+ 196              	.LVL17:
+ 197              	.L9:
+  85:../../libDaisy/src/util/PersistentStorage.h ****         }
+ 198              		.loc 1 85 13 view .LVU43
+ 199 003e D0E90101 		ldrd	r0, r1, [r0, #4]
+ 200              	.LVL18:
+  84:../../libDaisy/src/util/PersistentStorage.h ****             settings_ = storage_data->user_data;
+ 201              		.loc 1 84 23 view .LVU44
+ 202 0042 A361     		str	r3, [r4, #24]
+  85:../../libDaisy/src/util/PersistentStorage.h ****         }
+ 203              		.loc 1 85 13 view .LVU45
+ 204 0044 85E80300 		stm	r5, {r0, r1}
+  87:../../libDaisy/src/util/PersistentStorage.h **** 
+ 205              		.loc 1 87 5 view .LVU46
+ 206 0048 F8E7     		b	.L8
+ 207              		.cfi_endproc
+ 208              	.LFE2620:
+ 210              		.section	.text._ZN6nimbus8Settings9LoadStateEv,"ax",%progbits
+ 211              		.align	1
+ 212              		.global	_ZN6nimbus8Settings9LoadStateEv
+ 213              		.syntax unified
+ 214              		.thumb
+ 215              		.thumb_func
+ 216              		.fpu fpv5-d16
+ 218              	_ZN6nimbus8Settings9LoadStateEv:
+ 219              	.LVL19:
+ 220              	.LFB2596:
+ 221              		.file 3 "settings.cpp"
+   1:settings.cpp  **** #include "settings.h"
+   2:settings.cpp  **** 
+   3:settings.cpp  **** #include <algorithm>
+   4:settings.cpp  **** 
+   5:settings.cpp  **** 
+   6:settings.cpp  **** namespace nimbus {
+   7:settings.cpp  **** 
+   8:settings.cpp  **** using namespace std;
+   9:settings.cpp  **** using namespace daisy;
+  10:settings.cpp  **** using namespace white;
+  11:settings.cpp  **** 
+  12:settings.cpp  **** void Settings::Init(DaisyWhite* hw) {
+  13:settings.cpp  ****   hw_ = hw; 
+  14:settings.cpp  ****   //LoadCalibrationData();
+  15:settings.cpp  ****   LoadState();
+  16:settings.cpp  **** }
+  17:settings.cpp  **** 
+  18:settings.cpp  ****  /** @brief Sets the cv offset from an externally array of data */
+  19:settings.cpp  **** inline void Settings::SetStateData(State state_data)
+  20:settings.cpp  **** {
+  21:settings.cpp  ****     state_ = state_data;
+  22:settings.cpp  ****       
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc3HyeyF.s 			page 9
+
+
+  23:settings.cpp  **** }
+  24:settings.cpp  **** 
+  25:settings.cpp  **** 
+  26:settings.cpp  **** 
+  27:settings.cpp  **** /** @brief Sets the cv offset from an externally array of data */
+  28:settings.cpp  **** inline void Settings::GetStateData(State &state_data)
+  29:settings.cpp  **** {
+  30:settings.cpp  ****     state_data = state_;
+  31:settings.cpp  ****        
+  32:settings.cpp  **** }
+  33:settings.cpp  **** 
+  34:settings.cpp  **** /** @brief Sets the cv offset from an externally array of data */
+  35:settings.cpp  **** inline void Settings::SetWarpCalData(CalibrationData cal_data)
+  36:settings.cpp  **** {
+  37:settings.cpp  ****     cal_ = cal_data;
+  38:settings.cpp  ****       
+  39:settings.cpp  **** }
+  40:settings.cpp  **** 
+  41:settings.cpp  **** 
+  42:settings.cpp  **** 
+  43:settings.cpp  **** /** @brief Sets the cv offset from an externally array of data */
+  44:settings.cpp  **** inline void Settings::GetWarpCalData(CalibrationData &cal_data)
+  45:settings.cpp  **** {
+  46:settings.cpp  ****     cal_data = cal_;
+  47:settings.cpp  ****        
+  48:settings.cpp  **** }
+  49:settings.cpp  **** 
+  50:settings.cpp  **** 
+  51:settings.cpp  **** /** @brief Loads and sets settings data */
+  52:settings.cpp  **** void Settings::LoadState()
+  53:settings.cpp  **** {
+ 222              		.loc 3 53 1 is_stmt 1 view -0
+ 223              		.cfi_startproc
+ 224              		@ args = 0, pretend = 0, frame = 40
+ 225              		@ frame_needed = 0, uses_anonymous_args = 0
+  54:settings.cpp  ****     daisy::PersistentStorage<State> state_storage(hw_->seed.qspi);
+ 226              		.loc 3 54 5 view .LVU48
+  53:settings.cpp  ****     daisy::PersistentStorage<State> state_storage(hw_->seed.qspi);
+ 227              		.loc 3 53 1 is_stmt 0 view .LVU49
+ 228 0000 10B5     		push	{r4, lr}
+ 229              		.cfi_def_cfa_offset 8
+ 230              		.cfi_offset 4, -8
+ 231              		.cfi_offset 14, -4
+ 232              		.loc 3 54 61 view .LVU50
+ 233 0002 4369     		ldr	r3, [r0, #20]
+  53:settings.cpp  ****     daisy::PersistentStorage<State> state_storage(hw_->seed.qspi);
+ 234              		.loc 3 53 1 view .LVU51
+ 235 0004 8AB0     		sub	sp, sp, #40
+ 236              		.cfi_def_cfa_offset 48
+ 237              	.LVL20:
+ 238              	.LBB105:
+ 239              	.LBI105:
+  47:../../libDaisy/src/util/PersistentStorage.h ****     : qspi_(qspi),
+ 240              		.loc 1 47 5 is_stmt 1 view .LVU52
+ 241              	.LBE105:
+  53:settings.cpp  ****     daisy::PersistentStorage<State> state_storage(hw_->seed.qspi);
+ 242              		.loc 3 53 1 is_stmt 0 view .LVU53
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc3HyeyF.s 			page 10
+
+
+ 243 0006 0446     		mov	r4, r0
+  55:settings.cpp  ****     State default_state;
+  56:settings.cpp  ****     state_storage.Init(default_state, FLASH_BLOCK*2);
+ 244              		.loc 3 56 23 view .LVU54
+ 245 0008 4FF40052 		mov	r2, #8192
+ 246              	.LBB116:
+ 247              	.LBB106:
+ 248              	.LBB107:
+  52:../../libDaisy/src/util/PersistentStorage.h ****     {
+ 249              		.loc 1 52 28 view .LVU55
+ 250 000c 0393     		str	r3, [sp, #12]
+ 251 000e 0023     		movs	r3, #0
+ 252              	.LVL21:
+  52:../../libDaisy/src/util/PersistentStorage.h ****     {
+ 253              		.loc 1 52 28 view .LVU56
+ 254              	.LBE107:
+ 255              	.LBE106:
+ 256              	.LBE116:
+ 257              		.loc 3 56 23 view .LVU57
+ 258 0010 01A9     		add	r1, sp, #4
+ 259 0012 03A8     		add	r0, sp, #12
+ 260              	.LVL22:
+ 261              	.LBB117:
+ 262              	.LBB115:
+ 263              	.LBB114:
+ 264              	.LBB108:
+ 265              	.LBB109:
+ 266              	.LBB110:
+  21:settings.h    **** 
+ 267              		.loc 2 21 12 view .LVU58
+ 268 0014 CDE90433 		strd	r3, r3, [sp, #16]
+ 269              	.LBE110:
+ 270              	.LBE109:
+ 271              	.LBE108:
+ 272              	.LBB111:
+ 273              	.LBB112:
+ 274              	.LBB113:
+ 275 0018 CDE90633 		strd	r3, r3, [sp, #24]
+ 276              	.LBE113:
+ 277              	.LBE112:
+ 278              	.LBE111:
+  52:../../libDaisy/src/util/PersistentStorage.h ****     {
+ 279              		.loc 1 52 28 view .LVU59
+ 280 001c CDE90833 		strd	r3, r3, [sp, #32]
+ 281              	.LVL23:
+  52:../../libDaisy/src/util/PersistentStorage.h ****     {
+ 282              		.loc 1 52 28 view .LVU60
+ 283              	.LBE114:
+ 284              	.LBE115:
+ 285              	.LBE117:
+  55:settings.cpp  ****     State default_state;
+ 286              		.loc 3 55 5 is_stmt 1 view .LVU61
+ 287              	.LBB118:
+ 288              	.LBI118:
+  19:settings.h    ****   playback(0),
+ 289              		.loc 2 19 3 view .LVU62
+ 290              	.LBB119:
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc3HyeyF.s 			page 11
+
+
+ 291              	.LBB120:
+  21:settings.h    **** 
+ 292              		.loc 2 21 12 is_stmt 0 view .LVU63
+ 293 0020 CDE90133 		strd	r3, r3, [sp, #4]
+ 294              	.LVL24:
+  21:settings.h    **** 
+ 295              		.loc 2 21 12 view .LVU64
+ 296              	.LBE120:
+ 297              	.LBE119:
+ 298              	.LBE118:
+ 299              		.loc 3 56 5 is_stmt 1 view .LVU65
+ 300              		.loc 3 56 23 is_stmt 0 view .LVU66
+ 301 0024 FFF7FEFF 		bl	_ZN5daisy17PersistentStorageIN6nimbus5StateEE4InitERKS2_m
+ 302              	.LVL25:
+  57:settings.cpp  ****     State &state_data = state_storage.GetSettings();
+ 303              		.loc 3 57 5 is_stmt 1 view .LVU67
+  58:settings.cpp  ****     SetStateData(state_data);
+ 304              		.loc 3 58 5 view .LVU68
+ 305              	.LBB121:
+ 306              	.LBI121:
+  19:settings.cpp  **** {
+ 307              		.loc 3 19 13 view .LVU69
+ 308              	.LBB122:
+  21:settings.cpp  ****       
+ 309              		.loc 3 21 5 view .LVU70
+  21:settings.cpp  ****       
+ 310              		.loc 3 21 12 is_stmt 0 view .LVU71
+ 311 0028 079B     		ldr	r3, [sp, #28]
+ 312 002a 6360     		str	r3, [r4, #4]
+ 313 002c 089B     		ldr	r3, [sp, #32]
+ 314 002e A360     		str	r3, [r4, #8]
+ 315              	.LVL26:
+  21:settings.cpp  ****       
+ 316              		.loc 3 21 12 view .LVU72
+ 317              	.LBE122:
+ 318              	.LBE121:
+  59:settings.cpp  ****         
+  60:settings.cpp  **** }
+ 319              		.loc 3 60 1 view .LVU73
+ 320 0030 0AB0     		add	sp, sp, #40
+ 321              		.cfi_def_cfa_offset 8
+ 322              		@ sp needed
+ 323 0032 10BD     		pop	{r4, pc}
+ 324              		.loc 3 60 1 view .LVU74
+ 325              		.cfi_endproc
+ 326              	.LFE2596:
+ 328              		.section	.text._ZN6nimbus8Settings4InitEPN5white10DaisyWhiteE,"ax",%progbits
+ 329              		.align	1
+ 330              		.global	_ZN6nimbus8Settings4InitEPN5white10DaisyWhiteE
+ 331              		.syntax unified
+ 332              		.thumb
+ 333              		.thumb_func
+ 334              		.fpu fpv5-d16
+ 336              	_ZN6nimbus8Settings4InitEPN5white10DaisyWhiteE:
+ 337              	.LVL27:
+ 338              	.LFB2591:
+  12:settings.cpp  ****   hw_ = hw; 
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc3HyeyF.s 			page 12
+
+
+ 339              		.loc 3 12 37 is_stmt 1 view -0
+ 340              		.cfi_startproc
+ 341              		@ args = 0, pretend = 0, frame = 0
+ 342              		@ frame_needed = 0, uses_anonymous_args = 0
+ 343              		@ link register save eliminated.
+  13:settings.cpp  ****   //LoadCalibrationData();
+ 344              		.loc 3 13 3 view .LVU76
+  13:settings.cpp  ****   //LoadCalibrationData();
+ 345              		.loc 3 13 7 is_stmt 0 view .LVU77
+ 346 0000 4161     		str	r1, [r0, #20]
+  15:settings.cpp  **** }
+ 347              		.loc 3 15 3 is_stmt 1 view .LVU78
+  15:settings.cpp  **** }
+ 348              		.loc 3 15 12 is_stmt 0 view .LVU79
+ 349 0002 FFF7FEBF 		b	_ZN6nimbus8Settings9LoadStateEv
+ 350              	.LVL28:
+  15:settings.cpp  **** }
+ 351              		.loc 3 15 12 view .LVU80
+ 352              		.cfi_endproc
+ 353              	.LFE2591:
+ 355              		.section	.text._ZN6nimbus8Settings9SaveStateEv,"ax",%progbits
+ 356              		.align	1
+ 357              		.global	_ZN6nimbus8Settings9SaveStateEv
+ 358              		.syntax unified
+ 359              		.thumb
+ 360              		.thumb_func
+ 361              		.fpu fpv5-d16
+ 363              	_ZN6nimbus8Settings9SaveStateEv:
+ 364              	.LVL29:
+ 365              	.LFB2597:
+  61:settings.cpp  **** 
+  62:settings.cpp  **** 
+  63:settings.cpp  **** 
+  64:settings.cpp  **** void Settings::SaveState()
+  65:settings.cpp  **** {
+ 366              		.loc 3 65 1 is_stmt 1 view -0
+ 367              		.cfi_startproc
+ 368              		@ args = 0, pretend = 0, frame = 40
+ 369              		@ frame_needed = 0, uses_anonymous_args = 0
+  66:settings.cpp  ****     daisy::PersistentStorage<State> state_storage(hw_->seed.qspi);
+ 370              		.loc 3 66 5 view .LVU82
+  65:settings.cpp  ****     daisy::PersistentStorage<State> state_storage(hw_->seed.qspi);
+ 371              		.loc 3 65 1 is_stmt 0 view .LVU83
+ 372 0000 10B5     		push	{r4, lr}
+ 373              		.cfi_def_cfa_offset 8
+ 374              		.cfi_offset 4, -8
+ 375              		.cfi_offset 14, -4
+ 376              		.loc 3 66 61 view .LVU84
+ 377 0002 4369     		ldr	r3, [r0, #20]
+  65:settings.cpp  ****     daisy::PersistentStorage<State> state_storage(hw_->seed.qspi);
+ 378              		.loc 3 65 1 view .LVU85
+ 379 0004 8AB0     		sub	sp, sp, #40
+ 380              		.cfi_def_cfa_offset 48
+ 381              	.LVL30:
+ 382              	.LBB139:
+ 383              	.LBI139:
+  47:../../libDaisy/src/util/PersistentStorage.h ****     : qspi_(qspi),
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc3HyeyF.s 			page 13
+
+
+ 384              		.loc 1 47 5 is_stmt 1 view .LVU86
+ 385              	.LBE139:
+  65:settings.cpp  ****     daisy::PersistentStorage<State> state_storage(hw_->seed.qspi);
+ 386              		.loc 3 65 1 is_stmt 0 view .LVU87
+ 387 0006 0446     		mov	r4, r0
+  67:settings.cpp  ****     State default_settings;
+  68:settings.cpp  ****     state_storage.Init(default_settings, FLASH_BLOCK*2);
+ 388              		.loc 3 68 23 view .LVU88
+ 389 0008 4FF40052 		mov	r2, #8192
+ 390              	.LBB150:
+ 391              	.LBB140:
+ 392              	.LBB141:
+  52:../../libDaisy/src/util/PersistentStorage.h ****     {
+ 393              		.loc 1 52 28 view .LVU89
+ 394 000c 0393     		str	r3, [sp, #12]
+ 395 000e 0023     		movs	r3, #0
+ 396              	.LVL31:
+  52:../../libDaisy/src/util/PersistentStorage.h ****     {
+ 397              		.loc 1 52 28 view .LVU90
+ 398              	.LBE141:
+ 399              	.LBE140:
+ 400              	.LBE150:
+ 401              		.loc 3 68 23 view .LVU91
+ 402 0010 01A9     		add	r1, sp, #4
+ 403 0012 03A8     		add	r0, sp, #12
+ 404              	.LVL32:
+ 405              	.LBB151:
+ 406              	.LBB149:
+ 407              	.LBB148:
+ 408              	.LBB142:
+ 409              	.LBB143:
+ 410              	.LBB144:
+  21:settings.h    **** 
+ 411              		.loc 2 21 12 view .LVU92
+ 412 0014 CDE90433 		strd	r3, r3, [sp, #16]
+ 413              	.LBE144:
+ 414              	.LBE143:
+ 415              	.LBE142:
+ 416              	.LBB145:
+ 417              	.LBB146:
+ 418              	.LBB147:
+ 419 0018 CDE90633 		strd	r3, r3, [sp, #24]
+ 420              	.LBE147:
+ 421              	.LBE146:
+ 422              	.LBE145:
+  52:../../libDaisy/src/util/PersistentStorage.h ****     {
+ 423              		.loc 1 52 28 view .LVU93
+ 424 001c CDE90833 		strd	r3, r3, [sp, #32]
+ 425              	.LVL33:
+  52:../../libDaisy/src/util/PersistentStorage.h ****     {
+ 426              		.loc 1 52 28 view .LVU94
+ 427              	.LBE148:
+ 428              	.LBE149:
+ 429              	.LBE151:
+  67:settings.cpp  ****     State default_settings;
+ 430              		.loc 3 67 5 is_stmt 1 view .LVU95
+ 431              	.LBB152:
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc3HyeyF.s 			page 14
+
+
+ 432              	.LBI152:
+  19:settings.h    ****   playback(0),
+ 433              		.loc 2 19 3 view .LVU96
+ 434              	.LBB153:
+ 435              	.LBB154:
+  21:settings.h    **** 
+ 436              		.loc 2 21 12 is_stmt 0 view .LVU97
+ 437 0020 CDE90133 		strd	r3, r3, [sp, #4]
+ 438              	.LVL34:
+  21:settings.h    **** 
+ 439              		.loc 2 21 12 view .LVU98
+ 440              	.LBE154:
+ 441              	.LBE153:
+ 442              	.LBE152:
+ 443              		.loc 3 68 5 is_stmt 1 view .LVU99
+ 444              		.loc 3 68 23 is_stmt 0 view .LVU100
+ 445 0024 FFF7FEFF 		bl	_ZN5daisy17PersistentStorageIN6nimbus5StateEE4InitERKS2_m
+ 446              	.LVL35:
+  69:settings.cpp  ****     State &state_data = state_storage.GetSettings();
+ 447              		.loc 3 69 5 is_stmt 1 view .LVU101
+  70:settings.cpp  ****     
+  71:settings.cpp  ****     GetStateData(state_data);
+ 448              		.loc 3 71 5 view .LVU102
+ 449              	.LBB155:
+ 450              	.LBI155:
+  28:settings.cpp  **** {
+ 451              		.loc 3 28 13 view .LVU103
+ 452              	.LBB156:
+  30:settings.cpp  ****        
+ 453              		.loc 3 30 5 view .LVU104
+  30:settings.cpp  ****        
+ 454              		.loc 3 30 16 is_stmt 0 view .LVU105
+ 455 0028 07AB     		add	r3, sp, #28
+ 456              	.LVL36:
+  30:settings.cpp  ****        
+ 457              		.loc 3 30 16 view .LVU106
+ 458 002a D4E90101 		ldrd	r0, r1, [r4, #4]
+ 459 002e 83E80300 		stm	r3, {r0, r1}
+ 460              	.LVL37:
+  30:settings.cpp  ****        
+ 461              		.loc 3 30 16 view .LVU107
+ 462              	.LBE156:
+ 463              	.LBE155:
+  72:settings.cpp  ****    
+  73:settings.cpp  ****     state_storage.Save();
+ 464              		.loc 3 73 5 is_stmt 1 view .LVU108
+ 465              	.LBB157:
+ 466              	.LBI157:
+  96:../../libDaisy/src/util/PersistentStorage.h ****     {
+ 467              		.loc 1 96 10 view .LVU109
+ 468              	.LBB158:
+  98:../../libDaisy/src/util/PersistentStorage.h ****         StoreSettingsIfChanged();
+ 469              		.loc 1 98 16 is_stmt 0 view .LVU110
+ 470 0032 0223     		movs	r3, #2
+ 471              	.LVL38:
+  99:../../libDaisy/src/util/PersistentStorage.h ****     }
+ 472              		.loc 1 99 31 view .LVU111
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc3HyeyF.s 			page 15
+
+
+ 473 0034 03A8     		add	r0, sp, #12
+ 474              	.LVL39:
+  98:../../libDaisy/src/util/PersistentStorage.h ****         StoreSettingsIfChanged();
+ 475              		.loc 1 98 16 view .LVU112
+ 476 0036 0993     		str	r3, [sp, #36]
+  99:../../libDaisy/src/util/PersistentStorage.h ****     }
+ 477              		.loc 1 99 31 view .LVU113
+ 478 0038 FFF7FEFF 		bl	_ZN5daisy17PersistentStorageIN6nimbus5StateEE22StoreSettingsIfChangedEv
+ 479              	.LVL40:
+  99:../../libDaisy/src/util/PersistentStorage.h ****     }
+ 480              		.loc 1 99 31 view .LVU114
+ 481              	.LBE158:
+ 482              	.LBE157:
+  74:settings.cpp  ****     
+  75:settings.cpp  **** }
+ 483              		.loc 3 75 1 view .LVU115
+ 484 003c 0AB0     		add	sp, sp, #40
+ 485              		.cfi_def_cfa_offset 8
+ 486              		@ sp needed
+ 487 003e 10BD     		pop	{r4, pc}
+ 488              		.loc 3 75 1 view .LVU116
+ 489              		.cfi_endproc
+ 490              	.LFE2597:
+ 492              		.section	.text._ZN6nimbus8Settings12RestoreStateEv,"ax",%progbits
+ 493              		.align	1
+ 494              		.global	_ZN6nimbus8Settings12RestoreStateEv
+ 495              		.syntax unified
+ 496              		.thumb
+ 497              		.thumb_func
+ 498              		.fpu fpv5-d16
+ 500              	_ZN6nimbus8Settings12RestoreStateEv:
+ 501              	.LVL41:
+ 502              	.LFB2598:
+  76:settings.cpp  **** 
+  77:settings.cpp  **** void Settings::RestoreState()
+  78:settings.cpp  **** {
+ 503              		.loc 3 78 1 is_stmt 1 view -0
+ 504              		.cfi_startproc
+ 505              		@ args = 0, pretend = 0, frame = 40
+ 506              		@ frame_needed = 0, uses_anonymous_args = 0
+  79:settings.cpp  ****     daisy::PersistentStorage<State> settings_storage(hw_->seed.qspi);
+ 507              		.loc 3 79 5 view .LVU118
+  78:settings.cpp  ****     daisy::PersistentStorage<State> settings_storage(hw_->seed.qspi);
+ 508              		.loc 3 78 1 is_stmt 0 view .LVU119
+ 509 0000 10B5     		push	{r4, lr}
+ 510              		.cfi_def_cfa_offset 8
+ 511              		.cfi_offset 4, -8
+ 512              		.cfi_offset 14, -4
+ 513              		.loc 3 79 64 view .LVU120
+ 514 0002 4369     		ldr	r3, [r0, #20]
+  78:settings.cpp  ****     daisy::PersistentStorage<State> settings_storage(hw_->seed.qspi);
+ 515              		.loc 3 78 1 view .LVU121
+ 516 0004 8AB0     		sub	sp, sp, #40
+ 517              		.cfi_def_cfa_offset 48
+ 518              	.LVL42:
+ 519              	.LBB175:
+ 520              	.LBI175:
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc3HyeyF.s 			page 16
+
+
+  47:../../libDaisy/src/util/PersistentStorage.h ****     : qspi_(qspi),
+ 521              		.loc 1 47 5 is_stmt 1 view .LVU122
+ 522              	.LBE175:
+  78:settings.cpp  ****     daisy::PersistentStorage<State> settings_storage(hw_->seed.qspi);
+ 523              		.loc 3 78 1 is_stmt 0 view .LVU123
+ 524 0006 0446     		mov	r4, r0
+  80:settings.cpp  ****     State default_settings;
+  81:settings.cpp  ****     settings_storage.Init(default_settings, FLASH_BLOCK*2);
+ 525              		.loc 3 81 26 view .LVU124
+ 526 0008 4FF40052 		mov	r2, #8192
+ 527              	.LBB186:
+ 528              	.LBB176:
+ 529              	.LBB177:
+  52:../../libDaisy/src/util/PersistentStorage.h ****     {
+ 530              		.loc 1 52 28 view .LVU125
+ 531 000c 0393     		str	r3, [sp, #12]
+ 532 000e 0023     		movs	r3, #0
+ 533              	.LVL43:
+  52:../../libDaisy/src/util/PersistentStorage.h ****     {
+ 534              		.loc 1 52 28 view .LVU126
+ 535              	.LBE177:
+ 536              	.LBE176:
+ 537              	.LBE186:
+ 538              		.loc 3 81 26 view .LVU127
+ 539 0010 01A9     		add	r1, sp, #4
+ 540 0012 03A8     		add	r0, sp, #12
+ 541              	.LVL44:
+ 542              	.LBB187:
+ 543              	.LBB185:
+ 544              	.LBB184:
+ 545              	.LBB178:
+ 546              	.LBB179:
+ 547              	.LBB180:
+  21:settings.h    **** 
+ 548              		.loc 2 21 12 view .LVU128
+ 549 0014 CDE90433 		strd	r3, r3, [sp, #16]
+ 550              	.LBE180:
+ 551              	.LBE179:
+ 552              	.LBE178:
+ 553              	.LBB181:
+ 554              	.LBB182:
+ 555              	.LBB183:
+ 556 0018 CDE90633 		strd	r3, r3, [sp, #24]
+ 557              	.LBE183:
+ 558              	.LBE182:
+ 559              	.LBE181:
+  52:../../libDaisy/src/util/PersistentStorage.h ****     {
+ 560              		.loc 1 52 28 view .LVU129
+ 561 001c CDE90833 		strd	r3, r3, [sp, #32]
+ 562              	.LVL45:
+  52:../../libDaisy/src/util/PersistentStorage.h ****     {
+ 563              		.loc 1 52 28 view .LVU130
+ 564              	.LBE184:
+ 565              	.LBE185:
+ 566              	.LBE187:
+  80:settings.cpp  ****     State default_settings;
+ 567              		.loc 3 80 5 is_stmt 1 view .LVU131
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc3HyeyF.s 			page 17
+
+
+ 568              	.LBB188:
+ 569              	.LBI188:
+  19:settings.h    ****   playback(0),
+ 570              		.loc 2 19 3 view .LVU132
+ 571              	.LBB189:
+ 572              	.LBB190:
+  21:settings.h    **** 
+ 573              		.loc 2 21 12 is_stmt 0 view .LVU133
+ 574 0020 CDE90133 		strd	r3, r3, [sp, #4]
+ 575              	.LVL46:
+  21:settings.h    **** 
+ 576              		.loc 2 21 12 view .LVU134
+ 577              	.LBE190:
+ 578              	.LBE189:
+ 579              	.LBE188:
+ 580              		.loc 3 81 5 is_stmt 1 view .LVU135
+ 581              		.loc 3 81 26 is_stmt 0 view .LVU136
+ 582 0024 FFF7FEFF 		bl	_ZN5daisy17PersistentStorageIN6nimbus5StateEE4InitERKS2_m
+ 583              	.LVL47:
+  82:settings.cpp  ****     settings_storage.RestoreDefaults();
+ 584              		.loc 3 82 5 is_stmt 1 view .LVU137
+ 585              	.LBB191:
+ 586              	.LBI191:
+ 103:../../libDaisy/src/util/PersistentStorage.h ****     {
+ 587              		.loc 1 103 10 view .LVU138
+ 588              	.LBB192:
+ 105:../../libDaisy/src/util/PersistentStorage.h ****         state_    = State::FACTORY;
+ 589              		.loc 1 105 9 is_stmt 0 view .LVU139
+ 590 0028 07AB     		add	r3, sp, #28
+ 591 002a DDE90501 		ldrd	r0, r1, [sp, #20]
+ 592 002e 83E80300 		stm	r3, {r0, r1}
+ 106:../../libDaisy/src/util/PersistentStorage.h ****         StoreSettingsIfChanged();
+ 593              		.loc 1 106 19 view .LVU140
+ 594 0032 0123     		movs	r3, #1
+ 107:../../libDaisy/src/util/PersistentStorage.h ****     }
+ 595              		.loc 1 107 31 view .LVU141
+ 596 0034 03A8     		add	r0, sp, #12
+ 597              	.LVL48:
+ 106:../../libDaisy/src/util/PersistentStorage.h ****         StoreSettingsIfChanged();
+ 598              		.loc 1 106 19 view .LVU142
+ 599 0036 0993     		str	r3, [sp, #36]
+ 107:../../libDaisy/src/util/PersistentStorage.h ****     }
+ 600              		.loc 1 107 31 view .LVU143
+ 601 0038 FFF7FEFF 		bl	_ZN5daisy17PersistentStorageIN6nimbus5StateEE22StoreSettingsIfChangedEv
+ 602              	.LVL49:
+ 107:../../libDaisy/src/util/PersistentStorage.h ****     }
+ 603              		.loc 1 107 31 view .LVU144
+ 604              	.LBE192:
+ 605              	.LBE191:
+  83:settings.cpp  ****     State &settings_data = settings_storage.GetSettings();
+ 606              		.loc 3 83 5 is_stmt 1 view .LVU145
+  84:settings.cpp  ****     SetStateData(settings_data);
+ 607              		.loc 3 84 5 view .LVU146
+ 608              	.LBB193:
+ 609              	.LBI193:
+  19:settings.cpp  **** {
+ 610              		.loc 3 19 13 view .LVU147
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc3HyeyF.s 			page 18
+
+
+ 611              	.LBB194:
+  21:settings.cpp  ****       
+ 612              		.loc 3 21 5 view .LVU148
+  21:settings.cpp  ****       
+ 613              		.loc 3 21 12 is_stmt 0 view .LVU149
+ 614 003c 079B     		ldr	r3, [sp, #28]
+ 615 003e 6360     		str	r3, [r4, #4]
+ 616 0040 089B     		ldr	r3, [sp, #32]
+ 617 0042 A360     		str	r3, [r4, #8]
+ 618              	.LVL50:
+  21:settings.cpp  ****       
+ 619              		.loc 3 21 12 view .LVU150
+ 620              	.LBE194:
+ 621              	.LBE193:
+  85:settings.cpp  ****     
+  86:settings.cpp  **** }
+ 622              		.loc 3 86 1 view .LVU151
+ 623 0044 0AB0     		add	sp, sp, #40
+ 624              		.cfi_def_cfa_offset 8
+ 625              		@ sp needed
+ 626 0046 10BD     		pop	{r4, pc}
+ 627              		.loc 3 86 1 view .LVU152
+ 628              		.cfi_endproc
+ 629              	.LFE2598:
+ 631              		.section	.text._ZN5daisy17PersistentStorageIN6nimbus15CalibrationDataEE22StoreSettingsIfChangedEv,
+ 632              		.align	1
+ 633              		.weak	_ZN5daisy17PersistentStorageIN6nimbus15CalibrationDataEE22StoreSettingsIfChangedEv
+ 634              		.syntax unified
+ 635              		.thumb
+ 636              		.thumb_func
+ 637              		.fpu fpv5-d16
+ 639              	_ZN5daisy17PersistentStorageIN6nimbus15CalibrationDataEE22StoreSettingsIfChangedEv:
+ 640              	.LVL51:
+ 641              	.LFB2639:
+ 117:../../libDaisy/src/util/PersistentStorage.h ****     {
+ 642              		.loc 1 117 10 is_stmt 1 view -0
+ 643              		.cfi_startproc
+ 644              		@ args = 0, pretend = 0, frame = 16
+ 645              		@ frame_needed = 0, uses_anonymous_args = 0
+ 117:../../libDaisy/src/util/PersistentStorage.h ****     {
+ 646              		.loc 1 117 10 is_stmt 0 view .LVU154
+ 647 0000 30B5     		push	{r4, r5, lr}
+ 648              		.cfi_def_cfa_offset 12
+ 649              		.cfi_offset 4, -12
+ 650              		.cfi_offset 5, -8
+ 651              		.cfi_offset 14, -4
+ 120:../../libDaisy/src/util/PersistentStorage.h ****         s.user_data     = settings_;
+ 652              		.loc 1 120 25 view .LVU155
+ 653 0002 8369     		ldr	r3, [r0, #24]
+ 117:../../libDaisy/src/util/PersistentStorage.h ****     {
+ 654              		.loc 1 117 10 view .LVU156
+ 655 0004 85B0     		sub	sp, sp, #20
+ 656              		.cfi_def_cfa_offset 32
+ 657              	.LVL52:
+ 658              	.LBB202:
+ 659              	.LBI202:
+ 111:../../libDaisy/src/util/PersistentStorage.h ****     {
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc3HyeyF.s 			page 19
+
+
+ 660              		.loc 1 111 12 is_stmt 1 view .LVU157
+ 661              	.LBB203:
+ 662              	.LBI203:
+  45:settings.h    **** };
+  46:settings.h    **** 
+  47:settings.h    **** /** @brief Calibration data container for Margolis 
+  48:settings.h    **** */
+  49:settings.h    **** struct CalibrationData
+  50:settings.h    **** {
+  51:settings.h    ****     CalibrationData() : warp_scale(60.f), warp_offset(0.f) {}
+ 663              		.loc 2 51 5 view .LVU158
+ 664              		.loc 2 51 5 is_stmt 0 view .LVU159
+ 665              	.LBE203:
+ 666              	.LBE202:
+ 117:../../libDaisy/src/util/PersistentStorage.h ****     {
+ 667              		.loc 1 117 10 view .LVU160
+ 668 0006 0446     		mov	r4, r0
+ 120:../../libDaisy/src/util/PersistentStorage.h ****         s.user_data     = settings_;
+ 669              		.loc 1 120 25 view .LVU161
+ 670 0008 0193     		str	r3, [sp, #4]
+ 121:../../libDaisy/src/util/PersistentStorage.h **** 
+ 671              		.loc 1 121 9 view .LVU162
+ 672 000a 04AB     		add	r3, sp, #16
+ 673 000c D0E90401 		ldrd	r0, r1, [r0, #16]
+ 674              	.LVL53:
+ 121:../../libDaisy/src/util/PersistentStorage.h **** 
+ 675              		.loc 1 121 9 view .LVU163
+ 676 0010 03E90300 		stmdb	r3, {r0, r1}
+ 123:../../libDaisy/src/util/PersistentStorage.h **** 
+ 677              		.loc 1 123 39 view .LVU164
+ 678 0014 D4E90001 		ldrd	r0, r1, [r4]
+ 679 0018 FFF7FEFF 		bl	_ZN5daisy10QSPIHandle7GetDataEm
+ 680              	.LVL54:
+ 681 001c 0546     		mov	r5, r0
+ 682              	.LVL55:
+ 129:../../libDaisy/src/util/PersistentStorage.h ****            != System::MemoryRegion::INTERNAL_FLASH)
+ 683              		.loc 1 129 42 view .LVU165
+ 684 001e FFF7FEFF 		bl	_ZN5daisy6System22GetProgramMemoryRegionEv
+ 685              	.LVL56:
+ 129:../../libDaisy/src/util/PersistentStorage.h ****            != System::MemoryRegion::INTERNAL_FLASH)
+ 686              		.loc 1 129 9 view .LVU166
+ 687 0022 18B1     		cbz	r0, .L16
+ 132:../../libDaisy/src/util/PersistentStorage.h ****         }
+ 688              		.loc 1 132 48 view .LVU167
+ 689 0024 0C21     		movs	r1, #12
+ 690 0026 2846     		mov	r0, r5
+ 691 0028 FFF7FEFF 		bl	dsy_dma_invalidate_cache_for_buffer
+ 692              	.LVL57:
+ 693              	.L16:
+ 694              	.LBB204:
+ 695              	.LBI204:
+  52:settings.h    ****     float warp_scale, warp_offset;
+  53:settings.h    ****         
+  54:settings.h    **** 
+  55:settings.h    ****     /** @brief checks sameness */
+  56:settings.h    ****     bool operator==(const CalibrationData &rhs)
+  57:settings.h    ****     {
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc3HyeyF.s 			page 20
+
+
+  58:settings.h    ****         if(warp_scale != rhs.warp_scale)
+  59:settings.h    ****         {
+  60:settings.h    ****             return false;
+  61:settings.h    ****         }
+  62:settings.h    ****         else if(warp_offset != rhs.warp_offset)
+  63:settings.h    ****         {
+  64:settings.h    ****             return false;
+  65:settings.h    ****         }
+  66:settings.h    ****         
+  67:settings.h    ****         
+  68:settings.h    ****         return true;
+  69:settings.h    ****     }
+  70:settings.h    **** 
+  71:settings.h    ****     /** @brief Not equal operator */
+  72:settings.h    ****     bool operator!=(const CalibrationData &rhs) { return !operator==(rhs); }
+ 696              		.loc 2 72 10 is_stmt 1 view .LVU168
+ 697              	.LBE204:
+ 698              		.loc 2 72 51 view .LVU169
+ 699              	.LBB207:
+ 700              	.LBB205:
+ 701              	.LBI205:
+  56:settings.h    ****     {
+ 702              		.loc 2 56 10 view .LVU170
+ 703              	.LBB206:
+  58:settings.h    ****         {
+ 704              		.loc 2 58 9 view .LVU171
+ 705 002c 94ED047A 		vldr.32	s14, [r4, #16]
+ 706 0030 D5ED017A 		vldr.32	s15, [r5, #4]
+ 707 0034 B4EE677A 		vcmp.f32	s14, s15
+ 708 0038 F1EE10FA 		vmrs	APSR_nzcv, FPSCR
+ 709 003c 08D1     		bne	.L17
+  62:settings.h    ****         {
+ 710              		.loc 2 62 14 view .LVU172
+ 711 003e 94ED057A 		vldr.32	s14, [r4, #20]
+ 712 0042 D5ED027A 		vldr.32	s15, [r5, #8]
+ 713 0046 B4EE677A 		vcmp.f32	s14, s15
+ 714 004a F1EE10FA 		vmrs	APSR_nzcv, FPSCR
+ 715 004e 0BD0     		beq	.L15
+ 716              	.L17:
+ 717              	.LVL58:
+  62:settings.h    ****         {
+ 718              		.loc 2 62 14 is_stmt 0 view .LVU173
+ 719              	.LBE206:
+ 720              	.LBE205:
+ 721              	.LBE207:
+ 142:../../libDaisy/src/util/PersistentStorage.h ****             qspi_.Write(address_offset_, sizeof(s), (uint8_t *)&s);
+ 722              		.loc 1 142 24 view .LVU174
+ 723 0050 6168     		ldr	r1, [r4, #4]
+ 724 0052 2068     		ldr	r0, [r4]
+ 725 0054 01F10C02 		add	r2, r1, #12
+ 726 0058 FFF7FEFF 		bl	_ZN5daisy10QSPIHandle5EraseEmm
+ 727              	.LVL59:
+ 143:../../libDaisy/src/util/PersistentStorage.h ****         }
+ 728              		.loc 1 143 24 view .LVU175
+ 729 005c 01AB     		add	r3, sp, #4
+ 730 005e 0C22     		movs	r2, #12
+ 731 0060 D4E90001 		ldrd	r0, r1, [r4]
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc3HyeyF.s 			page 21
+
+
+ 732 0064 FFF7FEFF 		bl	_ZN5daisy10QSPIHandle5WriteEmmPh
+ 733              	.LVL60:
+ 734              	.L15:
+ 735              		.loc 1 145 5 view .LVU176
+ 736 0068 05B0     		add	sp, sp, #20
+ 737              		.cfi_def_cfa_offset 12
+ 738              		@ sp needed
+ 739 006a 30BD     		pop	{r4, r5, pc}
+ 740              		.loc 1 145 5 view .LVU177
+ 741              		.cfi_endproc
+ 742              	.LFE2639:
+ 744              		.section	.text._ZN5daisy17PersistentStorageIN6nimbus15CalibrationDataEE4InitERKS2_m,"axG",%progbit
+ 745              		.align	1
+ 746              		.weak	_ZN5daisy17PersistentStorageIN6nimbus15CalibrationDataEE4InitERKS2_m
+ 747              		.syntax unified
+ 748              		.thumb
+ 749              		.thumb_func
+ 750              		.fpu fpv5-d16
+ 752              	_ZN5daisy17PersistentStorageIN6nimbus15CalibrationDataEE4InitERKS2_m:
+ 753              	.LVL61:
+ 754              	.LFB2627:
+  66:../../libDaisy/src/util/PersistentStorage.h ****     {
+ 755              		.loc 1 66 10 is_stmt 1 view -0
+ 756              		.cfi_startproc
+ 757              		@ args = 0, pretend = 0, frame = 0
+ 758              		@ frame_needed = 0, uses_anonymous_args = 0
+  66:../../libDaisy/src/util/PersistentStorage.h ****     {
+ 759              		.loc 1 66 10 is_stmt 0 view .LVU179
+ 760 0000 38B5     		push	{r3, r4, r5, lr}
+ 761              		.cfi_def_cfa_offset 16
+ 762              		.cfi_offset 3, -16
+ 763              		.cfi_offset 4, -12
+ 764              		.cfi_offset 5, -8
+ 765              		.cfi_offset 14, -4
+  66:../../libDaisy/src/util/PersistentStorage.h ****     {
+ 766              		.loc 1 66 10 view .LVU180
+ 767 0002 0446     		mov	r4, r0
+ 768 0004 0B46     		mov	r3, r1
+  68:../../libDaisy/src/util/PersistentStorage.h ****         settings_         = defaults;
+ 769              		.loc 1 68 9 view .LVU181
+ 770 0006 00F10805 		add	r5, r0, #8
+ 771 000a D1E90001 		ldrd	r0, r1, [r1]
+ 772              	.LVL62:
+  68:../../libDaisy/src/util/PersistentStorage.h ****         settings_         = defaults;
+ 773              		.loc 1 68 9 view .LVU182
+ 774 000e 85E80300 		stm	r5, {r0, r1}
+  69:../../libDaisy/src/util/PersistentStorage.h ****         address_offset_   = address_offset & (uint32_t)(~0xff);
+ 775              		.loc 1 69 9 view .LVU183
+ 776 0012 04F11005 		add	r5, r4, #16
+ 777 0016 93E80300 		ldm	r3, {r0, r1}
+ 778 001a 85E80300 		stm	r5, {r0, r1}
+  70:../../libDaisy/src/util/PersistentStorage.h ****         auto storage_data
+ 779              		.loc 1 70 44 view .LVU184
+ 780 001e 22F0FF01 		bic	r1, r2, #255
+  72:../../libDaisy/src/util/PersistentStorage.h **** 
+ 781              		.loc 1 72 59 view .LVU185
+ 782 0022 2068     		ldr	r0, [r4]
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc3HyeyF.s 			page 22
+
+
+  70:../../libDaisy/src/util/PersistentStorage.h ****         auto storage_data
+ 783              		.loc 1 70 27 view .LVU186
+ 784 0024 6160     		str	r1, [r4, #4]
+  72:../../libDaisy/src/util/PersistentStorage.h **** 
+ 785              		.loc 1 72 59 view .LVU187
+ 786 0026 FFF7FEFF 		bl	_ZN5daisy10QSPIHandle7GetDataEm
+ 787              	.LVL63:
+  75:../../libDaisy/src/util/PersistentStorage.h ****         if(cur_state != State::FACTORY && cur_state != State::USER)
+ 788              		.loc 1 75 15 view .LVU188
+ 789 002a 0368     		ldr	r3, [r0]
+ 790              	.LVL64:
+  76:../../libDaisy/src/util/PersistentStorage.h ****         {
+ 791              		.loc 1 76 40 view .LVU189
+ 792 002c 5A1E     		subs	r2, r3, #1
+  76:../../libDaisy/src/util/PersistentStorage.h ****         {
+ 793              		.loc 1 76 9 view .LVU190
+ 794 002e 012A     		cmp	r2, #1
+ 795 0030 05D9     		bls	.L23
+  79:../../libDaisy/src/util/PersistentStorage.h ****             StoreSettingsIfChanged();
+ 796              		.loc 1 79 20 view .LVU191
+ 797 0032 0123     		movs	r3, #1
+ 798              	.LVL65:
+  80:../../libDaisy/src/util/PersistentStorage.h ****         }
+ 799              		.loc 1 80 35 view .LVU192
+ 800 0034 2046     		mov	r0, r4
+ 801              	.LVL66:
+  79:../../libDaisy/src/util/PersistentStorage.h ****             StoreSettingsIfChanged();
+ 802              		.loc 1 79 20 view .LVU193
+ 803 0036 A361     		str	r3, [r4, #24]
+  80:../../libDaisy/src/util/PersistentStorage.h ****         }
+ 804              		.loc 1 80 35 view .LVU194
+ 805 0038 FFF7FEFF 		bl	_ZN5daisy17PersistentStorageIN6nimbus15CalibrationDataEE22StoreSettingsIfChangedEv
+ 806              	.LVL67:
+ 807              	.L22:
+  87:../../libDaisy/src/util/PersistentStorage.h **** 
+ 808              		.loc 1 87 5 view .LVU195
+ 809 003c 38BD     		pop	{r3, r4, r5, pc}
+ 810              	.LVL68:
+ 811              	.L23:
+  85:../../libDaisy/src/util/PersistentStorage.h ****         }
+ 812              		.loc 1 85 13 view .LVU196
+ 813 003e D0E90101 		ldrd	r0, r1, [r0, #4]
+ 814              	.LVL69:
+  84:../../libDaisy/src/util/PersistentStorage.h ****             settings_ = storage_data->user_data;
+ 815              		.loc 1 84 23 view .LVU197
+ 816 0042 A361     		str	r3, [r4, #24]
+  85:../../libDaisy/src/util/PersistentStorage.h ****         }
+ 817              		.loc 1 85 13 view .LVU198
+ 818 0044 85E80300 		stm	r5, {r0, r1}
+  87:../../libDaisy/src/util/PersistentStorage.h **** 
+ 819              		.loc 1 87 5 view .LVU199
+ 820 0048 F8E7     		b	.L22
+ 821              		.cfi_endproc
+ 822              	.LFE2627:
+ 824              		.section	.text._ZN6nimbus8Settings19LoadCalibrationDataEv,"ax",%progbits
+ 825              		.align	1
+ 826              		.global	_ZN6nimbus8Settings19LoadCalibrationDataEv
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc3HyeyF.s 			page 23
+
+
+ 827              		.syntax unified
+ 828              		.thumb
+ 829              		.thumb_func
+ 830              		.fpu fpv5-d16
+ 832              	_ZN6nimbus8Settings19LoadCalibrationDataEv:
+ 833              	.LVL70:
+ 834              	.LFB2600:
+  87:settings.cpp  **** 
+  88:settings.cpp  **** void Settings::RestoreCal()
+  89:settings.cpp  **** {
+  90:settings.cpp  ****     daisy::PersistentStorage<CalibrationData> cal_storage(hw_->seed.qspi);
+  91:settings.cpp  ****     CalibrationData default_cal;
+  92:settings.cpp  ****     cal_storage.Init(default_cal, FLASH_BLOCK);
+  93:settings.cpp  ****     cal_storage.RestoreDefaults();
+  94:settings.cpp  ****     CalibrationData &cal_data = cal_storage.GetSettings();
+  95:settings.cpp  ****     SetWarpCalData(cal_data);
+  96:settings.cpp  ****     
+  97:settings.cpp  **** }
+  98:settings.cpp  **** 
+  99:settings.cpp  **** /** @brief Loads and sets calibration data */
+ 100:settings.cpp  **** void Settings::LoadCalibrationData()
+ 101:settings.cpp  **** {
+ 835              		.loc 3 101 1 is_stmt 1 view -0
+ 836              		.cfi_startproc
+ 837              		@ args = 0, pretend = 0, frame = 40
+ 838              		@ frame_needed = 0, uses_anonymous_args = 0
+ 102:settings.cpp  ****     daisy::PersistentStorage<CalibrationData> cal_storage(hw_->seed.qspi);
+ 839              		.loc 3 102 5 view .LVU201
+ 101:settings.cpp  ****     daisy::PersistentStorage<CalibrationData> cal_storage(hw_->seed.qspi);
+ 840              		.loc 3 101 1 is_stmt 0 view .LVU202
+ 841 0000 10B5     		push	{r4, lr}
+ 842              		.cfi_def_cfa_offset 8
+ 843              		.cfi_offset 4, -8
+ 844              		.cfi_offset 14, -4
+ 845              		.loc 3 102 69 view .LVU203
+ 846 0002 4369     		ldr	r3, [r0, #20]
+ 101:settings.cpp  ****     daisy::PersistentStorage<CalibrationData> cal_storage(hw_->seed.qspi);
+ 847              		.loc 3 101 1 view .LVU204
+ 848 0004 8AB0     		sub	sp, sp, #40
+ 849              		.cfi_def_cfa_offset 48
+ 850              	.LVL71:
+ 851              	.LBB222:
+ 852              	.LBI222:
+  47:../../libDaisy/src/util/PersistentStorage.h ****     : qspi_(qspi),
+ 853              		.loc 1 47 5 is_stmt 1 view .LVU205
+ 854              	.LBB223:
+ 855              	.LBB224:
+ 856              	.LBB225:
+ 857              	.LBB226:
+ 858              	.LBB227:
+  51:settings.h    ****     float warp_scale, warp_offset;
+ 859              		.loc 2 51 58 is_stmt 0 view .LVU206
+ 860 0006 0C4A     		ldr	r2, .L26
+ 861              	.LBE227:
+ 862              	.LBE226:
+ 863              	.LBE225:
+  52:../../libDaisy/src/util/PersistentStorage.h ****     {
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc3HyeyF.s 			page 24
+
+
+ 864              		.loc 1 52 28 view .LVU207
+ 865 0008 0021     		movs	r1, #0
+ 866 000a 0393     		str	r3, [sp, #12]
+ 867              	.LBB234:
+ 868              	.LBB231:
+ 869              	.LBB228:
+  51:settings.h    ****     float warp_scale, warp_offset;
+ 870              		.loc 2 51 58 view .LVU208
+ 871 000c 0023     		movs	r3, #0
+ 872              	.LVL72:
+  51:settings.h    ****     float warp_scale, warp_offset;
+ 873              		.loc 2 51 58 view .LVU209
+ 874              	.LBE228:
+ 875              	.LBE231:
+ 876              	.LBE234:
+ 877              	.LBE224:
+ 878              	.LBE223:
+ 879              	.LBE222:
+ 101:settings.cpp  ****     daisy::PersistentStorage<CalibrationData> cal_storage(hw_->seed.qspi);
+ 880              		.loc 3 101 1 view .LVU210
+ 881 000e 0446     		mov	r4, r0
+ 882              	.LBB249:
+ 883              	.LBB246:
+ 884              	.LBB243:
+  52:../../libDaisy/src/util/PersistentStorage.h ****     {
+ 885              		.loc 1 52 28 view .LVU211
+ 886 0010 0491     		str	r1, [sp, #16]
+ 887              	.LVL73:
+ 888              	.LBB235:
+ 889              	.LBI225:
+  51:settings.h    ****     float warp_scale, warp_offset;
+ 890              		.loc 2 51 5 is_stmt 1 view .LVU212
+ 891              	.LBB232:
+ 892              	.LBB229:
+  51:settings.h    ****     float warp_scale, warp_offset;
+ 893              		.loc 2 51 58 is_stmt 0 view .LVU213
+ 894 0012 0592     		str	r2, [sp, #20]	@ float
+ 895              	.LBE229:
+ 896              	.LBE232:
+ 897              	.LBE235:
+ 898              	.LBE243:
+ 899              	.LBE246:
+ 900              	.LBE249:
+ 103:settings.cpp  ****     CalibrationData                           default_cal;
+ 104:settings.cpp  ****     cal_storage.Init(default_cal, FLASH_BLOCK);
+ 901              		.loc 3 104 21 view .LVU214
+ 902 0014 03A8     		add	r0, sp, #12
+ 903              	.LVL74:
+ 904              	.LBB250:
+ 905              	.LBB247:
+ 906              	.LBB244:
+ 907              	.LBB236:
+ 908              	.LBB237:
+ 909              	.LBB238:
+  51:settings.h    ****     float warp_scale, warp_offset;
+ 910              		.loc 2 51 58 view .LVU215
+ 911 0016 0792     		str	r2, [sp, #28]	@ float
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc3HyeyF.s 			page 25
+
+
+ 912              	.LBE238:
+ 913              	.LBE237:
+ 914              	.LBE236:
+  52:../../libDaisy/src/util/PersistentStorage.h ****     {
+ 915              		.loc 1 52 28 view .LVU216
+ 916 0018 0991     		str	r1, [sp, #36]
+ 917              	.LBE244:
+ 918              	.LBE247:
+ 919              	.LBE250:
+ 920              		.loc 3 104 21 view .LVU217
+ 921 001a 01A9     		add	r1, sp, #4
+ 922              	.LBB251:
+ 923              	.LBB252:
+ 924              	.LBB253:
+  51:settings.h    ****     float warp_scale, warp_offset;
+ 925              		.loc 2 51 58 view .LVU218
+ 926 001c 0192     		str	r2, [sp, #4]	@ float
+ 927              	.LBE253:
+ 928              	.LBE252:
+ 929              	.LBE251:
+ 930              		.loc 3 104 21 view .LVU219
+ 931 001e 4FF48052 		mov	r2, #4096
+ 932              	.LBB256:
+ 933              	.LBB248:
+ 934              	.LBB245:
+ 935              	.LBB241:
+ 936              	.LBB233:
+ 937              	.LBB230:
+  51:settings.h    ****     float warp_scale, warp_offset;
+ 938              		.loc 2 51 58 view .LVU220
+ 939 0022 0693     		str	r3, [sp, #24]	@ float
+ 940              	.LVL75:
+  51:settings.h    ****     float warp_scale, warp_offset;
+ 941              		.loc 2 51 58 view .LVU221
+ 942              	.LBE230:
+ 943              	.LBE233:
+ 944              	.LBE241:
+ 945              	.LBB242:
+ 946              	.LBI236:
+  51:settings.h    ****     float warp_scale, warp_offset;
+ 947              		.loc 2 51 5 is_stmt 1 view .LVU222
+ 948              	.LBB240:
+ 949              	.LBB239:
+  51:settings.h    ****     float warp_scale, warp_offset;
+ 950              		.loc 2 51 58 is_stmt 0 view .LVU223
+ 951 0024 0893     		str	r3, [sp, #32]	@ float
+ 952              	.LVL76:
+  51:settings.h    ****     float warp_scale, warp_offset;
+ 953              		.loc 2 51 58 view .LVU224
+ 954              	.LBE239:
+ 955              	.LBE240:
+ 956              	.LBE242:
+ 957              	.LBE245:
+ 958              	.LBE248:
+ 959              	.LBE256:
+ 103:settings.cpp  ****     CalibrationData                           default_cal;
+ 960              		.loc 3 103 5 is_stmt 1 view .LVU225
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc3HyeyF.s 			page 26
+
+
+ 961              	.LBB257:
+ 962              	.LBI251:
+  51:settings.h    ****     float warp_scale, warp_offset;
+ 963              		.loc 2 51 5 view .LVU226
+ 964              	.LBB255:
+ 965              	.LBB254:
+  51:settings.h    ****     float warp_scale, warp_offset;
+ 966              		.loc 2 51 58 is_stmt 0 view .LVU227
+ 967 0026 0293     		str	r3, [sp, #8]	@ float
+ 968              	.LVL77:
+  51:settings.h    ****     float warp_scale, warp_offset;
+ 969              		.loc 2 51 58 view .LVU228
+ 970              	.LBE254:
+ 971              	.LBE255:
+ 972              	.LBE257:
+ 973              		.loc 3 104 5 is_stmt 1 view .LVU229
+ 974              		.loc 3 104 21 is_stmt 0 view .LVU230
+ 975 0028 FFF7FEFF 		bl	_ZN5daisy17PersistentStorageIN6nimbus15CalibrationDataEE4InitERKS2_m
+ 976              	.LVL78:
+ 105:settings.cpp  ****     CalibrationData &cal_data = cal_storage.GetSettings();
+ 977              		.loc 3 105 5 is_stmt 1 view .LVU231
+ 106:settings.cpp  ****     SetWarpCalData(cal_data);
+ 978              		.loc 3 106 5 view .LVU232
+ 979              	.LBB258:
+ 980              	.LBI258:
+  35:settings.cpp  **** {
+ 981              		.loc 3 35 13 view .LVU233
+ 982              	.LBB259:
+  37:settings.cpp  ****       
+ 983              		.loc 3 37 5 view .LVU234
+  37:settings.cpp  ****       
+ 984              		.loc 3 37 10 is_stmt 0 view .LVU235
+ 985 002c 079B     		ldr	r3, [sp, #28]	@ float
+ 986 002e E360     		str	r3, [r4, #12]	@ float
+ 987 0030 089B     		ldr	r3, [sp, #32]	@ float
+ 988 0032 2361     		str	r3, [r4, #16]	@ float
+ 989              	.LVL79:
+  37:settings.cpp  ****       
+ 990              		.loc 3 37 10 view .LVU236
+ 991              	.LBE259:
+ 992              	.LBE258:
+ 107:settings.cpp  **** }
+ 993              		.loc 3 107 1 view .LVU237
+ 994 0034 0AB0     		add	sp, sp, #40
+ 995              		.cfi_def_cfa_offset 8
+ 996              		@ sp needed
+ 997 0036 10BD     		pop	{r4, pc}
+ 998              	.LVL80:
+ 999              	.L27:
+ 1000              		.loc 3 107 1 view .LVU238
+ 1001              		.align	2
+ 1002              	.L26:
+ 1003 0038 00007042 		.word	1114636288
+ 1004              		.cfi_endproc
+ 1005              	.LFE2600:
+ 1007              		.section	.text._ZN6nimbus8Settings10RestoreCalEv,"ax",%progbits
+ 1008              		.align	1
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc3HyeyF.s 			page 27
+
+
+ 1009              		.global	_ZN6nimbus8Settings10RestoreCalEv
+ 1010              		.syntax unified
+ 1011              		.thumb
+ 1012              		.thumb_func
+ 1013              		.fpu fpv5-d16
+ 1015              	_ZN6nimbus8Settings10RestoreCalEv:
+ 1016              	.LVL81:
+ 1017              	.LFB2599:
+  89:settings.cpp  ****     daisy::PersistentStorage<CalibrationData> cal_storage(hw_->seed.qspi);
+ 1018              		.loc 3 89 1 is_stmt 1 view -0
+ 1019              		.cfi_startproc
+ 1020              		@ args = 0, pretend = 0, frame = 40
+ 1021              		@ frame_needed = 0, uses_anonymous_args = 0
+  90:settings.cpp  ****     CalibrationData default_cal;
+ 1022              		.loc 3 90 5 view .LVU240
+  89:settings.cpp  ****     daisy::PersistentStorage<CalibrationData> cal_storage(hw_->seed.qspi);
+ 1023              		.loc 3 89 1 is_stmt 0 view .LVU241
+ 1024 0000 10B5     		push	{r4, lr}
+ 1025              		.cfi_def_cfa_offset 8
+ 1026              		.cfi_offset 4, -8
+ 1027              		.cfi_offset 14, -4
+  90:settings.cpp  ****     CalibrationData default_cal;
+ 1028              		.loc 3 90 69 view .LVU242
+ 1029 0002 4369     		ldr	r3, [r0, #20]
+  89:settings.cpp  ****     daisy::PersistentStorage<CalibrationData> cal_storage(hw_->seed.qspi);
+ 1030              		.loc 3 89 1 view .LVU243
+ 1031 0004 8AB0     		sub	sp, sp, #40
+ 1032              		.cfi_def_cfa_offset 48
+ 1033              	.LVL82:
+ 1034              	.LBB276:
+ 1035              	.LBI276:
+  47:../../libDaisy/src/util/PersistentStorage.h ****     : qspi_(qspi),
+ 1036              		.loc 1 47 5 is_stmt 1 view .LVU244
+ 1037              	.LBB277:
+ 1038              	.LBB278:
+ 1039              	.LBB279:
+ 1040              	.LBB280:
+ 1041              	.LBB281:
+  51:settings.h    ****     float warp_scale, warp_offset;
+ 1042              		.loc 2 51 58 is_stmt 0 view .LVU245
+ 1043 0006 114A     		ldr	r2, .L29
+ 1044              	.LBE281:
+ 1045              	.LBE280:
+ 1046              	.LBE279:
+  52:../../libDaisy/src/util/PersistentStorage.h ****     {
+ 1047              		.loc 1 52 28 view .LVU246
+ 1048 0008 0021     		movs	r1, #0
+ 1049 000a 0393     		str	r3, [sp, #12]
+ 1050              	.LBB288:
+ 1051              	.LBB285:
+ 1052              	.LBB282:
+  51:settings.h    ****     float warp_scale, warp_offset;
+ 1053              		.loc 2 51 58 view .LVU247
+ 1054 000c 0023     		movs	r3, #0
+ 1055              	.LVL83:
+  51:settings.h    ****     float warp_scale, warp_offset;
+ 1056              		.loc 2 51 58 view .LVU248
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc3HyeyF.s 			page 28
+
+
+ 1057              	.LBE282:
+ 1058              	.LBE285:
+ 1059              	.LBE288:
+ 1060              	.LBE278:
+ 1061              	.LBE277:
+ 1062              	.LBE276:
+  89:settings.cpp  ****     daisy::PersistentStorage<CalibrationData> cal_storage(hw_->seed.qspi);
+ 1063              		.loc 3 89 1 view .LVU249
+ 1064 000e 0446     		mov	r4, r0
+ 1065              	.LBB304:
+ 1066              	.LBB301:
+ 1067              	.LBB298:
+  52:../../libDaisy/src/util/PersistentStorage.h ****     {
+ 1068              		.loc 1 52 28 view .LVU250
+ 1069 0010 0491     		str	r1, [sp, #16]
+ 1070              	.LVL84:
+ 1071              	.LBB289:
+ 1072              	.LBI279:
+  51:settings.h    ****     float warp_scale, warp_offset;
+ 1073              		.loc 2 51 5 is_stmt 1 view .LVU251
+ 1074              	.LBE289:
+ 1075              	.LBE298:
+ 1076              	.LBE301:
+ 1077              	.LBE304:
+  92:settings.cpp  ****     cal_storage.RestoreDefaults();
+ 1078              		.loc 3 92 21 is_stmt 0 view .LVU252
+ 1079 0012 03A8     		add	r0, sp, #12
+ 1080              	.LVL85:
+ 1081              	.LBB305:
+ 1082              	.LBB302:
+ 1083              	.LBB299:
+ 1084              	.LBB290:
+ 1085              	.LBB286:
+ 1086              	.LBB283:
+  51:settings.h    ****     float warp_scale, warp_offset;
+ 1087              		.loc 2 51 58 view .LVU253
+ 1088 0014 0592     		str	r2, [sp, #20]	@ float
+ 1089              	.LBE283:
+ 1090              	.LBE286:
+ 1091              	.LBE290:
+ 1092              	.LBB291:
+ 1093              	.LBB292:
+ 1094              	.LBB293:
+ 1095 0016 0792     		str	r2, [sp, #28]	@ float
+ 1096              	.LBE293:
+ 1097              	.LBE292:
+ 1098              	.LBE291:
+  52:../../libDaisy/src/util/PersistentStorage.h ****     {
+ 1099              		.loc 1 52 28 view .LVU254
+ 1100 0018 0991     		str	r1, [sp, #36]
+ 1101              	.LBE299:
+ 1102              	.LBE302:
+ 1103              	.LBE305:
+  92:settings.cpp  ****     cal_storage.RestoreDefaults();
+ 1104              		.loc 3 92 21 view .LVU255
+ 1105 001a 01A9     		add	r1, sp, #4
+ 1106              	.LBB306:
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc3HyeyF.s 			page 29
+
+
+ 1107              	.LBB307:
+ 1108              	.LBB308:
+  51:settings.h    ****     float warp_scale, warp_offset;
+ 1109              		.loc 2 51 58 view .LVU256
+ 1110 001c 0192     		str	r2, [sp, #4]	@ float
+ 1111              	.LBE308:
+ 1112              	.LBE307:
+ 1113              	.LBE306:
+  92:settings.cpp  ****     cal_storage.RestoreDefaults();
+ 1114              		.loc 3 92 21 view .LVU257
+ 1115 001e 4FF48052 		mov	r2, #4096
+ 1116              	.LBB311:
+ 1117              	.LBB303:
+ 1118              	.LBB300:
+ 1119              	.LBB296:
+ 1120              	.LBB287:
+ 1121              	.LBB284:
+  51:settings.h    ****     float warp_scale, warp_offset;
+ 1122              		.loc 2 51 58 view .LVU258
+ 1123 0022 0693     		str	r3, [sp, #24]	@ float
+ 1124              	.LVL86:
+  51:settings.h    ****     float warp_scale, warp_offset;
+ 1125              		.loc 2 51 58 view .LVU259
+ 1126              	.LBE284:
+ 1127              	.LBE287:
+ 1128              	.LBE296:
+ 1129              	.LBB297:
+ 1130              	.LBI291:
+  51:settings.h    ****     float warp_scale, warp_offset;
+ 1131              		.loc 2 51 5 is_stmt 1 view .LVU260
+ 1132              	.LBB295:
+ 1133              	.LBB294:
+  51:settings.h    ****     float warp_scale, warp_offset;
+ 1134              		.loc 2 51 58 is_stmt 0 view .LVU261
+ 1135 0024 0893     		str	r3, [sp, #32]	@ float
+ 1136              	.LVL87:
+  51:settings.h    ****     float warp_scale, warp_offset;
+ 1137              		.loc 2 51 58 view .LVU262
+ 1138              	.LBE294:
+ 1139              	.LBE295:
+ 1140              	.LBE297:
+ 1141              	.LBE300:
+ 1142              	.LBE303:
+ 1143              	.LBE311:
+  91:settings.cpp  ****     cal_storage.Init(default_cal, FLASH_BLOCK);
+ 1144              		.loc 3 91 5 is_stmt 1 view .LVU263
+ 1145              	.LBB312:
+ 1146              	.LBI306:
+  51:settings.h    ****     float warp_scale, warp_offset;
+ 1147              		.loc 2 51 5 view .LVU264
+ 1148              	.LBB310:
+ 1149              	.LBB309:
+  51:settings.h    ****     float warp_scale, warp_offset;
+ 1150              		.loc 2 51 58 is_stmt 0 view .LVU265
+ 1151 0026 0293     		str	r3, [sp, #8]	@ float
+ 1152              	.LVL88:
+  51:settings.h    ****     float warp_scale, warp_offset;
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc3HyeyF.s 			page 30
+
+
+ 1153              		.loc 2 51 58 view .LVU266
+ 1154              	.LBE309:
+ 1155              	.LBE310:
+ 1156              	.LBE312:
+  92:settings.cpp  ****     cal_storage.RestoreDefaults();
+ 1157              		.loc 3 92 5 is_stmt 1 view .LVU267
+  92:settings.cpp  ****     cal_storage.RestoreDefaults();
+ 1158              		.loc 3 92 21 is_stmt 0 view .LVU268
+ 1159 0028 FFF7FEFF 		bl	_ZN5daisy17PersistentStorageIN6nimbus15CalibrationDataEE4InitERKS2_m
+ 1160              	.LVL89:
+  93:settings.cpp  ****     CalibrationData &cal_data = cal_storage.GetSettings();
+ 1161              		.loc 3 93 5 is_stmt 1 view .LVU269
+ 1162              	.LBB313:
+ 1163              	.LBI313:
+ 103:../../libDaisy/src/util/PersistentStorage.h ****     {
+ 1164              		.loc 1 103 10 view .LVU270
+ 1165              	.LBB314:
+ 105:../../libDaisy/src/util/PersistentStorage.h ****         state_    = State::FACTORY;
+ 1166              		.loc 1 105 9 is_stmt 0 view .LVU271
+ 1167 002c 07AB     		add	r3, sp, #28
+ 1168 002e DDE90501 		ldrd	r0, r1, [sp, #20]
+ 1169 0032 83E80300 		stm	r3, {r0, r1}
+ 106:../../libDaisy/src/util/PersistentStorage.h ****         StoreSettingsIfChanged();
+ 1170              		.loc 1 106 19 view .LVU272
+ 1171 0036 0123     		movs	r3, #1
+ 107:../../libDaisy/src/util/PersistentStorage.h ****     }
+ 1172              		.loc 1 107 31 view .LVU273
+ 1173 0038 03A8     		add	r0, sp, #12
+ 1174              	.LVL90:
+ 106:../../libDaisy/src/util/PersistentStorage.h ****         StoreSettingsIfChanged();
+ 1175              		.loc 1 106 19 view .LVU274
+ 1176 003a 0993     		str	r3, [sp, #36]
+ 107:../../libDaisy/src/util/PersistentStorage.h ****     }
+ 1177              		.loc 1 107 31 view .LVU275
+ 1178 003c FFF7FEFF 		bl	_ZN5daisy17PersistentStorageIN6nimbus15CalibrationDataEE22StoreSettingsIfChangedEv
+ 1179              	.LVL91:
+ 107:../../libDaisy/src/util/PersistentStorage.h ****     }
+ 1180              		.loc 1 107 31 view .LVU276
+ 1181              	.LBE314:
+ 1182              	.LBE313:
+  94:settings.cpp  ****     SetWarpCalData(cal_data);
+ 1183              		.loc 3 94 5 is_stmt 1 view .LVU277
+  95:settings.cpp  ****     
+ 1184              		.loc 3 95 5 view .LVU278
+ 1185              	.LBB315:
+ 1186              	.LBI315:
+  35:settings.cpp  **** {
+ 1187              		.loc 3 35 13 view .LVU279
+ 1188              	.LBB316:
+  37:settings.cpp  ****       
+ 1189              		.loc 3 37 5 view .LVU280
+  37:settings.cpp  ****       
+ 1190              		.loc 3 37 10 is_stmt 0 view .LVU281
+ 1191 0040 079B     		ldr	r3, [sp, #28]	@ float
+ 1192 0042 E360     		str	r3, [r4, #12]	@ float
+ 1193 0044 089B     		ldr	r3, [sp, #32]	@ float
+ 1194 0046 2361     		str	r3, [r4, #16]	@ float
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc3HyeyF.s 			page 31
+
+
+ 1195              	.LVL92:
+  37:settings.cpp  ****       
+ 1196              		.loc 3 37 10 view .LVU282
+ 1197              	.LBE316:
+ 1198              	.LBE315:
+  97:settings.cpp  **** 
+ 1199              		.loc 3 97 1 view .LVU283
+ 1200 0048 0AB0     		add	sp, sp, #40
+ 1201              		.cfi_def_cfa_offset 8
+ 1202              		@ sp needed
+ 1203 004a 10BD     		pop	{r4, pc}
+ 1204              	.LVL93:
+ 1205              	.L30:
+  97:settings.cpp  **** 
+ 1206              		.loc 3 97 1 view .LVU284
+ 1207              		.align	2
+ 1208              	.L29:
+ 1209 004c 00007042 		.word	1114636288
+ 1210              		.cfi_endproc
+ 1211              	.LFE2599:
+ 1213              		.section	.text._ZN6nimbus8Settings19SaveCalibrationDataEv,"ax",%progbits
+ 1214              		.align	1
+ 1215              		.global	_ZN6nimbus8Settings19SaveCalibrationDataEv
+ 1216              		.syntax unified
+ 1217              		.thumb
+ 1218              		.thumb_func
+ 1219              		.fpu fpv5-d16
+ 1221              	_ZN6nimbus8Settings19SaveCalibrationDataEv:
+ 1222              	.LVL94:
+ 1223              	.LFB2601:
+ 108:settings.cpp  **** 
+ 109:settings.cpp  **** /** @brief Loads and sets calibration data */
+ 110:settings.cpp  **** void Settings::SaveCalibrationData()
+ 111:settings.cpp  **** {
+ 1224              		.loc 3 111 1 is_stmt 1 view -0
+ 1225              		.cfi_startproc
+ 1226              		@ args = 0, pretend = 0, frame = 40
+ 1227              		@ frame_needed = 0, uses_anonymous_args = 0
+ 112:settings.cpp  ****     daisy::PersistentStorage<CalibrationData> cal_storage(hw_->seed.qspi);
+ 1228              		.loc 3 112 5 view .LVU286
+ 111:settings.cpp  ****     daisy::PersistentStorage<CalibrationData> cal_storage(hw_->seed.qspi);
+ 1229              		.loc 3 111 1 is_stmt 0 view .LVU287
+ 1230 0000 30B5     		push	{r4, r5, lr}
+ 1231              		.cfi_def_cfa_offset 12
+ 1232              		.cfi_offset 4, -12
+ 1233              		.cfi_offset 5, -8
+ 1234              		.cfi_offset 14, -4
+ 1235              		.loc 3 112 69 view .LVU288
+ 1236 0002 4369     		ldr	r3, [r0, #20]
+ 111:settings.cpp  ****     daisy::PersistentStorage<CalibrationData> cal_storage(hw_->seed.qspi);
+ 1237              		.loc 3 111 1 view .LVU289
+ 1238 0004 8BB0     		sub	sp, sp, #44
+ 1239              		.cfi_def_cfa_offset 56
+ 1240              	.LVL95:
+ 1241              	.LBB335:
+ 1242              	.LBI335:
+  47:../../libDaisy/src/util/PersistentStorage.h ****     : qspi_(qspi),
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc3HyeyF.s 			page 32
+
+
+ 1243              		.loc 1 47 5 is_stmt 1 view .LVU290
+ 1244              	.LBB336:
+ 1245              	.LBB337:
+ 1246              	.LBB338:
+ 1247              	.LBB339:
+ 1248              	.LBB340:
+  51:settings.h    ****     float warp_scale, warp_offset;
+ 1249              		.loc 2 51 58 is_stmt 0 view .LVU291
+ 1250 0006 104A     		ldr	r2, .L32
+ 1251              	.LBE340:
+ 1252              	.LBE339:
+ 1253              	.LBE338:
+ 1254              	.LBE337:
+ 1255              	.LBE336:
+ 1256              	.LBE335:
+ 111:settings.cpp  ****     daisy::PersistentStorage<CalibrationData> cal_storage(hw_->seed.qspi);
+ 1257              		.loc 3 111 1 view .LVU292
+ 1258 0008 0446     		mov	r4, r0
+ 1259              	.LBB366:
+ 1260              	.LBB362:
+ 1261              	.LBB358:
+  52:../../libDaisy/src/util/PersistentStorage.h ****     {
+ 1262              		.loc 1 52 28 view .LVU293
+ 1263 000a 0025     		movs	r5, #0
+ 1264 000c 0393     		str	r3, [sp, #12]
+ 1265              	.LBB347:
+ 1266              	.LBB344:
+ 1267              	.LBB341:
+  51:settings.h    ****     float warp_scale, warp_offset;
+ 1268              		.loc 2 51 58 view .LVU294
+ 1269 000e 0023     		movs	r3, #0
+ 1270              	.LVL96:
+  51:settings.h    ****     float warp_scale, warp_offset;
+ 1271              		.loc 2 51 58 view .LVU295
+ 1272              	.LBE341:
+ 1273              	.LBE344:
+ 1274              	.LBE347:
+ 1275              	.LBE358:
+ 1276              	.LBE362:
+ 1277              	.LBE366:
+ 113:settings.cpp  ****     CalibrationData                           default_cal;
+ 114:settings.cpp  ****     cal_storage.Init(default_cal, FLASH_BLOCK);
+ 1278              		.loc 3 114 21 view .LVU296
+ 1279 0010 01A9     		add	r1, sp, #4
+ 1280 0012 03A8     		add	r0, sp, #12
+ 1281              	.LVL97:
+ 1282              	.LBB367:
+ 1283              	.LBB363:
+ 1284              	.LBB359:
+ 1285              	.LBB348:
+ 1286              	.LBB345:
+ 1287              	.LBB342:
+  51:settings.h    ****     float warp_scale, warp_offset;
+ 1288              		.loc 2 51 58 view .LVU297
+ 1289 0014 0592     		str	r2, [sp, #20]	@ float
+ 1290              	.LBE342:
+ 1291              	.LBE345:
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc3HyeyF.s 			page 33
+
+
+ 1292              	.LBE348:
+ 1293              	.LBB349:
+ 1294              	.LBB350:
+ 1295              	.LBB351:
+ 1296 0016 0792     		str	r2, [sp, #28]	@ float
+ 1297              	.LBE351:
+ 1298              	.LBE350:
+ 1299              	.LBE349:
+ 1300              	.LBE359:
+ 1301              	.LBE363:
+ 1302              	.LBE367:
+ 1303              	.LBB368:
+ 1304              	.LBB369:
+ 1305              	.LBB370:
+ 1306 0018 0192     		str	r2, [sp, #4]	@ float
+ 1307              	.LBE370:
+ 1308              	.LBE369:
+ 1309              	.LBE368:
+ 1310              		.loc 3 114 21 view .LVU298
+ 1311 001a 4FF48052 		mov	r2, #4096
+ 1312              	.LBB373:
+ 1313              	.LBB364:
+ 1314              	.LBB360:
+ 1315              	.LBB354:
+ 1316              	.LBB346:
+ 1317              	.LBB343:
+  51:settings.h    ****     float warp_scale, warp_offset;
+ 1318              		.loc 2 51 58 view .LVU299
+ 1319 001e 0693     		str	r3, [sp, #24]	@ float
+ 1320              	.LBE343:
+ 1321              	.LBE346:
+ 1322              	.LBE354:
+ 1323              	.LBB355:
+ 1324              	.LBB353:
+ 1325              	.LBB352:
+ 1326 0020 0893     		str	r3, [sp, #32]	@ float
+ 1327              	.LBE352:
+ 1328              	.LBE353:
+ 1329              	.LBE355:
+ 1330              	.LBE360:
+ 1331              	.LBE364:
+ 1332              	.LBE373:
+ 1333              	.LBB374:
+ 1334              	.LBB372:
+ 1335              	.LBB371:
+ 1336 0022 0293     		str	r3, [sp, #8]	@ float
+ 1337              	.LBE371:
+ 1338              	.LBE372:
+ 1339              	.LBE374:
+ 1340              	.LBB375:
+ 1341              	.LBB365:
+ 1342              	.LBB361:
+  52:../../libDaisy/src/util/PersistentStorage.h ****     {
+ 1343              		.loc 1 52 28 view .LVU300
+ 1344 0024 0495     		str	r5, [sp, #16]
+ 1345              	.LVL98:
+ 1346              	.LBB356:
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc3HyeyF.s 			page 34
+
+
+ 1347              	.LBI338:
+  51:settings.h    ****     float warp_scale, warp_offset;
+ 1348              		.loc 2 51 5 is_stmt 1 view .LVU301
+  51:settings.h    ****     float warp_scale, warp_offset;
+ 1349              		.loc 2 51 5 is_stmt 0 view .LVU302
+ 1350              	.LBE356:
+ 1351              	.LBB357:
+ 1352              	.LBI349:
+  51:settings.h    ****     float warp_scale, warp_offset;
+ 1353              		.loc 2 51 5 is_stmt 1 view .LVU303
+  51:settings.h    ****     float warp_scale, warp_offset;
+ 1354              		.loc 2 51 5 is_stmt 0 view .LVU304
+ 1355              	.LBE357:
+  52:../../libDaisy/src/util/PersistentStorage.h ****     {
+ 1356              		.loc 1 52 28 view .LVU305
+ 1357 0026 0995     		str	r5, [sp, #36]
+ 1358              	.LVL99:
+  52:../../libDaisy/src/util/PersistentStorage.h ****     {
+ 1359              		.loc 1 52 28 view .LVU306
+ 1360              	.LBE361:
+ 1361              	.LBE365:
+ 1362              	.LBE375:
+ 113:settings.cpp  ****     CalibrationData                           default_cal;
+ 1363              		.loc 3 113 5 is_stmt 1 view .LVU307
+ 1364              	.LBB376:
+ 1365              	.LBI368:
+  51:settings.h    ****     float warp_scale, warp_offset;
+ 1366              		.loc 2 51 5 view .LVU308
+  51:settings.h    ****     float warp_scale, warp_offset;
+ 1367              		.loc 2 51 5 is_stmt 0 view .LVU309
+ 1368              	.LBE376:
+ 1369              		.loc 3 114 5 is_stmt 1 view .LVU310
+ 1370              		.loc 3 114 21 is_stmt 0 view .LVU311
+ 1371 0028 FFF7FEFF 		bl	_ZN5daisy17PersistentStorageIN6nimbus15CalibrationDataEE4InitERKS2_m
+ 1372              	.LVL100:
+ 115:settings.cpp  ****     CalibrationData &cal_data = cal_storage.GetSettings();
+ 1373              		.loc 3 115 5 is_stmt 1 view .LVU312
+ 116:settings.cpp  ****     GetWarpCalData(cal_data);
+ 1374              		.loc 3 116 5 view .LVU313
+ 1375              	.LBB377:
+ 1376              	.LBI377:
+  44:settings.cpp  **** {
+ 1377              		.loc 3 44 13 view .LVU314
+ 1378              	.LBB378:
+  46:settings.cpp  ****        
+ 1379              		.loc 3 46 5 view .LVU315
+  46:settings.cpp  ****        
+ 1380              		.loc 3 46 14 is_stmt 0 view .LVU316
+ 1381 002c 07AB     		add	r3, sp, #28
+ 1382              	.LVL101:
+  46:settings.cpp  ****        
+ 1383              		.loc 3 46 14 view .LVU317
+ 1384 002e D4E90301 		ldrd	r0, r1, [r4, #12]
+ 1385 0032 83E80300 		stm	r3, {r0, r1}
+ 1386              	.LVL102:
+  46:settings.cpp  ****        
+ 1387              		.loc 3 46 14 view .LVU318
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc3HyeyF.s 			page 35
+
+
+ 1388              	.LBE378:
+ 1389              	.LBE377:
+ 117:settings.cpp  ****     cal_storage.Save();
+ 1390              		.loc 3 117 5 is_stmt 1 view .LVU319
+ 1391              	.LBB379:
+ 1392              	.LBI379:
+  96:../../libDaisy/src/util/PersistentStorage.h ****     {
+ 1393              		.loc 1 96 10 view .LVU320
+ 1394              	.LBB380:
+  98:../../libDaisy/src/util/PersistentStorage.h ****         StoreSettingsIfChanged();
+ 1395              		.loc 1 98 16 is_stmt 0 view .LVU321
+ 1396 0036 0223     		movs	r3, #2
+ 1397              	.LVL103:
+  99:../../libDaisy/src/util/PersistentStorage.h ****     }
+ 1398              		.loc 1 99 31 view .LVU322
+ 1399 0038 03A8     		add	r0, sp, #12
+ 1400              	.LVL104:
+  98:../../libDaisy/src/util/PersistentStorage.h ****         StoreSettingsIfChanged();
+ 1401              		.loc 1 98 16 view .LVU323
+ 1402 003a 0993     		str	r3, [sp, #36]
+  99:../../libDaisy/src/util/PersistentStorage.h ****     }
+ 1403              		.loc 1 99 31 view .LVU324
+ 1404 003c FFF7FEFF 		bl	_ZN5daisy17PersistentStorageIN6nimbus15CalibrationDataEE22StoreSettingsIfChangedEv
+ 1405              	.LVL105:
+  99:../../libDaisy/src/util/PersistentStorage.h ****     }
+ 1406              		.loc 1 99 31 view .LVU325
+ 1407              	.LBE380:
+ 1408              	.LBE379:
+ 118:settings.cpp  ****     ClearSaveCalFlag();
+ 1409              		.loc 3 118 5 is_stmt 1 view .LVU326
+ 1410              	.LBB381:
+ 1411              	.LBI381:
+  73:settings.h    **** };
+  74:settings.h    **** 
+  75:settings.h    **** class Settings {
+  76:settings.h    ****  public:
+  77:settings.h    ****   Settings() { }
+  78:settings.h    ****   ~Settings() { }
+  79:settings.h    ****   
+  80:settings.h    ****   void Init(DaisyWhite* hw);
+  81:settings.h    **** 
+  82:settings.h    ****   void SaveState();
+  83:settings.h    ****   void LoadState();
+  84:settings.h    ****   void RestoreState();
+  85:settings.h    ****   void LoadCalibrationData();
+  86:settings.h    ****   void SaveCalibrationData();
+  87:settings.h    ****   void RestoreCal();
+  88:settings.h    **** 
+  89:settings.h    ****     bool cal_save_flag_;  
+  90:settings.h    **** 
+  91:settings.h    ****     /** @brief Sets the cv offset from an externally array of data */
+  92:settings.h    ****   inline void SetStateData(State statedata);
+  93:settings.h    **** 
+  94:settings.h    ****   /** @brief Sets the cv offset from an externally array of data */
+  95:settings.h    ****   inline void GetStateData(State &statedata);
+  96:settings.h    **** 
+  97:settings.h    ****   /** @brief Sets the cv offset from an externally array of data */
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc3HyeyF.s 			page 36
+
+
+  98:settings.h    ****   inline void SetWarpCalData(CalibrationData caldata);
+  99:settings.h    **** 
+ 100:settings.h    ****   /** @brief Sets the cv offset from an externally array of data */
+ 101:settings.h    ****   inline void GetWarpCalData(CalibrationData &caldata);
+ 102:settings.h    **** 
+ 103:settings.h    ****   /** @brief Checks to see if calibration has been completed and needs to be saved */
+ 104:settings.h    ****     inline bool ReadyToSaveCal() const { return cal_save_flag_; }
+ 105:settings.h    **** 
+ 106:settings.h    ****     /** @brief signal the cal-save flag to clear once calibration data has been written to ext. fla
+ 107:settings.h    ****     inline void ClearSaveCalFlag() { cal_save_flag_ = false; }
+ 1412              		.loc 2 107 17 view .LVU327
+ 1413              	.LBB382:
+ 1414              		.loc 2 107 38 view .LVU328
+ 1415              		.loc 2 107 53 is_stmt 0 view .LVU329
+ 1416 0040 2570     		strb	r5, [r4]
+ 1417              	.LVL106:
+ 1418              		.loc 2 107 53 view .LVU330
+ 1419              	.LBE382:
+ 1420              	.LBE381:
+ 119:settings.cpp  **** }
+ 1421              		.loc 3 119 1 view .LVU331
+ 1422 0042 0BB0     		add	sp, sp, #44
+ 1423              		.cfi_def_cfa_offset 12
+ 1424              		@ sp needed
+ 1425 0044 30BD     		pop	{r4, r5, pc}
+ 1426              	.LVL107:
+ 1427              	.L33:
+ 1428              		.loc 3 119 1 view .LVU332
+ 1429 0046 00BF     		.align	2
+ 1430              	.L32:
+ 1431 0048 00007042 		.word	1114636288
+ 1432              		.cfi_endproc
+ 1433              	.LFE2601:
+ 1435              		.text
+ 1436              	.Letext0:
+ 1437              		.file 4 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\inc
+ 1438              		.file 5 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\inc
+ 1439              		.file 6 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\inc
+ 1440              		.file 7 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\lib\\gcc\\arm-none
+ 1441              		.file 8 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\inc
+ 1442              		.file 9 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\inc
+ 1443              		.file 10 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
+ 1444              		.file 11 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
+ 1445              		.file 12 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
+ 1446              		.file 13 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
+ 1447              		.file 14 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
+ 1448              		.file 15 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
+ 1449              		.file 16 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
+ 1450              		.file 17 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
+ 1451              		.file 18 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
+ 1452              		.file 19 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
+ 1453              		.file 20 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
+ 1454              		.file 21 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
+ 1455              		.file 22 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
+ 1456              		.file 23 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
+ 1457              		.file 24 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
+ 1458              		.file 25 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc3HyeyF.s 			page 37
+
+
+ 1459              		.file 26 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
+ 1460              		.file 27 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
+ 1461              		.file 28 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
+ 1462              		.file 29 "../../libDaisy/src/daisy_core.h"
+ 1463              		.file 30 "../../libDaisy/src/per/tim.h"
+ 1464              		.file 31 "../../libDaisy/src/sys/system.h"
+ 1465              		.file 32 "../../libDaisy/src/per/qspi.h"
+ 1466              		.file 33 "../../libDaisy/src/per/dac.h"
+ 1467              		.file 34 "../../libDaisy/src/per/gpio.h"
+ 1468              		.file 35 "../../libDaisy/src/per/i2c.h"
+ 1469              		.file 36 "../../libDaisy/src/per/sai.h"
+ 1470              		.file 37 "../../libDaisy/src/hid/audio.h"
+ 1471              		.file 38 "../../libDaisy/src/per/adc.h"
+ 1472              		.file 39 "../../libDaisy/src/hid/usb.h"
+ 1473              		.file 40 "../../libDaisy/src/hid/ctrl.h"
+ 1474              		.file 41 "../../libDaisy/src/hid/gatein.h"
+ 1475              		.file 42 "../../libDaisy/src/util/wav_format.h"
+ 1476              		.file 43 "../../libDaisy/src/hid/led.h"
+ 1477              		.file 44 "../../libDaisy/src/dev/max11300.h"
+ 1478              		.file 45 "../../libDaisy/src/daisy_seed.h"
+ 1479              		.file 46 "../../libDaisy/src/dev/leddriver.h"
+ 1480              		.file 47 "../../libDaisy/src/dev/sr_4021.h"
+ 1481              		.file 48 "../../libDaisy/src/dev/sdram.h"
+ 1482              		.file 49 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\lib\\gcc\\arm-non
+ 1483              		.file 50 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
+ 1484              		.file 51 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
+ 1485              		.file 52 "../../daisy_white.h"
+ 1486              		.file 53 "../../libDaisy/src/dev/sr_595.h"
+ 1487              		.file 54 "<built-in>"
+ 1488              		.file 55 "../../libDaisy/src/sys/dma.h"
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc3HyeyF.s 			page 38
+
+
+DEFINED SYMBOLS
+                            *ABS*:00000000 settings.cpp
+C:\Users\tomoff\AppData\Local\Temp\cc3HyeyF.s:17     .text._ZN5daisy17PersistentStorageIN6nimbus5StateEE22StoreSettingsIfChangedEv:00000000 $t
+C:\Users\tomoff\AppData\Local\Temp\cc3HyeyF.s:25     .text._ZN5daisy17PersistentStorageIN6nimbus5StateEE22StoreSettingsIfChangedEv:00000000 _ZN5daisy17PersistentStorageIN6nimbus5StateEE22StoreSettingsIfChangedEv
+C:\Users\tomoff\AppData\Local\Temp\cc3HyeyF.s:131    .text._ZN5daisy17PersistentStorageIN6nimbus5StateEE4InitERKS2_m:00000000 $t
+C:\Users\tomoff\AppData\Local\Temp\cc3HyeyF.s:138    .text._ZN5daisy17PersistentStorageIN6nimbus5StateEE4InitERKS2_m:00000000 _ZN5daisy17PersistentStorageIN6nimbus5StateEE4InitERKS2_m
+C:\Users\tomoff\AppData\Local\Temp\cc3HyeyF.s:211    .text._ZN6nimbus8Settings9LoadStateEv:00000000 $t
+C:\Users\tomoff\AppData\Local\Temp\cc3HyeyF.s:218    .text._ZN6nimbus8Settings9LoadStateEv:00000000 _ZN6nimbus8Settings9LoadStateEv
+C:\Users\tomoff\AppData\Local\Temp\cc3HyeyF.s:329    .text._ZN6nimbus8Settings4InitEPN5white10DaisyWhiteE:00000000 $t
+C:\Users\tomoff\AppData\Local\Temp\cc3HyeyF.s:336    .text._ZN6nimbus8Settings4InitEPN5white10DaisyWhiteE:00000000 _ZN6nimbus8Settings4InitEPN5white10DaisyWhiteE
+C:\Users\tomoff\AppData\Local\Temp\cc3HyeyF.s:356    .text._ZN6nimbus8Settings9SaveStateEv:00000000 $t
+C:\Users\tomoff\AppData\Local\Temp\cc3HyeyF.s:363    .text._ZN6nimbus8Settings9SaveStateEv:00000000 _ZN6nimbus8Settings9SaveStateEv
+C:\Users\tomoff\AppData\Local\Temp\cc3HyeyF.s:493    .text._ZN6nimbus8Settings12RestoreStateEv:00000000 $t
+C:\Users\tomoff\AppData\Local\Temp\cc3HyeyF.s:500    .text._ZN6nimbus8Settings12RestoreStateEv:00000000 _ZN6nimbus8Settings12RestoreStateEv
+C:\Users\tomoff\AppData\Local\Temp\cc3HyeyF.s:632    .text._ZN5daisy17PersistentStorageIN6nimbus15CalibrationDataEE22StoreSettingsIfChangedEv:00000000 $t
+C:\Users\tomoff\AppData\Local\Temp\cc3HyeyF.s:639    .text._ZN5daisy17PersistentStorageIN6nimbus15CalibrationDataEE22StoreSettingsIfChangedEv:00000000 _ZN5daisy17PersistentStorageIN6nimbus15CalibrationDataEE22StoreSettingsIfChangedEv
+C:\Users\tomoff\AppData\Local\Temp\cc3HyeyF.s:745    .text._ZN5daisy17PersistentStorageIN6nimbus15CalibrationDataEE4InitERKS2_m:00000000 $t
+C:\Users\tomoff\AppData\Local\Temp\cc3HyeyF.s:752    .text._ZN5daisy17PersistentStorageIN6nimbus15CalibrationDataEE4InitERKS2_m:00000000 _ZN5daisy17PersistentStorageIN6nimbus15CalibrationDataEE4InitERKS2_m
+C:\Users\tomoff\AppData\Local\Temp\cc3HyeyF.s:825    .text._ZN6nimbus8Settings19LoadCalibrationDataEv:00000000 $t
+C:\Users\tomoff\AppData\Local\Temp\cc3HyeyF.s:832    .text._ZN6nimbus8Settings19LoadCalibrationDataEv:00000000 _ZN6nimbus8Settings19LoadCalibrationDataEv
+C:\Users\tomoff\AppData\Local\Temp\cc3HyeyF.s:1003   .text._ZN6nimbus8Settings19LoadCalibrationDataEv:00000038 $d
+C:\Users\tomoff\AppData\Local\Temp\cc3HyeyF.s:1008   .text._ZN6nimbus8Settings10RestoreCalEv:00000000 $t
+C:\Users\tomoff\AppData\Local\Temp\cc3HyeyF.s:1015   .text._ZN6nimbus8Settings10RestoreCalEv:00000000 _ZN6nimbus8Settings10RestoreCalEv
+C:\Users\tomoff\AppData\Local\Temp\cc3HyeyF.s:1209   .text._ZN6nimbus8Settings10RestoreCalEv:0000004c $d
+C:\Users\tomoff\AppData\Local\Temp\cc3HyeyF.s:1214   .text._ZN6nimbus8Settings19SaveCalibrationDataEv:00000000 $t
+C:\Users\tomoff\AppData\Local\Temp\cc3HyeyF.s:1221   .text._ZN6nimbus8Settings19SaveCalibrationDataEv:00000000 _ZN6nimbus8Settings19SaveCalibrationDataEv
+C:\Users\tomoff\AppData\Local\Temp\cc3HyeyF.s:1431   .text._ZN6nimbus8Settings19SaveCalibrationDataEv:00000048 $d
+
+UNDEFINED SYMBOLS
+_ZN5daisy10QSPIHandle7GetDataEm
+_ZN5daisy6System22GetProgramMemoryRegionEv
+dsy_dma_invalidate_cache_for_buffer
+_ZN5daisy10QSPIHandle5EraseEmm
+_ZN5daisy10QSPIHandle5WriteEmmPh

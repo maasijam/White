@@ -18,10 +18,14 @@ dsp/pvoc/frame_transformation.cpp \
 dsp/pvoc/phase_vocoder.cpp \
 dsp/pvoc/stft.cpp \
 resources.cpp \
+settings.cpp \
+ui.cpp \
+
 
 # Library Locations
 LIBDAISY_DIR = ../../libDaisy
 DAISYSP_DIR = ../../DaisySP
+
 
 #C_SOURCES += \
 #$(LIBDAISY_DIR)/Drivers/CMSIS/DSP/Source/TransformFunctions/arm_rfft_fast_f32.c \

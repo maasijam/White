@@ -1,4 +1,4 @@
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 1
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cci6yJh8.s 			page 1
 
 
    1              		.cpu cortex-m7
@@ -58,7 +58,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 1
   28:./stmtemp.h   ****     }
   29:./stmtemp.h   **** 
   30:./stmtemp.h   **** #define JOIN(lhs, rhs) JOIN_1(lhs, rhs)
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 2
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cci6yJh8.s 			page 2
 
 
   31:./stmtemp.h   **** #define JOIN_1(lhs, rhs) JOIN_2(lhs, rhs)
@@ -118,7 +118,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 1
   85:./stmtemp.h   **** 
   86:./stmtemp.h   ****         value_ = cos(phs_);
   87:./stmtemp.h   **** 
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 3
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cci6yJh8.s 			page 3
 
 
   88:./stmtemp.h   ****         return value_;
@@ -178,7 +178,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 1
   49 0010 00EB8300 		add	r0, r0, r3, lsl #2
   50              	.LVL4:
  119:./stmtemp.h   ****     MAKE_INTEGRAL_FRACTIONAL(index)
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 4
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cci6yJh8.s 			page 4
 
 
   51              		.loc 1 119 5 view .LVU9
@@ -238,7 +238,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 1
  128:./stmtemp.h   ****     MAKE_INTEGRAL_FRACTIONAL(pitch)
   94              		.loc 1 128 5 is_stmt 1 view .LVU21
   95 000a FDEEC07A 		vcvt.s32.f32	s15, s0
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 5
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cci6yJh8.s 			page 5
 
 
   96              	.LVL10:
@@ -298,7 +298,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 1
    2:dsp/pvoc/frame_transformation.cpp **** //
    3:dsp/pvoc/frame_transformation.cpp **** // Author: Emilie Gillet (emilie.o.gillet@gmail.com)
    4:dsp/pvoc/frame_transformation.cpp **** //
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 6
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cci6yJh8.s 			page 6
 
 
    5:dsp/pvoc/frame_transformation.cpp **** // Permission is hereby granted, free of charge, to any person obtaining a copy
@@ -358,7 +358,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 1
   59:dsp/pvoc/frame_transformation.cpp ****     phases_delta_ = phases_ + size_;
   60:dsp/pvoc/frame_transformation.cpp **** 
   61:dsp/pvoc/frame_transformation.cpp ****     glitch_algorithm_ = 0;
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 7
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cci6yJh8.s 			page 7
 
 
   62:dsp/pvoc/frame_transformation.cpp ****     Reset();
@@ -418,7 +418,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 1
   13:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** // MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
   14:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** // GNU General Public License for more details.
   15:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** 
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 8
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cci6yJh8.s 			page 8
 
 
   16:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** // Under Section 7 of GPL version 3, you are granted additional
@@ -478,7 +478,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 1
   70:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** #include <bits/move.h> // For std::swap
   71:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** #include <bits/predefined_ops.h>
   72:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** #if __cplusplus >= 201103L
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 9
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cci6yJh8.s 			page 9
 
 
   73:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** # include <type_traits>
@@ -538,7 +538,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 1
  127:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****   template<>
  128:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****     struct __iter_swap<true>
  129:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****     {
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 10
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cci6yJh8.s 			page 10
 
 
  130:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****       template<typename _ForwardIterator1, typename _ForwardIterator2>
@@ -598,7 +598,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 1
  184:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****     }
  185:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** 
  186:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****   /**
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 11
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cci6yJh8.s 			page 11
 
 
  187:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****    *  @brief Swap the elements of two sequences.
@@ -658,7 +658,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 1
  241:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****    *  @brief This does what you think it does.
  242:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****    *  @ingroup sorting_algorithms
  243:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****    *  @param  __a  A thing of arbitrary type.
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 12
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cci6yJh8.s 			page 12
 
 
  244:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****    *  @param  __b  Another thing of arbitrary type.
@@ -718,7 +718,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 1
  298:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****     _GLIBCXX14_CONSTEXPR
  299:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****     inline const _Tp&
  300:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****     max(const _Tp& __a, const _Tp& __b, _Compare __comp)
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 13
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cci6yJh8.s 			page 13
 
 
  301:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****     {
@@ -778,7 +778,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 1
  355:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****     struct __copy_move<true, false, _Category>
  356:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****     {
  357:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****       template<typename _II, typename _OI>
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 14
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cci6yJh8.s 			page 14
 
 
  358:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** 	_GLIBCXX20_CONSTEXPR
@@ -838,7 +838,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 1
  412:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****       template<typename _Tp>
  413:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** 	_GLIBCXX20_CONSTEXPR
  414:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** 	static _Tp*
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 15
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cci6yJh8.s 			page 15
 
 
  415:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** 	__copy_m(const _Tp* __first, const _Tp* __last, _Tp* __result)
@@ -898,7 +898,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 1
  469:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** 	  __copy_m(__first, __last, __result);
  470:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** #endif
  471:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****       return std::__copy_move<_IsMove, __memcpyable<_OI, _II>::__value,
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 16
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cci6yJh8.s 			page 16
 
 
  472:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** 			      _Category>::__copy_m(__first, __last, __result);
@@ -958,7 +958,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 1
  526:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****   template<bool _IsMove,
  527:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** 	   typename _II, typename _Ite, typename _Seq, typename _Cat>
  528:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****     __gnu_debug::_Safe_iterator<_Ite, _Seq, _Cat>
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 17
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cci6yJh8.s 			page 17
 
 
  529:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****     __copy_move_a(_II, _II,
@@ -1018,7 +1018,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 1
  583:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****    *  loop count will be known (and therefore a candidate for compiler
  584:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****    *  optimizations such as unrolling).  Result may not be contained within
  585:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****    *  [first,last); the move_backward function should be used instead.
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 18
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cci6yJh8.s 			page 18
 
 
  586:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****    *
@@ -1078,7 +1078,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 1
  640:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****   template<>
  641:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****     struct __copy_move_backward<false, false, random_access_iterator_tag>
  642:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****     {
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 19
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cci6yJh8.s 			page 19
 
 
  643:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****       template<typename _BI1, typename _BI2>
@@ -1138,7 +1138,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 1
  697:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****     _GLIBCXX20_CONSTEXPR
  698:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****     inline _BI2
  699:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****     __copy_move_backward_a2(_BI1 __first, _BI1 __last, _BI2 __result)
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 20
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cci6yJh8.s 			page 20
 
 
  700:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****     {
@@ -1198,7 +1198,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 1
  754:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** 	   typename _Ite, typename _Seq, typename _Cat, typename _OI>
  755:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****     _OI
  756:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****     __copy_move_backward_a(
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 21
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cci6yJh8.s 			page 21
 
 
  757:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** 		const ::__gnu_debug::_Safe_iterator<_Ite, _Seq, _Cat>&,
@@ -1258,7 +1258,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 1
  811:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** #if __cplusplus >= 201103L
  812:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****   /**
  813:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****    *  @brief Moves the range [first,last) into result.
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 22
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cci6yJh8.s 			page 22
 
 
  814:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****    *  @ingroup mutating_algorithms
@@ -1318,7 +1318,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 1
  868:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****     __fill_a1(_ForwardIterator __first, _ForwardIterator __last,
  869:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** 	      const _Tp& __value)
  870:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****     {
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 23
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cci6yJh8.s 			page 23
 
 
  871:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****       const _Tp __tmp = __value;
@@ -1378,7 +1378,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 1
  925:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****    *  @param  __first  A forward iterator.
  926:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****    *  @param  __last   A forward iterator.
  927:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****    *  @param  __value  A reference-to-const of arbitrary type.
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 24
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cci6yJh8.s 			page 24
 
 
  928:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****    *  @return   Nothing.
@@ -1438,7 +1438,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 1
  873:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****     }
  212              		.loc 3 873 11 discriminator 2 view .LVU49
  213              	.LBE102:
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 25
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cci6yJh8.s 			page 25
 
 
  214              	.LBE104:
@@ -1498,7 +1498,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 1
  258              		.cfi_offset 5, -8
  259              		.cfi_offset 6, -4
  260 0008 9600     		lsls	r6, r2, #2
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 26
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cci6yJh8.s 			page 26
 
 
  261 000a 00F10C05 		add	r5, r0, #12
@@ -1558,7 +1558,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 1
  299              		.loc 2 56 13 view .LVU77
  300 002e 8362     		str	r3, [r0, #40]
   57:dsp/pvoc/frame_transformation.cpp ****         = num_textures - 1; // Last texture is used for storing phases.
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 27
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cci6yJh8.s 			page 27
 
 
  301              		.loc 2 57 5 is_stmt 1 view .LVU78
@@ -1618,7 +1618,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 1
   84:dsp/pvoc/frame_transformation.cpp ****     if(!freeze)
   85:dsp/pvoc/frame_transformation.cpp ****     {
   86:dsp/pvoc/frame_transformation.cpp ****         RectangularToPolar(fft_out);
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 28
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cci6yJh8.s 			page 28
 
 
   87:dsp/pvoc/frame_transformation.cpp ****         StoreMagnitudes(
@@ -1678,7 +1678,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 1
  355              		.cfi_def_cfa_offset 20
  356              		.cfi_offset 4, -20
  357              		.cfi_offset 5, -16
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 29
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cci6yJh8.s 			page 29
 
 
  358              		.cfi_offset 6, -12
@@ -1738,7 +1738,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 1
  165:./stmtemp.h   ****     i                      = 0x5f3759df - (i >> 1);
  166:./stmtemp.h   ****     y                      = unsafe_bit_cast<float, uint32_t>(i);
  167:./stmtemp.h   ****     x2                     = x * 0.5f;
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 30
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cci6yJh8.s 			page 30
 
 
  168:./stmtemp.h   ****     y                      = y * (threehalfs - (x2 * y * y));
@@ -1798,7 +1798,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 1
  415              		.loc 2 122 26 is_stmt 0 view .LVU117
  416 0046 27F81230 		strh	r3, [r7, r2, lsl #1]	@ movhi
  417              	.LBE130:
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 31
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cci6yJh8.s 			page 31
 
 
  118:dsp/pvoc/frame_transformation.cpp ****     {
@@ -1858,7 +1858,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 1
  455              	.LBB141:
  456              	.LBB138:
  155:./stmtemp.h   **** }
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 32
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cci6yJh8.s 			page 32
 
 
  457              		.loc 1 155 14 view .LVU134
@@ -1918,7 +1918,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 1
    9:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\cmath **** // any later version.
   10:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\cmath **** 
   11:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\cmath **** // This library is distributed in the hope that it will be useful,
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 33
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cci6yJh8.s 			page 33
 
 
   12:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\cmath **** // but WITHOUT ANY WARRANTY; without even the implied warranty of
@@ -1978,7 +1978,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 1
   66:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\cmath **** #undef ldexp
   67:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\cmath **** #undef log
   68:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\cmath **** #undef log10
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 34
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cci6yJh8.s 			page 34
 
 
   69:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\cmath **** #undef modf
@@ -2038,7 +2038,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 1
  123:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\cmath **** #ifndef __CORRECT_ISO_CPP_MATH_H_PROTO
  124:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\cmath ****   inline _GLIBCXX_CONSTEXPR float
  125:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\cmath ****   atan(float __x)
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 35
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cci6yJh8.s 			page 35
 
 
  126:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\cmath ****   { return __builtin_atanf(__x); }
@@ -2098,7 +2098,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 1
  180:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\cmath ****   using ::cos;
  181:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\cmath **** 
  182:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\cmath **** #ifndef __CORRECT_ISO_CPP_MATH_H_PROTO
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 36
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cci6yJh8.s 			page 36
 
 
  183:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\cmath ****   inline _GLIBCXX_CONSTEXPR float
@@ -2158,7 +2158,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 1
  237:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\cmath ****   using ::fabs;
  238:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\cmath **** 
  239:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\cmath **** #ifndef __CORRECT_ISO_CPP_MATH_H_PROTO
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 37
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cci6yJh8.s 			page 37
 
 
  240:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\cmath ****   inline _GLIBCXX_CONSTEXPR float
@@ -2218,7 +2218,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 1
  531              		.loc 1 195 5 view .LVU157
  532 0092 F1EE10FA 		vmrs	APSR_nzcv, FPSCR
  191:./stmtemp.h   ****     uint32_t quadrant = ((~ux_s & uy_s) >> 29 | ux_s >> 30);
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 38
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cci6yJh8.s 			page 38
 
 
  533              		.loc 1 191 14 view .LVU158
@@ -2278,7 +2278,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 1
  241:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\cmath ****   { return __builtin_fabsf(__x); }
  571              		.loc 4 241 3 view .LVU175
  572              	.LBB149:
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 39
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cci6yJh8.s 			page 39
 
 
  573              		.loc 4 242 5 view .LVU176
@@ -2338,7 +2338,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 1
  208:./stmtemp.h   ****     return angle + (quadrant << 14);
  613              		.loc 1 208 5 is_stmt 1 view .LVU192
  614              		.loc 1 208 35 is_stmt 0 view .LVU193
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 40
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cci6yJh8.s 			page 40
 
 
  615 00d0 03EB8633 		add	r3, r3, r6, lsl #14
@@ -2398,7 +2398,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 1
  662              	_ZN19FrameTransformation9SetPhasesEPfff:
  663              	.LVL52:
  664              	.LFB4834:
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 41
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cci6yJh8.s 			page 41
 
 
  125:dsp/pvoc/frame_transformation.cpp **** 
@@ -2458,7 +2458,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 1
  704              		.loc 2 134 45 discriminator 2 view .LVU216
  705 0018 34F81340 		ldrh	r4, [r4, r3, lsl #1]
  133:dsp/pvoc/frame_transformation.cpp ****         phases_[i] += static_cast<uint16_t>(static_cast<float>(phases_delta_[i])
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 42
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cci6yJh8.s 			page 42
 
 
  706              		.loc 2 133 39 discriminator 2 view .LVU217
@@ -2518,7 +2518,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 1
  749 0064 F1EE10FA 		vmrs	APSR_nzcv, FPSCR
  750 0068 37FE800A 		vselgt.f32	s0, s15, s0
  751              	.LVL58:
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 43
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cci6yJh8.s 			page 43
 
 
  752              	.L29:
@@ -2578,7 +2578,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 1
  142:dsp/pvoc/frame_transformation.cpp ****     for(int32_t i = 0; i < size_; ++i)
  795              		.loc 2 142 5 is_stmt 0 discriminator 2 view .LVU251
  796 009a F1E7     		b	.L32
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 44
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cci6yJh8.s 			page 44
 
 
  797              	.LVL64:
@@ -2638,7 +2638,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 1
  151:dsp/pvoc/frame_transformation.cpp ****     float*    real      = &fft_data[0];
  842              		.loc 2 151 1 view .LVU261
  843 0008 F8B5     		push	{r3, r4, r5, r6, r7, lr}
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 45
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cci6yJh8.s 			page 45
 
 
  844              		.cfi_def_cfa_offset 24
@@ -2698,7 +2698,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 1
  894              	.LBB177:
  157:dsp/pvoc/frame_transformation.cpp ****     {
  158:dsp/pvoc/frame_transformation.cpp ****         fast_p2r(magnitude[i], angle[i], &real[i], &imag[i]);
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 46
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cci6yJh8.s 			page 46
 
 
  159:dsp/pvoc/frame_transformation.cpp ****     }
@@ -2758,7 +2758,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 1
   19:dsp/pvoc/frame_transformation.h **** // LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
   20:dsp/pvoc/frame_transformation.h **** // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
   21:dsp/pvoc/frame_transformation.h **** // THE SOFTWARE.
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 47
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cci6yJh8.s 			page 47
 
 
   22:dsp/pvoc/frame_transformation.h **** //
@@ -2818,7 +2818,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 1
  931              	.LVL78:
  932              	.LBB176:
  933              	.LBI173:
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 48
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cci6yJh8.s 			page 48
 
 
   62:dsp/pvoc/frame_transformation.h ****     {
@@ -2878,7 +2878,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 1
  980 008c 2246     		mov	r2, r4
  981 008e 2846     		mov	r0, r5
  982 0090 0021     		movs	r1, #0
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 49
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cci6yJh8.s 			page 49
 
 
  983              	.LBE179:
@@ -2938,7 +2938,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 1
  175:dsp/pvoc/frame_transformation.cpp ****                 float held = 0.0;
  176:dsp/pvoc/frame_transformation.cpp ****                 for(int32_t i = 0; i < size_; ++i)
  177:dsp/pvoc/frame_transformation.cpp ****                 {
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 50
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cci6yJh8.s 			page 50
 
 
  178:dsp/pvoc/frame_transformation.cpp ****                     if((static_cast<int16_t>(rand() >> 16) & 15) == 0)
@@ -2998,7 +2998,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 1
  232:dsp/pvoc/frame_transformation.cpp ****     if(amount <= 0.48f)
  233:dsp/pvoc/frame_transformation.cpp ****     {
  234:dsp/pvoc/frame_transformation.cpp ****         amount = amount * 2.0f;
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 51
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cci6yJh8.s 			page 51
 
 
  235:dsp/pvoc/frame_transformation.cpp ****         float scale_down
@@ -3058,7 +3058,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 1
  1039 0002 8768     		ldr	r7, [r0, #8]
  272:dsp/pvoc/frame_transformation.cpp ****     float bin_width = 1.0f / static_cast<float>(size_);
  1040              		.loc 2 272 1 view .LVU314
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 52
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cci6yJh8.s 			page 52
 
 
  1041 0004 0E46     		mov	r6, r1
@@ -3118,7 +3118,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 1
  1087              	.LBE181:
  278:dsp/pvoc/frame_transformation.cpp ****     MAKE_INTEGRAL_FRACTIONAL(amount);
  1088              		.loc 2 278 5 view .LVU329
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 53
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cci6yJh8.s 			page 53
 
 
  1089 003a 30EE470A 		vsub.f32	s0, s0, s14
@@ -3178,7 +3178,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 1
  1131              	.LVL97:
  279:dsp/pvoc/frame_transformation.cpp ****     {
  1132              		.loc 2 279 26 discriminator 2 view .LVU345
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 54
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cci6yJh8.s 			page 54
 
 
  1133 0056 F2D1     		bne	.L49
@@ -3238,7 +3238,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 1
  1170              		.loc 2 294 9 is_stmt 1 discriminator 2 view .LVU360
  295:dsp/pvoc/frame_transformation.cpp ****         xf_polar[i] = Interpolate(source, wf, 1.0f);
  1171              		.loc 2 295 34 is_stmt 0 discriminator 2 view .LVU361
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 55
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cci6yJh8.s 			page 55
 
 
  1172 0078 3046     		mov	r0, r6
@@ -3298,7 +3298,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 1
  1214              		@ sp needed
  1215 00a8 BDEC088B 		vldm	sp!, {d8-d11}
  1216              		.cfi_restore 86
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 56
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cci6yJh8.s 			page 56
 
 
  1217              		.cfi_restore 87
@@ -3358,7 +3358,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 1
  1266              		.cfi_def_cfa_offset 48
  1267              		.cfi_offset 80, -48
  1268              		.cfi_offset 81, -44
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 57
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cci6yJh8.s 			page 57
 
 
  1269              		.cfi_offset 82, -40
@@ -3418,7 +3418,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 1
  1310              	.LBB225:
  1311              	.LBI225:
  463:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****     {
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 58
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cci6yJh8.s 			page 58
 
 
  1312              		.loc 3 463 5 view .LVU396
@@ -3478,7 +3478,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 1
  1336              		.loc 2 332 5 is_stmt 1 view .LVU402
  1337              		.loc 2 332 31 is_stmt 0 view .LVU403
  1338 0034 BA68     		ldr	r2, [r7, #8]
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 59
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cci6yJh8.s 			page 59
 
 
  1339              	.LVL119:
@@ -3538,7 +3538,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 1
  1384              		.cfi_restore 8
  1385              		.cfi_restore 7
  1386              		.cfi_restore 6
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 60
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cci6yJh8.s 			page 60
 
 
  1387              		.cfi_restore 5
@@ -3598,7 +3598,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 1
  313:dsp/pvoc/frame_transformation.cpp ****         {
  1432              		.loc 2 313 30 is_stmt 1 discriminator 3 view .LVU422
  1433 0060 C845     		cmp	r8, r9
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 61
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cci6yJh8.s 			page 61
 
 
  1434 0062 E7DD     		ble	.L58
@@ -3658,7 +3658,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 1
  1474 0080 0021     		movs	r1, #0
  1475              	.LVL131:
  873:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****     }
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 62
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cci6yJh8.s 			page 62
 
 
  1476              		.loc 3 873 11 view .LVU438
@@ -3718,7 +3718,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 1
  327:dsp/pvoc/frame_transformation.cpp ****             temp[index_integral + 1] += index_fractional * source[i];
  1518              		.loc 2 327 13 is_stmt 1 discriminator 2 view .LVU451
  327:dsp/pvoc/frame_transformation.cpp ****             temp[index_integral + 1] += index_fractional * source[i];
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 63
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cci6yJh8.s 			page 63
 
 
  1519              		.loc 2 327 34 is_stmt 0 discriminator 2 view .LVU452
@@ -3778,7 +3778,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 1
  1564              		.syntax unified
  1565              		.thumb
  1566              		.thumb_func
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 64
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cci6yJh8.s 			page 64
 
 
  1567              		.fpu fpv5-d16
@@ -3838,7 +3838,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 1
  1602              		.cfi_offset 80, -48
  1603              		.cfi_offset 81, -44
  1604              		.cfi_offset 82, -40
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 65
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cci6yJh8.s 			page 65
 
 
  1605              		.cfi_offset 83, -36
@@ -3898,7 +3898,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 1
  1641              	.LBB288:
  1642              		.loc 2 349 5 view .LVU491
  1643 0046 F4EEC70A 		vcmpe.f32	s1, s14
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 66
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cci6yJh8.s 			page 66
 
 
  1644              	.LBE288:
@@ -3958,7 +3958,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 1
  354:dsp/pvoc/frame_transformation.cpp ****             gain_b *= 1.0f - feedback;
  1685              		.loc 2 354 13 view .LVU502
  354:dsp/pvoc/frame_transformation.cpp ****             gain_b *= 1.0f - feedback;
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 67
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cci6yJh8.s 			page 67
 
 
  1686              		.loc 2 354 28 is_stmt 0 view .LVU503
@@ -4018,7 +4018,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 1
  1729 0092 E8EEA67A 		vfma.f32	s15, s17, s13
  1730              	.LVL157:
  137:./stmtemp.h   **** }
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 68
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cci6yJh8.s 			page 68
 
 
  1731              		.loc 1 137 26 discriminator 2 view .LVU519
@@ -4078,7 +4078,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 1
  1771              		.loc 2 365 19 view .LVU534
  1772 00b0 9FED356A 		vldr.32	s12, .L87
  1773 00b4 F0EE476A 		vmov.f32	s13, s14
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 69
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cci6yJh8.s 			page 69
 
 
  1774              	.LBB272:
@@ -4138,7 +4138,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 1
  1807              		.loc 2 369 13 is_stmt 1 view .LVU549
  369:dsp/pvoc/frame_transformation.cpp ****             float gain_old_a = 1.0f - gain_a * (1.0f - t);
  1808              		.loc 2 369 19 is_stmt 0 view .LVU550
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 70
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cci6yJh8.s 			page 70
 
 
  1809 00e2 28EE077A 		vmul.f32	s14, s16, s14
@@ -4198,7 +4198,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 1
  372:dsp/pvoc/frame_transformation.cpp ****             {
  1853              		.loc 2 372 13 is_stmt 0 discriminator 2 view .LVU569
  1854 0110 E9E7     		b	.L77
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 71
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cci6yJh8.s 			page 71
 
 
  1855              	.LVL177:
@@ -4258,7 +4258,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 1
  1894              		.loc 2 387 13 view .LVU582
  1895              	.LVL182:
  1896              		.loc 2 387 32 is_stmt 0 view .LVU583
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 72
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cci6yJh8.s 			page 72
 
 
  1897 0138 B7EC019A 		vldmia.32	r7!, {s18}
@@ -4318,7 +4318,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 1
  1939              	.LVL190:
  137:./stmtemp.h   **** }
  1940              		.loc 1 137 26 view .LVU597
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 73
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cci6yJh8.s 			page 73
 
 
  1941              	.LBE282:
@@ -4378,7 +4378,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 1
  1983              	.LVL196:
  1984              		.loc 2 397 1 view .LVU611
  1985 0184 BDE8F883 		pop	{r3, r4, r5, r6, r7, r8, r9, pc}
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 74
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cci6yJh8.s 			page 74
 
 
  1986              	.LVL197:
@@ -4438,7 +4438,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 1
  2032              	.LBE291:
  402:dsp/pvoc/frame_transformation.cpp ****     int32_t index_int        = static_cast<int32_t>(index_float);
  2033              		.loc 2 402 13 view .LVU621
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 75
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cci6yJh8.s 			page 75
 
 
  2034 0014 BDEEE77A 		vcvt.s32.f32	s14, s15
@@ -4498,7 +4498,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 1
  2076              	.LVL205:
  2077              		.loc 2 408 32 discriminator 2 view .LVU637
  2078 0050 F2EC016A 		vldmia.32	r2!, {s13}
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 76
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cci6yJh8.s 			page 76
 
 
  2079              	.LVL206:
@@ -4558,7 +4558,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 1
    6:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h **** // software; you can redistribute it and/or modify it under the
    7:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h **** // terms of the GNU General Public License as published by the
    8:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h **** // Free Software Foundation; either version 3, or (at your option)
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 77
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cci6yJh8.s 			page 77
 
 
    9:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h **** // any later version.
@@ -4618,7 +4618,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 1
   63:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h **** #include <bits/predefined_ops.h>
   64:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h **** 
   65:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h **** #if __cplusplus >= 201103L
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 78
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cci6yJh8.s 			page 78
 
 
   66:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h **** #include <bits/uniform_int_dist.h>
@@ -4678,7 +4678,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 1
  120:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h **** 	if (!__pred(__first))
  121:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h **** 	  break;
  122:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h ****       return __first;
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 79
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cci6yJh8.s 			page 79
 
 
  123:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h ****     }
@@ -4738,7 +4738,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 1
  177:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h **** 	      if (++__current == __last1)
  178:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h **** 		return __last1;
  179:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h **** 	    }
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 80
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cci6yJh8.s 			page 80
 
 
  180:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h **** 	  ++__first1;
@@ -4798,7 +4798,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 1
  234:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h ****       _DistanceType __tailSize = __last - __first;
  235:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h ****       _DistanceType __remainder = __count;
  236:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h **** 
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 81
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cci6yJh8.s 			page 81
 
 
  237:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h ****       while (__remainder <= __tailSize) // the main loop...
@@ -4858,7 +4858,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 1
  291:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h **** 	    return __result;
  292:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h **** 	  else
  293:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h **** 	    {
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 82
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cci6yJh8.s 			page 82
 
 
  294:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h **** 	      __result = __new_result;
@@ -4918,7 +4918,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 1
  348:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h ****    *  [0,__last2-__first2), or @p __last1 if no such iterator exists.
  349:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h ****    *
  350:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h ****    *  Searches the range @p [__first1,__last1) for a sub-sequence that
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 83
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cci6yJh8.s 			page 83
 
 
  351:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h ****    *  compares equal value-by-value with the sequence given by @p
@@ -4978,7 +4978,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 1
  405:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h ****    *
  406:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h ****    *  Because the sub-sequence must lie completely within the range @p
  407:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h ****    *  [__first1,__last1) it must start at a position less than @p
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 84
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cci6yJh8.s 			page 84
 
 
  408:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h ****    *  __last1-(__last2-__first2) where @p __last2-__first2 is the
@@ -5038,7 +5038,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 1
  462:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h ****    *  @return  True if the check is true, false otherwise.
  463:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h ****    *
  464:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h ****    *  Returns true if @p __pred is false for each element in the range
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 85
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cci6yJh8.s 			page 85
 
 
  465:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h ****    *  @p [__first,__last), and false otherwise.
@@ -5098,7 +5098,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 1
  519:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h ****    *  @ingroup mutating_algorithms
  520:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h ****    *  @param  __first  An input iterator.
  521:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h ****    *  @param  __last   An input iterator.
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 86
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cci6yJh8.s 			page 86
 
 
  522:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h ****    *  @param  __pred   A predicate.
@@ -5158,7 +5158,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 1
  576:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h **** 	      ++__first;
  577:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h **** 	      __len = __len - __half - 1;
  578:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h **** 	    }
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 87
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cci6yJh8.s 			page 87
 
 
  579:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h **** 	  else
@@ -5218,7 +5218,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 1
  633:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h **** 
  634:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h ****   /**
  635:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h ****    *  @brief Copy a sequence, removing elements for which a predicate is true.
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 88
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cci6yJh8.s 			page 88
 
 
  636:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h ****    *  @ingroup mutating_algorithms
@@ -5278,7 +5278,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 1
  690:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h ****     {
  691:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h ****       // concept requirements
  692:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h ****       __glibcxx_function_requires(_InputIteratorConcept<_InputIterator>)
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 89
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cci6yJh8.s 			page 89
 
 
  693:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h ****       __glibcxx_function_requires(_OutputIteratorConcept<_OutputIterator,
@@ -5338,7 +5338,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 1
  747:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h ****     inline _OutputIterator
  748:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h ****     __copy_n(_RandomAccessIterator __first, _Size __n,
  749:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h **** 	     _OutputIterator __result, random_access_iterator_tag)
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 90
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cci6yJh8.s 			page 90
 
 
  750:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h ****     { return std::copy(__first, __first + __n, __result); }
@@ -5398,7 +5398,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 1
  804:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h ****       // concept requirements
  805:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h ****       __glibcxx_function_requires(_InputIteratorConcept<_InputIterator>)
  806:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h ****       __glibcxx_function_requires(_OutputIteratorConcept<_OutputIterator1,
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 91
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cci6yJh8.s 			page 91
 
 
  807:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h **** 	    typename iterator_traits<_InputIterator>::value_type>)
@@ -5458,7 +5458,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 1
  861:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h ****    *  remove() is stable, so the relative order of elements that are
  862:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h ****    *  not removed is unchanged.
  863:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h ****    *
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 92
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cci6yJh8.s 			page 92
 
 
  864:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h ****    *  Elements between the end of the resulting sequence and @p __last
@@ -5518,7 +5518,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 1
  918:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h ****   template<typename _ForwardIterator, typename _BinaryPredicate>
  919:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h ****     _GLIBCXX20_CONSTEXPR
  920:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h ****     _ForwardIterator
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 93
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cci6yJh8.s 			page 93
 
 
  921:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h ****     __adjacent_find(_ForwardIterator __first, _ForwardIterator __last,
@@ -5578,7 +5578,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 1
  975:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h ****       // concept requirements
  976:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h ****       __glibcxx_function_requires(_Mutable_ForwardIteratorConcept<
  977:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h **** 				  _ForwardIterator>)
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 94
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cci6yJh8.s 			page 94
 
 
  978:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h ****       __glibcxx_function_requires(_EqualityComparableConcept<
@@ -5638,7 +5638,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 1
 1032:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h ****     {
 1033:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h ****       // concept requirements -- iterators already checked
 1034:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h ****       __glibcxx_function_requires(_BinaryPredicateConcept<_BinaryPredicate,
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 95
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cci6yJh8.s 			page 95
 
 
 1035:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h **** 	  typename iterator_traits<_ForwardIterator>::value_type,
@@ -5698,7 +5698,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 1
 1089:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h **** 	   typename _BinaryPredicate>
 1090:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h ****     _GLIBCXX20_CONSTEXPR
 1091:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h ****     _ForwardIterator
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 96
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cci6yJh8.s 			page 96
 
 
 1092:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h ****     __unique_copy(_InputIterator __first, _InputIterator __last,
@@ -5758,7 +5758,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 1
 1146:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h **** 	  --__last;
 1147:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h **** 	}
 1148:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h ****     }
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 97
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cci6yJh8.s 			page 97
 
 
 1149:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h **** 
@@ -5818,7 +5818,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 1
 1203:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h ****       while (__first != __last)
 1204:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h **** 	{
 1205:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h **** 	  --__last;
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 98
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cci6yJh8.s 			page 98
 
 
 1206:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h **** 	  *__result = *__last;
@@ -5878,7 +5878,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 1
 1260:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h ****       __first2 = __middle;
 1261:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h **** 
 1262:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h ****       while (__first2 != __last)
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 99
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cci6yJh8.s 			page 99
 
 
 1263:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h **** 	{
@@ -5938,7 +5938,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 1
 1317:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h ****     _RandomAccessIterator
 1318:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h ****     __rotate(_RandomAccessIterator __first,
 1319:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h **** 	     _RandomAccessIterator __middle,
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 100
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cci6yJh8.s 			page 100
 
 
 1320:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h **** 	     _RandomAccessIterator __last,
@@ -5998,7 +5998,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 1
 1374:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h **** 	    {
 1375:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h **** 	      __k = __n - __k;
 1376:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h **** 	      if (__is_pod(_ValueType) && __k == 1)
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 101
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cci6yJh8.s 			page 101
 
 
 1377:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h **** 		{
@@ -6058,7 +6058,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 1
 1431:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h ****       __glibcxx_requires_valid_range(__first, __middle);
 1432:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h ****       __glibcxx_requires_valid_range(__middle, __last);
 1433:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h **** 
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 102
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cci6yJh8.s 			page 102
 
 
 1434:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h ****       return std::__rotate(__first, __middle, __last,
@@ -6118,7 +6118,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 1
 1488:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h **** 	if (++__first == __last)
 1489:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h **** 	  return __first;
 1490:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h **** 
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 103
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cci6yJh8.s 			page 103
 
 
 1491:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h ****       _ForwardIterator __next = __first;
@@ -6178,7 +6178,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 1
 1545:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h **** 				_Predicate __pred, _Distance __len,
 1546:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h **** 				_Pointer __buffer,
 1547:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h **** 				_Distance __buffer_size)
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 104
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cci6yJh8.s 			page 104
 
 
 1548:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h ****     {
@@ -6238,7 +6238,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 1
 1602:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h ****     _ForwardIterator
 1603:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h ****     __stable_partition(_ForwardIterator __first, _ForwardIterator __last,
 1604:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h **** 		       _Predicate __pred)
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 105
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cci6yJh8.s 			page 105
 
 
 1605:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h ****     {
@@ -6298,7 +6298,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 1
 1659:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h ****   template<typename _RandomAccessIterator, typename _Compare>
 1660:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h ****     _GLIBCXX20_CONSTEXPR
 1661:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h ****     void
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 106
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cci6yJh8.s 			page 106
 
 
 1662:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h ****     __heap_select(_RandomAccessIterator __first,
@@ -6358,7 +6358,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 1
 1716:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h ****    *  @param  __last    Another iterator.
 1717:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h ****    *  @param  __result_first   A random-access iterator.
 1718:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h ****    *  @param  __result_last    Another random-access iterator.
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 107
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cci6yJh8.s 			page 107
 
 
 1719:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h ****    *  @return   An iterator indicating the end of the resulting sequence.
@@ -6418,7 +6418,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 1
 1773:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h ****    *  elements to be copied, @p N, is the smaller of @p (__last-__first) and
 1774:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h ****    *  @p (__result_last-__result_first).
 1775:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h ****    *  After the sort if @e i and @e j are iterators in the range
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 108
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cci6yJh8.s 			page 108
 
 
 1776:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h ****    *  @p [__result_first,__result_first+N) such that i precedes j then
@@ -6478,7 +6478,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 1
 1830:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h **** 	  --__next;
 1831:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h **** 	}
 1832:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h ****       *__last = _GLIBCXX_MOVE(__val);
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 109
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cci6yJh8.s 			page 109
 
 
 1833:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h ****     }
@@ -6538,7 +6538,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 1
 1887:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h **** 	  std::__unguarded_insertion_sort(__first + int(_S_threshold), __last,
 1888:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h **** 					  __comp);
 1889:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h **** 	}
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 110
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cci6yJh8.s 			page 110
 
 
 1890:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h ****       else
@@ -6598,7 +6598,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 1
 1944:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h ****     void
 1945:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h ****     __introsort_loop(_RandomAccessIterator __first,
 1946:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h **** 		     _RandomAccessIterator __last,
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 111
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cci6yJh8.s 			page 111
 
 
 1947:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h **** 		     _Size __depth_limit, _Compare __comp)
@@ -6658,7 +6658,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 1
 2001:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h **** 	    __first = __cut;
 2002:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h **** 	  else
 2003:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h **** 	    __last = __cut;
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 112
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cci6yJh8.s 			page 112
 
 
 2004:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h **** 	}
@@ -6718,7 +6718,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 1
 2058:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h **** 	  _DistanceType __half = __len >> 1;
 2059:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h **** 	  _ForwardIterator __middle = __first;
 2060:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h **** 	  std::advance(__middle, __half);
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 113
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cci6yJh8.s 			page 113
 
 
 2061:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h **** 	  if (__comp(__val, __middle))
@@ -6778,7 +6778,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 1
 2115:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h ****   template<typename _ForwardIterator, typename _Tp, typename _Compare>
 2116:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h ****     _GLIBCXX20_CONSTEXPR
 2117:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h ****     inline _ForwardIterator
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 114
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cci6yJh8.s 			page 114
 
 
 2118:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h ****     upper_bound(_ForwardIterator __first, _ForwardIterator __last,
@@ -6838,7 +6838,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 1
 2172:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h ****    *  @brief Finds the largest subrange in which @p __val could be inserted
 2173:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h ****    *         at any place in it without changing the ordering.
 2174:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h ****    *  @ingroup binary_search_algorithms
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 115
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cci6yJh8.s 			page 115
 
 
 2175:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h ****    *  @param  __first   An iterator.
@@ -6898,7 +6898,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 1
 2229:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h **** 		const _Tp& __val, _Compare __comp)
 2230:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h ****     {
 2231:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h ****       // concept requirements
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 116
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cci6yJh8.s 			page 116
 
 
 2232:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h ****       __glibcxx_function_requires(_ForwardIteratorConcept<_ForwardIterator>)
@@ -6958,7 +6958,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 1
 2286:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h ****    *
 2287:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h ****    *  Note that this does not actually return an iterator to @p __val.  For
 2288:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h ****    *  that, use std::find or a container's specialized find member functions.
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 117
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cci6yJh8.s 			page 117
 
 
 2289:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h ****    *
@@ -7018,7 +7018,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 1
 2343:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h ****   template<typename _BidirectionalIterator1, typename _BidirectionalIterator2,
 2344:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h **** 	   typename _BidirectionalIterator3, typename _Compare>
 2345:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h ****     void
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 118
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cci6yJh8.s 			page 118
 
 
 2346:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h ****     __move_merge_adaptive_backward(_BidirectionalIterator1 __first1,
@@ -7078,7 +7078,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 1
 2400:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h **** 	    {
 2401:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h **** 	      __buffer_end = _GLIBCXX_MOVE3(__middle, __last, __buffer);
 2402:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h **** 	      _GLIBCXX_MOVE_BACKWARD3(__first, __middle, __last);
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 119
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cci6yJh8.s 			page 119
 
 
 2403:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h **** 	      return _GLIBCXX_MOVE3(__buffer, __buffer_end, __first);
@@ -7138,7 +7138,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 1
 2457:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h **** 		= std::__lower_bound(__middle, __last, *__first_cut,
 2458:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h **** 				     __gnu_cxx::__ops::__iter_comp_val(__comp));
 2459:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h **** 	      __len22 = std::distance(__middle, __second_cut);
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 120
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cci6yJh8.s 			page 120
 
 
 2460:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h **** 	    }
@@ -7198,7 +7198,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 1
 2514:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h **** 				 __gnu_cxx::__ops::__iter_comp_val(__comp));
 2515:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h **** 	  __len22 = std::distance(__middle, __second_cut);
 2516:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h **** 	}
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 121
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cci6yJh8.s 			page 121
 
 
 2517:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h ****       else
@@ -7258,7 +7258,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 1
 2571:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h ****    *  @return  Nothing.
 2572:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h ****    *
 2573:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h ****    *  Merges two sorted and consecutive ranges, [__first,__middle) and
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 122
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cci6yJh8.s 			page 122
 
 
 2574:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h ****    *  [__middle,__last), and puts the result in [__first,__last).  The
@@ -7318,7 +7318,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 1
 2628:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h **** 		  _BidirectionalIterator __last,
 2629:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h **** 		  _Compare __comp)
 2630:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h ****     {
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 123
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cci6yJh8.s 			page 123
 
 
 2631:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h ****       // concept requirements
@@ -7378,7 +7378,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 1
 2685:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h **** 	  __result = std::__move_merge(__first, __first + __step_size,
 2686:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h **** 				       __first + __step_size,
 2687:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h **** 				       __first + __two_step,
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 124
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cci6yJh8.s 			page 124
 
 
 2688:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h **** 				       __result, __comp);
@@ -7438,7 +7438,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 1
 2742:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h **** 	   typename _Distance, typename _Compare>
 2743:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h ****     void
 2744:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h ****     __stable_sort_adaptive(_RandomAccessIterator __first,
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 125
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cci6yJh8.s 			page 125
 
 
 2745:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h **** 			   _RandomAccessIterator __last,
@@ -7498,7 +7498,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 1
 2799:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h ****     _GLIBCXX20_CONSTEXPR
 2800:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h ****     bool
 2801:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h ****     __includes(_InputIterator1 __first1, _InputIterator1 __last1,
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 126
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cci6yJh8.s 			page 126
 
 
 2802:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h **** 	       _InputIterator2 __first2, _InputIterator2 __last2,
@@ -7558,7 +7558,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 1
 2856:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h **** 
 2857:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h ****       return std::__includes(__first1, __last1, __first2, __last2,
 2858:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h **** 			     __gnu_cxx::__ops::__iter_less_iter());
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 127
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cci6yJh8.s 			page 127
 
 
 2859:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h ****     }
@@ -7618,7 +7618,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 1
 2913:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h ****   // stable_sort
 2914:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h ****   // set_symmetric_difference
 2915:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h ****   // min_element
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 128
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cci6yJh8.s 			page 128
 
 
 2916:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h ****   // max_element
@@ -7678,7 +7678,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 1
 2970:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h ****     inline bool
 2971:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h ****     next_permutation(_BidirectionalIterator __first,
 2972:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h **** 		     _BidirectionalIterator __last)
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 129
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cci6yJh8.s 			page 129
 
 
 2973:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h ****     {
@@ -7738,7 +7738,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 1
 3027:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h **** 	return false;
 3028:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h ****       _BidirectionalIterator __i = __first;
 3029:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h ****       ++__i;
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 130
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cci6yJh8.s 			page 130
 
 
 3030:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h ****       if (__i == __last)
@@ -7798,7 +7798,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 1
 3084:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h **** 
 3085:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h ****       return std::__prev_permutation(__first, __last,
 3086:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h **** 				     __gnu_cxx::__ops::__iter_less_iter());
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 131
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cci6yJh8.s 			page 131
 
 
 3087:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h ****     }
@@ -7858,7 +7858,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 1
 3141:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h **** 
 3142:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h ****   /**
 3143:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h ****    *  @brief Copy a sequence, replacing each element of one value with another
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 132
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cci6yJh8.s 			page 132
 
 
 3144:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h ****    *         value.
@@ -7918,7 +7918,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 1
 3198:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h ****     {
 3199:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h ****       // concept requirements
 3200:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h ****       __glibcxx_function_requires(_InputIteratorConcept<_InputIterator>)
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 133
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cci6yJh8.s 			page 133
 
 
 3201:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h ****       __glibcxx_function_requires(_OutputIteratorConcept<_OutputIterator,
@@ -7978,7 +7978,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 1
 3255:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h ****       return __next;
 3256:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h ****     }
 3257:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h **** 
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 134
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cci6yJh8.s 			page 134
 
 
 3258:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h ****   /**
@@ -8038,7 +8038,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 1
 3312:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h ****    *  @param  __a  A thing of arbitrary type.
 3313:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h ****    *  @param  __b  Another thing of arbitrary type.
 3314:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h ****    *  @return A pair(__b, __a) if __b is smaller than __a, pair(__a,
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 135
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cci6yJh8.s 			page 135
 
 
 3315:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h ****    *  __b) otherwise.
@@ -8098,7 +8098,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 1
 3369:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h **** 
 3370:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h ****       __first = __next;
 3371:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h ****       ++__first;
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 136
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cci6yJh8.s 			page 136
 
 
 3372:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h **** 
@@ -8158,7 +8158,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 1
 3426:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h **** 	    typename iterator_traits<_ForwardIterator>::value_type>)
 3427:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h ****       __glibcxx_requires_valid_range(__first, __last);
 3428:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h ****       __glibcxx_requires_irreflexive(__first, __last);
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 137
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cci6yJh8.s 			page 137
 
 
 3429:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h **** 
@@ -8218,7 +8218,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 1
 3483:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h ****   template<typename _Tp, typename _Compare>
 3484:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h ****     _GLIBCXX14_CONSTEXPR
 3485:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h ****     inline _Tp
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 138
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cci6yJh8.s 			page 138
 
 
 3486:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h ****     max(initializer_list<_Tp> __l, _Compare __comp)
@@ -8278,7 +8278,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 1
 3540:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h ****     }
 3541:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h **** 
 3542:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h **** #if __cplusplus > 201103L
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 139
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cci6yJh8.s 			page 139
 
 
 3543:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h ****   template<typename _ForwardIterator1, typename _ForwardIterator2,
@@ -8338,7 +8338,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 1
 3597:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h **** 	      || std::__count_if(__scan, __last1,
 3598:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h **** 			__gnu_cxx::__ops::__iter_comp_iter(__pred, __scan))
 3599:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h **** 	      != __matches)
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 140
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cci6yJh8.s 			page 140
 
 
 3600:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h **** 	    return false;
@@ -8398,7 +8398,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 1
 3654:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h ****       __glibcxx_requires_valid_range(__first1, __last1);
 3655:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h ****       __glibcxx_requires_valid_range(__first2, __last2);
 3656:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h **** 
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 141
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cci6yJh8.s 			page 141
 
 
 3657:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h ****       return std::__is_permutation(__first1, __last1, __first2, __last2,
@@ -8458,7 +8458,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 1
 3711:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h ****    *  Requires: __b0 * __b1 <= __g.max() - __g.min().
 3712:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h ****    *
 3713:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h ****    *  Using uniform_int_distribution with a range that is very
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 142
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cci6yJh8.s 			page 142
 
 
 3714:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h ****    *  small relative to the range of the generator ends up wasting
@@ -8518,7 +8518,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 1
 3768:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h ****       typedef typename common_type<typename _Gen::result_type, __ud_type>::type
 3769:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h **** 	__uc_type;
 3770:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h **** 
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 143
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cci6yJh8.s 			page 143
 
 
 3771:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h ****       const __uc_type __urngrange = __g.max() - __g.min();
@@ -8578,7 +8578,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 1
 3825:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h ****    *
 3826:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h ****    *  Applies the function object @p __f to each element in the range
 3827:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h ****    *  @p [first,last).  @p __f must not modify the order of the sequence.
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 144
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cci6yJh8.s 			page 144
 
 
 3828:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h ****    *  If @p __f has a return value it is ignored.
@@ -8638,7 +8638,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 1
 3882:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h **** 
 3883:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h ****   /**
 3884:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h ****    *  @brief Find the first occurrence of a value in a sequence.
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 145
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cci6yJh8.s 			page 145
 
 
 3885:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h ****    *  @ingroup non_mutating_algorithms
@@ -8698,7 +8698,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 1
 3939:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h ****    *  @param  __last2   End of match candidates.
 3940:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h ****    *  @return   The first iterator @c i in the range
 3941:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h ****    *  @p [__first1,__last1) such that @c *i == @p *(i2) such that i2 is an
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 146
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cci6yJh8.s 			page 146
 
 
 3942:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h ****    *  iterator in [__first2,__last2), or @p __last1 if no such iterator exists.
@@ -8758,7 +8758,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 1
 3996:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h **** 		  _BinaryPredicate __comp)
 3997:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h ****     {
 3998:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h ****       // concept requirements
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 147
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cci6yJh8.s 			page 147
 
 
 3999:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h ****       __glibcxx_function_requires(_InputIteratorConcept<_InputIterator>)
@@ -8818,7 +8818,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 1
 4053:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h **** 		  _BinaryPredicate __binary_pred)
 4054:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h ****     {
 4055:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h ****       // concept requirements
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 148
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cci6yJh8.s 			page 148
 
 
 4056:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h ****       __glibcxx_function_requires(_ForwardIteratorConcept<_ForwardIterator>)
@@ -8878,7 +8878,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 1
 4110:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h ****       return std::__count_if(__first, __last,
 4111:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h **** 			     __gnu_cxx::__ops::__pred_iter(__pred));
 4112:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h ****     }
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 149
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cci6yJh8.s 			page 149
 
 
 4113:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h **** 
@@ -8938,7 +8938,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 1
 4167:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h ****    *  @return   The first iterator @c i in the range
 4168:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h ****    *  @p [__first1,__last1-(__last2-__first2)) such that
 4169:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h ****    *  @p __predicate(*(i+N),*(__first2+N)) is true for each @c N in the range
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 150
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cci6yJh8.s 			page 150
 
 
 4170:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h ****    *  @p [0,__last2-__first2), or @p __last1 if no such iterator exists.
@@ -8998,7 +8998,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 1
 4224:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h ****       __glibcxx_function_requires(_EqualOpConcept<
 4225:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h **** 	    typename iterator_traits<_ForwardIterator>::value_type, _Tp>)
 4226:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h ****       __glibcxx_requires_valid_range(__first, __last);
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 151
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cci6yJh8.s 			page 151
 
 
 4227:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h **** 
@@ -9058,7 +9058,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 1
 4281:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h ****     { return __searcher(__first, __last).first; }
 4282:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h **** #endif
 4283:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h **** 
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 152
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cci6yJh8.s 			page 152
 
 
 4284:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h ****   /**
@@ -9118,7 +9118,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 1
 4338:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h ****   template<typename _InputIterator1, typename _InputIterator2,
 4339:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h **** 	   typename _OutputIterator, typename _BinaryOperation>
 4340:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h ****     _GLIBCXX20_CONSTEXPR
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 153
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cci6yJh8.s 			page 153
 
 
 4341:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h ****     _OutputIterator
@@ -9178,7 +9178,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 1
 4395:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h ****    *  @ingroup mutating_algorithms
 4396:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h ****    *  @param  __first      A forward iterator.
 4397:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h ****    *  @param  __last       A forward iterator.
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 154
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cci6yJh8.s 			page 154
 
 
 4398:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h ****    *  @param  __pred       A predicate.
@@ -9238,7 +9238,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 1
 4452:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h ****     }
 4453:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h **** 
 4454:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h ****   /**
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 155
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cci6yJh8.s 			page 155
 
 
 4455:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h ****    *  @brief Assign the result of a function object to each value in a
@@ -9298,7 +9298,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 1
 4509:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h ****   */
 4510:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h ****   template<typename _InputIterator, typename _OutputIterator>
 4511:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h ****     _GLIBCXX20_CONSTEXPR
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 156
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cci6yJh8.s 			page 156
 
 
 4512:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h ****     inline _OutputIterator
@@ -9358,7 +9358,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 1
 4566:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h **** 	return __result;
 4567:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h ****       return std::__unique_copy(__first, __last, __result,
 4568:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h **** 			__gnu_cxx::__ops::__iter_comp_iter(__binary_pred),
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 157
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cci6yJh8.s 			page 157
 
 
 4569:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h **** 				std::__iterator_category(__first),
@@ -9418,7 +9418,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 1
 4623:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h **** #if __cplusplus >= 201103L
 4624:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h **** 		   _RandomNumberGenerator&& __rand)
 4625:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h **** #else
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 158
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cci6yJh8.s 			page 158
 
 
 4626:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h **** 		   _RandomNumberGenerator& __rand)
@@ -9478,7 +9478,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 1
 4680:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h ****    *  @ingroup sorting_algorithms
 4681:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h ****    *  @param  __first   An iterator.
 4682:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h ****    *  @param  __middle  Another iterator.
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 159
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cci6yJh8.s 			page 159
 
 
 4683:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h ****    *  @param  __last    Another iterator.
@@ -9538,7 +9538,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 1
 4737:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h **** 		 _RandomAccessIterator __middle,
 4738:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h **** 		 _RandomAccessIterator __last,
 4739:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h **** 		 _Compare __comp)
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 160
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cci6yJh8.s 			page 160
 
 
 4740:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h ****     {
@@ -9598,7 +9598,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 1
 4794:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h ****    *  @brief Sort a sequence just enough to find a particular position
 4795:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h ****    *         using a predicate for comparison.
 4796:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h ****    *  @ingroup sorting_algorithms
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 161
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cci6yJh8.s 			page 161
 
 
 4797:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h ****    *  @param  __first   An iterator.
@@ -9658,7 +9658,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 1
 4851:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h ****     sort(_RandomAccessIterator __first, _RandomAccessIterator __last)
 4852:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h ****     {
 4853:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h ****       // concept requirements
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 162
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cci6yJh8.s 			page 162
 
 
 4854:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h ****       __glibcxx_function_requires(_Mutable_RandomAccessIteratorConcept<
@@ -9718,7 +9718,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 1
 4908:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h **** 	    {
 4909:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h **** 	      *__result = *__first2;
 4910:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h **** 	      ++__first2;
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 163
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cci6yJh8.s 			page 163
 
 
 4911:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h **** 	    }
@@ -9778,7 +9778,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 1
 4965:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h ****       return _GLIBCXX_STD_A::__merge(__first1, __last1,
 4966:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h **** 				     __first2, __last2, __result,
 4967:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h **** 				     __gnu_cxx::__ops::__iter_less_iter());
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 164
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cci6yJh8.s 			page 164
 
 
 4968:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h ****     }
@@ -9838,7 +9838,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 1
 5022:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h ****     inline void
 5023:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h ****     __stable_sort(_RandomAccessIterator __first, _RandomAccessIterator __last,
 5024:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h **** 		  _Compare __comp)
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 165
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cci6yJh8.s 			page 165
 
 
 5025:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h ****     {
@@ -9898,7 +9898,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 1
 5079:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h ****    *  @param  __last    Another iterator.
 5080:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h ****    *  @param  __comp    A comparison functor.
 5081:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h ****    *  @return  Nothing.
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 166
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cci6yJh8.s 			page 166
 
 
 5082:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h ****    *
@@ -9958,7 +9958,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 1
 5136:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h **** 	    }
 5137:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h **** 	  ++__result;
 5138:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h **** 	}
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 167
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cci6yJh8.s 			page 167
 
 
 5139:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h ****       return std::copy(__first2, __last2,
@@ -10018,7 +10018,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 1
 5193:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h ****   /**
 5194:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h ****    *  @brief Return the union of two sorted ranges using a comparison functor.
 5195:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h ****    *  @ingroup set_algorithms
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 168
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cci6yJh8.s 			page 168
 
 
 5196:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h ****    *  @param  __first1  Start of first range.
@@ -10078,7 +10078,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 1
 5250:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h **** 		       _InputIterator2 __first2, _InputIterator2 __last2,
 5251:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h **** 		       _OutputIterator __result, _Compare __comp)
 5252:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h ****     {
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 169
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cci6yJh8.s 			page 169
 
 
 5253:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h ****       while (__first1 != __last1 && __first2 != __last2)
@@ -10138,7 +10138,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 1
 5307:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h ****       __glibcxx_requires_irreflexive2(__first1, __last1);
 5308:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h ****       __glibcxx_requires_irreflexive2(__first2, __last2);
 5309:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h **** 
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 170
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cci6yJh8.s 			page 170
 
 
 5310:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h ****       return _GLIBCXX_STD_A::__set_intersection(__first1, __last1,
@@ -10198,7 +10198,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 1
 5364:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h **** 
 5365:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h ****   template<typename _InputIterator1, typename _InputIterator2,
 5366:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h **** 	   typename _OutputIterator,
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 171
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cci6yJh8.s 			page 171
 
 
 5367:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h **** 	   typename _Compare>
@@ -10258,7 +10258,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 1
 5421:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h ****       __glibcxx_function_requires(_InputIteratorConcept<_InputIterator2>)
 5422:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h ****       __glibcxx_function_requires(_OutputIteratorConcept<_OutputIterator,
 5423:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h **** 	    typename iterator_traits<_InputIterator1>::value_type>)
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 172
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cci6yJh8.s 			page 172
 
 
 5424:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h ****       __glibcxx_function_requires(_LessThanOpConcept<
@@ -10318,7 +10318,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 1
 5478:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h **** 	    typename iterator_traits<_InputIterator2>::value_type>)
 5479:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h ****       __glibcxx_function_requires(_BinaryPredicateConcept<_Compare,
 5480:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h **** 	    typename iterator_traits<_InputIterator2>::value_type,
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 173
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cci6yJh8.s 			page 173
 
 
 5481:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h **** 	    typename iterator_traits<_InputIterator1>::value_type>)
@@ -10378,7 +10378,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 1
 5535:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h ****    *  @ingroup set_algorithms
 5536:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h ****    *
 5537:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h ****    *  This operation iterates over both ranges, copying elements present in
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 174
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cci6yJh8.s 			page 174
 
 
 5538:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h ****    *  one range but not the other in order to the output range.  Iterators
@@ -10438,7 +10438,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 1
 5592:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h ****    *  iterator advances.  If an element is contained in both ranges according
 5593:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h ****    *  to @p __comp, no elements are copied and both ranges advance.  The output
 5594:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h ****    *  range may not overlap either input range.
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 175
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cci6yJh8.s 			page 175
 
 
 5595:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h ****   */
@@ -10498,7 +10498,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 1
 5649:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h ****   */
 5650:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h ****   template<typename _ForwardIterator>
 5651:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h ****     _GLIBCXX14_CONSTEXPR
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 176
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cci6yJh8.s 			page 176
 
 
 5652:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h ****     _ForwardIterator
@@ -10558,7 +10558,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 1
 5706:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h **** 
 5707:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h ****   /**
 5708:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h ****    *  @brief  Return the maximum element in a range.
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 177
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cci6yJh8.s 			page 177
 
 
 5709:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h ****    *  @ingroup sorting_algorithms
@@ -10618,7 +10618,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 1
   15:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\predefined_ops.h **** 
   16:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\predefined_ops.h **** // Under Section 7 of GPL version 3, you are granted additional
   17:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\predefined_ops.h **** // permissions described in the GCC Runtime Library Exception, version
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 178
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cci6yJh8.s 			page 178
 
 
   18:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\predefined_ops.h **** // 3.1, as published by the Free Software Foundation.
@@ -10678,7 +10678,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 1
 5721:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h ****       __glibcxx_function_requires(_LessThanComparableConcept<
 5722:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h **** 	    typename iterator_traits<_ForwardIterator>::value_type>)
 5723:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h ****       __glibcxx_requires_valid_range(__first, __last);
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 179
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cci6yJh8.s 			page 179
 
 
 5724:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algo.h ****       __glibcxx_requires_irreflexive(__first, __last);
@@ -10738,7 +10738,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 1
  2215 001a 5D       		.byte	(.L105-.L104)/2
  2216 001b 02       		.byte	(.L103-.L104)/2
  2217              		.p2align 1
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 180
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cci6yJh8.s 			page 180
 
 
  2218              	.L103:
@@ -10798,7 +10798,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 1
  2261              	.LBE311:
  175:dsp/pvoc/frame_transformation.cpp ****                 for(int32_t i = 0; i < size_; ++i)
  2262              		.loc 2 175 23 view .LVU675
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 181
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cci6yJh8.s 			page 181
 
 
  2263 004a 9FED2E8A 		vldr.32	s16, .L119
@@ -10858,7 +10858,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 1
  188:dsp/pvoc/frame_transformation.cpp ****             // Spectral shift up with aliasing.
  2302              		.loc 2 188 9 is_stmt 1 view .LVU691
  190:dsp/pvoc/frame_transformation.cpp ****                 float factor
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 182
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cci6yJh8.s 			page 182
 
 
  2303              		.loc 2 190 13 view .LVU692
@@ -10918,7 +10918,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 1
  2341 009e 06EE900A 		vmov	s13, r0	@ int
  196:dsp/pvoc/frame_transformation.cpp ****                     if(source >= size_)
  2342              		.loc 2 196 28 view .LVU709
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 183
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cci6yJh8.s 			page 183
 
 
  2343 00a2 77EE877A 		vadd.f32	s15, s15, s14
@@ -10978,7 +10978,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 1
  2382 00d4 2046     		mov	r0, r4
  2383              	.LVL238:
  208:dsp/pvoc/frame_transformation.cpp ****             *std::max_element(&x[0], &x[size_]) *= 8.0f;
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 184
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cci6yJh8.s 			page 184
 
 
  2384              		.loc 2 208 30 view .LVU725
@@ -11038,7 +11038,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 1
  2428              	.LFE4836:
  2430              		.section	.text._ZN19FrameTransformation18QuantizeMagnitudesEPff,"ax",%progbits
  2431              		.align	1
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 185
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cci6yJh8.s 			page 185
 
 
  2432              		.global	_ZN19FrameTransformation18QuantizeMagnitudesEPff
@@ -11098,7 +11098,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 1
  235:dsp/pvoc/frame_transformation.cpp ****             = 0.5f * SemitonesToRatio(-108.0f * (1.0f - amount * amount))
  2478              		.loc 2 235 9 is_stmt 1 view .LVU745
  236:dsp/pvoc/frame_transformation.cpp ****               / float(fft_size_);
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 186
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cci6yJh8.s 			page 186
 
 
  2479              		.loc 2 236 55 is_stmt 0 view .LVU746
@@ -11158,7 +11158,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 1
  2518              		.loc 2 239 9 discriminator 2 view .LVU761
  2519 0058 0133     		adds	r3, r3, #1
  2520              	.LVL249:
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 187
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cci6yJh8.s 			page 187
 
 
  243:dsp/pvoc/frame_transformation.cpp ****         }
@@ -11218,7 +11218,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 1
  2561              	.LVL254:
  248:dsp/pvoc/frame_transformation.cpp ****         float norm     = *std::max_element(&xf_polar[0], &xf_polar[size_]);
  2562              		.loc 2 248 24 view .LVU776
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 188
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cci6yJh8.s 			page 188
 
 
  2563 008c 30EE008A 		vadd.f32	s16, s0, s0
@@ -11278,7 +11278,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 1
  2602 00b4 B1EE007A 		vmov.f32	s14, #4.0e+0
  253:dsp/pvoc/frame_transformation.cpp ****             float warped = 4.0f * x * (1.0f - x) * (1.0f - x) * (1.0f - x);
  2603              		.loc 2 253 19 discriminator 2 view .LVU792
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 189
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cci6yJh8.s 			page 189
 
 
  2604 00b8 67EEA47A 		vmul.f32	s15, s15, s9
@@ -11338,7 +11338,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 1
  2642 00e2 BDEC028B 		vldm	sp!, {d8}
  2643              		.cfi_restore 80
  2644              		.cfi_restore 81
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 190
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cci6yJh8.s 			page 190
 
 
  2645              		.cfi_def_cfa_offset 16
@@ -11398,7 +11398,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 1
   76:dsp/pvoc/frame_transformation.cpp ****     fft_out[0]              = 0.0f;
  2694              		.loc 2 76 1 view .LVU816
  2695 0010 0546     		mov	r5, r0
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 191
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cci6yJh8.s 			page 191
 
 
  2696 0012 1746     		mov	r7, r2
@@ -11458,7 +11458,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 1
   87:dsp/pvoc/frame_transformation.cpp ****             fft_out, parameters.position, parameters.spectral.refresh_rate);
  2734              		.loc 2 87 24 is_stmt 0 view .LVU833
  2735 0042 D6ED0F0A 		vldr.32	s1, [r6, #60]
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 192
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cci6yJh8.s 			page 192
 
 
  2736 0046 96ED000A 		vldr.32	s0, [r6]
@@ -11518,7 +11518,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 1
   98:dsp/pvoc/frame_transformation.cpp ****     SetPhases(ifft_in, parameters.spectral.phase_randomization, pitch_ratio);
  2778              		.loc 2 98 23 is_stmt 0 view .LVU846
  2779 0086 96ED0E0A 		vldr.32	s0, [r6, #56]
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 193
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cci6yJh8.s 			page 193
 
 
  2780 008a 2146     		mov	r1, r4
@@ -11578,7 +11578,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 1
  2819 00c4 BDEC028B 		vldm	sp!, {d8}
  2820              		.cfi_restore 80
  2821              		.cfi_restore 81
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 194
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cci6yJh8.s 			page 194
 
 
  2822              		.cfi_def_cfa_offset 32
@@ -11638,7 +11638,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 1
  2875              		.file 16 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
  2876              		.file 17 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
  2877              		.file 18 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 195
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cci6yJh8.s 			page 195
 
 
  2878              		.file 19 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
@@ -11674,53 +11674,53 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 1
  2908              		.file 49 "../../DaisySP/Source/Utility/dsp.h"
  2909              		.file 50 "dsp/frame.h"
  2910              		.file 51 "<built-in>"
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s 			page 196
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cci6yJh8.s 			page 196
 
 
 DEFINED SYMBOLS
                             *ABS*:00000000 frame_transformation.cpp
-C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s:17     .text._Z11InterpolatePKfff:00000000 $t
-C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s:25     .text._Z11InterpolatePKfff:00000000 _Z11InterpolatePKfff
-C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s:71     .text._Z16SemitonesToRatiof:00000000 $t
-C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s:78     .text._Z16SemitonesToRatiof:00000000 _Z16SemitonesToRatiof
-C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s:125    .text._Z16SemitonesToRatiof:0000003c $d
-C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s:132    .text._ZN19FrameTransformation5ResetEv:00000000 $t
-C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s:139    .text._ZN19FrameTransformation5ResetEv:00000000 _ZN19FrameTransformation5ResetEv
-C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s:230    .text._ZN19FrameTransformation4InitEPfll:00000000 $t
-C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s:237    .text._ZN19FrameTransformation4InitEPfll:00000000 _ZN19FrameTransformation4InitEPfll
-C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s:326    .text._ZN19FrameTransformation18RectangularToPolarEPf:00000000 $t
-C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s:333    .text._ZN19FrameTransformation18RectangularToPolarEPf:00000000 _ZN19FrameTransformation18RectangularToPolarEPf
-C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s:648    .text._ZN19FrameTransformation18RectangularToPolarEPf:000000f0 $d
-C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s:655    .text._ZN19FrameTransformation9SetPhasesEPfff:00000000 $t
-C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s:662    .text._ZN19FrameTransformation9SetPhasesEPfff:00000000 _ZN19FrameTransformation9SetPhasesEPfff
-C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s:815    .text._ZN19FrameTransformation9SetPhasesEPfff:000000a4 $d
-C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s:822    .text._ZN19FrameTransformation18PolarToRectangularEPf:00000000 $t
-C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s:829    .text._ZN19FrameTransformation18PolarToRectangularEPf:00000000 _ZN19FrameTransformation18PolarToRectangularEPf
-C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s:1010   .text._ZN19FrameTransformation18PolarToRectangularEPf:0000009c $d
-C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s:1015   .text._ZN19FrameTransformation14WarpMagnitudesEPfS0_f:00000000 $t
-C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s:1022   .text._ZN19FrameTransformation14WarpMagnitudesEPfS0_f:00000000 _ZN19FrameTransformation14WarpMagnitudesEPfS0_f
-C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s:1233   .text._ZN19FrameTransformation14WarpMagnitudesEPfS0_f:000000b0 $d
-C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s:1239   .text._ZN19FrameTransformation15ShiftMagnitudesEPfS0_f:00000000 $t
-C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s:1246   .text._ZN19FrameTransformation15ShiftMagnitudesEPfS0_f:00000000 _ZN19FrameTransformation15ShiftMagnitudesEPfS0_f
-C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s:1562   .text._ZN19FrameTransformation15StoreMagnitudesEPfff:00000000 $t
-C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s:1569   .text._ZN19FrameTransformation15StoreMagnitudesEPfff:00000000 _ZN19FrameTransformation15StoreMagnitudesEPfff
-C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s:1991   .text._ZN19FrameTransformation15StoreMagnitudesEPfff:00000188 $d
-C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s:1998   .text._ZN19FrameTransformation16ReplayMagnitudesEPff:00000000 $t
-C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s:2005   .text._ZN19FrameTransformation16ReplayMagnitudesEPff:00000000 _ZN19FrameTransformation16ReplayMagnitudesEPff
-C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s:2109   .text._ZSt11max_elementIPfET_S1_S1_:00000000 $t
-C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s:2116   .text._ZSt11max_elementIPfET_S1_S1_:00000000 _ZSt11max_elementIPfET_S1_S1_
-C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s:2175   .text._ZN19FrameTransformation9AddGlitchEPf:00000000 $t
-C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s:2182   .text._ZN19FrameTransformation9AddGlitchEPf:00000000 _ZN19FrameTransformation9AddGlitchEPf
-C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s:2213   .text._ZN19FrameTransformation9AddGlitchEPf:00000018 $d
-C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s:2217   .text._ZN19FrameTransformation9AddGlitchEPf:0000001c $t
-C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s:2425   .text._ZN19FrameTransformation9AddGlitchEPf:00000104 $d
-C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s:2431   .text._ZN19FrameTransformation18QuantizeMagnitudesEPff:00000000 $t
-C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s:2438   .text._ZN19FrameTransformation18QuantizeMagnitudesEPff:00000000 _ZN19FrameTransformation18QuantizeMagnitudesEPff
-C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s:2650   .text._ZN19FrameTransformation18QuantizeMagnitudesEPff:000000e8 $d
-C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s:2658   .text._ZN19FrameTransformation7ProcessERK10ParametersPfS3_:00000000 $t
-C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s:2665   .text._ZN19FrameTransformation7ProcessERK10ParametersPfS3_:00000000 _ZN19FrameTransformation7ProcessERK10ParametersPfS3_
-C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s:2836   .rodata._ZL16kWarpPolynomials:00000000 $d
-C:\Users\tomoff\AppData\Local\Temp\ccdRgBx0.s:2840   .rodata._ZL16kWarpPolynomials:00000000 _ZL16kWarpPolynomials
+C:\Users\tomoff\AppData\Local\Temp\cci6yJh8.s:17     .text._Z11InterpolatePKfff:00000000 $t
+C:\Users\tomoff\AppData\Local\Temp\cci6yJh8.s:25     .text._Z11InterpolatePKfff:00000000 _Z11InterpolatePKfff
+C:\Users\tomoff\AppData\Local\Temp\cci6yJh8.s:71     .text._Z16SemitonesToRatiof:00000000 $t
+C:\Users\tomoff\AppData\Local\Temp\cci6yJh8.s:78     .text._Z16SemitonesToRatiof:00000000 _Z16SemitonesToRatiof
+C:\Users\tomoff\AppData\Local\Temp\cci6yJh8.s:125    .text._Z16SemitonesToRatiof:0000003c $d
+C:\Users\tomoff\AppData\Local\Temp\cci6yJh8.s:132    .text._ZN19FrameTransformation5ResetEv:00000000 $t
+C:\Users\tomoff\AppData\Local\Temp\cci6yJh8.s:139    .text._ZN19FrameTransformation5ResetEv:00000000 _ZN19FrameTransformation5ResetEv
+C:\Users\tomoff\AppData\Local\Temp\cci6yJh8.s:230    .text._ZN19FrameTransformation4InitEPfll:00000000 $t
+C:\Users\tomoff\AppData\Local\Temp\cci6yJh8.s:237    .text._ZN19FrameTransformation4InitEPfll:00000000 _ZN19FrameTransformation4InitEPfll
+C:\Users\tomoff\AppData\Local\Temp\cci6yJh8.s:326    .text._ZN19FrameTransformation18RectangularToPolarEPf:00000000 $t
+C:\Users\tomoff\AppData\Local\Temp\cci6yJh8.s:333    .text._ZN19FrameTransformation18RectangularToPolarEPf:00000000 _ZN19FrameTransformation18RectangularToPolarEPf
+C:\Users\tomoff\AppData\Local\Temp\cci6yJh8.s:648    .text._ZN19FrameTransformation18RectangularToPolarEPf:000000f0 $d
+C:\Users\tomoff\AppData\Local\Temp\cci6yJh8.s:655    .text._ZN19FrameTransformation9SetPhasesEPfff:00000000 $t
+C:\Users\tomoff\AppData\Local\Temp\cci6yJh8.s:662    .text._ZN19FrameTransformation9SetPhasesEPfff:00000000 _ZN19FrameTransformation9SetPhasesEPfff
+C:\Users\tomoff\AppData\Local\Temp\cci6yJh8.s:815    .text._ZN19FrameTransformation9SetPhasesEPfff:000000a4 $d
+C:\Users\tomoff\AppData\Local\Temp\cci6yJh8.s:822    .text._ZN19FrameTransformation18PolarToRectangularEPf:00000000 $t
+C:\Users\tomoff\AppData\Local\Temp\cci6yJh8.s:829    .text._ZN19FrameTransformation18PolarToRectangularEPf:00000000 _ZN19FrameTransformation18PolarToRectangularEPf
+C:\Users\tomoff\AppData\Local\Temp\cci6yJh8.s:1010   .text._ZN19FrameTransformation18PolarToRectangularEPf:0000009c $d
+C:\Users\tomoff\AppData\Local\Temp\cci6yJh8.s:1015   .text._ZN19FrameTransformation14WarpMagnitudesEPfS0_f:00000000 $t
+C:\Users\tomoff\AppData\Local\Temp\cci6yJh8.s:1022   .text._ZN19FrameTransformation14WarpMagnitudesEPfS0_f:00000000 _ZN19FrameTransformation14WarpMagnitudesEPfS0_f
+C:\Users\tomoff\AppData\Local\Temp\cci6yJh8.s:1233   .text._ZN19FrameTransformation14WarpMagnitudesEPfS0_f:000000b0 $d
+C:\Users\tomoff\AppData\Local\Temp\cci6yJh8.s:1239   .text._ZN19FrameTransformation15ShiftMagnitudesEPfS0_f:00000000 $t
+C:\Users\tomoff\AppData\Local\Temp\cci6yJh8.s:1246   .text._ZN19FrameTransformation15ShiftMagnitudesEPfS0_f:00000000 _ZN19FrameTransformation15ShiftMagnitudesEPfS0_f
+C:\Users\tomoff\AppData\Local\Temp\cci6yJh8.s:1562   .text._ZN19FrameTransformation15StoreMagnitudesEPfff:00000000 $t
+C:\Users\tomoff\AppData\Local\Temp\cci6yJh8.s:1569   .text._ZN19FrameTransformation15StoreMagnitudesEPfff:00000000 _ZN19FrameTransformation15StoreMagnitudesEPfff
+C:\Users\tomoff\AppData\Local\Temp\cci6yJh8.s:1991   .text._ZN19FrameTransformation15StoreMagnitudesEPfff:00000188 $d
+C:\Users\tomoff\AppData\Local\Temp\cci6yJh8.s:1998   .text._ZN19FrameTransformation16ReplayMagnitudesEPff:00000000 $t
+C:\Users\tomoff\AppData\Local\Temp\cci6yJh8.s:2005   .text._ZN19FrameTransformation16ReplayMagnitudesEPff:00000000 _ZN19FrameTransformation16ReplayMagnitudesEPff
+C:\Users\tomoff\AppData\Local\Temp\cci6yJh8.s:2109   .text._ZSt11max_elementIPfET_S1_S1_:00000000 $t
+C:\Users\tomoff\AppData\Local\Temp\cci6yJh8.s:2116   .text._ZSt11max_elementIPfET_S1_S1_:00000000 _ZSt11max_elementIPfET_S1_S1_
+C:\Users\tomoff\AppData\Local\Temp\cci6yJh8.s:2175   .text._ZN19FrameTransformation9AddGlitchEPf:00000000 $t
+C:\Users\tomoff\AppData\Local\Temp\cci6yJh8.s:2182   .text._ZN19FrameTransformation9AddGlitchEPf:00000000 _ZN19FrameTransformation9AddGlitchEPf
+C:\Users\tomoff\AppData\Local\Temp\cci6yJh8.s:2213   .text._ZN19FrameTransformation9AddGlitchEPf:00000018 $d
+C:\Users\tomoff\AppData\Local\Temp\cci6yJh8.s:2217   .text._ZN19FrameTransformation9AddGlitchEPf:0000001c $t
+C:\Users\tomoff\AppData\Local\Temp\cci6yJh8.s:2425   .text._ZN19FrameTransformation9AddGlitchEPf:00000104 $d
+C:\Users\tomoff\AppData\Local\Temp\cci6yJh8.s:2431   .text._ZN19FrameTransformation18QuantizeMagnitudesEPff:00000000 $t
+C:\Users\tomoff\AppData\Local\Temp\cci6yJh8.s:2438   .text._ZN19FrameTransformation18QuantizeMagnitudesEPff:00000000 _ZN19FrameTransformation18QuantizeMagnitudesEPff
+C:\Users\tomoff\AppData\Local\Temp\cci6yJh8.s:2650   .text._ZN19FrameTransformation18QuantizeMagnitudesEPff:000000e8 $d
+C:\Users\tomoff\AppData\Local\Temp\cci6yJh8.s:2658   .text._ZN19FrameTransformation7ProcessERK10ParametersPfS3_:00000000 $t
+C:\Users\tomoff\AppData\Local\Temp\cci6yJh8.s:2665   .text._ZN19FrameTransformation7ProcessERK10ParametersPfS3_:00000000 _ZN19FrameTransformation7ProcessERK10ParametersPfS3_
+C:\Users\tomoff\AppData\Local\Temp\cci6yJh8.s:2836   .rodata._ZL16kWarpPolynomials:00000000 $d
+C:\Users\tomoff\AppData\Local\Temp\cci6yJh8.s:2840   .rodata._ZL16kWarpPolynomials:00000000 _ZL16kWarpPolynomials
 
 UNDEFINED SYMBOLS
 lut_pitch_ratio_low

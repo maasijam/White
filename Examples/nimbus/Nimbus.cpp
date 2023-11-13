@@ -1,6 +1,8 @@
 #include "../../daisy_white.h"
 #include "daisysp.h"
 #include "granular_processor.h"
+#include "settings.h"
+#include "ui.h"
 
 //#define SHOW_KNOB_VALUES
 #define TOGGLE_FREEZE_ON_HIGH //as opposed to Freezing only while the gate is open
@@ -24,6 +26,7 @@
 using namespace daisysp;
 using namespace daisy;
 using namespace white;
+using namespace nimbus;
 
 enum DEVICE_STATE
 {
@@ -32,13 +35,7 @@ enum DEVICE_STATE
 };
 
 
-enum
-{
-    PLAYBACK_QUAL_16B_ST = 0,
-    PLAYBACK_QUAL_16B_MO = 1,
-    PLAYBACK_QUAL_8B_ST  = 2,
-    PLAYBACK_QUAL_8B_MO  = 3,
-};
+
 
 
 enum MAPPABLE_CVS
@@ -134,10 +131,10 @@ class ParamControl
         {
             val = new_knob_val;
 
-            if(!ControlChange(val))
-            {
-                return;
-            }
+            //if(!ControlChange(val))
+            //{
+            //    return;
+            //}
         }
         else
         {
@@ -179,7 +176,9 @@ class ParamControl
 };
 
 GranularProcessorClouds processor;
-DaisyWhite             hw;
+DaisyWhite              hw;
+Settings                settings;
+Ui                      ui;
 
 // Pre-allocate big blocks in main memory and CCM. No malloc here.
 uint8_t block_mem[118784];
@@ -311,8 +310,8 @@ int main(void)
 
     parameters = processor.mutable_parameters();
 
-    processor.set_playback_mode(PLAYBACK_MODE_GRANULAR);
-    processor.set_quality(0);
+    //processor.set_playback_mode(PLAYBACK_MODE_GRANULAR);
+    //processor.set_quality(0);
 
     InitParams();
 
@@ -326,88 +325,46 @@ int main(void)
     }
 
     
-    //Delay for a second to show the splash screen
-    System::Delay(1000);
+    settings.Init(&hw);
+    ui.Init(&processor,&settings, &hw);
 
     hw.StartAdc();
     hw.StartAudio(AudioCallback);
 
+    uint32_t last_save_time = System::GetNow();
     while(1)
     {
         processor.Prepare();
+         
 
         //Since we dont need to update the UI on every execution of the loop only update every nth iteration
-        led_update_gate
-            = Mod(led_update_gate + 1, LED_UPDATE_DELAY);
-        if(led_update_gate == LED_UPDATE_DELAY - 1)
+        //led_update_gate
+        //    = Mod(led_update_gate + 1, LED_UPDATE_DELAY);
+        //if(led_update_gate == LED_UPDATE_DELAY - 1)
+        //{
+            //UpdLEDs();
+        //}
+
+        if (settings.ReadyToSaveCal()) {
+            ui.SaveCal();
+        }
+        if (System::GetNow() - last_save_time > 100 && ui.readyToSaveState)
         {
-            UpdLEDs();
+          ui.SaveState();
+          last_save_time = System::GetNow();
+          ui.readyToSaveState = false;
+        }
+        if (ui.readyToRestore) {
+            /** Collect the data from where ever in the application it is */
+            settings.RestoreState();
+            ui.readyToRestore = false;
         }
 
         //And we probably dont need to call Prepare so often so we can sleep a bit
-        System::Delay(MAIN_LOOP_DELAY);
+        //System::Delay(MAIN_LOOP_DELAY);
     }
 }
 
-
-
-void UpdLEDs()
-{
-    hw.ClearLeds();
-
-    auto currentPlaybackMode = processor.playback_mode();
-
-    hw.SetGreenLeds(
-        hw.GREEN_LED_3,
-        currentPlaybackMode == PLAYBACK_MODE_GRANULAR ? 1.f : 0.f);
-    hw.SetGreenLeds(
-        hw.GREEN_LED_4,
-        currentPlaybackMode == PLAYBACK_MODE_STRETCH ? 1.f : 0.f);
-    hw.SetGreenDirectLeds(
-        hw.GREEN_D_LED_1,
-        currentPlaybackMode == PLAYBACK_MODE_LOOPING_DELAY ? 1.f : 0.f);
-    hw.SetGreenDirectLeds(
-        hw.GREEN_D_LED_2,
-        currentPlaybackMode == PLAYBACK_MODE_SPECTRAL ? 1.f : 0.f);
-
-    auto currentPlaybackQuality = processor.quality();
-
-    hw.SetGreenDirectLeds(
-        hw.GREEN_D_LED_3,
-        currentPlaybackQuality == PLAYBACK_QUAL_16B_ST ? 1.f : 0.f);
-    hw.SetGreenDirectLeds(
-        hw.GREEN_D_LED_4,
-        currentPlaybackQuality == PLAYBACK_QUAL_16B_MO ? 1.f : 0.f);
-    hw.SetGreenDirectLeds(
-        hw.GREEN_D_LED_5,
-        currentPlaybackQuality == PLAYBACK_QUAL_8B_ST ? 1.f : 0.f);
-    hw.SetGreenDirectLeds(
-        hw.GREEN_D_LED_6,
-        currentPlaybackQuality == PLAYBACK_QUAL_8B_MO ? 1.f : 0.f);
-
-    /*field.led_driver.SetLed(LED_MAP_CV_2,
-                            current_device_state == CV_MAPPING
-                                    && currently_mapping_cv == CV2
-                                ? 1.f
-                                : 0.f);
-    field.led_driver.SetLed(LED_MAP_CV_3,
-                            current_device_state == CV_MAPPING
-                                    && currently_mapping_cv == CV3
-                                ? 1.f
-                                : 0.f);
-    field.led_driver.SetLed(LED_MAP_CV_4,
-                            current_device_state == CV_MAPPING
-                                    && currently_mapping_cv == CV4
-                                ? 1.f
-                                : 0.f);*/
-
-    hw.SetRGBColor(hw.RGB_LED_1, processor.frozen() ? hw.GREEN : hw.OFF);
-    hw.SetRGBColor(hw.RGB_LED_2, is_silenced ? hw.GREEN : hw.OFF);
-    hw.SetRGBColor(hw.RGB_LED_3, is_bypassed ? hw.GREEN : hw.OFF);
-    hw.SetRGBColor(hw.RGB_LED_4, is_shifted ? hw.GREEN : hw.OFF);
-
-    hw.UpdateLeds();
-}
 
 void ProcessParam(ParamControl& pc, bool auto_page_change)
 {
@@ -468,169 +425,7 @@ void ProcessParams(bool auto_page_change = true)
     }
 }
 
-void ProcessButtons()
-{
-    /*if(field.KeyboardRisingEdge(BUTTON_PLAYBACK_QUAL_16B_ST))
-    {
-        processor.set_quality(PLAYBACK_QUAL_16B_ST);
-        
-    }
 
-    if(field.KeyboardRisingEdge(BUTTON_PLAYBACK_QUAL_16B_MO))
-    {
-        processor.set_quality(PLAYBACK_QUAL_16B_MO);
-        
-    }
-
-    if(field.KeyboardRisingEdge(BUTTON_PLAYBACK_QUAL_8B_ST))
-    {
-        processor.set_quality(PLAYBACK_QUAL_8B_ST);
-        
-    }
-
-    if(field.KeyboardRisingEdge(BUTTON_PLAYBACK_QUAL_8B_MO))
-    {
-        processor.set_quality(PLAYBACK_QUAL_8B_MO);
-        
-    }
-
-    if(field.KeyboardRisingEdge(BUTTON_PLAYBACK_MODE_GRANULAR))
-    {
-        processor.set_playback_mode(PLAYBACK_MODE_GRANULAR);
-        
-    }
-
-    if(field.KeyboardRisingEdge(BUTTON_PLAYBACK_MODE_STRETCH))
-    {
-        processor.set_playback_mode(PLAYBACK_MODE_STRETCH);
-        
-    }
-
-    if(field.KeyboardRisingEdge(BUTTON_PLAYBACK_MODE_LOOPING_DELAY))
-    {
-        processor.set_playback_mode(PLAYBACK_MODE_LOOPING_DELAY);
-        
-    }
-
-    if(field.KeyboardRisingEdge(BUTTON_PLAYBACK_MODE_SPECTRAL))
-    {
-        processor.set_playback_mode(PLAYBACK_MODE_SPECTRAL);
-        
-    }*/
-    processor.set_playback_mode(static_cast<PlaybackMode>(pressPlayMode));
-    processor.set_quality(pressQualiMode);
-
-    if (hw.SwitchRisingEdge(hw.S2)) 
-    {
-        pressPlayMode++;
-        if(pressPlayMode == PLAYBACK_MODE_LAST) {
-            pressPlayMode = PLAYBACK_MODE_GRANULAR;
-        }
-    }
-    if (hw.SwitchRisingEdge(hw.S3)) 
-    {
-        pressPlayMode--;
-        if(pressPlayMode < PLAYBACK_MODE_GRANULAR) {
-            pressPlayMode = PLAYBACK_MODE_SPECTRAL;
-        }
-    }
-    if (hw.SwitchRisingEdge(hw.S6)) 
-    {
-        pressQualiMode++;
-        if(pressQualiMode > PLAYBACK_QUAL_8B_MO) {
-            pressQualiMode = PLAYBACK_QUAL_16B_ST;
-        }
-    }
-    if (hw.SwitchRisingEdge(hw.S7)) 
-    {
-        pressQualiMode--;
-        if(pressQualiMode < PLAYBACK_QUAL_16B_ST) {
-            pressQualiMode = PLAYBACK_QUAL_8B_MO;
-        }
-    }
-
-     if (hw.SwitchRisingEdge(hw.S1)) 
-    {
-        is_frozen_by_button = !is_frozen_by_button;
-        processor.ToggleFreeze();
-       
-    }
-    
-    if (hw.SwitchRisingEdge(hw.S4)) 
-    {
-        is_silenced = !is_silenced;
-        processor.set_silence(is_silenced);
-        
-    }
-
-    if (hw.SwitchRisingEdge(hw.S5)) 
-    {
-        is_bypassed = !is_bypassed;
-        processor.set_bypass(is_bypassed);
-        
-    }
-
-    if (hw.SwitchRisingEdge(hw.S8)) 
-    {
-        is_shifted = !is_shifted;
-        
-    }
-/*
-    if(field.sw[0].RisingEdge())
-    {
-        
-    }
-
-    if(field.sw[1].RisingEdge())
-    {
-        
-    }
-
-    if(field.KeyboardRisingEdge(BUTTON_MAP_CV_2))
-    {
-        current_device_state = CV_MAPPING;
-        currently_mapping_cv = CV2;
-        can_map[CV2]         = true;
-        
-    }
-
-    if(field.KeyboardFallingEdge(BUTTON_MAP_CV_2))
-    {
-        current_device_state = RUNNING;
-        currently_mapping_cv = NONE;
-    }
-
-    if(field.KeyboardRisingEdge(BUTTON_MAP_CV_3))
-    {
-        current_device_state = CV_MAPPING;
-        currently_mapping_cv = CV3;
-        can_map[CV3]         = true;
-        
-    }
-
-    if(field.KeyboardFallingEdge(BUTTON_MAP_CV_3))
-    {
-        current_device_state = RUNNING;
-        currently_mapping_cv = NONE;
-    }
-
-    if(field.KeyboardRisingEdge(BUTTON_MAP_CV_4))
-    {
-        current_device_state = CV_MAPPING;
-        currently_mapping_cv = CV4;
-        can_map[CV4]         = true;
-        
-    }
-
-    if(field.KeyboardFallingEdge(BUTTON_MAP_CV_4))
-    {
-        current_device_state = RUNNING;
-        currently_mapping_cv = NONE;
-    }
-
-    processor.set_silence(is_silenced);
-    processor.set_bypass(is_bypassed);*/
-}
 
 void ProcessGatesTriggersCv()
 {
@@ -685,8 +480,8 @@ void ProcessGatesTriggersCv()
 
 void Controls()
 {
-    hw.ProcessAllControls();
+    hw.ProcessAnalogControls();
     ProcessParams();
     ProcessGatesTriggersCv();
-    ProcessButtons();
+    ui.Poll();
 }

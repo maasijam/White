@@ -1,4 +1,4 @@
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccenxUjU.s 			page 1
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccbgfMuY.s 			page 1
 
 
    1              		.cpu cortex-m7
@@ -58,7 +58,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccenxUjU.s 			page 1
   28:dsp/correlator.cpp **** 
   29:dsp/correlator.cpp **** #include "correlator.h"
   30:dsp/correlator.cpp **** 
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccenxUjU.s 			page 2
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccbgfMuY.s 			page 2
 
 
   31:dsp/correlator.cpp **** #include <algorithm>
@@ -118,7 +118,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccenxUjU.s 			page 1
   65              		.loc 1 47 1 is_stmt 1 view -0
   66              		.cfi_startproc
   67              		@ args = 0, pretend = 0, frame = 0
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccenxUjU.s 			page 3
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccbgfMuY.s 			page 3
 
 
   68              		@ frame_needed = 0, uses_anonymous_args = 0
@@ -178,7 +178,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccenxUjU.s 			page 1
  103 001c 6F11     		asrs	r7, r5, #5
   56:dsp/correlator.cpp **** 
  104              		.loc 1 56 15 view .LVU26
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccenxUjU.s 			page 4
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccbgfMuY.s 			page 4
 
 
  105 001e 04EB8304 		add	r4, r4, r3, lsl #2
@@ -238,7 +238,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccenxUjU.s 			page 1
   66:dsp/correlator.cpp ****         count          = count - ((count >> 1) & 0x55555555);
  147              		.loc 1 66 9 is_stmt 1 discriminator 2 view .LVU43
  148              		.loc 1 66 42 is_stmt 0 discriminator 2 view .LVU44
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccenxUjU.s 			page 5
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccbgfMuY.s 			page 5
 
 
  149 004c 4FEA530E 		lsr	lr, r3, #1
@@ -298,7 +298,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccenxUjU.s 			page 1
  193              		.loc 1 74 21 is_stmt 0 view .LVU64
  194 007e 38BF     		it	cc
  195 0080 C0E90612 		strdcc	r1, r2, [r0, #24]
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccenxUjU.s 			page 6
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccbgfMuY.s 			page 6
 
 
   75:dsp/correlator.cpp ****     }
@@ -358,7 +358,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccenxUjU.s 			page 1
  241              	.LVL27:
   85:dsp/correlator.cpp ****     best_match_ = 0;
  242              		.loc 1 85 17 view .LVU77
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccenxUjU.s 			page 7
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccbgfMuY.s 			page 7
 
 
  243 0006 C0E90633 		strd	r3, r3, [r0, #24]
@@ -415,16 +415,16 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccenxUjU.s 			page 1
  291              		.file 36 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
  292              		.file 37 "dsp/correlator.h"
  293              		.file 38 "<built-in>"
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccenxUjU.s 			page 8
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccbgfMuY.s 			page 8
 
 
 DEFINED SYMBOLS
                             *ABS*:00000000 correlator.cpp
-C:\Users\tomoff\AppData\Local\Temp\ccenxUjU.s:17     .text._ZN10Correlator4InitEPmS0_:00000000 $t
-C:\Users\tomoff\AppData\Local\Temp\ccenxUjU.s:25     .text._ZN10Correlator4InitEPmS0_:00000000 _ZN10Correlator4InitEPmS0_
-C:\Users\tomoff\AppData\Local\Temp\ccenxUjU.s:55     .text._ZN10Correlator21EvaluateNextCandidateEv:00000000 $t
-C:\Users\tomoff\AppData\Local\Temp\ccenxUjU.s:62     .text._ZN10Correlator21EvaluateNextCandidateEv:00000000 _ZN10Correlator21EvaluateNextCandidateEv
-C:\Users\tomoff\AppData\Local\Temp\ccenxUjU.s:220    .text._ZN10Correlator11StartSearchElll:00000000 $t
-C:\Users\tomoff\AppData\Local\Temp\ccenxUjU.s:227    .text._ZN10Correlator11StartSearchElll:00000000 _ZN10Correlator11StartSearchElll
+C:\Users\tomoff\AppData\Local\Temp\ccbgfMuY.s:17     .text._ZN10Correlator4InitEPmS0_:00000000 $t
+C:\Users\tomoff\AppData\Local\Temp\ccbgfMuY.s:25     .text._ZN10Correlator4InitEPmS0_:00000000 _ZN10Correlator4InitEPmS0_
+C:\Users\tomoff\AppData\Local\Temp\ccbgfMuY.s:55     .text._ZN10Correlator21EvaluateNextCandidateEv:00000000 $t
+C:\Users\tomoff\AppData\Local\Temp\ccbgfMuY.s:62     .text._ZN10Correlator21EvaluateNextCandidateEv:00000000 _ZN10Correlator21EvaluateNextCandidateEv
+C:\Users\tomoff\AppData\Local\Temp\ccbgfMuY.s:220    .text._ZN10Correlator11StartSearchElll:00000000 $t
+C:\Users\tomoff\AppData\Local\Temp\ccbgfMuY.s:227    .text._ZN10Correlator11StartSearchElll:00000000 _ZN10Correlator11StartSearchElll
 
 NO UNDEFINED SYMBOLS

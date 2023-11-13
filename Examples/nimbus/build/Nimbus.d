@@ -216,7 +216,8 @@ build/Nimbus.o: Nimbus.cpp \
  dsp/grain.h dsp/parameters.h dsp/looping_sample_player.h \
  dsp/pvoc/phase_vocoder.h dsp/pvoc/stft.h shy_fft.h \
  dsp/pvoc/frame_transformation.h dsp/sample_rate_converter.h \
- dsp/wsola_sample_player.h dsp/window.h dsp/../parameter_interpolator.h
+ dsp/wsola_sample_player.h dsp/window.h dsp/../parameter_interpolator.h \
+ settings.h ui.h dsp/granular_processor.h
 ../../libDaisy/Drivers/CMSIS/Device/ST/STM32H7xx/Include/stm32h7xx.h:
 ../../libDaisy/Drivers/CMSIS/Device/ST/STM32H7xx/Include/stm32h750xx.h:
 ../../libDaisy/Drivers/CMSIS/Include/core_cm7.h:
@@ -494,3 +495,6 @@ dsp/sample_rate_converter.h:
 dsp/wsola_sample_player.h:
 dsp/window.h:
 dsp/../parameter_interpolator.h:
+settings.h:
+ui.h:
+dsp/granular_processor.h:

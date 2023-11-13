@@ -1,4 +1,4 @@
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccTZCEj1.s 			page 1
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc6oOB0a.s 			page 1
 
 
    1              		.cpu cortex-m7
@@ -58,7 +58,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccTZCEj1.s 			page 1
   29:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****  *
   30:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****  * Permission to use, copy, modify, distribute and sell this software
   31:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****  * and its documentation for any purpose is hereby granted without fee,
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccTZCEj1.s 			page 2
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc6oOB0a.s 			page 2
 
 
   32:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****  * provided that the above copyright notice appear in all copies and
@@ -118,7 +118,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccTZCEj1.s 			page 1
   86:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****    */
   87:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****   template<typename _Tp, typename _Up>
   88:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****     _GLIBCXX14_CONSTEXPR
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccTZCEj1.s 			page 3
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc6oOB0a.s 			page 3
 
 
   89:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****     inline int
@@ -178,7 +178,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccTZCEj1.s 			page 1
  143:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****    *  @param  __b  Another iterator.
  144:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****    *  @return   Nothing.
  145:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****    *
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccTZCEj1.s 			page 4
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc6oOB0a.s 			page 4
 
 
  146:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****    *  This function swaps the values pointed to by two iterators, not the
@@ -238,7 +238,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccTZCEj1.s 			page 1
  200:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****     _ForwardIterator2
  201:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****     swap_ranges(_ForwardIterator1 __first1, _ForwardIterator1 __last1,
  202:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** 		_ForwardIterator2 __first2)
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccTZCEj1.s 			page 5
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc6oOB0a.s 			page 5
 
 
  203:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****     {
@@ -298,7 +298,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccTZCEj1.s 			page 1
  257:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****       __glibcxx_function_requires(_LessThanComparableConcept<_Tp>)
  258:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****       //return  __a < __b ? __b : __a;
  259:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****       if (__a < __b)
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccTZCEj1.s 			page 6
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc6oOB0a.s 			page 6
 
 
  260:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** 	return __b;
@@ -358,7 +358,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccTZCEj1.s 			page 1
  314:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****     _GLIBCXX_NOEXCEPT_IF(std::is_nothrow_copy_constructible<_Iterator>::value)
  315:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****     { return __it; }
  316:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** 
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccTZCEj1.s 			page 7
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc6oOB0a.s 			page 7
 
 
  317:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****   // Reverse the __niter_base transformation to get a
@@ -418,7 +418,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccTZCEj1.s 			page 1
  371:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****     {
  372:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****       template<typename _II, typename _OI>
  373:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** 	_GLIBCXX20_CONSTEXPR
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccTZCEj1.s 			page 8
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc6oOB0a.s 			page 8
 
 
  374:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** 	static _OI
@@ -478,7 +478,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccTZCEj1.s 			page 1
  428:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** 	}
  429:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****     };
  430:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** 
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccTZCEj1.s 			page 9
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc6oOB0a.s 			page 9
 
 
  431:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****   // Helpers for streambuf iterators (either istream or ostream).
@@ -538,7 +538,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccTZCEj1.s 			page 1
  485:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****     __copy_move_a1(_GLIBCXX_STD_C::_Deque_iterator<_Tp, _Ref, _Ptr>,
  486:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** 		   _GLIBCXX_STD_C::_Deque_iterator<_Tp, _Ref, _Ptr>,
  487:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** 		   _OI);
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccTZCEj1.s 			page 10
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc6oOB0a.s 			page 10
 
 
  488:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** 
@@ -598,7 +598,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccTZCEj1.s 			page 1
  542:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****    *  @ingroup mutating_algorithms
  543:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****    *  @param  __first  An input iterator.
  544:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****    *  @param  __last   An input iterator.
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccTZCEj1.s 			page 11
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc6oOB0a.s 			page 11
 
 
  545:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****    *  @param  __result An output iterator.
@@ -658,7 +658,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccTZCEj1.s 			page 1
   59              		.loc 1 426 23 view .LVU9
   60 000a 1946     		mov	r1, r3
   61              	.LVL4:
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccTZCEj1.s 			page 12
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc6oOB0a.s 			page 12
 
 
  426:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** 	  return __result + _Num;
@@ -718,7 +718,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccTZCEj1.s 			page 1
   17:dsp/pvoc/stft.cpp **** // FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
   18:dsp/pvoc/stft.cpp **** // AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
   19:dsp/pvoc/stft.cpp **** // LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccTZCEj1.s 			page 13
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc6oOB0a.s 			page 13
 
 
   20:dsp/pvoc/stft.cpp **** // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
@@ -778,7 +778,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccTZCEj1.s 			page 1
   74:dsp/pvoc/stft.cpp ****     Reset();
   75:dsp/pvoc/stft.cpp **** }
   76:dsp/pvoc/stft.cpp **** 
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccTZCEj1.s 			page 14
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc6oOB0a.s 			page 14
 
 
   77:dsp/pvoc/stft.cpp **** void STFT::Reset()
@@ -838,7 +838,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccTZCEj1.s 			page 1
  584:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****    *  optimizations such as unrolling).  Result may not be contained within
  585:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****    *  [first,last); the move_backward function should be used instead.
  586:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****    *
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccTZCEj1.s 			page 15
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc6oOB0a.s 			page 15
 
 
  587:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****    *  Note that the end of the output range is permitted to be contained
@@ -898,7 +898,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccTZCEj1.s 			page 1
  641:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****     struct __copy_move_backward<false, false, random_access_iterator_tag>
  642:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****     {
  643:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****       template<typename _BI1, typename _BI2>
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccTZCEj1.s 			page 16
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc6oOB0a.s 			page 16
 
 
  644:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** 	_GLIBCXX20_CONSTEXPR
@@ -958,7 +958,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccTZCEj1.s 			page 1
  698:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****     inline _BI2
  699:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****     __copy_move_backward_a2(_BI1 __first, _BI1 __last, _BI2 __result)
  700:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****     {
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccTZCEj1.s 			page 17
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc6oOB0a.s 			page 17
 
 
  701:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****       typedef typename iterator_traits<_BI1>::iterator_category _Category;
@@ -1018,7 +1018,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccTZCEj1.s 			page 1
  755:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****     _OI
  756:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****     __copy_move_backward_a(
  757:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** 		const ::__gnu_debug::_Safe_iterator<_Ite, _Seq, _Cat>&,
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccTZCEj1.s 			page 18
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc6oOB0a.s 			page 18
 
 
  758:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** 		const ::__gnu_debug::_Safe_iterator<_Ite, _Seq, _Cat>&,
@@ -1078,7 +1078,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccTZCEj1.s 			page 1
  812:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****   /**
  813:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****    *  @brief Moves the range [first,last) into result.
  814:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****    *  @ingroup mutating_algorithms
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccTZCEj1.s 			page 19
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc6oOB0a.s 			page 19
 
 
  815:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****    *  @param  __first  A bidirectional iterator.
@@ -1138,7 +1138,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccTZCEj1.s 			page 1
  869:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** 	      const _Tp& __value)
  870:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****     {
  871:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****       const _Tp __tmp = __value;
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccTZCEj1.s 			page 20
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc6oOB0a.s 			page 20
 
 
  872:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****       for (; __first != __last; ++__first)
@@ -1198,7 +1198,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccTZCEj1.s 			page 1
  912:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****     inline void
  913:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****     __fill_a(_FIte __first, _FIte __last, const _Tp& __value)
  914:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****     { std::__fill_a1(__first, __last, __value); }
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccTZCEj1.s 			page 21
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc6oOB0a.s 			page 21
 
 
  915:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h **** 
@@ -1258,7 +1258,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccTZCEj1.s 			page 1
  913:c:\program files (x86)\gnu arm embedded toolchain\10 2020-q4-major\arm-none-eabi\include\c++\10.2.1\bits\stl_algobase.h ****     { std::__fill_a1(__first, __last, __value); }
  159              		.loc 1 913 5 view .LVU35
  160              	.LBB216:
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccTZCEj1.s 			page 22
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc6oOB0a.s 			page 22
 
 
  161              	.LBI216:
@@ -1318,7 +1318,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccTZCEj1.s 			page 1
  208              		.cfi_offset 6, -28
  209              		.cfi_offset 7, -24
  210              		.cfi_offset 8, -20
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccTZCEj1.s 			page 23
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc6oOB0a.s 			page 23
 
 
  211              		.cfi_offset 9, -16
@@ -1378,7 +1378,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccTZCEj1.s 			page 1
  251              	.LVL15:
  252              	.L6:
  253              	.LBB230:
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccTZCEj1.s 			page 24
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc6oOB0a.s 			page 24
 
 
   49:dsp/pvoc/stft.cpp ****     {
@@ -1438,7 +1438,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccTZCEj1.s 			page 1
   15:./shy_fft.h   **** // THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
   16:./shy_fft.h   **** // IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
   17:./shy_fft.h   **** // FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccTZCEj1.s 			page 25
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc6oOB0a.s 			page 25
 
 
   18:./shy_fft.h   **** // AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
@@ -1498,7 +1498,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccTZCEj1.s 			page 1
   72:./shy_fft.h   **** };
   73:./shy_fft.h   **** template <>
   74:./shy_fft.h   **** struct BitReversalLut<3>
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccTZCEj1.s 			page 26
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc6oOB0a.s 			page 26
 
 
   75:./shy_fft.h   **** {
@@ -1558,7 +1558,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccTZCEj1.s 			page 1
  129:./shy_fft.h   ****     inline T cos(T x);
  130:./shy_fft.h   ****     inline T sin(T x);
  131:./shy_fft.h   **** };
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccTZCEj1.s 			page 27
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc6oOB0a.s 			page 27
 
 
  132:./shy_fft.h   **** 
@@ -1618,7 +1618,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccTZCEj1.s 			page 1
  186:./shy_fft.h   ****     {
  187:./shy_fft.h   ****         ++cos_ptr_;
  188:./shy_fft.h   ****         --sin_ptr_;
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccTZCEj1.s 			page 28
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc6oOB0a.s 			page 28
 
 
  189:./shy_fft.h   ****     }
@@ -1678,7 +1678,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccTZCEj1.s 			page 1
  288              	.LBE233:
  289              	.LBE232:
  290              	.LBE231:
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccTZCEj1.s 			page 29
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc6oOB0a.s 			page 29
 
 
   55:dsp/pvoc/stft.cpp **** #ifdef USE_ARM_FFT
@@ -1738,7 +1738,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccTZCEj1.s 			page 1
  280:./shy_fft.h   ****     void Init(){};
  281:./shy_fft.h   **** };
  282:./shy_fft.h   **** template <typename T>
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccTZCEj1.s 			page 30
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc6oOB0a.s 			page 30
 
 
  283:./shy_fft.h   **** struct RotationPhasor<T, 2>
@@ -1798,7 +1798,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccTZCEj1.s 			page 1
  337:./shy_fft.h   ****         // Third pass.
  338:./shy_fft.h   ****         s = output;
  339:./shy_fft.h   ****         d = input;
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccTZCEj1.s 			page 31
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc6oOB0a.s 			page 31
 
 
  340:./shy_fft.h   ****         for(size_t i = 0; i < size; i += 8)
@@ -1858,7 +1858,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccTZCEj1.s 			page 1
  394:./shy_fft.h   **** 
  395:./shy_fft.h   ****                     v         = s2r[j] * s + s2i[j] * c;
  396:./shy_fft.h   ****                     di[j]     = v + s1i[j];
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccTZCEj1.s 			page 32
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc6oOB0a.s 			page 32
 
 
  397:./shy_fft.h   ****                     di[n - j] = v - s1i[j];
@@ -1918,7 +1918,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccTZCEj1.s 			page 1
  451:./shy_fft.h   ****             d[i + 6] = s[i + 6];
  452:./shy_fft.h   **** 
  453:./shy_fft.h   ****             v        = (s[i + 5] - s[i + 7]) * math.sqrt_2_div_2();
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccTZCEj1.s 			page 33
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc6oOB0a.s 			page 33
 
 
  454:./shy_fft.h   ****             d[i + 1] = s[i + 1] + v;
@@ -1978,7 +1978,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccTZCEj1.s 			page 1
  508:./shy_fft.h   ****         if(d != output)
  509:./shy_fft.h   ****         {
  510:./shy_fft.h   ****             std::copy(&d[0], &d[rt_size], &output[0]);
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccTZCEj1.s 			page 34
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc6oOB0a.s 			page 34
 
 
  511:./shy_fft.h   ****         }
@@ -2038,7 +2038,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccTZCEj1.s 			page 1
  565:./shy_fft.h   **** 
  566:./shy_fft.h   ****         // Remaining passes.
  567:./shy_fft.h   ****         for(size_t pass = num_passes - 1; pass >= 3; --pass)
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccTZCEj1.s 			page 35
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc6oOB0a.s 			page 35
 
 
  568:./shy_fft.h   ****         {
@@ -2098,7 +2098,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccTZCEj1.s 			page 1
  622:./shy_fft.h   ****         s = output;
  623:./shy_fft.h   ****         d = input;
  624:./shy_fft.h   ****         for(size_t i = 0; i < size; i += 8)
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccTZCEj1.s 			page 36
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc6oOB0a.s 			page 36
 
 
  625:./shy_fft.h   ****         {
@@ -2158,7 +2158,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccTZCEj1.s 			page 1
  679:./shy_fft.h   ****         {
  680:./shy_fft.h   ****             size_t n   = 1 << pass;
  681:./shy_fft.h   ****             size_t n_2 = n >> 1;
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccTZCEj1.s 			page 37
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc6oOB0a.s 			page 37
 
 
  682:./shy_fft.h   **** 
@@ -2218,7 +2218,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccTZCEj1.s 			page 1
  736:./shy_fft.h   ****         {
  737:./shy_fft.h   ****             T vr, vi;
  738:./shy_fft.h   ****             d[i]     = s[i] + s[i + 4];
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccTZCEj1.s 			page 38
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc6oOB0a.s 			page 38
 
 
  739:./shy_fft.h   ****             d[i + 4] = s[i] - s[i + 4];
@@ -2278,7 +2278,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccTZCEj1.s 			page 1
  793:./shy_fft.h   **** 
  794:./shy_fft.h   **** template <typename T, typename Phasor>
  795:./shy_fft.h   **** struct InverseTransform<T, 2, Phasor>
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccTZCEj1.s 			page 39
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc6oOB0a.s 			page 39
 
 
  796:./shy_fft.h   **** {
@@ -2338,7 +2338,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccTZCEj1.s 			page 1
  316              	.LBB244:
  238:./shy_fft.h   ****         {
  317              		.loc 3 238 35 view .LVU80
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccTZCEj1.s 			page 40
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc6oOB0a.s 			page 40
 
 
  318              	.L7:
@@ -2398,7 +2398,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccTZCEj1.s 			page 1
  360 0064 FFF7FEFF 		bl	cosf
  361              	.LVL23:
  138:./shy_fft.h   ****     inline float sin(float x) { return sinf(x); }
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccTZCEj1.s 			page 41
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc6oOB0a.s 			page 41
 
 
  362              		.loc 3 138 44 view .LVU93
@@ -2458,7 +2458,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccTZCEj1.s 			page 1
   62:dsp/pvoc/stft.cpp ****     synthesis_ = &analysis_synthesis_buffer[buffer_size_];
  403              		.loc 2 62 16 view .LVU107
  404 0084 E762     		str	r7, [r4, #44]
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccTZCEj1.s 			page 42
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc6oOB0a.s 			page 42
 
 
   63:dsp/pvoc/stft.cpp **** 
@@ -2518,7 +2518,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccTZCEj1.s 			page 1
   74:dsp/pvoc/stft.cpp **** }
  439              		.loc 2 74 5 view .LVU128
   75:dsp/pvoc/stft.cpp **** 
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccTZCEj1.s 			page 43
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc6oOB0a.s 			page 43
 
 
  440              		.loc 2 75 1 is_stmt 0 view .LVU129
@@ -2578,7 +2578,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccTZCEj1.s 			page 1
  486              		.loc 2 94 5 view .LVU133
   93:dsp/pvoc/stft.cpp ****     parameters_ = &parameters;
  487              		.loc 2 93 1 is_stmt 0 view .LVU134
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccTZCEj1.s 			page 44
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc6oOB0a.s 			page 44
 
 
  488 0000 2DE9F74F 		push	{r0, r1, r2, r4, r5, r6, r7, r8, r9, r10, fp, lr}
@@ -2638,7 +2638,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccTZCEj1.s 			page 1
  527              	.LBB280:
   97:dsp/pvoc/stft.cpp ****         for(size_t i = 0; i < processed; ++i)
  528              		.loc 2 97 9 view .LVU142
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccTZCEj1.s 			page 45
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc6oOB0a.s 			page 45
 
 
   97:dsp/pvoc/stft.cpp ****         for(size_t i = 0; i < processed; ++i)
@@ -2698,7 +2698,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccTZCEj1.s 			page 1
  101:dsp/pvoc/stft.cpp ****             *output
  571              		.loc 2 101 13 is_stmt 0 discriminator 2 view .LVU155
  572              	.LBE270:
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccTZCEj1.s 			page 46
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc6oOB0a.s 			page 46
 
 
  573              	.LBE277:
@@ -2758,7 +2758,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccTZCEj1.s 			page 1
   52:./stmtemp.h   **** template <int i>
   53:./stmtemp.h   **** struct StaticAssertionTest
   54:./stmtemp.h   **** {
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccTZCEj1.s 			page 47
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc6oOB0a.s 			page 47
 
 
   55:./stmtemp.h   **** }; // StaticAssertionTest<int>
@@ -2818,7 +2818,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccTZCEj1.s 			page 1
  581 0036 D9ED007A 		vldr.32	s15, [r9]
  101:dsp/pvoc/stft.cpp ****             *output
  582              		.loc 2 101 35 discriminator 2 view .LVU158
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccTZCEj1.s 			page 48
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc6oOB0a.s 			page 48
 
 
  583 003a 04EB0C0A 		add	r10, r4, ip
@@ -2878,7 +2878,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccTZCEj1.s 			page 1
  624              	.L14:
   98:dsp/pvoc/stft.cpp ****         {
  625              		.loc 2 98 9 discriminator 2 view .LVU176
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccTZCEj1.s 			page 49
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc6oOB0a.s 			page 49
 
 
  626              	.LBE278:
@@ -2938,7 +2938,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccTZCEj1.s 			page 1
  116:dsp/pvoc/stft.cpp ****         {
  117:dsp/pvoc/stft.cpp ****             block_size_ -= hop_size_;
  662              		.loc 2 117 13 view .LVU192
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccTZCEj1.s 			page 50
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc6oOB0a.s 			page 50
 
 
  663              		.loc 2 117 25 is_stmt 0 view .LVU193
@@ -2998,7 +2998,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccTZCEj1.s 			page 1
  250:./shy_fft.h   ****         sin_ = imag_ = sin_cos_lut_[index + 1];
  710              		.loc 3 250 14 view .LVU203
  711 000a 8364     		str	r3, [r0, #72]	@ float
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccTZCEj1.s 			page 51
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc6oOB0a.s 			page 51
 
 
  251:./shy_fft.h   ****     }
@@ -3058,7 +3058,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccTZCEj1.s 			page 1
  755 001c E6EE267A 		vfma.f32	s15, s12, s13
  258:./shy_fft.h   ****     }
  756              		.loc 3 258 16 view .LVU217
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccTZCEj1.s 			page 52
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc6oOB0a.s 			page 52
 
 
  757 0020 80ED127A 		vstr.32	s14, [r0, #72]
@@ -3118,7 +3118,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccTZCEj1.s 			page 1
  127:dsp/pvoc/stft.cpp ****         return;
  128:dsp/pvoc/stft.cpp ****     }
  129:dsp/pvoc/stft.cpp **** 
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccTZCEj1.s 			page 53
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc6oOB0a.s 			page 53
 
 
  130:dsp/pvoc/stft.cpp ****     // Copy block to FFT buffer and apply window.
@@ -3178,7 +3178,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccTZCEj1.s 			page 1
  845              		.loc 2 135 20 view .LVU244
  846 003e C0ED007A 		vstr.32	s15, [r0]
  847              		.loc 2 136 9 is_stmt 1 view .LVU245
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccTZCEj1.s 			page 54
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc6oOB0a.s 			page 54
 
 
  848              	.LVL55:
@@ -3238,7 +3238,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccTZCEj1.s 			page 1
  877 005c 00F02E82 		beq	.L27
  878              		.loc 2 157 9 is_stmt 1 view .LVU260
  879              		.loc 2 157 21 is_stmt 0 view .LVU261
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccTZCEj1.s 			page 55
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc6oOB0a.s 			page 55
 
 
  880 0060 A368     		ldr	r3, [r4, #8]
@@ -3298,7 +3298,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccTZCEj1.s 			page 1
  862:./shy_fft.h   ****         InverseTransform<T, num_passes, Phasor<T, num_passes>> i;
  863:./shy_fft.h   ****         i(input,
  864:./shy_fft.h   ****           output,
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccTZCEj1.s 			page 56
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc6oOB0a.s 			page 56
 
 
  865:./shy_fft.h   ****           num_passes <= 8 ? &bit_rev_[0] : bit_rev_256_lut_,
@@ -3358,7 +3358,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccTZCEj1.s 			page 1
  941              		.loc 3 423 29 is_stmt 0 view .LVU276
  942 007e BA42     		cmp	r2, r7
  943 0080 46D8     		bhi	.L28
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccTZCEj1.s 			page 57
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc6oOB0a.s 			page 57
 
 
  944 0082 2A46     		mov	r2, r5
@@ -3418,7 +3418,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccTZCEj1.s 			page 1
  985 00c2 53ED017A 		vldr.32	s15, [r3, #-4]
  986 00c6 13ED037A 		vldr.32	s14, [r3, #-12]
  454:./shy_fft.h   ****             d[i + 3] = s[i + 1] - v;
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccTZCEj1.s 			page 58
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc6oOB0a.s 			page 58
 
 
  987              		.loc 3 454 33 view .LVU290
@@ -3478,7 +3478,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccTZCEj1.s 			page 1
  1030              		.loc 3 137 41 is_stmt 1 view .LVU301
  1031              	.LBB414:
  1032              	.LBB410:
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccTZCEj1.s 			page 59
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc6oOB0a.s 			page 59
 
 
  1033              	.LBB406:
@@ -3538,7 +3538,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccTZCEj1.s 			page 1
  426:./shy_fft.h   ****                         >> (16 - rt_num_passes);
  1074              		.loc 3 426 53 view .LVU315
  1075 0120 42EA0E22 		orr	r2, r2, lr, lsl #8
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccTZCEj1.s 			page 60
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc6oOB0a.s 			page 60
 
 
  427:./shy_fft.h   ****             size_t r1 = r0 + 2 * (rt_size >> 2);
@@ -3598,7 +3598,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccTZCEj1.s 			page 1
  434:./shy_fft.h   ****             T b  = s[r2] + s[r3];
  1115              		.loc 3 434 15 view .LVU331
  1116 0162 9EED007A 		vldr.32	s14, [lr]
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccTZCEj1.s 			page 61
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc6oOB0a.s 			page 61
 
 
  1117 0166 D8ED007A 		vldr.32	s15, [r8]
@@ -3658,7 +3658,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccTZCEj1.s 			page 1
  1158 018e CDF818B0 		str	fp, [sp, #24]
  1159              	.LVL88:
  1160              	.L31:
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccTZCEj1.s 			page 62
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc6oOB0a.s 			page 62
 
 
  1161              	.LBB415:
@@ -3718,7 +3718,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccTZCEj1.s 			page 1
  1207 01ca 1344     		add	r3, r3, r2
  1208 01cc 2E44     		add	r6, r6, r5
  1209 01ce 0393     		str	r3, [sp, #12]
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccTZCEj1.s 			page 63
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc6oOB0a.s 			page 63
 
 
  1210 01d0 5300     		lsls	r3, r2, #1
@@ -3778,7 +3778,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccTZCEj1.s 			page 1
  1250              		.loc 3 485 30 view .LVU367
  1251 0212 079B     		ldr	r3, [sp, #28]
  1252 0214 4B44     		add	r3, r9, r3
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccTZCEj1.s 			page 64
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc6oOB0a.s 			page 64
 
 
  1253 0216 1A68     		ldr	r2, [r3]	@ float
@@ -3838,7 +3838,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccTZCEj1.s 			page 1
  1297              	.LBE389:
  1298              	.LBB391:
  1299              	.LBB392:
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccTZCEj1.s 			page 65
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc6oOB0a.s 			page 65
 
 
  262:./shy_fft.h   **** 
@@ -3898,7 +3898,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccTZCEj1.s 			page 1
  496:./shy_fft.h   ****                     di[-j] = s1r[j] - v;
  1339              		.loc 3 496 28 view .LVU393
  1340 0276 E2EC016A 		vstmia.32	r2!, {s13}
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccTZCEj1.s 			page 66
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc6oOB0a.s 			page 66
 
 
  497:./shy_fft.h   **** 
@@ -3958,7 +3958,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccTZCEj1.s 			page 1
  501:./shy_fft.h   ****                     phasor->Rotate();
  1380              		.loc 3 501 35 view .LVU409
  1381 02bc B3EC017A 		vldmia.32	r3!, {s14}
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccTZCEj1.s 			page 67
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc6oOB0a.s 			page 67
 
 
  1382 02c0 77EEC77A 		vsub.f32	s15, s15, s14
@@ -4018,7 +4018,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccTZCEj1.s 			page 1
  1423 02ea 9844     		add	r8, r8, r3
  1424              	.LVL113:
  475:./shy_fft.h   ****             {
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccTZCEj1.s 			page 68
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc6oOB0a.s 			page 68
 
 
  1425              		.loc 3 475 46 view .LVU423
@@ -4078,7 +4078,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccTZCEj1.s 			page 1
  508:./shy_fft.h   ****         {
  1469              		.loc 3 508 9 view .LVU434
  1470 030c 5D45     		cmp	r5, fp
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccTZCEj1.s 			page 69
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc6oOB0a.s 			page 69
 
 
  1471 030e 07D0     		beq	.L38
@@ -4138,7 +4138,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccTZCEj1.s 			page 1
  1508              		.loc 2 165 5 view .LVU445
  1509 0326 002D     		cmp	r5, #0
  1510 0328 00F00D82 		beq	.L45
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccTZCEj1.s 			page 70
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc6oOB0a.s 			page 70
 
 
  165:dsp/pvoc/stft.cpp ****     {
@@ -4198,7 +4198,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccTZCEj1.s 			page 1
  1541 0352 0493     		str	r3, [sp, #16]
  1542              	.LVL125:
  1543              	.LBB465:
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccTZCEj1.s 			page 71
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc6oOB0a.s 			page 71
 
 
  1544              	.LBI465:
@@ -4258,7 +4258,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccTZCEj1.s 			page 1
  1582              		.loc 3 680 28 view .LVU469
  1583 0372 06FA09F6 		lsl	r6, r6, r9
  1584              	.LVL129:
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccTZCEj1.s 			page 72
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc6oOB0a.s 			page 72
 
 
  1585              	.LBB485:
@@ -4318,7 +4318,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccTZCEj1.s 			page 1
  1630 03b2 9AED007A 		vldr.32	s14, [r10]
  697:./shy_fft.h   ****                 for(size_t j = 1; j < n_2; ++j)
  1631              		.loc 3 697 30 view .LVU479
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccTZCEj1.s 			page 73
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc6oOB0a.s 			page 73
 
 
  1632 03b6 4946     		mov	r1, r9
@@ -4378,7 +4378,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccTZCEj1.s 			page 1
  1670              		.loc 3 693 26 view .LVU495
  1671 03fc C3ED007A 		vstr.32	s15, [r3]
  1672              	.LVL136:
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccTZCEj1.s 			page 74
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc6oOB0a.s 			page 74
 
 
  697:./shy_fft.h   ****                 for(size_t j = 1; j < n_2; ++j)
@@ -4438,7 +4438,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccTZCEj1.s 			page 1
  1716 0432 72ED017A 		vldmdb.32	r2!, {s15}
  700:./shy_fft.h   ****                     d1i[j] = si[j] - si[n - j];
  1717              		.loc 3 700 28 view .LVU507
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccTZCEj1.s 			page 75
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc6oOB0a.s 			page 75
 
 
  1718 0436 0E9B     		ldr	r3, [sp, #56]
@@ -4498,7 +4498,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccTZCEj1.s 			page 1
  706:./shy_fft.h   **** 
  1756              		.loc 3 706 23 view .LVU524
  1757 046e DEED006A 		vldr.32	s13, [lr]
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccTZCEj1.s 			page 76
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc6oOB0a.s 			page 76
 
 
  1758 0472 B3EC017A 		vldmia.32	r3!, {s14}
@@ -4558,7 +4558,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccTZCEj1.s 			page 1
  708:./shy_fft.h   ****                     d2i[j] = vi * c - vr * s;
  1798              		.loc 3 708 28 view .LVU539
  1799 049c 0D93     		str	r3, [sp, #52]
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccTZCEj1.s 			page 77
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc6oOB0a.s 			page 77
 
 
  709:./shy_fft.h   ****                     phasor->Rotate();
@@ -4618,7 +4618,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccTZCEj1.s 			page 1
  322:./shy_fft.h   ****                                   >> (16 - num_passes);
  1845              		.loc 3 322 49 view .LVU549
  1846 04c4 B24A     		ldr	r2, .L101
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccTZCEj1.s 			page 78
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc6oOB0a.s 			page 78
 
 
  1847              	.LBE421:
@@ -4678,7 +4678,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccTZCEj1.s 			page 1
  329:./shy_fft.h   ****             T a  = s[r0] + s[r1];
  1886              		.loc 3 329 29 view .LVU565
  1887 04f8 2A44     		add	r2, r2, r5
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccTZCEj1.s 			page 79
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc6oOB0a.s 			page 79
 
 
  328:./shy_fft.h   ****             d[3] = s[r2] - s[r3];
@@ -4738,7 +4738,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccTZCEj1.s 			page 1
  1927 053e C0D1     		bne	.L39
  1928 0540 5B46     		mov	r3, fp
  1929 0542 2A46     		mov	r2, r5
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccTZCEj1.s 			page 80
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc6oOB0a.s 			page 80
 
 
  1930 0544 0BF58041 		add	r1, fp, #16384
@@ -4798,7 +4798,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccTZCEj1.s 			page 1
  350:./shy_fft.h   ****             d[i + 3] = s[i + 1] - v;
  1970              		.loc 3 350 33 view .LVU595
  1971 0584 53ED076A 		vldr.32	s13, [r3, #-28]
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccTZCEj1.s 			page 81
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc6oOB0a.s 			page 81
 
 
  349:./shy_fft.h   ****             d[i + 1] = s[i + 1] + v;
@@ -4858,7 +4858,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccTZCEj1.s 			page 1
  2015              	.LBB463:
  2016              	.LBB459:
  2017              	.LBB455:
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccTZCEj1.s 			page 82
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc6oOB0a.s 			page 82
 
 
  2018              	.LBB433:
@@ -4918,7 +4918,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccTZCEj1.s 			page 1
  2060              		.loc 3 374 30 view .LVU618
  2061 05d2 0422     		movs	r2, #4
  2062 05d4 B046     		mov	r8, r6
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccTZCEj1.s 			page 83
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc6oOB0a.s 			page 83
 
 
  2063              	.LBE437:
@@ -4978,7 +4978,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccTZCEj1.s 			page 1
  2108              	.LBB449:
  378:./shy_fft.h   ****                 di[0]   = s1r[0] - s2r[0];
  2109              		.loc 3 378 34 view .LVU628
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccTZCEj1.s 			page 84
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc6oOB0a.s 			page 84
 
 
  2110 0604 52ED017A 		vldr.32	s15, [r2, #-4]
@@ -5038,7 +5038,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccTZCEj1.s 			page 1
  2150              	.LBE438:
  384:./shy_fft.h   ****                 for(size_t j = 1; j < n_2; ++j)
  2151              		.loc 3 384 30 is_stmt 0 view .LVU643
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccTZCEj1.s 			page 85
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc6oOB0a.s 			page 85
 
 
  2152 064e 069A     		ldr	r2, [sp, #24]
@@ -5098,7 +5098,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccTZCEj1.s 			page 1
  2198 0682 059A     		ldr	r2, [sp, #20]
  2199 0684 92ED007A 		vldr.32	s14, [r2]
  392:./shy_fft.h   ****                     di[-j] = s1r[j] - v;
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccTZCEj1.s 			page 86
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc6oOB0a.s 			page 86
 
 
  2200              		.loc 3 392 33 view .LVU652
@@ -5158,7 +5158,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccTZCEj1.s 			page 1
  2241 06ce 93ED007A 		vldr.32	s14, [r3]
  396:./shy_fft.h   ****                     di[n - j] = v - s1i[j];
  2242              		.loc 3 396 31 view .LVU666
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccTZCEj1.s 			page 87
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc6oOB0a.s 			page 87
 
 
  2243 06d2 0A9B     		ldr	r3, [sp, #40]
@@ -5218,7 +5218,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccTZCEj1.s 			page 1
  2284 070e 9C44     		add	ip, ip, r3
  371:./shy_fft.h   ****             {
  2285              		.loc 3 371 33 view .LVU680
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccTZCEj1.s 			page 88
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc6oOB0a.s 			page 88
 
 
  2286 0710 019B     		ldr	r3, [sp, #4]
@@ -5278,7 +5278,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccTZCEj1.s 			page 1
  2328              		.loc 3 406 22 view .LVU692
  2329 073e 2B46     		mov	r3, r5
  2330 0740 3546     		mov	r5, r6
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccTZCEj1.s 			page 89
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc6oOB0a.s 			page 89
 
 
  2331              	.LVL186:
@@ -5338,7 +5338,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccTZCEj1.s 			page 1
  2374              		.loc 3 683 46 view .LVU703
  2375 075c 1344     		add	r3, r3, r2
  2376 075e 0893     		str	r3, [sp, #32]
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccTZCEj1.s 			page 90
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc6oOB0a.s 			page 90
 
 
  2377              	.LVL194:
@@ -5398,7 +5398,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccTZCEj1.s 			page 1
  2419 0786 DDF80480 		ldreq	r8, [sp, #4]
  2420 078a 2B46     		moveq	r3, r5
  2421              	.LVL202:
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccTZCEj1.s 			page 91
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc6oOB0a.s 			page 91
 
 
  718:./shy_fft.h   ****             }
@@ -5458,7 +5458,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccTZCEj1.s 			page 1
  2464              	.LBE493:
  2465              	.LBB494:
  735:./shy_fft.h   ****         {
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccTZCEj1.s 			page 92
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc6oOB0a.s 			page 92
 
 
  2466              		.loc 3 735 29 is_stmt 1 view .LVU728
@@ -5518,7 +5518,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccTZCEj1.s 			page 1
  198:dsp/pvoc/stft.cpp **** #else
  199:dsp/pvoc/stft.cpp ****     float inverse_window_size
  200:dsp/pvoc/stft.cpp ****         = 1.0f / float(fft_size_ * fft_size_ / hop_size_ >> 1);
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccTZCEj1.s 			page 93
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc6oOB0a.s 			page 93
 
 
  2503              		.loc 2 200 24 is_stmt 0 view .LVU737
@@ -5578,7 +5578,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccTZCEj1.s 			page 1
  2541 07fa 00F00082 		beq	.L68
  2542              	.LBB526:
  205:dsp/pvoc/stft.cpp ****     {
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccTZCEj1.s 			page 94
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc6oOB0a.s 			page 94
 
 
  206:dsp/pvoc/stft.cpp ****         float s = ifft_out_[i] * w[0] * inverse_window_size;
@@ -5638,7 +5638,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccTZCEj1.s 			page 1
  2578 0830 FDEEE77A 		vcvt.s32.f32	s15, s15
  2579 0834 17EE903A 		vmov	r3, s15	@ int
  2580              	.LVL214:
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccTZCEj1.s 			page 95
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc6oOB0a.s 			page 95
 
 
  209:dsp/pvoc/stft.cpp ****         {
@@ -5698,7 +5698,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccTZCEj1.s 			page 1
  2619              	.LVL220:
  2620              	.L56:
  204:dsp/pvoc/stft.cpp ****     {
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccTZCEj1.s 			page 96
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc6oOB0a.s 			page 96
 
 
  2621              		.loc 2 204 5 view .LVU788
@@ -5758,7 +5758,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccTZCEj1.s 			page 1
  2662 0894 53ED077A 		vldr.32	s15, [r3, #-28]
  2663 0898 77EE877A 		vadd.f32	s15, s15, s14
  742:./shy_fft.h   ****             d[i + 3] = s[i + 5] - s[i + 7];
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccTZCEj1.s 			page 97
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc6oOB0a.s 			page 97
 
 
  2664              		.loc 3 742 22 view .LVU802
@@ -5818,7 +5818,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccTZCEj1.s 			page 1
  2706 08d4 67EE867A 		vmul.f32	s15, s15, s12
  746:./shy_fft.h   ****             d[i + 7] = (vi - vr) * math.sqrt_2_div_2();
  2707              		.loc 3 746 22 view .LVU815
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccTZCEj1.s 			page 98
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc6oOB0a.s 			page 98
 
 
  2708 08d8 02ED037A 		vstr.32	s14, [r2, #-12]
@@ -5878,7 +5878,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccTZCEj1.s 			page 1
  2749              		.loc 3 755 43 view .LVU828
  2750 08f6 13F800C0 		ldrb	ip, [r3, r0]	@ zero_extendqisi2
  755:./shy_fft.h   ****                         >> (16 - rt_num_passes);
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccTZCEj1.s 			page 99
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc6oOB0a.s 			page 99
 
 
  2751              		.loc 3 755 63 view .LVU829
@@ -5938,7 +5938,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccTZCEj1.s 			page 1
  759:./shy_fft.h   **** 
  2790              		.loc 3 759 20 view .LVU845
  2791 092e 06EB000C 		add	ip, r6, r0
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccTZCEj1.s 			page 100
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc6oOB0a.s 			page 100
 
 
  2792              	.LVL233:
@@ -5998,7 +5998,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccTZCEj1.s 			page 1
  2831 095c AB46     		mov	fp, r5
  2832              	.LBB534:
  2833              	.LBB535:
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccTZCEj1.s 			page 101
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc6oOB0a.s 			page 101
 
 
  2834              	.LBB536:
@@ -6058,7 +6058,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccTZCEj1.s 			page 1
  572:./shy_fft.h   ****             {
  2877              		.loc 3 572 49 view .LVU872
  2878 097a 5A00     		lsls	r2, r3, #1
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccTZCEj1.s 			page 102
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc6oOB0a.s 			page 102
 
 
  2879 097c 029B     		ldr	r3, [sp, #8]
@@ -6118,7 +6118,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccTZCEj1.s 			page 1
  2921 09c6 0C93     		str	r3, [sp, #48]
  581:./shy_fft.h   ****                 d2r[n_2] = si[n_2] * T(2);
  2922              		.loc 3 581 36 view .LVU885
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccTZCEj1.s 			page 103
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc6oOB0a.s 			page 103
 
 
  2923 09c8 77EEA77A 		vadd.f32	s15, s15, s15
@@ -6178,7 +6178,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccTZCEj1.s 			page 1
  2966 0a0a 0799     		ldr	r1, [sp, #28]
  589:./shy_fft.h   ****                     d1i[j] = si[j] - si[n - j];
  2967              		.loc 3 589 32 view .LVU897
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccTZCEj1.s 			page 104
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc6oOB0a.s 			page 104
 
 
  2968 0a0c 93ED007A 		vldr.32	s14, [r3]
@@ -6238,7 +6238,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccTZCEj1.s 			page 1
  594:./shy_fft.h   ****                     T vi = si[j] + si[n - j];
  3007              		.loc 3 594 23 view .LVU913
  3008 0a4a D3ED007A 		vldr.32	s15, [r3]
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccTZCEj1.s 			page 105
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc6oOB0a.s 			page 105
 
 
  595:./shy_fft.h   **** 
@@ -6298,7 +6298,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccTZCEj1.s 			page 1
  598:./shy_fft.h   ****                     phasor->Rotate();
  3048              		.loc 3 598 37 view .LVU929
  3049 0a72 E6EE077A 		vfma.f32	s15, s12, s14
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccTZCEj1.s 			page 106
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc6oOB0a.s 			page 106
 
 
  597:./shy_fft.h   ****                     d2i[j] = vi * c - vr * s;
@@ -6358,7 +6358,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccTZCEj1.s 			page 1
  3090 0aa2 C844     		add	r8, r8, r9
  3091              	.LVL256:
  572:./shy_fft.h   ****             {
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccTZCEj1.s 			page 107
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc6oOB0a.s 			page 107
 
 
  3092              		.loc 3 572 43 view .LVU944
@@ -6418,7 +6418,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccTZCEj1.s 			page 1
  619:./shy_fft.h   ****         }
  3134              		.loc 3 619 22 view .LVU957
  3135 0ad4 2A46     		mov	r2, r5
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccTZCEj1.s 			page 108
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc6oOB0a.s 			page 108
 
 
  3136 0ad6 06F58041 		add	r1, r6, #16384
@@ -6478,7 +6478,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccTZCEj1.s 			page 1
  3178 0b18 42ED067A 		vstr.32	s15, [r2, #-24]
  630:./shy_fft.h   ****             d[i + 1] = s[i + 1] + s[i + 3];
  3179              		.loc 3 630 33 view .LVU970
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccTZCEj1.s 			page 109
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc6oOB0a.s 			page 109
 
 
  3180 0b1c 53ED027A 		vldr.32	s15, [r3, #-8]
@@ -6538,7 +6538,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccTZCEj1.s 			page 1
  3221              	.LBB577:
  3222              	.LBB575:
  3223              	.LBB573:
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccTZCEj1.s 			page 110
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc6oOB0a.s 			page 110
 
 
  3224              	.LBB571:
@@ -6598,7 +6598,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccTZCEj1.s 			page 1
  3267              	.LBB567:
  652:./shy_fft.h   ****             T b_2 = s[0] - s[2];
  3268              		.loc 3 652 29 view .LVU995
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccTZCEj1.s 			page 111
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc6oOB0a.s 			page 111
 
 
  3269 0b82 11ED027A 		vldr.32	s14, [r1, #-8]
@@ -6658,7 +6658,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccTZCEj1.s 			page 1
  3308 0bb0 43EA0623 		orr	r3, r3, r6, lsl #8
  658:./shy_fft.h   ****             d[r2] = b_2 + b_3;
  3309              		.loc 3 658 25 view .LVU1011
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccTZCEj1.s 			page 112
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc6oOB0a.s 			page 112
 
 
  3310 0bb4 E5EEC76A 		vfms.f32	s13, s11, s14
@@ -6718,7 +6718,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccTZCEj1.s 			page 1
  659:./shy_fft.h   ****             d[r3] = b_2 - b_3;
  3349              		.loc 3 659 19 view .LVU1027
  3350 0bf2 C3ED006A 		vstr.32	s13, [r3]
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccTZCEj1.s 			page 113
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc6oOB0a.s 			page 113
 
 
  660:./shy_fft.h   ****             s += 4;
@@ -6778,7 +6778,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccTZCEj1.s 			page 1
  3387              		.loc 2 227 9 view .LVU1043
  3388              		.loc 2 227 22 is_stmt 0 view .LVU1044
  3389 0c10 28BF     		it	cs
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccTZCEj1.s 			page 114
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc6oOB0a.s 			page 114
 
 
  3390 0c12 A363     		strcs	r3, [r4, #56]
@@ -6838,7 +6838,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccTZCEj1.s 			page 1
  3419      2EAE6EEE 
  3419      1E9E5EDE 
  3419      3EBE
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccTZCEj1.s 			page 115
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc6oOB0a.s 			page 115
 
 
  3420 007e 7EFE0181 		.ascii	"~\376\001\201A\301!\241a\341\021\221Q\3211\261q\361"
@@ -6898,7 +6898,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccTZCEj1.s 			page 1
  3446              		.file 21 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
  3447              		.file 22 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
  3448              		.file 23 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccTZCEj1.s 			page 116
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc6oOB0a.s 			page 116
 
 
  3449              		.file 24 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
@@ -6928,32 +6928,32 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccTZCEj1.s 			page 1
  3473              		.file 48 "dsp/pvoc/frame_transformation.h"
  3474              		.file 49 "dsp/pvoc/stft.h"
  3475              		.file 50 "<built-in>"
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccTZCEj1.s 			page 117
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc6oOB0a.s 			page 117
 
 
 DEFINED SYMBOLS
                             *ABS*:00000000 stft.cpp
-C:\Users\tomoff\AppData\Local\Temp\ccTZCEj1.s:17     .text._ZSt4copyIPfS0_ET0_T_S2_S1_.isra.0:00000000 $t
-C:\Users\tomoff\AppData\Local\Temp\ccTZCEj1.s:24     .text._ZSt4copyIPfS0_ET0_T_S2_S1_.isra.0:00000000 _ZSt4copyIPfS0_ET0_T_S2_S1_.isra.0
-C:\Users\tomoff\AppData\Local\Temp\ccTZCEj1.s:79     .text._ZN4STFT5ResetEv:00000000 $t
-C:\Users\tomoff\AppData\Local\Temp\ccTZCEj1.s:86     .text._ZN4STFT5ResetEv:00000000 _ZN4STFT5ResetEv
-C:\Users\tomoff\AppData\Local\Temp\ccTZCEj1.s:188    .text._ZN4STFT4InitEP6ShyFFTIfLj4096E14RotationPhasorEjjPfS4_PKfPsP19FrameTransformation:00000000 $t
-C:\Users\tomoff\AppData\Local\Temp\ccTZCEj1.s:195    .text._ZN4STFT4InitEP6ShyFFTIfLj4096E14RotationPhasorEjjPfS4_PKfPsP19FrameTransformation:00000000 _ZN4STFT4InitEP6ShyFFTIfLj4096E14RotationPhasorEjjPfS4_PKfPsP19FrameTransformation
-C:\Users\tomoff\AppData\Local\Temp\ccTZCEj1.s:467    .text._ZN4STFT4InitEP6ShyFFTIfLj4096E14RotationPhasorEjjPfS4_PKfPsP19FrameTransformation:000000bc $d
-C:\Users\tomoff\AppData\Local\Temp\ccTZCEj1.s:472    .text._ZN4STFT7ProcessERK10ParametersPKfPfjj:00000000 $t
-C:\Users\tomoff\AppData\Local\Temp\ccTZCEj1.s:479    .text._ZN4STFT7ProcessERK10ParametersPKfPfjj:00000000 _ZN4STFT7ProcessERK10ParametersPKfPfjj
-C:\Users\tomoff\AppData\Local\Temp\ccTZCEj1.s:685    .text._ZN14RotationPhasorIfLj12EE5StartEj:00000000 $t
-C:\Users\tomoff\AppData\Local\Temp\ccTZCEj1.s:692    .text._ZN14RotationPhasorIfLj12EE5StartEj:00000000 _ZN14RotationPhasorIfLj12EE5StartEj
-C:\Users\tomoff\AppData\Local\Temp\ccTZCEj1.s:724    .text._ZN14RotationPhasorIfLj12EE6RotateEv:00000000 $t
-C:\Users\tomoff\AppData\Local\Temp\ccTZCEj1.s:731    .text._ZN14RotationPhasorIfLj12EE6RotateEv:00000000 _ZN14RotationPhasorIfLj12EE6RotateEv
-C:\Users\tomoff\AppData\Local\Temp\ccTZCEj1.s:766    .text._ZN4STFT6BufferEv:00000000 $t
-C:\Users\tomoff\AppData\Local\Temp\ccTZCEj1.s:773    .text._ZN4STFT6BufferEv:00000000 _ZN4STFT6BufferEv
-C:\Users\tomoff\AppData\Local\Temp\ccTZCEj1.s:1463   .text._ZN4STFT6BufferEv:00000304 $d
-C:\Users\tomoff\AppData\Local\Temp\ccTZCEj1.s:3412   .rodata._ZN6ShyFFTIfLj4096E14RotationPhasorE16bit_rev_256_lut_E:00000000 _ZN6ShyFFTIfLj4096E14RotationPhasorE16bit_rev_256_lut_E
-C:\Users\tomoff\AppData\Local\Temp\ccTZCEj1.s:1470   .text._ZN4STFT6BufferEv:0000030c $t
-C:\Users\tomoff\AppData\Local\Temp\ccTZCEj1.s:2430   .text._ZN4STFT6BufferEv:00000790 $d
-C:\Users\tomoff\AppData\Local\Temp\ccTZCEj1.s:2437   .text._ZN4STFT6BufferEv:00000798 $t
-C:\Users\tomoff\AppData\Local\Temp\ccTZCEj1.s:3403   .text._ZN4STFT6BufferEv:00000c1c $d
+C:\Users\tomoff\AppData\Local\Temp\cc6oOB0a.s:17     .text._ZSt4copyIPfS0_ET0_T_S2_S1_.isra.0:00000000 $t
+C:\Users\tomoff\AppData\Local\Temp\cc6oOB0a.s:24     .text._ZSt4copyIPfS0_ET0_T_S2_S1_.isra.0:00000000 _ZSt4copyIPfS0_ET0_T_S2_S1_.isra.0
+C:\Users\tomoff\AppData\Local\Temp\cc6oOB0a.s:79     .text._ZN4STFT5ResetEv:00000000 $t
+C:\Users\tomoff\AppData\Local\Temp\cc6oOB0a.s:86     .text._ZN4STFT5ResetEv:00000000 _ZN4STFT5ResetEv
+C:\Users\tomoff\AppData\Local\Temp\cc6oOB0a.s:188    .text._ZN4STFT4InitEP6ShyFFTIfLj4096E14RotationPhasorEjjPfS4_PKfPsP19FrameTransformation:00000000 $t
+C:\Users\tomoff\AppData\Local\Temp\cc6oOB0a.s:195    .text._ZN4STFT4InitEP6ShyFFTIfLj4096E14RotationPhasorEjjPfS4_PKfPsP19FrameTransformation:00000000 _ZN4STFT4InitEP6ShyFFTIfLj4096E14RotationPhasorEjjPfS4_PKfPsP19FrameTransformation
+C:\Users\tomoff\AppData\Local\Temp\cc6oOB0a.s:467    .text._ZN4STFT4InitEP6ShyFFTIfLj4096E14RotationPhasorEjjPfS4_PKfPsP19FrameTransformation:000000bc $d
+C:\Users\tomoff\AppData\Local\Temp\cc6oOB0a.s:472    .text._ZN4STFT7ProcessERK10ParametersPKfPfjj:00000000 $t
+C:\Users\tomoff\AppData\Local\Temp\cc6oOB0a.s:479    .text._ZN4STFT7ProcessERK10ParametersPKfPfjj:00000000 _ZN4STFT7ProcessERK10ParametersPKfPfjj
+C:\Users\tomoff\AppData\Local\Temp\cc6oOB0a.s:685    .text._ZN14RotationPhasorIfLj12EE5StartEj:00000000 $t
+C:\Users\tomoff\AppData\Local\Temp\cc6oOB0a.s:692    .text._ZN14RotationPhasorIfLj12EE5StartEj:00000000 _ZN14RotationPhasorIfLj12EE5StartEj
+C:\Users\tomoff\AppData\Local\Temp\cc6oOB0a.s:724    .text._ZN14RotationPhasorIfLj12EE6RotateEv:00000000 $t
+C:\Users\tomoff\AppData\Local\Temp\cc6oOB0a.s:731    .text._ZN14RotationPhasorIfLj12EE6RotateEv:00000000 _ZN14RotationPhasorIfLj12EE6RotateEv
+C:\Users\tomoff\AppData\Local\Temp\cc6oOB0a.s:766    .text._ZN4STFT6BufferEv:00000000 $t
+C:\Users\tomoff\AppData\Local\Temp\cc6oOB0a.s:773    .text._ZN4STFT6BufferEv:00000000 _ZN4STFT6BufferEv
+C:\Users\tomoff\AppData\Local\Temp\cc6oOB0a.s:1463   .text._ZN4STFT6BufferEv:00000304 $d
+C:\Users\tomoff\AppData\Local\Temp\cc6oOB0a.s:3412   .rodata._ZN6ShyFFTIfLj4096E14RotationPhasorE16bit_rev_256_lut_E:00000000 _ZN6ShyFFTIfLj4096E14RotationPhasorE16bit_rev_256_lut_E
+C:\Users\tomoff\AppData\Local\Temp\cc6oOB0a.s:1470   .text._ZN4STFT6BufferEv:0000030c $t
+C:\Users\tomoff\AppData\Local\Temp\cc6oOB0a.s:2430   .text._ZN4STFT6BufferEv:00000790 $d
+C:\Users\tomoff\AppData\Local\Temp\cc6oOB0a.s:2437   .text._ZN4STFT6BufferEv:00000798 $t
+C:\Users\tomoff\AppData\Local\Temp\cc6oOB0a.s:3403   .text._ZN4STFT6BufferEv:00000c1c $d
 
 UNDEFINED SYMBOLS
 memmove
