@@ -42,7 +42,7 @@ struct Parameters
     float stereo_spread;
     float feedback;
     float reverb;
-
+    
     bool freeze;
     bool trigger;
     bool gate;

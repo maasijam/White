@@ -1,4 +1,4 @@
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccmbo2Oh.s 			page 1
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc6R2Vva.s 			page 1
 
 
    1              		.cpu cortex-m7
@@ -58,7 +58,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccmbo2Oh.s 			page 1
   28:dsp/granular_processor.h **** 
   29:dsp/granular_processor.h **** #ifndef CLOUDS_DSP_GRANULAR_PROCESSOR_H_
   30:dsp/granular_processor.h **** #define CLOUDS_DSP_GRANULAR_PROCESSOR_H_
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccmbo2Oh.s 			page 2
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc6R2Vva.s 			page 2
 
 
   31:dsp/granular_processor.h **** 
@@ -118,7 +118,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccmbo2Oh.s 			page 1
   85:dsp/granular_processor.h **** 
   86:dsp/granular_processor.h ****     void Process(FloatFrame* input, FloatFrame* output, size_t size);
   87:dsp/granular_processor.h ****     void Prepare();
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccmbo2Oh.s 			page 3
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc6R2Vva.s 			page 3
 
 
   88:dsp/granular_processor.h **** 
@@ -178,7 +178,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccmbo2Oh.s 			page 1
   48              		.loc 1 118 17 is_stmt 1 view .LVU5
   49              	.LBB54:
   50              		.loc 1 120 9 view .LVU6
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccmbo2Oh.s 			page 4
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc6R2Vva.s 			page 4
 
 
   51              		.loc 1 120 41 is_stmt 0 view .LVU7
@@ -238,7 +238,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccmbo2Oh.s 			page 1
   95              	.LFE5119:
   97              		.section	.text._ZN6nimbus2Ui9LoadStateEv,"ax",%progbits
   98              		.align	1
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccmbo2Oh.s 			page 5
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc6R2Vva.s 			page 5
 
 
   99              		.global	_ZN6nimbus2Ui9LoadStateEv
@@ -298,7 +298,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccmbo2Oh.s 			page 1
    1:settings.h    **** #ifndef NIMBUS_SETTINGS_H_
    2:settings.h    **** #define NIMBUS_SETTINGS_H_
    3:settings.h    **** 
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccmbo2Oh.s 			page 6
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc6R2Vva.s 			page 6
 
 
    4:settings.h    **** 
@@ -358,7 +358,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccmbo2Oh.s 			page 1
   58:settings.h    ****         if(warp_scale != rhs.warp_scale)
   59:settings.h    ****         {
   60:settings.h    ****             return false;
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccmbo2Oh.s 			page 7
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc6R2Vva.s 			page 7
 
 
   61:settings.h    ****         }
@@ -418,7 +418,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccmbo2Oh.s 			page 1
  120              		.loc 2 37 5 view .LVU26
  121              		.loc 2 37 19 is_stmt 0 view .LVU27
  122 0002 5A68     		ldr	r2, [r3, #4]
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccmbo2Oh.s 			page 8
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc6R2Vva.s 			page 8
 
 
   38:ui.cpp        ****     pressQualiMode = state.quality;
@@ -478,7 +478,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccmbo2Oh.s 			page 1
   24:ui.cpp        ****   processor_ = processor;
  167              		.loc 2 24 3 is_stmt 1 view .LVU41
   24:ui.cpp        ****   processor_ = processor;
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccmbo2Oh.s 			page 9
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc6R2Vva.s 			page 9
 
 
  168              		.loc 2 24 12 is_stmt 0 view .LVU42
@@ -538,7 +538,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccmbo2Oh.s 			page 1
  209              		.thumb
  210              		.thumb_func
  211              		.fpu fpv5-d16
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccmbo2Oh.s 			page 10
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc6R2Vva.s 			page 10
 
 
  213              	_ZN6nimbus2Ui9SaveStateEv:
@@ -598,7 +598,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccmbo2Oh.s 			page 1
  253              		.fpu fpv5-d16
  255              	_ZN6nimbus2Ui7LoadCalEv:
  256              	.LVL19:
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccmbo2Oh.s 			page 11
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc6R2Vva.s 			page 11
 
 
  257              	.LFB5141:
@@ -658,7 +658,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccmbo2Oh.s 			page 1
   15:ui.h          **** using namespace white;
   16:ui.h          **** 
   17:ui.h          **** 
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccmbo2Oh.s 			page 12
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc6R2Vva.s 			page 12
 
 
   18:ui.h          **** const int kNumNormalizedChannels = 3;
@@ -718,7 +718,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccmbo2Oh.s 			page 1
   72:ui.h          ****   void ReadSwitches();
   73:ui.h          ****   void LoadState();
   74:ui.h          ****   void LoadCal();
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccmbo2Oh.s 			page 13
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc6R2Vva.s 			page 13
 
 
   75:ui.h          ****    
@@ -778,7 +778,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccmbo2Oh.s 			page 1
  289              	.LBI61:
  290              		.file 5 "../../libDaisy/src/util/VoctCalibration.h"
    1:../../libDaisy/src/util/VoctCalibration.h **** #pragma once
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccmbo2Oh.s 			page 14
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc6R2Vva.s 			page 14
 
 
    2:../../libDaisy/src/util/VoctCalibration.h **** 
@@ -838,7 +838,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccmbo2Oh.s 			page 1
   56:../../libDaisy/src/util/VoctCalibration.h ****     }
   57:../../libDaisy/src/util/VoctCalibration.h **** 
   58:../../libDaisy/src/util/VoctCalibration.h ****     /** Manually set the calibration data and mark internally as "calibrated" 
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccmbo2Oh.s 			page 15
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc6R2Vva.s 			page 15
 
 
   59:../../libDaisy/src/util/VoctCalibration.h ****      *  This is used to reset the data after a power cycle without having to 
@@ -898,7 +898,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccmbo2Oh.s 			page 1
   63:ui.cpp        ****   cal->warp_scale = scale;
  332              		.loc 2 63 19 is_stmt 0 view .LVU96
  333 0000 D0F88020 		ldr	r2, [r0, #128]	@ float
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccmbo2Oh.s 			page 16
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc6R2Vva.s 			page 16
 
 
   62:ui.cpp        ****   CalibrationData* cal = settings_->mutable_cal();
@@ -958,7 +958,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccmbo2Oh.s 			page 1
  375              		.cfi_def_cfa_offset 16
  376              		.cfi_offset 3, -16
  377              		.cfi_offset 4, -12
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccmbo2Oh.s 			page 17
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc6R2Vva.s 			page 17
 
 
  378              		.cfi_offset 5, -8
@@ -1018,7 +1018,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccmbo2Oh.s 			page 1
   82:ui.cpp        ****           
   83:ui.cpp        ****             auto currentPlaybackMode = processor_->playback_mode();
   84:ui.cpp        **** 
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccmbo2Oh.s 			page 18
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc6R2Vva.s 			page 18
 
 
   85:ui.cpp        ****             hw_->SetGreenLeds(
@@ -1078,7 +1078,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccmbo2Oh.s 			page 1
  460              		.loc 2 85 13 is_stmt 1 view .LVU135
  461              		.loc 2 85 30 is_stmt 0 view .LVU136
  462 004a 002D     		cmp	r5, #0
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccmbo2Oh.s 			page 19
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc6R2Vva.s 			page 19
 
 
  463 004c 08FE880A 		vseleq.f32	s0, s17, s16
@@ -1138,7 +1138,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccmbo2Oh.s 			page 1
  133:dsp/granular_processor.h ****         if(num_channels_ == 1)
  499              		.loc 1 133 9 view .LVU147
  500 0086 5D68     		ldr	r5, [r3, #4]
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccmbo2Oh.s 			page 20
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc6R2Vva.s 			page 20
 
 
  501              	.LVL43:
@@ -1198,7 +1198,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccmbo2Oh.s 			page 1
  542 00c0 4FF00401 		mov	r1, #4
  543 00c4 2069     		ldr	r0, [r4, #16]
  544 00c6 08FE880A 		vseleq.f32	s0, s17, s16
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccmbo2Oh.s 			page 21
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc6R2Vva.s 			page 21
 
 
  545 00ca FFF7FEFF 		bl	_ZN5white10DaisyWhite18SetGreenDirectLedsENS0_10DirectLedsEf
@@ -1243,7 +1243,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccmbo2Oh.s 			page 1
  572              	.LBE88:
  573              	.LBE89:
  574              		.loc 2 114 29 view .LVU169
- 575 00e8 93F8003B 		ldrb	r3, [r3, #2816]	@ zero_extendqisi2
+ 575 00e8 93F8043B 		ldrb	r3, [r3, #2820]	@ zero_extendqisi2
  576 00ec 002B     		cmp	r3, #0
  577 00ee 14BF     		ite	ne
  578 00f0 0122     		movne	r2, #1
@@ -1258,7 +1258,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccmbo2Oh.s 			page 1
  586 00fe 2069     		ldr	r0, [r4, #16]
  587 0100 002B     		cmp	r3, #0
  588 0102 14BF     		ite	ne
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccmbo2Oh.s 			page 22
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc6R2Vva.s 			page 22
 
 
  589 0104 0122     		movne	r2, #1
@@ -1318,7 +1318,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccmbo2Oh.s 			page 1
  615 012c 0321     		movs	r1, #3
  616 012e 07E0     		b	.L60
  617              	.LVL54:
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccmbo2Oh.s 			page 23
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc6R2Vva.s 			page 23
 
 
  618              	.L17:
@@ -1378,7 +1378,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccmbo2Oh.s 			page 1
  162:ui.cpp        ****         break;
  163:ui.cpp        ****     }
  164:ui.cpp        ****  
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccmbo2Oh.s 			page 24
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc6R2Vva.s 			page 24
 
 
  165:ui.cpp        ****   hw_->UpdateLeds();
@@ -1438,7 +1438,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccmbo2Oh.s 			page 1
  687              		.loc 2 140 13 view .LVU199
  140:ui.cpp        ****             hw_->SetRGBColor(DaisyWhite::RGB_LED_2,DaisyWhite::GREEN);
  688              		.loc 2 140 29 is_stmt 0 view .LVU200
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccmbo2Oh.s 			page 25
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc6R2Vva.s 			page 25
 
 
  689 0164 0122     		movs	r2, #1
@@ -1498,7 +1498,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccmbo2Oh.s 			page 1
  730              	.LVL69:
  150:ui.cpp        ****           }
  731              		.loc 2 150 29 discriminator 2 view .LVU214
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccmbo2Oh.s 			page 26
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc6R2Vva.s 			page 26
 
 
  732 018e 0022     		movs	r2, #0
@@ -1558,7 +1558,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccmbo2Oh.s 			page 1
  774              	.L63:
  775 01b4 00000000 		.word	0
  776              	.LBE94:
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccmbo2Oh.s 			page 27
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc6R2Vva.s 			page 27
 
 
  777              	.LBE93:
@@ -1618,7 +1618,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccmbo2Oh.s 			page 1
  206:ui.cpp        ****                     readyToSaveState = true;
  207:ui.cpp        ****                 }
  208:ui.cpp        ****                 if (hw_->SwitchRisingEdge(hw_->S7)) 
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccmbo2Oh.s 			page 28
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc6R2Vva.s 			page 28
 
 
  209:ui.cpp        ****                 {
@@ -1678,7 +1678,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccmbo2Oh.s 			page 1
  263:ui.cpp        ****         
  264:ui.cpp        ****         
  265:ui.cpp        ****           if (hw_->SwitchRisingEdge(hw_->S1)) {
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccmbo2Oh.s 			page 29
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc6R2Vva.s 			page 29
 
 
  266:ui.cpp        ****             press_time_[0] = 0;
@@ -1738,7 +1738,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccmbo2Oh.s 			page 1
  320:ui.cpp        **** 
  321:ui.cpp        **** 
  322:ui.cpp        **** 
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccmbo2Oh.s 			page 30
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc6R2Vva.s 			page 30
 
 
  323:ui.cpp        **** void Ui::Poll() {
@@ -1798,7 +1798,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccmbo2Oh.s 			page 1
  822              		@ frame_needed = 0, uses_anonymous_args = 0
  351:ui.cpp        ****   // Acquire offsets for all channels.
  352:ui.cpp        ****   float co[DaisyWhite::CV_LAST];
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccmbo2Oh.s 			page 31
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc6R2Vva.s 			page 31
 
 
  823              		.loc 2 352 3 view .LVU232
@@ -1858,7 +1858,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccmbo2Oh.s 			page 1
  128:ui.h          ****      */
  129:ui.h          ****     inline void GetWarpCalData(float &scale, float &offset)
  130:ui.h          ****     {
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccmbo2Oh.s 			page 32
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc6R2Vva.s 			page 32
 
 
  131:ui.h          ****         voct_cal.GetData(scale, offset);
@@ -1918,7 +1918,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccmbo2Oh.s 			page 1
  364:ui.cpp        **** }
  896              		.loc 2 364 1 view .LVU253
  897 003a 08B0     		add	sp, sp, #32
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccmbo2Oh.s 			page 33
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc6R2Vva.s 			page 33
 
 
  898              		.cfi_remember_state
@@ -1978,7 +1978,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccmbo2Oh.s 			page 1
   36:../../libDaisy/src/hid/ctrl.h ****               bool      invert       = false,
   37:../../libDaisy/src/hid/ctrl.h ****               float     slew_seconds = 0.002f);
   38:../../libDaisy/src/hid/ctrl.h **** 
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccmbo2Oh.s 			page 34
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc6R2Vva.s 			page 34
 
 
   39:../../libDaisy/src/hid/ctrl.h ****     /** 
@@ -2038,7 +2038,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccmbo2Oh.s 			page 1
  949              		.loc 2 366 24 is_stmt 1 view -0
  950              		.cfi_startproc
  951              		@ args = 0, pretend = 0, frame = 0
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccmbo2Oh.s 			page 35
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc6R2Vva.s 			page 35
 
 
  952              		@ frame_needed = 0, uses_anonymous_args = 0
@@ -2098,7 +2098,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccmbo2Oh.s 			page 1
  113:ui.h          ****     }
  993              		.loc 4 113 35 view .LVU278
  994 0016 C269     		ldr	r2, [r0, #28]
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccmbo2Oh.s 			page 36
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc6R2Vva.s 			page 36
 
 
  995              	.LBB131:
@@ -2158,7 +2158,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccmbo2Oh.s 			page 1
  373:ui.cpp        **** }
  1030              		.loc 2 373 1 view .LVU296
  1031 0036 7047     		bx	lr
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccmbo2Oh.s 			page 37
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc6R2Vva.s 			page 37
 
 
  1032              		.cfi_endproc
@@ -2218,7 +2218,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccmbo2Oh.s 			page 1
  1078 0016 96E80F00 		ldm	r6, {r0, r1, r2, r3}
  1079 001a 85E80F00 		stm	r5, {r0, r1, r2, r3}
  176:ui.cpp        ****       case UI_MODE_NORMAL:
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccmbo2Oh.s 			page 38
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc6R2Vva.s 			page 38
 
 
  1080              		.loc 2 176 5 is_stmt 1 view .LVU307
@@ -2278,7 +2278,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccmbo2Oh.s 			page 1
  1122 0048 2069     		ldr	r0, [r4, #16]
  1123 004a FFF7FEFF 		bl	_ZNK5white10DaisyWhite16SwitchRisingEdgeEj
  1124              	.LVL99:
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccmbo2Oh.s 			page 39
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc6R2Vva.s 			page 39
 
 
  184:ui.cpp        ****                 {
@@ -2338,7 +2338,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccmbo2Oh.s 			page 1
  1160              		.loc 2 195 21 view .LVU338
  1161 0078 013B     		subs	r3, r3, #1
  196:ui.cpp        ****                     }
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccmbo2Oh.s 			page 40
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc6R2Vva.s 			page 40
 
 
  1162              		.loc 2 196 25 is_stmt 1 view .LVU339
@@ -2398,7 +2398,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccmbo2Oh.s 			page 1
  1201              	.LVL102:
  208:ui.cpp        ****                 {
  1202              		.loc 2 208 17 view .LVU355
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccmbo2Oh.s 			page 41
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc6R2Vva.s 			page 41
 
 
  1203 00ac 40B1     		cbz	r0, .L92
@@ -2458,7 +2458,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccmbo2Oh.s 			page 1
   93:dsp/granular_processor.h **** 
  1241              		.loc 1 93 34 view .LVU372
   93:dsp/granular_processor.h **** 
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccmbo2Oh.s 			page 42
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc6R2Vva.s 			page 42
 
 
  1242              		.loc 1 93 53 is_stmt 0 view .LVU373
@@ -2466,11 +2466,11 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccmbo2Oh.s 			page 1
  1244              	.LVL105:
   93:dsp/granular_processor.h **** 
  1245              		.loc 1 93 55 view .LVU374
- 1246 00dc 93F8002B 		ldrb	r2, [r3, #2816]	@ zero_extendqisi2
+ 1246 00dc 93F8042B 		ldrb	r2, [r3, #2820]	@ zero_extendqisi2
  1247 00e0 82F00102 		eor	r2, r2, #1
   93:dsp/granular_processor.h **** 
  1248              		.loc 1 93 53 view .LVU375
- 1249 00e4 83F8002B 		strb	r2, [r3, #2816]
+ 1249 00e4 83F8042B 		strb	r2, [r3, #2820]
  1250              	.LVL106:
  1251              	.L95:
   93:dsp/granular_processor.h **** 
@@ -2518,7 +2518,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccmbo2Oh.s 			page 1
  1282              		.loc 1 99 45 view .LVU387
   99:dsp/granular_processor.h **** 
  1283              		.loc 1 99 54 is_stmt 0 view .LVU388
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccmbo2Oh.s 			page 43
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc6R2Vva.s 			page 43
 
 
  1284 0100 1374     		strb	r3, [r2, #16]
@@ -2578,7 +2578,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccmbo2Oh.s 			page 1
  1324              	.LBE145:
  239:ui.cpp        ****                     press_time_[7] = 0;
  1325              		.loc 2 239 17 is_stmt 1 view .LVU403
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccmbo2Oh.s 			page 44
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc6R2Vva.s 			page 44
 
 
  239:ui.cpp        ****                     press_time_[7] = 0;
@@ -2638,7 +2638,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccmbo2Oh.s 			page 1
  1367              		.loc 2 244 21 is_stmt 1 view .LVU416
  1368 0142 236C     		ldr	r3, [r4, #64]
  249:ui.cpp        ****                 {
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccmbo2Oh.s 			page 45
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc6R2Vva.s 			page 45
 
 
  1369              		.loc 2 249 17 is_stmt 0 view .LVU417
@@ -2698,7 +2698,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccmbo2Oh.s 			page 1
  1406 0168 2046     		mov	r0, r4
  266:ui.cpp        ****             ignore_release_[0] = true;
  1407              		.loc 2 266 28 view .LVU435
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccmbo2Oh.s 			page 46
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc6R2Vva.s 			page 46
 
 
  1408 016a 6362     		str	r3, [r4, #36]
@@ -2758,7 +2758,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccmbo2Oh.s 			page 1
  1450              		.loc 2 279 24 view .LVU447
  1451 018a 2046     		mov	r0, r4
  277:ui.cpp        ****             ignore_release_[0] = true;
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccmbo2Oh.s 			page 47
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc6R2Vva.s 			page 47
 
 
  1452              		.loc 2 277 28 view .LVU448
@@ -2818,7 +2818,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccmbo2Oh.s 			page 1
  289:ui.cpp        ****               
  1495              		.loc 2 289 55 view .LVU460
  1496 01aa 0122     		movs	r2, #1
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccmbo2Oh.s 			page 48
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc6R2Vva.s 			page 48
 
 
  288:ui.cpp        ****               ignore_release_[0] = ignore_release_[7] = true;
@@ -2878,7 +2878,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccmbo2Oh.s 			page 1
  1537              		.loc 2 302 32 view .LVU474
  1538 01e2 0122     		movs	r2, #1
  301:ui.cpp        ****             ignore_release_[j] = true;
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccmbo2Oh.s 			page 49
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc6R2Vva.s 			page 49
 
 
  1539              		.loc 2 301 28 view .LVU475
@@ -2938,7 +2938,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccmbo2Oh.s 			page 1
  1579 020e 0122     		movs	r2, #1
  311:ui.cpp        ****             ignore_release_[j] = true;
  1580              		.loc 2 311 28 view .LVU490
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccmbo2Oh.s 			page 50
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc6R2Vva.s 			page 50
 
 
  1581 0210 3360     		str	r3, [r6]
@@ -2998,7 +2998,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccmbo2Oh.s 			page 1
  1627 0002 0322     		movs	r2, #3
  327:ui.cpp        ****   switch (ui_task_) {
  1628              		.loc 2 327 24 view .LVU501
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccmbo2Oh.s 			page 51
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc6R2Vva.s 			page 51
 
 
  1629 0004 0133     		adds	r3, r3, #1
@@ -3058,7 +3058,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccmbo2Oh.s 			page 1
  1674              		.file 10 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\lib\\gcc\\arm-non
  1675              		.file 11 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
  1676              		.file 12 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccmbo2Oh.s 			page 52
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc6R2Vva.s 			page 52
 
 
  1677              		.file 13 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
@@ -3118,7 +3118,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccmbo2Oh.s 			page 1
  1731              		.file 67 "./resources.h"
  1732              		.file 68 "./stmtemp.h"
  1733              		.file 69 "dsp/fx/fx_engine.h"
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccmbo2Oh.s 			page 53
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc6R2Vva.s 			page 53
 
 
  1734              		.file 70 "dsp/fx/diffuser.h"
@@ -3138,42 +3138,42 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccmbo2Oh.s 			page 1
  1748              		.file 84 "dsp/window.h"
  1749              		.file 85 "dsp/wsola_sample_player.h"
  1750              		.file 86 "<built-in>"
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccmbo2Oh.s 			page 54
+ARM GAS  C:\Users\tomoff\AppData\Local\Temp\cc6R2Vva.s 			page 54
 
 
 DEFINED SYMBOLS
                             *ABS*:00000000 ui.cpp
-C:\Users\tomoff\AppData\Local\Temp\ccmbo2Oh.s:17     .text._ZN23GranularProcessorClouds11set_qualityEl:00000000 $t
-C:\Users\tomoff\AppData\Local\Temp\ccmbo2Oh.s:25     .text._ZN23GranularProcessorClouds11set_qualityEl:00000000 _ZN23GranularProcessorClouds11set_qualityEl
-C:\Users\tomoff\AppData\Local\Temp\ccmbo2Oh.s:98     .text._ZN6nimbus2Ui9LoadStateEv:00000000 $t
-C:\Users\tomoff\AppData\Local\Temp\ccmbo2Oh.s:105    .text._ZN6nimbus2Ui9LoadStateEv:00000000 _ZN6nimbus2Ui9LoadStateEv
-C:\Users\tomoff\AppData\Local\Temp\ccmbo2Oh.s:137    .text._ZN6nimbus2Ui4InitEP23GranularProcessorCloudsPNS_8SettingsEPN5white10DaisyWhiteE:00000000 $t
-C:\Users\tomoff\AppData\Local\Temp\ccmbo2Oh.s:144    .text._ZN6nimbus2Ui4InitEP23GranularProcessorCloudsPNS_8SettingsEPN5white10DaisyWhiteE:00000000 _ZN6nimbus2Ui4InitEP23GranularProcessorCloudsPNS_8SettingsEPN5white10DaisyWhiteE
-C:\Users\tomoff\AppData\Local\Temp\ccmbo2Oh.s:206    .text._ZN6nimbus2Ui9SaveStateEv:00000000 $t
-C:\Users\tomoff\AppData\Local\Temp\ccmbo2Oh.s:213    .text._ZN6nimbus2Ui9SaveStateEv:00000000 _ZN6nimbus2Ui9SaveStateEv
-C:\Users\tomoff\AppData\Local\Temp\ccmbo2Oh.s:248    .text._ZN6nimbus2Ui7LoadCalEv:00000000 $t
-C:\Users\tomoff\AppData\Local\Temp\ccmbo2Oh.s:255    .text._ZN6nimbus2Ui7LoadCalEv:00000000 _ZN6nimbus2Ui7LoadCalEv
-C:\Users\tomoff\AppData\Local\Temp\ccmbo2Oh.s:316    .text._ZN6nimbus2Ui7SaveCalEv:00000000 $t
-C:\Users\tomoff\AppData\Local\Temp\ccmbo2Oh.s:323    .text._ZN6nimbus2Ui7SaveCalEv:00000000 _ZN6nimbus2Ui7SaveCalEv
-C:\Users\tomoff\AppData\Local\Temp\ccmbo2Oh.s:358    .text._ZN6nimbus2Ui10UpdateLEDsEv:00000000 $t
-C:\Users\tomoff\AppData\Local\Temp\ccmbo2Oh.s:365    .text._ZN6nimbus2Ui10UpdateLEDsEv:00000000 _ZN6nimbus2Ui10UpdateLEDsEv
-C:\Users\tomoff\AppData\Local\Temp\ccmbo2Oh.s:422    .text._ZN6nimbus2Ui10UpdateLEDsEv:00000036 $d
-C:\Users\tomoff\AppData\Local\Temp\ccmbo2Oh.s:428    .text._ZN6nimbus2Ui10UpdateLEDsEv:0000003c $t
-C:\Users\tomoff\AppData\Local\Temp\ccmbo2Oh.s:775    .text._ZN6nimbus2Ui10UpdateLEDsEv:000001b4 $d
-C:\Users\tomoff\AppData\Local\Temp\ccmbo2Oh.s:784    .text._ZN6nimbus2Ui16StartCalibrationEv:00000000 $t
-C:\Users\tomoff\AppData\Local\Temp\ccmbo2Oh.s:791    .text._ZN6nimbus2Ui16StartCalibrationEv:00000000 _ZN6nimbus2Ui16StartCalibrationEv
-C:\Users\tomoff\AppData\Local\Temp\ccmbo2Oh.s:809    .text._ZN6nimbus2Ui11CalibrateC1Ev:00000000 $t
-C:\Users\tomoff\AppData\Local\Temp\ccmbo2Oh.s:816    .text._ZN6nimbus2Ui11CalibrateC1Ev:00000000 _ZN6nimbus2Ui11CalibrateC1Ev
-C:\Users\tomoff\AppData\Local\Temp\ccmbo2Oh.s:939    .text._ZN6nimbus2Ui11CalibrateC3Ev:00000000 $t
-C:\Users\tomoff\AppData\Local\Temp\ccmbo2Oh.s:946    .text._ZN6nimbus2Ui11CalibrateC3Ev:00000000 _ZN6nimbus2Ui11CalibrateC3Ev
-C:\Users\tomoff\AppData\Local\Temp\ccmbo2Oh.s:1036   .text._ZN6nimbus2Ui12ReadSwitchesEv:00000000 $t
-C:\Users\tomoff\AppData\Local\Temp\ccmbo2Oh.s:1043   .text._ZN6nimbus2Ui12ReadSwitchesEv:00000000 _ZN6nimbus2Ui12ReadSwitchesEv
-C:\Users\tomoff\AppData\Local\Temp\ccmbo2Oh.s:1086   .text._ZN6nimbus2Ui12ReadSwitchesEv:0000002a $d
-C:\Users\tomoff\AppData\Local\Temp\ccmbo2Oh.s:1092   .text._ZN6nimbus2Ui12ReadSwitchesEv:00000036 $t
-C:\Users\tomoff\AppData\Local\Temp\ccmbo2Oh.s:1600   .text._ZN6nimbus2Ui12ReadSwitchesEv:00000220 $d
-C:\Users\tomoff\AppData\Local\Temp\ccmbo2Oh.s:1608   .text._ZN6nimbus2Ui4PollEv:00000000 $t
-C:\Users\tomoff\AppData\Local\Temp\ccmbo2Oh.s:1615   .text._ZN6nimbus2Ui4PollEv:00000000 _ZN6nimbus2Ui4PollEv
-C:\Users\tomoff\AppData\Local\Temp\ccmbo2Oh.s:1658   .rodata:00000000 $d
+C:\Users\tomoff\AppData\Local\Temp\cc6R2Vva.s:17     .text._ZN23GranularProcessorClouds11set_qualityEl:00000000 $t
+C:\Users\tomoff\AppData\Local\Temp\cc6R2Vva.s:25     .text._ZN23GranularProcessorClouds11set_qualityEl:00000000 _ZN23GranularProcessorClouds11set_qualityEl
+C:\Users\tomoff\AppData\Local\Temp\cc6R2Vva.s:98     .text._ZN6nimbus2Ui9LoadStateEv:00000000 $t
+C:\Users\tomoff\AppData\Local\Temp\cc6R2Vva.s:105    .text._ZN6nimbus2Ui9LoadStateEv:00000000 _ZN6nimbus2Ui9LoadStateEv
+C:\Users\tomoff\AppData\Local\Temp\cc6R2Vva.s:137    .text._ZN6nimbus2Ui4InitEP23GranularProcessorCloudsPNS_8SettingsEPN5white10DaisyWhiteE:00000000 $t
+C:\Users\tomoff\AppData\Local\Temp\cc6R2Vva.s:144    .text._ZN6nimbus2Ui4InitEP23GranularProcessorCloudsPNS_8SettingsEPN5white10DaisyWhiteE:00000000 _ZN6nimbus2Ui4InitEP23GranularProcessorCloudsPNS_8SettingsEPN5white10DaisyWhiteE
+C:\Users\tomoff\AppData\Local\Temp\cc6R2Vva.s:206    .text._ZN6nimbus2Ui9SaveStateEv:00000000 $t
+C:\Users\tomoff\AppData\Local\Temp\cc6R2Vva.s:213    .text._ZN6nimbus2Ui9SaveStateEv:00000000 _ZN6nimbus2Ui9SaveStateEv
+C:\Users\tomoff\AppData\Local\Temp\cc6R2Vva.s:248    .text._ZN6nimbus2Ui7LoadCalEv:00000000 $t
+C:\Users\tomoff\AppData\Local\Temp\cc6R2Vva.s:255    .text._ZN6nimbus2Ui7LoadCalEv:00000000 _ZN6nimbus2Ui7LoadCalEv
+C:\Users\tomoff\AppData\Local\Temp\cc6R2Vva.s:316    .text._ZN6nimbus2Ui7SaveCalEv:00000000 $t
+C:\Users\tomoff\AppData\Local\Temp\cc6R2Vva.s:323    .text._ZN6nimbus2Ui7SaveCalEv:00000000 _ZN6nimbus2Ui7SaveCalEv
+C:\Users\tomoff\AppData\Local\Temp\cc6R2Vva.s:358    .text._ZN6nimbus2Ui10UpdateLEDsEv:00000000 $t
+C:\Users\tomoff\AppData\Local\Temp\cc6R2Vva.s:365    .text._ZN6nimbus2Ui10UpdateLEDsEv:00000000 _ZN6nimbus2Ui10UpdateLEDsEv
+C:\Users\tomoff\AppData\Local\Temp\cc6R2Vva.s:422    .text._ZN6nimbus2Ui10UpdateLEDsEv:00000036 $d
+C:\Users\tomoff\AppData\Local\Temp\cc6R2Vva.s:428    .text._ZN6nimbus2Ui10UpdateLEDsEv:0000003c $t
+C:\Users\tomoff\AppData\Local\Temp\cc6R2Vva.s:775    .text._ZN6nimbus2Ui10UpdateLEDsEv:000001b4 $d
+C:\Users\tomoff\AppData\Local\Temp\cc6R2Vva.s:784    .text._ZN6nimbus2Ui16StartCalibrationEv:00000000 $t
+C:\Users\tomoff\AppData\Local\Temp\cc6R2Vva.s:791    .text._ZN6nimbus2Ui16StartCalibrationEv:00000000 _ZN6nimbus2Ui16StartCalibrationEv
+C:\Users\tomoff\AppData\Local\Temp\cc6R2Vva.s:809    .text._ZN6nimbus2Ui11CalibrateC1Ev:00000000 $t
+C:\Users\tomoff\AppData\Local\Temp\cc6R2Vva.s:816    .text._ZN6nimbus2Ui11CalibrateC1Ev:00000000 _ZN6nimbus2Ui11CalibrateC1Ev
+C:\Users\tomoff\AppData\Local\Temp\cc6R2Vva.s:939    .text._ZN6nimbus2Ui11CalibrateC3Ev:00000000 $t
+C:\Users\tomoff\AppData\Local\Temp\cc6R2Vva.s:946    .text._ZN6nimbus2Ui11CalibrateC3Ev:00000000 _ZN6nimbus2Ui11CalibrateC3Ev
+C:\Users\tomoff\AppData\Local\Temp\cc6R2Vva.s:1036   .text._ZN6nimbus2Ui12ReadSwitchesEv:00000000 $t
+C:\Users\tomoff\AppData\Local\Temp\cc6R2Vva.s:1043   .text._ZN6nimbus2Ui12ReadSwitchesEv:00000000 _ZN6nimbus2Ui12ReadSwitchesEv
+C:\Users\tomoff\AppData\Local\Temp\cc6R2Vva.s:1086   .text._ZN6nimbus2Ui12ReadSwitchesEv:0000002a $d
+C:\Users\tomoff\AppData\Local\Temp\cc6R2Vva.s:1092   .text._ZN6nimbus2Ui12ReadSwitchesEv:00000036 $t
+C:\Users\tomoff\AppData\Local\Temp\cc6R2Vva.s:1600   .text._ZN6nimbus2Ui12ReadSwitchesEv:00000220 $d
+C:\Users\tomoff\AppData\Local\Temp\cc6R2Vva.s:1608   .text._ZN6nimbus2Ui4PollEv:00000000 $t
+C:\Users\tomoff\AppData\Local\Temp\cc6R2Vva.s:1615   .text._ZN6nimbus2Ui4PollEv:00000000 _ZN6nimbus2Ui4PollEv
+C:\Users\tomoff\AppData\Local\Temp\cc6R2Vva.s:1658   .rodata:00000000 $d
 
 UNDEFINED SYMBOLS
 _ZN6nimbus8Settings9SaveStateEv

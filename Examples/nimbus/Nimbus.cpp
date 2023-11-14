@@ -21,7 +21,7 @@
 #define KNOB_CHANGE_TOLERANCE .001f
 #define KNOB_CATCH_TOLERANCE .075f
 
-#define PARAM_BUFFER_SIZE 8
+#define PARAM_BUFFER_SIZE 9
 
 using namespace daisysp;
 using namespace daisy;
@@ -157,6 +157,7 @@ class ParamControl
             case 6: params_->stereo_spread = val; break;
             case 7: params_->feedback = val; break;
             case 8: params_->reverb = val; break;
+            
         }
     }
 
@@ -215,14 +216,15 @@ void AudioCallback(AudioHandle::InputBuffer  in,
 {
     
     Controls();
+    float inpval = hw.knob[hw.KNOB_9].Value();
 
     FloatFrame input[size];
     FloatFrame output[size];
 
     for(size_t i = 0; i < size; i++)
     {
-        input[i].l  = in[0][i] * .5f;
-        input[i].r  = in[1][i] * .5f;
+        input[i].l  = in[0][i] * inpval;
+        input[i].r  = in[1][i] * inpval;
         output[i].l = output[i].r = 0.f;
     }
 
@@ -291,6 +293,7 @@ void InitParams()
                            false,
                            parameters,
                            8);
+
 }
 
 int main(void)
