@@ -1,5 +1,5 @@
 # White
- Daisy Seed based 24 HP eurorack module
+ Daisy Seed based 20 HP eurorack module
  
 ## Features:
 * 12 Pots (8 Alpha with alu knobs and 4 standard)
