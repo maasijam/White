@@ -1,3 +1,3 @@
-# LES WHITE
+# SLIPS WHITE
 
-LFO, Envelope and S&H.
+Slips vcv port
