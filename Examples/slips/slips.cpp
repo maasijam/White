@@ -66,6 +66,8 @@ enum ParamId {
 	
 Parameter params[PARAMS_LEN-2];
 float output;
+int eoc_loop_len = 0;
+int cur_eoc_loop = 0;
 
 void Update_Controls();
 void Update_Digital();
@@ -255,7 +257,7 @@ void Update_Digital() {
     hw.ClearLeds();
 
     // check if the generate input is high
-	if (hw.SwitchRisingEdge(hw.S8)) {
+	if (hw.SwitchRisingEdge(hw.S8) || hw.gate_in[1].Trig()) {
 		// generate a new sequence
 		generate_sequence();
 	}
@@ -271,6 +273,11 @@ void Update_Digital() {
 		SetStepLed(current_step);
 	}
 
+	hw.SetRGBColor(hw.RGB_LED_4,eoc_pulse.process(1/hw.AudioSampleRate()) ? hw.GREEN : hw.OFF);
+
+	if(!hw.SwitchState(hw.S1B)) {eoc_loop_len = 0;}
+	if(!hw.SwitchState(hw.S1A)) {eoc_loop_len = 3;}
+	if(hw.SwitchState(hw.S1B) && hw.SwitchState(hw.S1A)) {eoc_loop_len = 1;}
   
     
     hw.UpdateLeds();
@@ -297,7 +304,11 @@ void generate_sequence() {
 	for (int i = 0; i < MAX_STEPS; i++) {
 		// generate a random value between 0 and 1
 		//float random_value = map(randomvcv::uniform());
-		float random_value = static_cast<int32_t>(hw.GetRandomFloat(36.0f,72.0f));
+		//float random_value = static_cast<int32_t>(hw.GetRandomFloat(36.0f,72.0f));
+		float random_value = static_cast<int32_t>(hw.GetRandomFloat(48.0f,60.0f));
+		//float random_value = static_cast<int32_t>(hw.GetRandomFloat(60.0f,72.0f));
+		//float random_value = static_cast<int32_t>(hw.GetRandomFloat(36.0f,48.0f));
+		//float random_value = static_cast<int32_t>(hw.GetRandomFloat(72.0f,84.0f));
 		// add the value to the sequence
 		the_sequence.push_back(random_value);
 	}
@@ -528,8 +539,16 @@ void process_slips(float &output) {
 			current_step = starting_step;
 			// reset the steps gone through counter
 			steps_gone_through = 0;
-			// generate an eoc pulse
-			eoc_pulse.trigger(0.1);
+			
+			if(cur_eoc_loop >= eoc_loop_len) {
+				// generate an eoc pulse
+				eoc_pulse.trigger(0.1);
+				cur_eoc_loop = 0;
+			} else {
+				cur_eoc_loop++;
+			}
+
+			
 		}
 
 		// reset the skip flag
@@ -548,12 +567,12 @@ void process_slips(float &output) {
 	}
 	
 	// check if the reset input is high
-	if (reset_trigger.process(hw.gate_in[1].Trig())) {
+	//if (reset_trigger.process(hw.gate_in[1].Trig())) {
 		// reset the step
-		current_step = starting_step;
+	//	current_step = starting_step;
 		// reset the steps gone through counter
-		steps_gone_through = 0;
-	}
+	//	steps_gone_through = 0;
+	//}
 
 	
 	
@@ -745,10 +764,11 @@ void process_slips(float &output) {
 		// set the slip gate light
 		//lights[SLIP_GATE_LIGHT].setBrightness(is_slip ? inputs[CLOCK_INPUT].getVoltage() / 10 : 0);
 	}
+	
 
 	// set the eoc output
 	//outputs[EOC_OUTPUT].setVoltage(eoc_pulse.process(hw.AudioSampleRate()) ? 10.f : 0.f);
-	dsy_gpio_write(&hw.gate_out[1], eoc_pulse.process(hw.AudioSampleRate()) ? true : false);
+	dsy_gpio_write(&hw.gate_out[1], eoc_pulse.process((1/hw.AudioSampleRate())) ? 10.f : 0.f);
 	// set the eoc light
 	//lights[EOC_LIGHT].setBrightness(eoc_pulse.process(args.sampleTime) ? 1.f : 0.f);
 
