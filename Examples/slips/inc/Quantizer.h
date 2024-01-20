@@ -112,7 +112,7 @@ struct Quantizer {
         // iterate through the scale
         for (int i = 0; i < curr_scale_size; i++) {
             // calculate the scale note in volts
-            midi_note = (curr_scale[i] + root) % 12;
+            midi_note = curr_scale[i]   % 12;
             // calculate the distance between the input and the scale note
             distance = input_modulo - midi_note; 
             // if the distance is less than the closest distance
@@ -127,7 +127,7 @@ struct Quantizer {
         }
 
         // return the closest value plus the octave
-        return closest_value;
+        return closest_value + root;
     }
 
     float quantize(float input, int root, int scale[], int length) {

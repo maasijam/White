@@ -14,7 +14,7 @@ using namespace randomvcv;
 
 #define NUM_VOICES 32
 #define MAX_POLY 16
-#define MAX_STEPS 16
+#define MAX_STEPS 32
 #define MAX_DELAY ((size_t)(10.0f * 48000.0f))
 
 DaisyWhite hw;
@@ -227,12 +227,12 @@ int main(void)
 
     synth.Init(samplerate);
     
-    params[ROOT_PARAM].Init(hw.knob[hw.KNOB_1],1,12,Parameter::LINEAR);
+    //params[ROOT_PARAM].Init(hw.knob[hw.KNOB_1],1,12,Parameter::LINEAR);
 	//params[STEPS_PARAM].Init(hw.knob[hw.KNOB_2],0,1,Parameter::LINEAR);
 	//params[SCALE_PARAM].Init(hw.knob[hw.KNOB_4],0,1,Parameter::LINEAR);
-	params[START_PARAM].Init(hw.knob[hw.KNOB_5],0,1,Parameter::LINEAR);
+	//params[START_PARAM].Init(hw.knob[hw.KNOB_5],0,1,Parameter::LINEAR);
 	//params[PROB_PARAM].Init(hw.knob[hw.KNOB_6],0,1,Parameter::LINEAR);
-	params[SLIPS_PARAM].Init(hw.knob[hw.KNOB_7],0,1,Parameter::LINEAR);
+	//params[SLIPS_PARAM].Init(hw.knob[hw.KNOB_7],0,1,Parameter::LINEAR);
 
 	generate_sequence();
 	generate_mod_sequence();
@@ -267,13 +267,15 @@ void Update_Digital() {
 		generate_mod_sequence();
 	}
 
+	hw.SetRGBColor(hw.RGB_LED_4,eoc_pulse.process(1/hw.AudioSampleRate()) ? hw.GREEN : hw.OFF);
+
 	// set the segment lights
 	for (int i = 0; i < MAX_STEPS; i++) {
 		//lights[SEGMENT_LIGHTS + i].setBrightness(i == current_step ? 1.f : 0.f);
 		SetStepLed(current_step);
 	}
 
-	hw.SetRGBColor(hw.RGB_LED_4,eoc_pulse.process(1/hw.AudioSampleRate()) ? hw.GREEN : hw.OFF);
+	
 
 	if(!hw.SwitchState(hw.S1B)) {eoc_loop_len = 0;}
 	if(!hw.SwitchState(hw.S1A)) {eoc_loop_len = 3;}
@@ -285,6 +287,7 @@ void Update_Digital() {
 
 void Update_Controls() {
     hw.ProcessAnalogControls();
+
 }
 
 float map(float zero_to_one){
@@ -304,11 +307,12 @@ void generate_sequence() {
 	for (int i = 0; i < MAX_STEPS; i++) {
 		// generate a random value between 0 and 1
 		//float random_value = map(randomvcv::uniform());
-		//float random_value = static_cast<int32_t>(hw.GetRandomFloat(36.0f,72.0f));
+		//float random_value = static_cast<int32_t>(hw.GetRandomFloat(36.0f,84.0f));
 		float random_value = static_cast<int32_t>(hw.GetRandomFloat(48.0f,60.0f));
 		//float random_value = static_cast<int32_t>(hw.GetRandomFloat(60.0f,72.0f));
 		//float random_value = static_cast<int32_t>(hw.GetRandomFloat(36.0f,48.0f));
 		//float random_value = static_cast<int32_t>(hw.GetRandomFloat(72.0f,84.0f));
+		//float random_value = 60.f;
 		// add the value to the sequence
 		the_sequence.push_back(random_value);
 	}
@@ -343,11 +347,13 @@ void generate_slips(float slip_amount) {
 		// pick a random step to slip (as long as it hasn't already been slipped this cycle)
 		int slip_step = -1;
 		while (slip_step < 0 || the_slips[slip_step] != 0.0) {
-			slip_step = randomvcv::u32() % MAX_STEPS;
+			slip_step = hw.GetRandomValue() % MAX_STEPS;
+			
 		}
 		// pick a random amount to slip by (-1 to 1)
 		// float slip_value = random::uniform() * slip_range * 2.0 - slip_range;
-		float slip_value = map(randomvcv::uniform());
+		//float slip_value = map(randomvcv::uniform());
+		float slip_value =hw.GetRandomFloat(-12.0F,12.0F);
 		// add the slip to the slip vector at the slip step
 		the_slips[slip_step] = slip_value;
 	}
@@ -376,21 +382,24 @@ void process_slips(float &output) {
 	//}
 	// get the starting step
 	//starting_step = params[START_PARAM].Process();
-	starting_step = 0;
+	//starting_step = 0;
+	starting_step = hw.GetKnobValue(hw.KNOB_8) * MAX_STEPS;
+	starting_step = static_cast<int32_t>(starting_step);
 	// get the number of steps
 	int num_steps = hw.GetKnobValue(hw.KNOB_7) * MAX_STEPS;
 	num_steps = static_cast<int32_t>(num_steps) + 1;
 	//int num_steps = 16;
 	// get the root note
-	//int root_note = params[ROOT_PARAM].Process();
-	int root_note = 0;
+	int root_note = hw.GetKnobValue(hw.KNOB_4) * 12;
+	root_note = static_cast<int32_t>(root_note) + 1;
+	//int root_note = 0;
 	// get the scale
 	int current_scale = hw.GetKnobValue(hw.KNOB_5) * quan.LAST_SCALE;
 	current_scale = static_cast<int32_t>(current_scale);
 	//int current_scale = 0;
 	// get the slip amount
-	//float slip_amount = params[SLIPS_PARAM].Process();
-	float slip_amount = 0;
+	float slip_amount = hw.GetKnobValue(hw.KNOB_1);
+	//float slip_amount = 0;
 	// get the step probability
 	float step_prob = hw.GetKnobValue(hw.KNOB_6);
 	//float step_prob = 1;
@@ -601,7 +610,7 @@ void process_slips(float &output) {
 	// if the step is a slip
 	if (is_slip) {
 		// add the slip amount to the output
-		//out = math::clamp(the_sequence[current_step] + the_slips[current_step], -10.f, 10.f);
+		out = math::clamp(the_sequence[current_step] + the_slips[current_step], 12.f, 84.f);
 		if (mod_add_slips) {
 			//mod_out = math::clamp(mod_sequence[current_step] + the_slips[current_step], -10.f, 10.f);
 		}
@@ -623,7 +632,7 @@ void process_slips(float &output) {
 			//	}
 			//}
 			//w.SetCvOut1(round((quan.quantize(last_value, root_note, current_scale) / 12.f) * 819.2f));
-			
+			hw.SetCvOut1(round(((quan.quantize(last_value, root_note, current_scale)-60.f) / 12.f) * 819.2f));
 			//float synthsig = synth.Process(trig, quan.quantize(last_value, root_note, current_scale)* 60.0f);
 
 			nn = quan.quantize(last_value, root_note, current_scale);
@@ -694,7 +703,7 @@ void process_slips(float &output) {
 			//	} else {
 			//		if (c == curr_channel)
 						//outputs[SEQUENCE_OUTPUT].setVoltage(quan.quantize(out, root_note, current_scale), c);
-						//hw.SetCvOut1(round((quan.quantize(out, root_note, current_scale) / 12.f) * 819.2f));
+						hw.SetCvOut1(round(((quan.quantize(out, root_note, current_scale)-60.f) / 12.f) * 819.2f));
 						// Synthesize Plucks
 						
 						nn = quan.quantize(out, root_note, current_scale);
@@ -784,57 +793,61 @@ void process_slips(float &output) {
 void SetStepLed(int step) {
 	if(step < 8) {
 		hw.SetRGBColor(hw.RGB_LED_1,hw.BLUE);
-	} else {
+	} else if(step > 7 && step < 16){
 		hw.SetRGBColor(hw.RGB_LED_2,hw.BLUE);
+	} else if(step > 15 && step < 24) {
+		hw.SetRGBColor(hw.RGB_LED_3,hw.BLUE);
+	} else if(step > 23) {
+		hw.SetRGBColor(hw.RGB_LED_4,hw.BLUE);
 	}
 	switch (step)
 	{
 	case 0:
+	case 8:
+	case 16:
+	case 24:
 		hw.SetGreenLeds(hw.GREEN_LED_3,1.f);
 		break;
 	case 1:
+	case 9:
+	case 17:
+	case 25:
 		hw.SetGreenLeds(hw.GREEN_LED_4,1.f);
 		break;
 	case 2:
+	case 10:
+	case 18:
+	case 26:
 		hw.SetGreenDirectLeds(hw.GREEN_D_LED_3,1.f);
 		break;
 	case 3:
+	case 11:
+	case 19:
+	case 27:
 		hw.SetGreenDirectLeds(hw.GREEN_D_LED_4,1.f);
 		break;
 	case 4:
+	case 12:
+	case 20:
+	case 28:
 		hw.SetGreenDirectLeds(hw.GREEN_D_LED_6,1.f);
 		break;
 	case 5:
+	case 13:
+	case 21:
+	case 29:
 		hw.SetGreenDirectLeds(hw.GREEN_D_LED_5,1.f);
 		break;
 	case 6:
+	case 14:
+	case 22:
+	case 30:
 		hw.SetGreenDirectLeds(hw.GREEN_D_LED_2,1.f);
 		break;
 	case 7:
-		hw.SetGreenDirectLeds(hw.GREEN_D_LED_1,1.f);
-		break;
-	case 8:
-		hw.SetGreenLeds(hw.GREEN_LED_3,1.f);
-		break;
-	case 9:
-		hw.SetGreenLeds(hw.GREEN_LED_4,1.f);
-		break;
-	case 10:
-		hw.SetGreenDirectLeds(hw.GREEN_D_LED_3,1.f);
-		break;
-	case 11:
-		hw.SetGreenDirectLeds(hw.GREEN_D_LED_4,1.f);
-		break;
-	case 12:
-		hw.SetGreenDirectLeds(hw.GREEN_D_LED_6,1.f);
-		break;
-	case 13:
-		hw.SetGreenDirectLeds(hw.GREEN_D_LED_5,1.f);
-		break;
-	case 14:
-		hw.SetGreenDirectLeds(hw.GREEN_D_LED_2,1.f);
-		break;
 	case 15:
+	case 23:
+	case 31:
 		hw.SetGreenDirectLeds(hw.GREEN_D_LED_1,1.f);
 		break;
 	}
