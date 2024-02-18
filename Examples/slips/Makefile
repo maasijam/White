@@ -5,7 +5,7 @@ TARGET = Slips
  #LDFLAGS += -u _printf_float
 
 # Sources
-CPP_SOURCES = slips.cpp ../../daisy_white.cpp
+CPP_SOURCES = slips.cpp ui.cpp settings.cpp slipsSeq.cpp ../../daisy_white.cpp
 
 # Library Locations
 LIBDAISY_DIR = ../../libdaisy

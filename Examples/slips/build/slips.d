@@ -208,8 +208,9 @@ build/slips.o: slips.cpp \
  ../../DaisySP/Source/Utility/maytrig.h \
  ../../DaisySP/Source/Utility/metro.h ../../DaisySP/Source/Utility/port.h \
  ../../DaisySP/Source/Utility/samplehold.h \
- ../../DaisySP/Source/Utility/smooth_random.h inc/Quantizer.h \
- inc/digital.h inc/common.h inc/math.h inc/random.h
+ ../../DaisySP/Source/Utility/smooth_random.h slipsSeq.h inc/Quantizer.h \
+ inc/digital.h inc/common.h inc/math.h inc/random.h synth.h settings.h \
+ ui.h Settings.h
 ../../libdaisy/Drivers/CMSIS/Device/ST/STM32H7xx/Include/stm32h7xx.h:
 ../../libdaisy/Drivers/CMSIS/Device/ST/STM32H7xx/Include/stm32h750xx.h:
 ../../libdaisy/Drivers/CMSIS/Include/core_cm7.h:
@@ -460,8 +461,13 @@ build/slips.o: slips.cpp \
 ../../DaisySP/Source/Utility/port.h:
 ../../DaisySP/Source/Utility/samplehold.h:
 ../../DaisySP/Source/Utility/smooth_random.h:
+slipsSeq.h:
 inc/Quantizer.h:
 inc/digital.h:
 inc/common.h:
 inc/math.h:
 inc/random.h:
+synth.h:
+settings.h:
+ui.h:
+Settings.h:
