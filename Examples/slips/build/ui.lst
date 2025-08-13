@@ -1,32 +1,32 @@
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccbNf7fe.s 			page 1
+ARM GAS  C:\Users\famil\AppData\Local\Temp\ccq24btF.s 			page 1
 
 
    1              		.cpu cortex-m7
-   2              		.eabi_attribute 28, 1
-   3              		.eabi_attribute 20, 1
-   4              		.eabi_attribute 21, 1
-   5              		.eabi_attribute 23, 3
-   6              		.eabi_attribute 24, 1
-   7              		.eabi_attribute 25, 1
-   8              		.eabi_attribute 26, 1
-   9              		.eabi_attribute 30, 4
-  10              		.eabi_attribute 34, 1
-  11              		.eabi_attribute 18, 4
-  12              		.file	"ui.cpp"
-  13              		.text
-  14              	.Ltext0:
-  15              		.cfi_sections	.debug_frame
-  16              		.section	.text._ZN5slips2Ui4InitEPNS_8SettingsEPNS_8SlipsSeqEPN5white10DaisyWhiteE,"ax",%progbits
-  17              		.align	1
-  18              		.global	_ZN5slips2Ui4InitEPNS_8SettingsEPNS_8SlipsSeqEPN5white10DaisyWhiteE
-  19              		.arch armv7e-m
-  20              		.syntax unified
-  21              		.thumb
-  22              		.thumb_func
-  23              		.fpu fpv5-d16
+   2              		.arch armv7e-m
+   3              		.fpu fpv5-d16
+   4              		.eabi_attribute 28, 1
+   5              		.eabi_attribute 20, 1
+   6              		.eabi_attribute 21, 1
+   7              		.eabi_attribute 23, 3
+   8              		.eabi_attribute 24, 1
+   9              		.eabi_attribute 25, 1
+  10              		.eabi_attribute 26, 1
+  11              		.eabi_attribute 30, 4
+  12              		.eabi_attribute 34, 1
+  13              		.eabi_attribute 18, 4
+  14              		.file	"ui.cpp"
+  15              		.text
+  16              	.Ltext0:
+  17              		.cfi_sections	.debug_frame
+  18              		.section	.text._ZN5slips2Ui4InitEPNS_8SettingsEPNS_8SlipsSeqEPN5white10DaisyWhiteE,"ax",%progbits
+  19              		.align	1
+  20              		.global	_ZN5slips2Ui4InitEPNS_8SettingsEPNS_8SlipsSeqEPN5white10DaisyWhiteE
+  21              		.syntax unified
+  22              		.thumb
+  23              		.thumb_func
   25              	_ZN5slips2Ui4InitEPNS_8SettingsEPNS_8SlipsSeqEPN5white10DaisyWhiteE:
   26              	.LVL0:
-  27              	.LFB5807:
+  27              	.LFB5808:
   28              		.file 1 "ui.cpp"
    1:ui.cpp        **** #include "ui.h"
    2:ui.cpp        **** 
@@ -58,7 +58,7 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccbNf7fe.s 			page 1
   22:ui.cpp        ****   slipsseq_ = slipsseq;
   23:ui.cpp        ****   hw_ = hw;
   35              		.loc 1 23 7 is_stmt 0 view .LVU2
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccbNf7fe.s 			page 2
+ARM GAS  C:\Users\famil\AppData\Local\Temp\ccq24btF.s 			page 2
 
 
   36 0000 4362     		str	r3, [r0, #36]
@@ -90,66 +90,63 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccbNf7fe.s 			page 1
   50              		.loc 1 32 1 view .LVU11
   51 000e 7047     		bx	lr
   52              		.cfi_endproc
-  53              	.LFE5807:
+  53              	.LFE5808:
   55              		.section	.text._ZN5slips2Ui15LoadAllSettingsEv,"ax",%progbits
   56              		.align	1
   57              		.global	_ZN5slips2Ui15LoadAllSettingsEv
   58              		.syntax unified
   59              		.thumb
   60              		.thumb_func
-  61              		.fpu fpv5-d16
-  63              	_ZN5slips2Ui15LoadAllSettingsEv:
-  64              	.LFB6555:
-  65              		.cfi_startproc
-  66              		@ args = 0, pretend = 0, frame = 0
-  67              		@ frame_needed = 0, uses_anonymous_args = 0
-  68              		@ link register save eliminated.
-  69 0000 7047     		bx	lr
-  70              		.cfi_endproc
-  71              	.LFE6555:
-  73              		.section	.text._ZN5slips2Ui15SaveAllSettingsEv,"ax",%progbits
-  74              		.align	1
-  75              		.global	_ZN5slips2Ui15SaveAllSettingsEv
-  76              		.syntax unified
-  77              		.thumb
-  78              		.thumb_func
-  79              		.fpu fpv5-d16
-  81              	_ZN5slips2Ui15SaveAllSettingsEv:
-  82              	.LVL2:
-  83              	.LFB5809:
+  62              	_ZN5slips2Ui15LoadAllSettingsEv:
+  63              	.LFB6556:
+  64              		.cfi_startproc
+  65              		@ args = 0, pretend = 0, frame = 0
+  66              		@ frame_needed = 0, uses_anonymous_args = 0
+  67              		@ link register save eliminated.
+  68 0000 7047     		bx	lr
+  69              		.cfi_endproc
+  70              	.LFE6556:
+  72              		.section	.text._ZN5slips2Ui15SaveAllSettingsEv,"ax",%progbits
+  73              		.align	1
+  74              		.global	_ZN5slips2Ui15SaveAllSettingsEv
+  75              		.syntax unified
+  76              		.thumb
+  77              		.thumb_func
+  79              	_ZN5slips2Ui15SaveAllSettingsEv:
+  80              	.LVL2:
+  81              	.LFB5810:
   33:ui.cpp        **** 
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccbNf7fe.s 			page 3
-
-
   34:ui.cpp        **** void Ui::LoadAllSettings() {
   35:ui.cpp        ****   
+ARM GAS  C:\Users\famil\AppData\Local\Temp\ccq24btF.s 			page 3
+
+
   36:ui.cpp        **** 
   37:ui.cpp        **** 
   38:ui.cpp        **** }
   39:ui.cpp        **** 
   40:ui.cpp        **** void Ui::SaveAllSettings() {
-  84              		.loc 1 40 28 is_stmt 1 view -0
-  85              		.cfi_startproc
-  86              		@ args = 0, pretend = 0, frame = 0
-  87              		@ frame_needed = 0, uses_anonymous_args = 0
-  88              		@ link register save eliminated.
+  82              		.loc 1 40 28 is_stmt 1 view -0
+  83              		.cfi_startproc
+  84              		@ args = 0, pretend = 0, frame = 0
+  85              		@ frame_needed = 0, uses_anonymous_args = 0
+  86              		@ link register save eliminated.
   41:ui.cpp        ****   
   42:ui.cpp        ****   
   43:ui.cpp        **** }
-  89              		.loc 1 43 1 is_stmt 0 view .LVU13
-  90 0000 7047     		bx	lr
-  91              		.cfi_endproc
-  92              	.LFE5809:
-  94              		.section	.text._ZN5slips2Ui16StartCalibrationEv,"ax",%progbits
-  95              		.align	1
-  96              		.global	_ZN5slips2Ui16StartCalibrationEv
-  97              		.syntax unified
-  98              		.thumb
-  99              		.thumb_func
- 100              		.fpu fpv5-d16
- 102              	_ZN5slips2Ui16StartCalibrationEv:
- 103              	.LVL3:
- 104              	.LFB5811:
+  87              		.loc 1 43 1 is_stmt 0 view .LVU13
+  88 0000 7047     		bx	lr
+  89              		.cfi_endproc
+  90              	.LFE5810:
+  92              		.section	.text._ZN5slips2Ui16StartCalibrationEv,"ax",%progbits
+  93              		.align	1
+  94              		.global	_ZN5slips2Ui16StartCalibrationEv
+  95              		.syntax unified
+  96              		.thumb
+  97              		.thumb_func
+  99              	_ZN5slips2Ui16StartCalibrationEv:
+ 100              	.LVL3:
+ 101              	.LFB5812:
   44:ui.cpp        **** 
   45:ui.cpp        **** 
   46:ui.cpp        **** 
@@ -178,12 +175,12 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccbNf7fe.s 			page 1
   69:ui.cpp        ****     case UI_MODE_CALIBRATION_C3:
   70:ui.cpp        ****       
   71:ui.cpp        ****       break;
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccbNf7fe.s 			page 4
-
-
   72:ui.cpp        ****     case UI_MODE_CALIBRATION_OUTS:
   73:ui.cpp        **** 		{
   74:ui.cpp        **** 		hw_->SetRGBColor(hw_->RGB_LED_1,hw_->RED);
+ARM GAS  C:\Users\famil\AppData\Local\Temp\ccq24btF.s 			page 4
+
+
   75:ui.cpp        **** 		hw_->SetGreenLeds(hw_->GREEN_D_LED_1,1.f);
   76:ui.cpp        **** 		 }
   77:ui.cpp        ****       break;
@@ -195,78 +192,75 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccbNf7fe.s 			page 1
   83:ui.cpp        **** 
   84:ui.cpp        **** 
   85:ui.cpp        **** void Ui::StartCalibration() {
- 105              		.loc 1 85 29 is_stmt 1 view -0
- 106              		.cfi_startproc
- 107              		@ args = 0, pretend = 0, frame = 0
- 108              		@ frame_needed = 0, uses_anonymous_args = 0
- 109              		@ link register save eliminated.
+ 102              		.loc 1 85 29 is_stmt 1 view -0
+ 103              		.cfi_startproc
+ 104              		@ args = 0, pretend = 0, frame = 0
+ 105              		@ frame_needed = 0, uses_anonymous_args = 0
+ 106              		@ link register save eliminated.
   86:ui.cpp        ****   mode_ = UI_MODE_CALIBRATION_C1;
- 110              		.loc 1 86 3 view .LVU15
- 111              		.loc 1 86 9 is_stmt 0 view .LVU16
- 112 0000 0123     		movs	r3, #1
- 113 0002 80F82030 		strb	r3, [r0, #32]
+ 107              		.loc 1 86 3 view .LVU15
+ 108              		.loc 1 86 9 is_stmt 0 view .LVU16
+ 109 0000 0123     		movs	r3, #1
+ 110 0002 80F82030 		strb	r3, [r0, #32]
   87:ui.cpp        **** }
- 114              		.loc 1 87 1 view .LVU17
- 115 0006 7047     		bx	lr
- 116              		.cfi_endproc
- 117              	.LFE5811:
- 119              		.section	.text._ZN5slips2Ui11CalibrateC1Ev,"ax",%progbits
- 120              		.align	1
- 121              		.global	_ZN5slips2Ui11CalibrateC1Ev
- 122              		.syntax unified
- 123              		.thumb
- 124              		.thumb_func
- 125              		.fpu fpv5-d16
- 127              	_ZN5slips2Ui11CalibrateC1Ev:
- 128              	.LVL4:
- 129              	.LFB5812:
+ 111              		.loc 1 87 1 view .LVU17
+ 112 0006 7047     		bx	lr
+ 113              		.cfi_endproc
+ 114              	.LFE5812:
+ 116              		.section	.text._ZN5slips2Ui11CalibrateC1Ev,"ax",%progbits
+ 117              		.align	1
+ 118              		.global	_ZN5slips2Ui11CalibrateC1Ev
+ 119              		.syntax unified
+ 120              		.thumb
+ 121              		.thumb_func
+ 123              	_ZN5slips2Ui11CalibrateC1Ev:
+ 124              	.LVL4:
+ 125              	.LFB5813:
   88:ui.cpp        **** 
   89:ui.cpp        **** void Ui::CalibrateC1() {
- 130              		.loc 1 89 24 is_stmt 1 view -0
- 131              		.cfi_startproc
- 132              		@ args = 0, pretend = 0, frame = 0
- 133              		@ frame_needed = 0, uses_anonymous_args = 0
- 134              		@ link register save eliminated.
+ 126              		.loc 1 89 24 is_stmt 1 view -0
+ 127              		.cfi_startproc
+ 128              		@ args = 0, pretend = 0, frame = 0
+ 129              		@ frame_needed = 0, uses_anonymous_args = 0
+ 130              		@ link register save eliminated.
   90:ui.cpp        ****   
   91:ui.cpp        ****   mode_ = UI_MODE_CALIBRATION_C3;
- 135              		.loc 1 91 3 view .LVU19
- 136              		.loc 1 91 9 is_stmt 0 view .LVU20
- 137 0000 0223     		movs	r3, #2
- 138 0002 80F82030 		strb	r3, [r0, #32]
+ 131              		.loc 1 91 3 view .LVU19
+ 132              		.loc 1 91 9 is_stmt 0 view .LVU20
+ 133 0000 0223     		movs	r3, #2
+ 134 0002 80F82030 		strb	r3, [r0, #32]
   92:ui.cpp        **** }
- 139              		.loc 1 92 1 view .LVU21
- 140 0006 7047     		bx	lr
- 141              		.cfi_endproc
- 142              	.LFE5812:
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccbNf7fe.s 			page 5
+ 135              		.loc 1 92 1 view .LVU21
+ 136 0006 7047     		bx	lr
+ 137              		.cfi_endproc
+ 138              	.LFE5813:
+ 140              		.section	.text._ZN5slips2Ui11CalibrateC3Ev,"ax",%progbits
+ 141              		.align	1
+ 142              		.global	_ZN5slips2Ui11CalibrateC3Ev
+ 143              		.syntax unified
+ARM GAS  C:\Users\famil\AppData\Local\Temp\ccq24btF.s 			page 5
 
 
- 144              		.section	.text._ZN5slips2Ui11CalibrateC3Ev,"ax",%progbits
- 145              		.align	1
- 146              		.global	_ZN5slips2Ui11CalibrateC3Ev
- 147              		.syntax unified
- 148              		.thumb
- 149              		.thumb_func
- 150              		.fpu fpv5-d16
- 152              	_ZN5slips2Ui11CalibrateC3Ev:
- 153              	.LFB6553:
- 154              		.cfi_startproc
- 155              		@ args = 0, pretend = 0, frame = 0
- 156              		@ frame_needed = 0, uses_anonymous_args = 0
- 157              		@ link register save eliminated.
- 158 0000 7047     		bx	lr
- 159              		.cfi_endproc
- 160              	.LFE6553:
- 162              		.section	.text._ZN5slips2Ui10SetStepLedEi,"ax",%progbits
- 163              		.align	1
- 164              		.global	_ZN5slips2Ui10SetStepLedEi
- 165              		.syntax unified
- 166              		.thumb
- 167              		.thumb_func
- 168              		.fpu fpv5-d16
- 170              	_ZN5slips2Ui10SetStepLedEi:
- 171              	.LVL5:
- 172              	.LFB5816:
+ 144              		.thumb
+ 145              		.thumb_func
+ 147              	_ZN5slips2Ui11CalibrateC3Ev:
+ 148              	.LFB6554:
+ 149              		.cfi_startproc
+ 150              		@ args = 0, pretend = 0, frame = 0
+ 151              		@ frame_needed = 0, uses_anonymous_args = 0
+ 152              		@ link register save eliminated.
+ 153 0000 7047     		bx	lr
+ 154              		.cfi_endproc
+ 155              	.LFE6554:
+ 157              		.section	.text._ZN5slips2Ui10SetStepLedEi,"ax",%progbits
+ 158              		.align	1
+ 159              		.global	_ZN5slips2Ui10SetStepLedEi
+ 160              		.syntax unified
+ 161              		.thumb
+ 162              		.thumb_func
+ 164              	_ZN5slips2Ui10SetStepLedEi:
+ 165              	.LVL5:
+ 166              	.LFB5817:
   93:ui.cpp        **** 
   94:ui.cpp        **** void Ui::CalibrateC3() {
   95:ui.cpp        ****   
@@ -298,15 +292,15 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccbNf7fe.s 			page 1
  121:ui.cpp        **** 
  122:ui.cpp        **** 	            // check if the mod generate input is high
  123:ui.cpp        ****               //if (hw_->SwitchRisingEdge(hw_->S4)) {
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccbNf7fe.s 			page 6
-
-
  124:ui.cpp        ****               //  slipsseq_->generate_mod_sequence();
  125:ui.cpp        ****               //}
  126:ui.cpp        **** 
  127:ui.cpp        ****               if(!hw_->SwitchState(hw_->S1B)) {slipsseq_->eoc_loop_len = 0;}
  128:ui.cpp        **** 	            if(!hw_->SwitchState(hw_->S1A)) {slipsseq_->eoc_loop_len = 3;}
  129:ui.cpp        **** 	            if(hw_->SwitchState(hw_->S1B) && hw_->SwitchState(hw_->S1A)) {slipsseq_->eoc_loop_len 
+ARM GAS  C:\Users\famil\AppData\Local\Temp\ccq24btF.s 			page 6
+
+
  130:ui.cpp        **** 
  131:ui.cpp        **** 				if (hw_->SwitchRisingEdge(hw_->S1)) {
  132:ui.cpp        **** 		            mode_ = UI_MODE_CALIBRATION_OUTS;
@@ -358,173 +352,173 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccbNf7fe.s 			page 1
  178:ui.cpp        ****       
  179:ui.cpp        ****       break;
  180:ui.cpp        ****   }
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccbNf7fe.s 			page 7
-
-
  181:ui.cpp        ****   
  182:ui.cpp        **** }
  183:ui.cpp        **** 
  184:ui.cpp        **** void Ui::SetStepLed(int step) {
- 173              		.loc 1 184 31 is_stmt 1 view -0
- 174              		.cfi_startproc
- 175              		@ args = 0, pretend = 0, frame = 0
- 176              		@ frame_needed = 0, uses_anonymous_args = 0
+ 167              		.loc 1 184 31 is_stmt 1 view -0
+ 168              		.cfi_startproc
+ARM GAS  C:\Users\famil\AppData\Local\Temp\ccq24btF.s 			page 7
+
+
+ 169              		@ args = 0, pretend = 0, frame = 0
+ 170              		@ frame_needed = 0, uses_anonymous_args = 0
  185:ui.cpp        **** 	if(step < 8) {
- 177              		.loc 1 185 2 view .LVU23
- 178 0000 0729     		cmp	r1, #7
+ 171              		.loc 1 185 2 view .LVU23
+ 172 0000 0729     		cmp	r1, #7
  184:ui.cpp        **** 	if(step < 8) {
- 179              		.loc 1 184 31 is_stmt 0 view .LVU24
- 180 0002 38B5     		push	{r3, r4, r5, lr}
- 181              		.cfi_def_cfa_offset 16
- 182              		.cfi_offset 3, -16
- 183              		.cfi_offset 4, -12
- 184              		.cfi_offset 5, -8
- 185              		.cfi_offset 14, -4
+ 173              		.loc 1 184 31 is_stmt 0 view .LVU24
+ 174 0002 38B5     		push	{r3, r4, r5, lr}
+ 175              		.cfi_def_cfa_offset 16
+ 176              		.cfi_offset 3, -16
+ 177              		.cfi_offset 4, -12
+ 178              		.cfi_offset 5, -8
+ 179              		.cfi_offset 14, -4
  184:ui.cpp        **** 	if(step < 8) {
- 186              		.loc 1 184 31 view .LVU25
- 187 0004 0446     		mov	r4, r0
- 188 0006 0D46     		mov	r5, r1
+ 180              		.loc 1 184 31 view .LVU25
+ 181 0004 0446     		mov	r4, r0
+ 182 0006 0D46     		mov	r5, r1
  186:ui.cpp        **** 		hw_->SetRGBColor(hw_->RGB_LED_1,hw_->BLUE);
- 189              		.loc 1 186 3 view .LVU26
- 190 0008 406A     		ldr	r0, [r0, #36]
- 191              	.LVL6:
+ 183              		.loc 1 186 3 view .LVU26
+ 184 0008 406A     		ldr	r0, [r0, #36]
+ 185              	.LVL6:
  185:ui.cpp        **** 	if(step < 8) {
- 192              		.loc 1 185 2 view .LVU27
- 193 000a 17DC     		bgt	.L8
- 194              		.loc 1 186 3 is_stmt 1 view .LVU28
- 195              		.loc 1 186 19 is_stmt 0 view .LVU29
- 196 000c 0222     		movs	r2, #2
- 197 000e 0021     		movs	r1, #0
- 198              	.LVL7:
- 199              	.L22:
+ 186              		.loc 1 185 2 view .LVU27
+ 187 000a 17DC     		bgt	.L8
+ 188              		.loc 1 186 3 is_stmt 1 view .LVU28
+ 189              		.loc 1 186 19 is_stmt 0 view .LVU29
+ 190 000c 0222     		movs	r2, #2
+ 191 000e 0021     		movs	r1, #0
+ 192              	.LVL7:
+ 193              	.L22:
  187:ui.cpp        **** 	} else if(step > 7 && step < 16){
  188:ui.cpp        **** 		hw_->SetRGBColor(hw_->RGB_LED_2,hw_->BLUE);
  189:ui.cpp        **** 	} else if(step > 15 && step < 24) {
  190:ui.cpp        **** 		hw_->SetRGBColor(hw_->RGB_LED_3,hw_->BLUE);
  191:ui.cpp        **** 	} else if(step > 23) {
  192:ui.cpp        **** 		hw_->SetRGBColor(hw_->RGB_LED_4,hw_->BLUE);
- 200              		.loc 1 192 19 view .LVU30
- 201 0010 FFF7FEFF 		bl	_ZN5white10DaisyWhite11SetRGBColorENS0_13LeddriverLedsENS0_6ColorsE
- 202              	.LVL8:
+ 194              		.loc 1 192 19 view .LVU30
+ 195 0010 FFF7FEFF 		bl	_ZN5white10DaisyWhite11SetRGBColorENS0_13LeddriverLedsENS0_6ColorsE
+ 196              	.LVL8:
  193:ui.cpp        **** 	}
  194:ui.cpp        **** 	switch (step)
- 203              		.loc 1 194 2 is_stmt 1 view .LVU31
- 204 0014 1F2D     		cmp	r5, #31
- 205 0016 48D8     		bhi	.L7
- 206 0018 DFE805F0 		tbb	[pc, r5]
- 207              	.L14:
- 208 001c 1F       		.byte	(.L21-.L14)/2
- 209 001d 27       		.byte	(.L20-.L14)/2
- 210 001e 2B       		.byte	(.L19-.L14)/2
- 211 001f 33       		.byte	(.L18-.L14)/2
- 212 0020 37       		.byte	(.L17-.L14)/2
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccbNf7fe.s 			page 8
+ 197              		.loc 1 194 2 is_stmt 1 view .LVU31
+ 198 0014 1F2D     		cmp	r5, #31
+ 199 0016 48D8     		bhi	.L7
+ 200 0018 DFE805F0 		tbb	[pc, r5]
+ 201              	.L14:
+ 202 001c 1F       		.byte	(.L21-.L14)/2
+ 203 001d 27       		.byte	(.L20-.L14)/2
+ 204 001e 2B       		.byte	(.L19-.L14)/2
+ 205 001f 33       		.byte	(.L18-.L14)/2
+ 206 0020 37       		.byte	(.L17-.L14)/2
+ 207 0021 3B       		.byte	(.L16-.L14)/2
+ 208 0022 3F       		.byte	(.L15-.L14)/2
+ 209 0023 43       		.byte	(.L13-.L14)/2
+ 210 0024 1F       		.byte	(.L21-.L14)/2
+ 211 0025 27       		.byte	(.L20-.L14)/2
+ 212 0026 2B       		.byte	(.L19-.L14)/2
+ARM GAS  C:\Users\famil\AppData\Local\Temp\ccq24btF.s 			page 8
 
 
- 213 0021 3B       		.byte	(.L16-.L14)/2
- 214 0022 3F       		.byte	(.L15-.L14)/2
- 215 0023 43       		.byte	(.L13-.L14)/2
- 216 0024 1F       		.byte	(.L21-.L14)/2
- 217 0025 27       		.byte	(.L20-.L14)/2
- 218 0026 2B       		.byte	(.L19-.L14)/2
- 219 0027 33       		.byte	(.L18-.L14)/2
- 220 0028 37       		.byte	(.L17-.L14)/2
- 221 0029 3B       		.byte	(.L16-.L14)/2
- 222 002a 3F       		.byte	(.L15-.L14)/2
- 223 002b 43       		.byte	(.L13-.L14)/2
- 224 002c 1F       		.byte	(.L21-.L14)/2
- 225 002d 27       		.byte	(.L20-.L14)/2
- 226 002e 2B       		.byte	(.L19-.L14)/2
- 227 002f 33       		.byte	(.L18-.L14)/2
- 228 0030 37       		.byte	(.L17-.L14)/2
- 229 0031 3B       		.byte	(.L16-.L14)/2
- 230 0032 3F       		.byte	(.L15-.L14)/2
- 231 0033 43       		.byte	(.L13-.L14)/2
- 232 0034 1F       		.byte	(.L21-.L14)/2
- 233 0035 27       		.byte	(.L20-.L14)/2
- 234 0036 2B       		.byte	(.L19-.L14)/2
- 235 0037 33       		.byte	(.L18-.L14)/2
- 236 0038 37       		.byte	(.L17-.L14)/2
- 237 0039 3B       		.byte	(.L16-.L14)/2
- 238 003a 3F       		.byte	(.L15-.L14)/2
- 239 003b 43       		.byte	(.L13-.L14)/2
- 240              	.LVL9:
- 241              		.p2align 1
- 242              	.L8:
+ 213 0027 33       		.byte	(.L18-.L14)/2
+ 214 0028 37       		.byte	(.L17-.L14)/2
+ 215 0029 3B       		.byte	(.L16-.L14)/2
+ 216 002a 3F       		.byte	(.L15-.L14)/2
+ 217 002b 43       		.byte	(.L13-.L14)/2
+ 218 002c 1F       		.byte	(.L21-.L14)/2
+ 219 002d 27       		.byte	(.L20-.L14)/2
+ 220 002e 2B       		.byte	(.L19-.L14)/2
+ 221 002f 33       		.byte	(.L18-.L14)/2
+ 222 0030 37       		.byte	(.L17-.L14)/2
+ 223 0031 3B       		.byte	(.L16-.L14)/2
+ 224 0032 3F       		.byte	(.L15-.L14)/2
+ 225 0033 43       		.byte	(.L13-.L14)/2
+ 226 0034 1F       		.byte	(.L21-.L14)/2
+ 227 0035 27       		.byte	(.L20-.L14)/2
+ 228 0036 2B       		.byte	(.L19-.L14)/2
+ 229 0037 33       		.byte	(.L18-.L14)/2
+ 230 0038 37       		.byte	(.L17-.L14)/2
+ 231 0039 3B       		.byte	(.L16-.L14)/2
+ 232 003a 3F       		.byte	(.L15-.L14)/2
+ 233 003b 43       		.byte	(.L13-.L14)/2
+ 234              	.LVL9:
+ 235              		.p2align 1
+ 236              	.L8:
  187:ui.cpp        **** 	} else if(step > 7 && step < 16){
- 243              		.loc 1 187 9 view .LVU32
+ 237              		.loc 1 187 9 view .LVU32
  187:ui.cpp        **** 	} else if(step > 7 && step < 16){
- 244              		.loc 1 187 21 is_stmt 0 view .LVU33
- 245 003c A1F10803 		sub	r3, r1, #8
+ 238              		.loc 1 187 21 is_stmt 0 view .LVU33
+ 239 003c A1F10803 		sub	r3, r1, #8
  187:ui.cpp        **** 	} else if(step > 7 && step < 16){
- 246              		.loc 1 187 9 view .LVU34
- 247 0040 072B     		cmp	r3, #7
- 248 0042 02D8     		bhi	.L10
+ 240              		.loc 1 187 9 view .LVU34
+ 241 0040 072B     		cmp	r3, #7
+ 242 0042 02D8     		bhi	.L10
  188:ui.cpp        **** 	} else if(step > 15 && step < 24) {
- 249              		.loc 1 188 3 is_stmt 1 view .LVU35
+ 243              		.loc 1 188 3 is_stmt 1 view .LVU35
  188:ui.cpp        **** 	} else if(step > 15 && step < 24) {
- 250              		.loc 1 188 19 is_stmt 0 view .LVU36
- 251 0044 0222     		movs	r2, #2
- 252 0046 0121     		movs	r1, #1
- 253              	.LVL10:
+ 244              		.loc 1 188 19 is_stmt 0 view .LVU36
+ 245 0044 0222     		movs	r2, #2
+ 246 0046 0121     		movs	r1, #1
+ 247              	.LVL10:
  188:ui.cpp        **** 	} else if(step > 15 && step < 24) {
- 254              		.loc 1 188 19 view .LVU37
- 255 0048 E2E7     		b	.L22
- 256              	.LVL11:
- 257              	.L10:
+ 248              		.loc 1 188 19 view .LVU37
+ 249 0048 E2E7     		b	.L22
+ 250              	.LVL11:
+ 251              	.L10:
  189:ui.cpp        **** 		hw_->SetRGBColor(hw_->RGB_LED_3,hw_->BLUE);
- 258              		.loc 1 189 9 is_stmt 1 view .LVU38
+ 252              		.loc 1 189 9 is_stmt 1 view .LVU38
  189:ui.cpp        **** 		hw_->SetRGBColor(hw_->RGB_LED_3,hw_->BLUE);
- 259              		.loc 1 189 22 is_stmt 0 view .LVU39
- 260 004a A1F11003 		sub	r3, r1, #16
+ 253              		.loc 1 189 22 is_stmt 0 view .LVU39
+ 254 004a A1F11003 		sub	r3, r1, #16
  190:ui.cpp        **** 	} else if(step > 23) {
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccbNf7fe.s 			page 9
+ 255              		.loc 1 190 19 view .LVU40
+ 256 004e 0222     		movs	r2, #2
+ 189:ui.cpp        **** 		hw_->SetRGBColor(hw_->RGB_LED_3,hw_->BLUE);
+ 257              		.loc 1 189 9 view .LVU41
+ 258 0050 072B     		cmp	r3, #7
+ 190:ui.cpp        **** 	} else if(step > 23) {
+ARM GAS  C:\Users\famil\AppData\Local\Temp\ccq24btF.s 			page 9
 
 
- 261              		.loc 1 190 19 view .LVU40
- 262 004e 0222     		movs	r2, #2
- 189:ui.cpp        **** 		hw_->SetRGBColor(hw_->RGB_LED_3,hw_->BLUE);
- 263              		.loc 1 189 9 view .LVU41
- 264 0050 072B     		cmp	r3, #7
+ 259              		.loc 1 190 3 is_stmt 1 view .LVU42
  190:ui.cpp        **** 	} else if(step > 23) {
- 265              		.loc 1 190 3 is_stmt 1 view .LVU42
- 190:ui.cpp        **** 	} else if(step > 23) {
- 266              		.loc 1 190 19 is_stmt 0 view .LVU43
- 267 0052 94BF     		ite	ls
- 268 0054 1146     		movls	r1, r2
- 269              	.LVL12:
+ 260              		.loc 1 190 19 is_stmt 0 view .LVU43
+ 261 0052 94BF     		ite	ls
+ 262 0054 1146     		movls	r1, r2
+ 263              	.LVL12:
  191:ui.cpp        **** 		hw_->SetRGBColor(hw_->RGB_LED_4,hw_->BLUE);
- 270              		.loc 1 191 9 is_stmt 1 view .LVU44
+ 264              		.loc 1 191 9 is_stmt 1 view .LVU44
  192:ui.cpp        **** 	}
- 271              		.loc 1 192 3 view .LVU45
+ 265              		.loc 1 192 3 view .LVU45
  192:ui.cpp        **** 	}
- 272              		.loc 1 192 19 is_stmt 0 view .LVU46
- 273 0056 0321     		movhi	r1, #3
- 274 0058 DAE7     		b	.L22
- 275              	.L21:
+ 266              		.loc 1 192 19 is_stmt 0 view .LVU46
+ 267 0056 0321     		movhi	r1, #3
+ 268 0058 DAE7     		b	.L22
+ 269              	.L21:
  195:ui.cpp        **** 	{
  196:ui.cpp        **** 	case 0:
- 276              		.loc 1 196 2 is_stmt 1 view .LVU47
+ 270              		.loc 1 196 2 is_stmt 1 view .LVU47
  197:ui.cpp        **** 	case 8:
- 277              		.loc 1 197 2 view .LVU48
+ 271              		.loc 1 197 2 view .LVU48
  198:ui.cpp        **** 	case 16:
- 278              		.loc 1 198 2 view .LVU49
+ 272              		.loc 1 198 2 view .LVU49
  199:ui.cpp        **** 	case 24:
- 279              		.loc 1 199 2 view .LVU50
+ 273              		.loc 1 199 2 view .LVU50
  200:ui.cpp        **** 		hw_->SetGreenLeds(hw_->GREEN_LED_3,1.f);
- 280              		.loc 1 200 3 view .LVU51
- 281              		.loc 1 200 20 is_stmt 0 view .LVU52
- 282 005a B7EE000A 		vmov.f32	s0, #1.0e+0
- 283 005e 0E21     		movs	r1, #14
- 284              	.L23:
+ 274              		.loc 1 200 3 view .LVU51
+ 275              		.loc 1 200 20 is_stmt 0 view .LVU52
+ 276 005a B7EE000A 		vmov.f32	s0, #1.0e+0
+ 277 005e 0E21     		movs	r1, #14
+ 278              	.L23:
  201:ui.cpp        **** 		break;
  202:ui.cpp        **** 	case 1:
  203:ui.cpp        **** 	case 9:
  204:ui.cpp        **** 	case 17:
  205:ui.cpp        **** 	case 25:
  206:ui.cpp        **** 		hw_->SetGreenLeds(hw_->GREEN_LED_4,1.f);
- 285              		.loc 1 206 20 view .LVU53
- 286 0060 606A     		ldr	r0, [r4, #36]
+ 279              		.loc 1 206 20 view .LVU53
+ 280 0060 606A     		ldr	r0, [r4, #36]
  207:ui.cpp        **** 		break;
  208:ui.cpp        **** 	case 2:
  209:ui.cpp        **** 	case 10:
@@ -538,15 +532,15 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccbNf7fe.s 			page 1
  217:ui.cpp        **** 	case 27:
  218:ui.cpp        **** 		hw_->SetGreenDirectLeds(hw_->GREEN_D_LED_4,1.f);
  219:ui.cpp        **** 		break;
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccbNf7fe.s 			page 10
-
-
  220:ui.cpp        **** 	case 4:
  221:ui.cpp        **** 	case 12:
  222:ui.cpp        **** 	case 20:
  223:ui.cpp        **** 	case 28:
  224:ui.cpp        **** 		hw_->SetGreenDirectLeds(hw_->GREEN_D_LED_6,1.f);
  225:ui.cpp        **** 		break;
+ARM GAS  C:\Users\famil\AppData\Local\Temp\ccq24btF.s 			page 10
+
+
  226:ui.cpp        **** 	case 5:
  227:ui.cpp        **** 	case 13:
  228:ui.cpp        **** 	case 21:
@@ -567,261 +561,260 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccbNf7fe.s 			page 1
  243:ui.cpp        **** 		break;
  244:ui.cpp        **** 	}
  245:ui.cpp        **** }
- 287              		.loc 1 245 1 view .LVU54
- 288 0062 BDE83840 		pop	{r3, r4, r5, lr}
- 289              		.cfi_remember_state
- 290              		.cfi_restore 14
- 291              		.cfi_restore 5
- 292              		.cfi_restore 4
- 293              		.cfi_restore 3
- 294              		.cfi_def_cfa_offset 0
- 295              	.LVL13:
+ 281              		.loc 1 245 1 view .LVU54
+ 282 0062 BDE83840 		pop	{r3, r4, r5, lr}
+ 283              		.cfi_remember_state
+ 284              		.cfi_restore 14
+ 285              		.cfi_restore 5
+ 286              		.cfi_restore 4
+ 287              		.cfi_restore 3
+ 288              		.cfi_def_cfa_offset 0
+ 289              	.LVL13:
  206:ui.cpp        **** 		break;
- 296              		.loc 1 206 20 view .LVU55
- 297 0066 FFF7FEBF 		b	_ZN5white10DaisyWhite12SetGreenLedsEjf
- 298              	.LVL14:
- 299              	.L20:
- 300              		.cfi_restore_state
+ 290              		.loc 1 206 20 view .LVU55
+ 291 0066 FFF7FEBF 		b	_ZN5white10DaisyWhite12SetGreenLedsEjf
+ 292              	.LVL14:
+ 293              	.L20:
+ 294              		.cfi_restore_state
  202:ui.cpp        **** 	case 9:
- 301              		.loc 1 202 2 is_stmt 1 view .LVU56
+ 295              		.loc 1 202 2 is_stmt 1 view .LVU56
  203:ui.cpp        **** 	case 17:
- 302              		.loc 1 203 2 view .LVU57
+ 296              		.loc 1 203 2 view .LVU57
  204:ui.cpp        **** 	case 25:
- 303              		.loc 1 204 2 view .LVU58
+ 297              		.loc 1 204 2 view .LVU58
  205:ui.cpp        **** 		hw_->SetGreenLeds(hw_->GREEN_LED_4,1.f);
- 304              		.loc 1 205 2 view .LVU59
+ 298              		.loc 1 205 2 view .LVU59
  206:ui.cpp        **** 		break;
- 305              		.loc 1 206 3 view .LVU60
+ 299              		.loc 1 206 3 view .LVU60
  206:ui.cpp        **** 		break;
- 306              		.loc 1 206 20 is_stmt 0 view .LVU61
- 307 006a B7EE000A 		vmov.f32	s0, #1.0e+0
- 308 006e 0F21     		movs	r1, #15
- 309 0070 F6E7     		b	.L23
- 310              	.L19:
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccbNf7fe.s 			page 11
-
-
+ 300              		.loc 1 206 20 is_stmt 0 view .LVU61
+ 301 006a B7EE000A 		vmov.f32	s0, #1.0e+0
+ 302 006e 0F21     		movs	r1, #15
+ 303 0070 F6E7     		b	.L23
+ 304              	.L19:
  208:ui.cpp        **** 	case 10:
- 311              		.loc 1 208 2 is_stmt 1 view .LVU62
+ 305              		.loc 1 208 2 is_stmt 1 view .LVU62
  209:ui.cpp        **** 	case 18:
- 312              		.loc 1 209 2 view .LVU63
+ 306              		.loc 1 209 2 view .LVU63
  210:ui.cpp        **** 	case 26:
- 313              		.loc 1 210 2 view .LVU64
+ 307              		.loc 1 210 2 view .LVU64
+ARM GAS  C:\Users\famil\AppData\Local\Temp\ccq24btF.s 			page 11
+
+
  211:ui.cpp        **** 		hw_->SetGreenDirectLeds(hw_->GREEN_D_LED_3,1.f);
- 314              		.loc 1 211 2 view .LVU65
+ 308              		.loc 1 211 2 view .LVU65
  212:ui.cpp        **** 		break;
- 315              		.loc 1 212 3 view .LVU66
+ 309              		.loc 1 212 3 view .LVU66
  212:ui.cpp        **** 		break;
- 316              		.loc 1 212 26 is_stmt 0 view .LVU67
- 317 0072 B7EE000A 		vmov.f32	s0, #1.0e+0
- 318 0076 0221     		movs	r1, #2
- 319              	.L24:
+ 310              		.loc 1 212 26 is_stmt 0 view .LVU67
+ 311 0072 B7EE000A 		vmov.f32	s0, #1.0e+0
+ 312 0076 0221     		movs	r1, #2
+ 313              	.L24:
  242:ui.cpp        **** 		break;
- 320              		.loc 1 242 26 view .LVU68
- 321 0078 606A     		ldr	r0, [r4, #36]
- 322              		.loc 1 245 1 view .LVU69
- 323 007a BDE83840 		pop	{r3, r4, r5, lr}
- 324              		.cfi_remember_state
- 325              		.cfi_restore 14
- 326              		.cfi_restore 5
- 327              		.cfi_restore 4
- 328              		.cfi_restore 3
- 329              		.cfi_def_cfa_offset 0
- 330              	.LVL15:
+ 314              		.loc 1 242 26 view .LVU68
+ 315 0078 606A     		ldr	r0, [r4, #36]
+ 316              		.loc 1 245 1 view .LVU69
+ 317 007a BDE83840 		pop	{r3, r4, r5, lr}
+ 318              		.cfi_remember_state
+ 319              		.cfi_restore 14
+ 320              		.cfi_restore 5
+ 321              		.cfi_restore 4
+ 322              		.cfi_restore 3
+ 323              		.cfi_def_cfa_offset 0
+ 324              	.LVL15:
  242:ui.cpp        **** 		break;
- 331              		.loc 1 242 26 view .LVU70
- 332 007e FFF7FEBF 		b	_ZN5white10DaisyWhite18SetGreenDirectLedsENS0_10DirectLedsEf
- 333              	.LVL16:
- 334              	.L18:
- 335              		.cfi_restore_state
+ 325              		.loc 1 242 26 view .LVU70
+ 326 007e FFF7FEBF 		b	_ZN5white10DaisyWhite18SetGreenDirectLedsENS0_10DirectLedsEf
+ 327              	.LVL16:
+ 328              	.L18:
+ 329              		.cfi_restore_state
  214:ui.cpp        **** 	case 11:
- 336              		.loc 1 214 2 is_stmt 1 view .LVU71
+ 330              		.loc 1 214 2 is_stmt 1 view .LVU71
  215:ui.cpp        **** 	case 19:
- 337              		.loc 1 215 2 view .LVU72
+ 331              		.loc 1 215 2 view .LVU72
  216:ui.cpp        **** 	case 27:
- 338              		.loc 1 216 2 view .LVU73
+ 332              		.loc 1 216 2 view .LVU73
  217:ui.cpp        **** 		hw_->SetGreenDirectLeds(hw_->GREEN_D_LED_4,1.f);
- 339              		.loc 1 217 2 view .LVU74
+ 333              		.loc 1 217 2 view .LVU74
  218:ui.cpp        **** 		break;
- 340              		.loc 1 218 3 view .LVU75
+ 334              		.loc 1 218 3 view .LVU75
  218:ui.cpp        **** 		break;
- 341              		.loc 1 218 26 is_stmt 0 view .LVU76
- 342 0082 B7EE000A 		vmov.f32	s0, #1.0e+0
- 343 0086 0321     		movs	r1, #3
- 344 0088 F6E7     		b	.L24
- 345              	.L17:
+ 335              		.loc 1 218 26 is_stmt 0 view .LVU76
+ 336 0082 B7EE000A 		vmov.f32	s0, #1.0e+0
+ 337 0086 0321     		movs	r1, #3
+ 338 0088 F6E7     		b	.L24
+ 339              	.L17:
  220:ui.cpp        **** 	case 12:
- 346              		.loc 1 220 2 is_stmt 1 view .LVU77
+ 340              		.loc 1 220 2 is_stmt 1 view .LVU77
  221:ui.cpp        **** 	case 20:
- 347              		.loc 1 221 2 view .LVU78
+ 341              		.loc 1 221 2 view .LVU78
  222:ui.cpp        **** 	case 28:
- 348              		.loc 1 222 2 view .LVU79
+ 342              		.loc 1 222 2 view .LVU79
  223:ui.cpp        **** 		hw_->SetGreenDirectLeds(hw_->GREEN_D_LED_6,1.f);
- 349              		.loc 1 223 2 view .LVU80
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccbNf7fe.s 			page 12
+ 343              		.loc 1 223 2 view .LVU80
+ 224:ui.cpp        **** 		break;
+ 344              		.loc 1 224 3 view .LVU81
+ 224:ui.cpp        **** 		break;
+ 345              		.loc 1 224 26 is_stmt 0 view .LVU82
+ 346 008a B7EE000A 		vmov.f32	s0, #1.0e+0
+ 347 008e 0521     		movs	r1, #5
+ARM GAS  C:\Users\famil\AppData\Local\Temp\ccq24btF.s 			page 12
 
 
- 224:ui.cpp        **** 		break;
- 350              		.loc 1 224 3 view .LVU81
- 224:ui.cpp        **** 		break;
- 351              		.loc 1 224 26 is_stmt 0 view .LVU82
- 352 008a B7EE000A 		vmov.f32	s0, #1.0e+0
- 353 008e 0521     		movs	r1, #5
- 354 0090 F2E7     		b	.L24
- 355              	.L16:
+ 348 0090 F2E7     		b	.L24
+ 349              	.L16:
  226:ui.cpp        **** 	case 13:
- 356              		.loc 1 226 2 is_stmt 1 view .LVU83
+ 350              		.loc 1 226 2 is_stmt 1 view .LVU83
  227:ui.cpp        **** 	case 21:
- 357              		.loc 1 227 2 view .LVU84
+ 351              		.loc 1 227 2 view .LVU84
  228:ui.cpp        **** 	case 29:
- 358              		.loc 1 228 2 view .LVU85
+ 352              		.loc 1 228 2 view .LVU85
  229:ui.cpp        **** 		hw_->SetGreenDirectLeds(hw_->GREEN_D_LED_5,1.f);
- 359              		.loc 1 229 2 view .LVU86
+ 353              		.loc 1 229 2 view .LVU86
  230:ui.cpp        **** 		break;
- 360              		.loc 1 230 3 view .LVU87
+ 354              		.loc 1 230 3 view .LVU87
  230:ui.cpp        **** 		break;
- 361              		.loc 1 230 26 is_stmt 0 view .LVU88
- 362 0092 B7EE000A 		vmov.f32	s0, #1.0e+0
- 363 0096 0421     		movs	r1, #4
- 364 0098 EEE7     		b	.L24
- 365              	.L15:
+ 355              		.loc 1 230 26 is_stmt 0 view .LVU88
+ 356 0092 B7EE000A 		vmov.f32	s0, #1.0e+0
+ 357 0096 0421     		movs	r1, #4
+ 358 0098 EEE7     		b	.L24
+ 359              	.L15:
  232:ui.cpp        **** 	case 14:
- 366              		.loc 1 232 2 is_stmt 1 view .LVU89
+ 360              		.loc 1 232 2 is_stmt 1 view .LVU89
  233:ui.cpp        **** 	case 22:
- 367              		.loc 1 233 2 view .LVU90
+ 361              		.loc 1 233 2 view .LVU90
  234:ui.cpp        **** 	case 30:
- 368              		.loc 1 234 2 view .LVU91
+ 362              		.loc 1 234 2 view .LVU91
  235:ui.cpp        **** 		hw_->SetGreenDirectLeds(hw_->GREEN_D_LED_2,1.f);
- 369              		.loc 1 235 2 view .LVU92
+ 363              		.loc 1 235 2 view .LVU92
  236:ui.cpp        **** 		break;
- 370              		.loc 1 236 3 view .LVU93
+ 364              		.loc 1 236 3 view .LVU93
  236:ui.cpp        **** 		break;
- 371              		.loc 1 236 26 is_stmt 0 view .LVU94
- 372 009a B7EE000A 		vmov.f32	s0, #1.0e+0
- 373 009e 0121     		movs	r1, #1
- 374 00a0 EAE7     		b	.L24
- 375              	.L13:
+ 365              		.loc 1 236 26 is_stmt 0 view .LVU94
+ 366 009a B7EE000A 		vmov.f32	s0, #1.0e+0
+ 367 009e 0121     		movs	r1, #1
+ 368 00a0 EAE7     		b	.L24
+ 369              	.L13:
  238:ui.cpp        **** 	case 15:
- 376              		.loc 1 238 2 is_stmt 1 view .LVU95
+ 370              		.loc 1 238 2 is_stmt 1 view .LVU95
  239:ui.cpp        **** 	case 23:
- 377              		.loc 1 239 2 view .LVU96
+ 371              		.loc 1 239 2 view .LVU96
  240:ui.cpp        **** 	case 31:
- 378              		.loc 1 240 2 view .LVU97
+ 372              		.loc 1 240 2 view .LVU97
  241:ui.cpp        **** 		hw_->SetGreenDirectLeds(hw_->GREEN_D_LED_1,1.f);
- 379              		.loc 1 241 2 view .LVU98
+ 373              		.loc 1 241 2 view .LVU98
  242:ui.cpp        **** 		break;
- 380              		.loc 1 242 3 view .LVU99
+ 374              		.loc 1 242 3 view .LVU99
  242:ui.cpp        **** 		break;
- 381              		.loc 1 242 26 is_stmt 0 view .LVU100
- 382 00a2 B7EE000A 		vmov.f32	s0, #1.0e+0
- 383 00a6 0021     		movs	r1, #0
- 384 00a8 E6E7     		b	.L24
- 385              	.L7:
- 386              		.loc 1 245 1 view .LVU101
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccbNf7fe.s 			page 13
+ 375              		.loc 1 242 26 is_stmt 0 view .LVU100
+ 376 00a2 B7EE000A 		vmov.f32	s0, #1.0e+0
+ 377 00a6 0021     		movs	r1, #0
+ 378 00a8 E6E7     		b	.L24
+ 379              	.L7:
+ 380              		.loc 1 245 1 view .LVU101
+ 381 00aa 38BD     		pop	{r3, r4, r5, pc}
+ 382              		.loc 1 245 1 view .LVU102
+ 383              		.cfi_endproc
+ 384              	.LFE5817:
+ 386              		.section	.text._ZN5slips2Ui10UpdateLedsEv,"ax",%progbits
+ 387              		.align	1
+ARM GAS  C:\Users\famil\AppData\Local\Temp\ccq24btF.s 			page 13
 
 
- 387 00aa 38BD     		pop	{r3, r4, r5, pc}
- 388              		.loc 1 245 1 view .LVU102
- 389              		.cfi_endproc
- 390              	.LFE5816:
- 392              		.section	.text._ZN5slips2Ui10UpdateLedsEv,"ax",%progbits
- 393              		.align	1
- 394              		.global	_ZN5slips2Ui10UpdateLedsEv
- 395              		.syntax unified
- 396              		.thumb
- 397              		.thumb_func
- 398              		.fpu fpv5-d16
- 400              	_ZN5slips2Ui10UpdateLedsEv:
- 401              	.LVL17:
- 402              	.LFB5810:
+ 388              		.global	_ZN5slips2Ui10UpdateLedsEv
+ 389              		.syntax unified
+ 390              		.thumb
+ 391              		.thumb_func
+ 393              	_ZN5slips2Ui10UpdateLedsEv:
+ 394              	.LVL17:
+ 395              	.LFB5811:
   47:ui.cpp        **** 
- 403              		.loc 1 47 23 is_stmt 1 view -0
- 404              		.cfi_startproc
- 405              		@ args = 0, pretend = 0, frame = 8
- 406              		@ frame_needed = 0, uses_anonymous_args = 0
+ 396              		.loc 1 47 23 is_stmt 1 view -0
+ 397              		.cfi_startproc
+ 398              		@ args = 0, pretend = 0, frame = 8
+ 399              		@ frame_needed = 0, uses_anonymous_args = 0
   49:ui.cpp        **** 
- 407              		.loc 1 49 3 view .LVU104
+ 400              		.loc 1 49 3 view .LVU104
   47:ui.cpp        **** 
- 408              		.loc 1 47 23 is_stmt 0 view .LVU105
- 409 0000 37B5     		push	{r0, r1, r2, r4, r5, lr}
- 410              		.cfi_def_cfa_offset 24
- 411              		.cfi_offset 4, -12
- 412              		.cfi_offset 5, -8
- 413              		.cfi_offset 14, -4
+ 401              		.loc 1 47 23 is_stmt 0 view .LVU105
+ 402 0000 37B5     		push	{r0, r1, r2, r4, r5, lr}
+ 403              		.cfi_def_cfa_offset 24
+ 404              		.cfi_offset 4, -12
+ 405              		.cfi_offset 5, -8
+ 406              		.cfi_offset 14, -4
   47:ui.cpp        **** 
- 414              		.loc 1 47 23 view .LVU106
- 415 0002 0446     		mov	r4, r0
+ 407              		.loc 1 47 23 view .LVU106
+ 408 0002 0446     		mov	r4, r0
   49:ui.cpp        **** 
- 416              		.loc 1 49 17 view .LVU107
- 417 0004 406A     		ldr	r0, [r0, #36]
- 418              	.LVL18:
+ 409              		.loc 1 49 17 view .LVU107
+ 410 0004 406A     		ldr	r0, [r0, #36]
+ 411              	.LVL18:
   49:ui.cpp        **** 
- 419              		.loc 1 49 17 view .LVU108
- 420 0006 FFF7FEFF 		bl	_ZN5white10DaisyWhite9ClearLedsEv
- 421              	.LVL19:
+ 412              		.loc 1 49 17 view .LVU108
+ 413 0006 FFF7FEFF 		bl	_ZN5white10DaisyWhite9ClearLedsEv
+ 414              	.LVL19:
   52:ui.cpp        ****     case UI_MODE_NORMAL:
- 422              		.loc 1 52 3 is_stmt 1 view .LVU109
- 423              	.LBB14:
+ 415              		.loc 1 52 3 is_stmt 1 view .LVU109
+ 416              	.LBB14:
   52:ui.cpp        ****     case UI_MODE_NORMAL:
- 424              		.loc 1 52 11 is_stmt 0 view .LVU110
- 425 000a 94F82030 		ldrb	r3, [r4, #32]	@ zero_extendqisi2
+ 417              		.loc 1 52 11 is_stmt 0 view .LVU110
+ 418 000a 94F82030 		ldrb	r3, [r4, #32]	@ zero_extendqisi2
   52:ui.cpp        ****     case UI_MODE_NORMAL:
- 426              		.loc 1 52 3 view .LVU111
- 427 000e 3BB1     		cbz	r3, .L26
- 428 0010 032B     		cmp	r3, #3
- 429 0012 2AD0     		beq	.L27
- 430              	.L28:
- 431              	.LBE14:
+ 419              		.loc 1 52 3 view .LVU111
+ 420 000e 3BB1     		cbz	r3, .L26
+ 421 0010 032B     		cmp	r3, #3
+ 422 0012 2AD0     		beq	.L27
+ 423              	.L28:
+ 424              	.LBE14:
   81:ui.cpp        **** }
- 432              		.loc 1 81 3 is_stmt 1 view .LVU112
+ 425              		.loc 1 81 3 is_stmt 1 view .LVU112
   81:ui.cpp        **** }
- 433              		.loc 1 81 18 is_stmt 0 view .LVU113
- 434 0014 606A     		ldr	r0, [r4, #36]
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccbNf7fe.s 			page 14
-
-
+ 426              		.loc 1 81 18 is_stmt 0 view .LVU113
+ 427 0014 606A     		ldr	r0, [r4, #36]
   82:ui.cpp        **** 
- 435              		.loc 1 82 1 view .LVU114
- 436 0016 03B0     		add	sp, sp, #12
- 437              		.cfi_remember_state
- 438              		.cfi_def_cfa_offset 12
- 439              		@ sp needed
- 440 0018 BDE83040 		pop	{r4, r5, lr}
- 441              		.cfi_restore 14
- 442              		.cfi_restore 5
- 443              		.cfi_restore 4
- 444              		.cfi_def_cfa_offset 0
- 445              	.LVL20:
+ 428              		.loc 1 82 1 view .LVU114
+ 429 0016 03B0     		add	sp, sp, #12
+ 430              		.cfi_remember_state
+ 431              		.cfi_def_cfa_offset 12
+ 432              		@ sp needed
+ 433 0018 BDE83040 		pop	{r4, r5, lr}
+ARM GAS  C:\Users\famil\AppData\Local\Temp\ccq24btF.s 			page 14
+
+
+ 434              		.cfi_restore 14
+ 435              		.cfi_restore 5
+ 436              		.cfi_restore 4
+ 437              		.cfi_def_cfa_offset 0
+ 438              	.LVL20:
   81:ui.cpp        **** }
- 446              		.loc 1 81 18 view .LVU115
- 447 001c FFF7FEBF 		b	_ZN5white10DaisyWhite10UpdateLedsEv
- 448              	.LVL21:
- 449              	.L26:
- 450              		.cfi_restore_state
- 451              	.LBB24:
- 452              	.LBB15:
+ 439              		.loc 1 81 18 view .LVU115
+ 440 001c FFF7FEBF 		b	_ZN5white10DaisyWhite10UpdateLedsEv
+ 441              	.LVL21:
+ 442              	.L26:
+ 443              		.cfi_restore_state
+ 444              	.LBB24:
+ 445              	.LBB15:
   53:ui.cpp        ****       {
- 453              		.loc 1 53 5 is_stmt 1 view .LVU116
+ 446              		.loc 1 53 5 is_stmt 1 view .LVU116
   54:ui.cpp        ****         hw_->SetRGBColor(hw_->RGB_LED_4,slipsseq_->eoc_pulse.process(1/hw_->AudioSampleRate()) ? hw
- 454              		.loc 1 54 7 view .LVU117
- 455              	.LBB16:
+ 447              		.loc 1 54 7 view .LVU117
+ 448              	.LBB16:
   55:ui.cpp        **** 
- 456              		.loc 1 55 9 view .LVU118
+ 449              		.loc 1 55 9 view .LVU118
   55:ui.cpp        **** 
- 457              		.loc 1 55 41 is_stmt 0 view .LVU119
- 458 0020 E56A     		ldr	r5, [r4, #44]
+ 450              		.loc 1 55 41 is_stmt 0 view .LVU119
+ 451 0020 E56A     		ldr	r5, [r4, #44]
   55:ui.cpp        **** 
- 459              		.loc 1 55 9 view .LVU120
- 460 0022 606A     		ldr	r0, [r4, #36]
+ 452              		.loc 1 55 9 view .LVU120
+ 453 0022 606A     		ldr	r0, [r4, #36]
   55:ui.cpp        **** 
- 461              		.loc 1 55 92 view .LVU121
- 462 0024 0190     		str	r0, [sp, #4]
- 463 0026 FFF7FEFF 		bl	_ZN5white10DaisyWhite15AudioSampleRateEv
- 464              	.LVL22:
- 465              	.LBB17:
- 466              	.LBI17:
- 467              		.file 2 "inc/digital.h"
+ 454              		.loc 1 55 92 view .LVU121
+ 455 0024 0190     		str	r0, [sp, #4]
+ 456 0026 FFF7FEFF 		bl	_ZN5white10DaisyWhite15AudioSampleRateEv
+ 457              	.LVL22:
+ 458              	.LBB17:
+ 459              	.LBI17:
+ 460              		.file 2 "inc/digital.h"
    1:inc/digital.h **** #pragma once
    2:inc/digital.h **** #include "common.h"
    3:inc/digital.h **** 
@@ -838,9 +831,6 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccbNf7fe.s 			page 1
   14:inc/digital.h **** 	};
   15:inc/digital.h **** 	union {
   16:inc/digital.h **** 		State s = UNINITIALIZED;
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccbNf7fe.s 			page 15
-
-
   17:inc/digital.h **** 		/** Deprecated */
   18:inc/digital.h **** 		bool state;
   19:inc/digital.h **** 	};
@@ -848,6 +838,9 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccbNf7fe.s 			page 1
   21:inc/digital.h **** 	void reset() {
   22:inc/digital.h **** 		s = UNINITIALIZED;
   23:inc/digital.h **** 	}
+ARM GAS  C:\Users\famil\AppData\Local\Temp\ccq24btF.s 			page 15
+
+
   24:inc/digital.h **** 
   25:inc/digital.h **** 	/** Returns whether the input changed from false to true. */
   26:inc/digital.h **** 	bool process(bool in) {
@@ -898,9 +891,6 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccbNf7fe.s 			page 1
   71:inc/digital.h **** 		T triggered = ~state & on;
   72:inc/digital.h **** 		state = on | (state & ~off);
   73:inc/digital.h **** 		return triggered;
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccbNf7fe.s 			page 16
-
-
   74:inc/digital.h **** 	}
   75:inc/digital.h **** 	T isHigh() {
   76:inc/digital.h **** 		return state;
@@ -908,6 +898,9 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccbNf7fe.s 			page 1
   78:inc/digital.h **** };
   79:inc/digital.h **** 
   80:inc/digital.h **** 
+ARM GAS  C:\Users\famil\AppData\Local\Temp\ccq24btF.s 			page 16
+
+
   81:inc/digital.h **** template <>
   82:inc/digital.h **** struct TSchmittTrigger<float> {
   83:inc/digital.h **** 	enum State : uint8_t {
@@ -958,9 +951,6 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccbNf7fe.s 			page 1
  128:inc/digital.h **** 		NONE = 0,
  129:inc/digital.h **** 		TRIGGERED = 1,
  130:inc/digital.h **** 		UNTRIGGERED = -1
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccbNf7fe.s 			page 17
-
-
  131:inc/digital.h **** 	};
  132:inc/digital.h **** 	/** Returns TRIGGERED if the input reached highThreshold, and UNTRIGGERED if the input reached low
  133:inc/digital.h **** 	*/
@@ -968,6 +958,9 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccbNf7fe.s 			page 1
  135:inc/digital.h **** 		Event event = NONE;
  136:inc/digital.h **** 		if (s == LOW && in >= highThreshold) {
  137:inc/digital.h **** 			// LOW to HIGH
+ARM GAS  C:\Users\famil\AppData\Local\Temp\ccq24btF.s 			page 17
+
+
  138:inc/digital.h **** 			s = HIGH;
  139:inc/digital.h **** 			event = TRIGGERED;
  140:inc/digital.h **** 		}
@@ -1006,707 +999,704 @@ ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccbNf7fe.s 			page 1
  173:inc/digital.h **** 
  174:inc/digital.h **** 	/** Advances the state by `deltaTime`. Returns whether the pulse is in the HIGH state. */
  175:inc/digital.h **** 	bool process(float deltaTime) {
- 468              		.loc 2 175 7 is_stmt 1 view .LVU122
- 469              	.LBB18:
+ 461              		.loc 2 175 7 is_stmt 1 view .LVU122
+ 462              	.LBB18:
  176:inc/digital.h **** 		if (remaining > 0.f) {
- 470              		.loc 2 176 3 view .LVU123
- 471              		.loc 2 176 7 is_stmt 0 view .LVU124
- 472 002a D5ED667A 		vldr.32	s15, [r5, #408]
- 473              	.LBE18:
- 474              	.LBE17:
+ 463              		.loc 2 176 3 view .LVU123
+ 464              		.loc 2 176 7 is_stmt 0 view .LVU124
+ 465 002a D5ED667A 		vldr.32	s15, [r5, #408]
+ 466              	.LBE18:
+ 467              	.LBE17:
   55:ui.cpp        **** 
- 475              		.loc 1 55 25 view .LVU125
- 476 002e 0321     		movs	r1, #3
- 477              	.LBB21:
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccbNf7fe.s 			page 18
-
-
- 478              	.LBB19:
- 479              		.loc 2 176 3 view .LVU126
- 480 0030 0198     		ldr	r0, [sp, #4]
+ 468              		.loc 1 55 25 view .LVU125
+ 469 002e 0321     		movs	r1, #3
+ 470              	.LBB21:
+ 471              	.LBB19:
+ 472              		.loc 2 176 3 view .LVU126
+ 473 0030 0198     		ldr	r0, [sp, #4]
  177:inc/digital.h **** 			remaining -= deltaTime;
- 481              		.loc 2 177 4 is_stmt 1 view .LVU127
+ 474              		.loc 2 177 4 is_stmt 1 view .LVU127
  176:inc/digital.h **** 		if (remaining > 0.f) {
- 482              		.loc 2 176 3 is_stmt 0 view .LVU128
- 483 0032 F5EEC07A 		vcmpe.f32	s15, #0
- 484 0036 F1EE10FA 		vmrs	APSR_nzcv, FPSCR
- 485              	.LBE19:
- 486              	.LBE21:
+ 475              		.loc 2 176 3 is_stmt 0 view .LVU128
+ARM GAS  C:\Users\famil\AppData\Local\Temp\ccq24btF.s 			page 18
+
+
+ 476 0032 F5EEC07A 		vcmpe.f32	s15, #0
+ 477 0036 F1EE10FA 		vmrs	APSR_nzcv, FPSCR
+ 478              	.LBE19:
+ 479              	.LBE21:
   55:ui.cpp        **** 
- 487              		.loc 1 55 69 view .LVU129
- 488 003a C5BF     		ittet	gt
- 489 003c F7EE006A 		vmovgt.f32	s13, #1.0e+0
+ 480              		.loc 1 55 69 view .LVU129
+ 481 003a C5BF     		ittet	gt
+ 482 003c F7EE006A 		vmovgt.f32	s13, #1.0e+0
   55:ui.cpp        **** 
- 490              		.loc 1 55 25 view .LVU130
- 491 0040 0122     		movgt	r2, #1
- 492 0042 0E22     		movle	r2, #14
+ 483              		.loc 1 55 25 view .LVU130
+ 484 0040 0122     		movgt	r2, #1
+ 485 0042 0E22     		movle	r2, #14
   55:ui.cpp        **** 
- 493              		.loc 1 55 69 view .LVU131
- 494 0044 86EE807A 		vdivgt.f32	s14, s13, s0
- 495              	.LBB22:
- 496              	.LBB20:
- 497              		.loc 2 177 14 view .LVU132
- 498 0048 C4BF     		itt	gt
- 499 004a 77EEC77A 		vsubgt.f32	s15, s15, s14
- 500 004e C5ED667A 		vstrgt.32	s15, [r5, #408]
+ 486              		.loc 1 55 69 view .LVU131
+ 487 0044 86EE807A 		vdivgt.f32	s14, s13, s0
+ 488              	.LBB22:
+ 489              	.LBB20:
+ 490              		.loc 2 177 14 view .LVU132
+ 491 0048 C4BF     		itt	gt
+ 492 004a 77EEC77A 		vsubgt.f32	s15, s15, s14
+ 493 004e C5ED667A 		vstrgt.32	s15, [r5, #408]
  178:inc/digital.h **** 			return true;
- 501              		.loc 2 178 4 is_stmt 1 view .LVU133
- 502              	.LVL23:
- 503              		.loc 2 178 4 is_stmt 0 view .LVU134
- 504              	.LBE20:
- 505              	.LBE22:
+ 494              		.loc 2 178 4 is_stmt 1 view .LVU133
+ 495              	.LVL23:
+ 496              		.loc 2 178 4 is_stmt 0 view .LVU134
+ 497              	.LBE20:
+ 498              	.LBE22:
   55:ui.cpp        **** 
- 506              		.loc 1 55 25 view .LVU135
- 507 0052 2025     		movs	r5, #32
- 508 0054 FFF7FEFF 		bl	_ZN5white10DaisyWhite11SetRGBColorENS0_13LeddriverLedsENS0_6ColorsE
- 509              	.LVL24:
+ 499              		.loc 1 55 25 view .LVU135
+ 500 0052 2025     		movs	r5, #32
+ 501 0054 FFF7FEFF 		bl	_ZN5white10DaisyWhite11SetRGBColorENS0_13LeddriverLedsENS0_6ColorsE
+ 502              	.LVL24:
   58:ui.cpp        **** 			//lights[SEGMENT_LIGHTS + i].setBrightness(i == current_step ? 1.f : 0.f);
- 510              		.loc 1 58 3 is_stmt 1 view .LVU136
- 511              	.LBB23:
+ 503              		.loc 1 58 3 is_stmt 1 view .LVU136
+ 504              	.LBB23:
   58:ui.cpp        **** 			//lights[SEGMENT_LIGHTS + i].setBrightness(i == current_step ? 1.f : 0.f);
- 512              		.loc 1 58 21 view .LVU137
- 513              	.L31:
+ 505              		.loc 1 58 21 view .LVU137
+ 506              	.L31:
   60:ui.cpp        **** 		}
- 514              		.loc 1 60 4 discriminator 2 view .LVU138
+ 507              		.loc 1 60 4 discriminator 2 view .LVU138
   60:ui.cpp        **** 		}
- 515              		.loc 1 60 14 is_stmt 0 discriminator 2 view .LVU139
- 516 0058 E36A     		ldr	r3, [r4, #44]
- 517 005a 2046     		mov	r0, r4
- 518 005c D3F88811 		ldr	r1, [r3, #392]
- 519 0060 FFF7FEFF 		bl	_ZN5slips2Ui10SetStepLedEi
- 520              	.LVL25:
+ 508              		.loc 1 60 14 is_stmt 0 discriminator 2 view .LVU139
+ 509 0058 E36A     		ldr	r3, [r4, #44]
+ 510 005a 2046     		mov	r0, r4
+ 511 005c D3F88811 		ldr	r1, [r3, #392]
+ 512 0060 FFF7FEFF 		bl	_ZN5slips2Ui10SetStepLedEi
+ 513              	.LVL25:
   58:ui.cpp        **** 			//lights[SEGMENT_LIGHTS + i].setBrightness(i == current_step ? 1.f : 0.f);
- 521              		.loc 1 58 3 is_stmt 1 discriminator 2 view .LVU140
+ 514              		.loc 1 58 3 is_stmt 1 discriminator 2 view .LVU140
   58:ui.cpp        **** 			//lights[SEGMENT_LIGHTS + i].setBrightness(i == current_step ? 1.f : 0.f);
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccbNf7fe.s 			page 19
+ 515              		.loc 1 58 21 discriminator 2 view .LVU141
+ 516 0064 013D     		subs	r5, r5, #1
+ 517              	.LVL26:
+  58:ui.cpp        **** 			//lights[SEGMENT_LIGHTS + i].setBrightness(i == current_step ? 1.f : 0.f);
+ 518              		.loc 1 58 21 is_stmt 0 discriminator 2 view .LVU142
+ 519 0066 F7D1     		bne	.L31
+ 520 0068 D4E7     		b	.L28
+ARM GAS  C:\Users\famil\AppData\Local\Temp\ccq24btF.s 			page 19
 
 
- 522              		.loc 1 58 21 discriminator 2 view .LVU141
- 523 0064 013D     		subs	r5, r5, #1
- 524              	.LVL26:
+ 521              	.LVL27:
+ 522              	.L27:
   58:ui.cpp        **** 			//lights[SEGMENT_LIGHTS + i].setBrightness(i == current_step ? 1.f : 0.f);
- 525              		.loc 1 58 21 is_stmt 0 discriminator 2 view .LVU142
- 526 0066 F7D1     		bne	.L31
- 527 0068 D4E7     		b	.L28
- 528              	.LVL27:
- 529              	.L27:
-  58:ui.cpp        **** 			//lights[SEGMENT_LIGHTS + i].setBrightness(i == current_step ? 1.f : 0.f);
- 530              		.loc 1 58 21 discriminator 2 view .LVU143
- 531              	.LBE23:
- 532              	.LBE16:
+ 523              		.loc 1 58 21 discriminator 2 view .LVU143
+ 524              	.LBE23:
+ 525              	.LBE16:
   72:ui.cpp        **** 		{
- 533              		.loc 1 72 5 is_stmt 1 view .LVU144
+ 526              		.loc 1 72 5 is_stmt 1 view .LVU144
   73:ui.cpp        **** 		hw_->SetRGBColor(hw_->RGB_LED_1,hw_->RED);
- 534              		.loc 1 73 3 view .LVU145
+ 527              		.loc 1 73 3 view .LVU145
   74:ui.cpp        **** 		hw_->SetGreenLeds(hw_->GREEN_D_LED_1,1.f);
- 535              		.loc 1 74 3 view .LVU146
+ 528              		.loc 1 74 3 view .LVU146
   74:ui.cpp        **** 		hw_->SetGreenLeds(hw_->GREEN_D_LED_1,1.f);
- 536              		.loc 1 74 19 is_stmt 0 view .LVU147
- 537 006a 0022     		movs	r2, #0
- 538 006c 606A     		ldr	r0, [r4, #36]
- 539 006e 1146     		mov	r1, r2
- 540 0070 FFF7FEFF 		bl	_ZN5white10DaisyWhite11SetRGBColorENS0_13LeddriverLedsENS0_6ColorsE
- 541              	.LVL28:
+ 529              		.loc 1 74 19 is_stmt 0 view .LVU147
+ 530 006a 0022     		movs	r2, #0
+ 531 006c 606A     		ldr	r0, [r4, #36]
+ 532 006e 1146     		mov	r1, r2
+ 533 0070 FFF7FEFF 		bl	_ZN5white10DaisyWhite11SetRGBColorENS0_13LeddriverLedsENS0_6ColorsE
+ 534              	.LVL28:
   75:ui.cpp        **** 		 }
- 542              		.loc 1 75 3 is_stmt 1 view .LVU148
+ 535              		.loc 1 75 3 is_stmt 1 view .LVU148
   75:ui.cpp        **** 		 }
- 543              		.loc 1 75 20 is_stmt 0 view .LVU149
- 544 0074 B7EE000A 		vmov.f32	s0, #1.0e+0
- 545 0078 0021     		movs	r1, #0
- 546 007a 606A     		ldr	r0, [r4, #36]
- 547 007c FFF7FEFF 		bl	_ZN5white10DaisyWhite12SetGreenLedsEjf
- 548              	.LVL29:
+ 536              		.loc 1 75 20 is_stmt 0 view .LVU149
+ 537 0074 B7EE000A 		vmov.f32	s0, #1.0e+0
+ 538 0078 0021     		movs	r1, #0
+ 539 007a 606A     		ldr	r0, [r4, #36]
+ 540 007c FFF7FEFF 		bl	_ZN5white10DaisyWhite12SetGreenLedsEjf
+ 541              	.LVL29:
   77:ui.cpp        ****     
- 549              		.loc 1 77 7 is_stmt 1 view .LVU150
- 550 0080 C8E7     		b	.L28
- 551              	.LBE15:
- 552              	.LBE24:
- 553              		.cfi_endproc
- 554              	.LFE5810:
- 556              		.section	.text._ZN5slips2Ui13sendCvOutNoteEf,"ax",%progbits
- 557              		.align	1
- 558              		.global	_ZN5slips2Ui13sendCvOutNoteEf
- 559              		.syntax unified
- 560              		.thumb
- 561              		.thumb_func
- 562              		.fpu fpv5-d16
- 564              	_ZN5slips2Ui13sendCvOutNoteEf:
- 565              	.LVL30:
- 566              	.LFB5817:
+ 542              		.loc 1 77 7 is_stmt 1 view .LVU150
+ 543 0080 C8E7     		b	.L28
+ 544              	.LBE15:
+ 545              	.LBE24:
+ 546              		.cfi_endproc
+ 547              	.LFE5811:
+ 549              		.section	.text._ZN5slips2Ui13sendCvOutNoteEf,"ax",%progbits
+ 550              		.align	1
+ 551              		.global	_ZN5slips2Ui13sendCvOutNoteEf
+ 552              		.syntax unified
+ 553              		.thumb
+ 554              		.thumb_func
+ 556              	_ZN5slips2Ui13sendCvOutNoteEf:
+ 557              	.LVL30:
+ 558              	.LFB5818:
  246:ui.cpp        **** 
  247:ui.cpp        **** void Ui::sendCvOutNote(float note) {
- 567              		.loc 1 247 36 view -0
- 568              		.cfi_startproc
- 569              		@ args = 0, pretend = 0, frame = 0
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccbNf7fe.s 			page 20
-
-
- 570              		@ frame_needed = 0, uses_anonymous_args = 0
- 571              		@ link register save eliminated.
+ 559              		.loc 1 247 36 view -0
+ 560              		.cfi_startproc
+ 561              		@ args = 0, pretend = 0, frame = 0
+ 562              		@ frame_needed = 0, uses_anonymous_args = 0
+ 563              		@ link register save eliminated.
  248:ui.cpp        **** 	hw_->SetCvOut1((note) * 833.0f);
- 572              		.loc 1 248 2 view .LVU152
- 573              		.loc 1 248 24 is_stmt 0 view .LVU153
- 574 0000 DFED057A 		vldr.32	s15, .L39
- 575              		.loc 1 248 16 view .LVU154
- 576 0004 406A     		ldr	r0, [r0, #36]
- 577              	.LVL31:
- 578              		.loc 1 248 24 view .LVU155
- 579 0006 20EE270A 		vmul.f32	s0, s0, s15
- 580              	.LVL32:
- 581              		.loc 1 248 16 view .LVU156
- 582 000a BCEEC00A 		vcvt.u32.f32	s0, s0
- 583 000e 10EE103A 		vmov	r3, s0	@ int
- 584 0012 99B2     		uxth	r1, r3
- 585 0014 FFF7FEBF 		b	_ZN5white10DaisyWhite9SetCvOut1Et
- 586              	.LVL33:
- 587              	.L40:
- 588              		.align	2
- 589              	.L39:
- 590 0018 00405044 		.word	1146109952
- 591              		.cfi_endproc
- 592              	.LFE5817:
- 594              		.section	.text._ZN5slips2Ui12ReadSwitchesEv,"ax",%progbits
- 595              		.align	1
- 596              		.global	_ZN5slips2Ui12ReadSwitchesEv
- 597              		.syntax unified
- 598              		.thumb
- 599              		.thumb_func
- 600              		.fpu fpv5-d16
- 602              	_ZN5slips2Ui12ReadSwitchesEv:
- 603              	.LVL34:
- 604              	.LFB5814:
-  99:ui.cpp        **** 
- 605              		.loc 1 99 25 is_stmt 1 view -0
- 606              		.cfi_startproc
- 607              		@ args = 0, pretend = 0, frame = 0
- 608              		@ frame_needed = 0, uses_anonymous_args = 0
- 101:ui.cpp        ****   //int s_pins[2] = {hw_->S4,hw_->S5};
- 609              		.loc 1 101 3 view .LVU158
-  99:ui.cpp        **** 
- 610              		.loc 1 99 25 is_stmt 0 view .LVU159
- 611 0000 10B5     		push	{r4, lr}
- 612              		.cfi_def_cfa_offset 8
- 613              		.cfi_offset 4, -8
- 614              		.cfi_offset 14, -4
-  99:ui.cpp        **** 
- 615              		.loc 1 99 25 view .LVU160
- 616 0002 0446     		mov	r4, r0
- 101:ui.cpp        ****   //int s_pins[2] = {hw_->S4,hw_->S5};
- 617              		.loc 1 101 30 view .LVU161
- 618 0004 406A     		ldr	r0, [r0, #36]
- 619              	.LVL35:
- 101:ui.cpp        ****   //int s_pins[2] = {hw_->S4,hw_->S5};
- 620              		.loc 1 101 30 view .LVU162
- 621 0006 FFF7FEFF 		bl	_ZN5white10DaisyWhite22ProcessDigitalControlsEv
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccbNf7fe.s 			page 21
+ 564              		.loc 1 248 2 view .LVU152
+ 565              		.loc 1 248 24 is_stmt 0 view .LVU153
+ 566 0000 DFED057A 		vldr.32	s15, .L39
+ 567              		.loc 1 248 16 view .LVU154
+ 568 0004 406A     		ldr	r0, [r0, #36]
+ARM GAS  C:\Users\famil\AppData\Local\Temp\ccq24btF.s 			page 20
 
 
- 622              	.LVL36:
+ 569              	.LVL31:
+ 570              		.loc 1 248 24 view .LVU155
+ 571 0006 20EE270A 		vmul.f32	s0, s0, s15
+ 572              	.LVL32:
+ 573              		.loc 1 248 16 view .LVU156
+ 574 000a BCEEC00A 		vcvt.u32.f32	s0, s0
+ 575 000e 10EE103A 		vmov	r3, s0	@ int
+ 576 0012 99B2     		uxth	r1, r3
+ 577 0014 FFF7FEBF 		b	_ZN5white10DaisyWhite9SetCvOut1Et
+ 578              	.LVL33:
+ 579              	.L40:
+ 580              		.align	2
+ 581              	.L39:
+ 582 0018 00405044 		.word	1146109952
+ 583              		.cfi_endproc
+ 584              	.LFE5818:
+ 586              		.section	.text._ZN5slips2Ui12ReadSwitchesEv,"ax",%progbits
+ 587              		.align	1
+ 588              		.global	_ZN5slips2Ui12ReadSwitchesEv
+ 589              		.syntax unified
+ 590              		.thumb
+ 591              		.thumb_func
+ 593              	_ZN5slips2Ui12ReadSwitchesEv:
+ 594              	.LVL34:
+ 595              	.LFB5815:
+  99:ui.cpp        **** 
+ 596              		.loc 1 99 25 is_stmt 1 view -0
+ 597              		.cfi_startproc
+ 598              		@ args = 0, pretend = 0, frame = 0
+ 599              		@ frame_needed = 0, uses_anonymous_args = 0
+ 101:ui.cpp        ****   //int s_pins[2] = {hw_->S4,hw_->S5};
+ 600              		.loc 1 101 3 view .LVU158
+  99:ui.cpp        **** 
+ 601              		.loc 1 99 25 is_stmt 0 view .LVU159
+ 602 0000 10B5     		push	{r4, lr}
+ 603              		.cfi_def_cfa_offset 8
+ 604              		.cfi_offset 4, -8
+ 605              		.cfi_offset 14, -4
+  99:ui.cpp        **** 
+ 606              		.loc 1 99 25 view .LVU160
+ 607 0002 0446     		mov	r4, r0
+ 101:ui.cpp        ****   //int s_pins[2] = {hw_->S4,hw_->S5};
+ 608              		.loc 1 101 30 view .LVU161
+ 609 0004 406A     		ldr	r0, [r0, #36]
+ 610              	.LVL35:
+ 101:ui.cpp        ****   //int s_pins[2] = {hw_->S4,hw_->S5};
+ 611              		.loc 1 101 30 view .LVU162
+ 612 0006 FFF7FEFF 		bl	_ZN5white10DaisyWhite22ProcessDigitalControlsEv
+ 613              	.LVL36:
  106:ui.cpp        ****           case UI_MODE_CALIBRATION_C1:
- 623              		.loc 1 106 7 is_stmt 1 view .LVU163
+ 614              		.loc 1 106 7 is_stmt 1 view .LVU163
  106:ui.cpp        ****           case UI_MODE_CALIBRATION_C1:
- 624              		.loc 1 106 15 is_stmt 0 view .LVU164
- 625 000a 94F82030 		ldrb	r3, [r4, #32]	@ zero_extendqisi2
+ 615              		.loc 1 106 15 is_stmt 0 view .LVU164
+ 616 000a 94F82030 		ldrb	r3, [r4, #32]	@ zero_extendqisi2
  106:ui.cpp        ****           case UI_MODE_CALIBRATION_C1:
- 626              		.loc 1 106 7 view .LVU165
- 627 000e 012B     		cmp	r3, #1
- 628 0010 33D0     		beq	.L42
- 629 0012 032B     		cmp	r3, #3
- 630 0014 3DD0     		beq	.L43
- 631 0016 002B     		cmp	r3, #0
- 632 0018 32D1     		bne	.L41
+ 617              		.loc 1 106 7 view .LVU165
+ 618 000e 012B     		cmp	r3, #1
+ARM GAS  C:\Users\famil\AppData\Local\Temp\ccq24btF.s 			page 21
+
+
+ 619 0010 33D0     		beq	.L42
+ 620 0012 032B     		cmp	r3, #3
+ 621 0014 3DD0     		beq	.L43
+ 622 0016 002B     		cmp	r3, #0
+ 623 0018 32D1     		bne	.L41
  114:ui.cpp        ****             {
- 633              		.loc 1 114 11 is_stmt 1 view .LVU166
+ 624              		.loc 1 114 11 is_stmt 1 view .LVU166
  115:ui.cpp        ****               // check if the generate input is high
- 634              		.loc 1 115 13 view .LVU167
+ 625              		.loc 1 115 13 view .LVU167
  117:ui.cpp        **** 		            // generate a new sequence
- 635              		.loc 1 117 14 view .LVU168
+ 626              		.loc 1 117 14 view .LVU168
  117:ui.cpp        **** 		            // generate a new sequence
- 636              		.loc 1 117 39 is_stmt 0 view .LVU169
- 637 001a 0821     		movs	r1, #8
- 638 001c 606A     		ldr	r0, [r4, #36]
- 639 001e FFF7FEFF 		bl	_ZNK5white10DaisyWhite16SwitchRisingEdgeEj
- 640              	.LVL37:
+ 627              		.loc 1 117 39 is_stmt 0 view .LVU169
+ 628 001a 0821     		movs	r1, #8
+ 629 001c 606A     		ldr	r0, [r4, #36]
+ 630 001e FFF7FEFF 		bl	_ZNK5white10DaisyWhite16SwitchRisingEdgeEj
+ 631              	.LVL37:
  117:ui.cpp        **** 		            // generate a new sequence
- 641              		.loc 1 117 49 view .LVU170
- 642 0022 70B3     		cbz	r0, .L46
- 643              	.L48:
+ 632              		.loc 1 117 49 view .LVU170
+ 633 0022 70B3     		cbz	r0, .L46
+ 634              	.L48:
  119:ui.cpp        **** 	            }
- 644              		.loc 1 119 15 is_stmt 1 view .LVU171
+ 635              		.loc 1 119 15 is_stmt 1 view .LVU171
  119:ui.cpp        **** 	            }
- 645              		.loc 1 119 43 is_stmt 0 view .LVU172
- 646 0024 E06A     		ldr	r0, [r4, #44]
- 647 0026 FFF7FEFF 		bl	_ZN5slips8SlipsSeq17generate_sequenceEv
- 648              	.LVL38:
- 649              	.L47:
+ 636              		.loc 1 119 43 is_stmt 0 view .LVU172
+ 637 0024 E06A     		ldr	r0, [r4, #44]
+ 638 0026 FFF7FEFF 		bl	_ZN5slips8SlipsSeq17generate_sequenceEv
+ 639              	.LVL38:
+ 640              	.L47:
  127:ui.cpp        **** 	            if(!hw_->SwitchState(hw_->S1A)) {slipsseq_->eoc_loop_len = 3;}
- 650              		.loc 1 127 15 is_stmt 1 view .LVU173
+ 641              		.loc 1 127 15 is_stmt 1 view .LVU173
  127:ui.cpp        **** 	            if(!hw_->SwitchState(hw_->S1A)) {slipsseq_->eoc_loop_len = 3;}
- 651              		.loc 1 127 35 is_stmt 0 view .LVU174
- 652 002a 0421     		movs	r1, #4
- 653 002c 606A     		ldr	r0, [r4, #36]
- 654 002e FFF7FEFF 		bl	_ZNK5white10DaisyWhite11SwitchStateEj
- 655              	.LVL39:
+ 642              		.loc 1 127 35 is_stmt 0 view .LVU174
+ 643 002a 0421     		movs	r1, #4
+ 644 002c 606A     		ldr	r0, [r4, #36]
+ 645 002e FFF7FEFF 		bl	_ZNK5white10DaisyWhite11SwitchStateEj
+ 646              	.LVL39:
  127:ui.cpp        **** 	            if(!hw_->SwitchState(hw_->S1A)) {slipsseq_->eoc_loop_len = 3;}
- 656              		.loc 1 127 15 view .LVU175
- 657 0032 08B9     		cbnz	r0, .L49
+ 647              		.loc 1 127 15 view .LVU175
+ 648 0032 08B9     		cbnz	r0, .L49
  127:ui.cpp        **** 	            if(!hw_->SwitchState(hw_->S1A)) {slipsseq_->eoc_loop_len = 3;}
- 658              		.loc 1 127 48 is_stmt 1 discriminator 1 view .LVU176
+ 649              		.loc 1 127 48 is_stmt 1 discriminator 1 view .LVU176
  127:ui.cpp        **** 	            if(!hw_->SwitchState(hw_->S1A)) {slipsseq_->eoc_loop_len = 3;}
- 659              		.loc 1 127 72 is_stmt 0 discriminator 1 view .LVU177
- 660 0034 E36A     		ldr	r3, [r4, #44]
- 661 0036 5860     		str	r0, [r3, #4]
- 662              	.L49:
+ 650              		.loc 1 127 72 is_stmt 0 discriminator 1 view .LVU177
+ 651 0034 E36A     		ldr	r3, [r4, #44]
+ 652 0036 5860     		str	r0, [r3, #4]
+ 653              	.L49:
  128:ui.cpp        **** 	            if(hw_->SwitchState(hw_->S1B) && hw_->SwitchState(hw_->S1A)) {slipsseq_->eoc_loop_len 
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccbNf7fe.s 			page 22
+ 654              		.loc 1 128 14 is_stmt 1 view .LVU178
+ 128:ui.cpp        **** 	            if(hw_->SwitchState(hw_->S1B) && hw_->SwitchState(hw_->S1A)) {slipsseq_->eoc_loop_len 
+ 655              		.loc 1 128 34 is_stmt 0 view .LVU179
+ 656 0038 0521     		movs	r1, #5
+ 657 003a 606A     		ldr	r0, [r4, #36]
+ 658 003c FFF7FEFF 		bl	_ZNK5white10DaisyWhite11SwitchStateEj
+ 659              	.LVL40:
+ 128:ui.cpp        **** 	            if(hw_->SwitchState(hw_->S1B) && hw_->SwitchState(hw_->S1A)) {slipsseq_->eoc_loop_len 
+ 660              		.loc 1 128 14 view .LVU180
+ARM GAS  C:\Users\famil\AppData\Local\Temp\ccq24btF.s 			page 22
 
 
- 663              		.loc 1 128 14 is_stmt 1 view .LVU178
+ 661 0040 10B9     		cbnz	r0, .L50
  128:ui.cpp        **** 	            if(hw_->SwitchState(hw_->S1B) && hw_->SwitchState(hw_->S1A)) {slipsseq_->eoc_loop_len 
- 664              		.loc 1 128 34 is_stmt 0 view .LVU179
- 665 0038 0521     		movs	r1, #5
- 666 003a 606A     		ldr	r0, [r4, #36]
- 667 003c FFF7FEFF 		bl	_ZNK5white10DaisyWhite11SwitchStateEj
- 668              	.LVL40:
+ 662              		.loc 1 128 47 is_stmt 1 discriminator 1 view .LVU181
  128:ui.cpp        **** 	            if(hw_->SwitchState(hw_->S1B) && hw_->SwitchState(hw_->S1A)) {slipsseq_->eoc_loop_len 
- 669              		.loc 1 128 14 view .LVU180
- 670 0040 10B9     		cbnz	r0, .L50
- 128:ui.cpp        **** 	            if(hw_->SwitchState(hw_->S1B) && hw_->SwitchState(hw_->S1A)) {slipsseq_->eoc_loop_len 
- 671              		.loc 1 128 47 is_stmt 1 discriminator 1 view .LVU181
- 128:ui.cpp        **** 	            if(hw_->SwitchState(hw_->S1B) && hw_->SwitchState(hw_->S1A)) {slipsseq_->eoc_loop_len 
- 672              		.loc 1 128 71 is_stmt 0 discriminator 1 view .LVU182
- 673 0042 E36A     		ldr	r3, [r4, #44]
- 674 0044 0322     		movs	r2, #3
- 675 0046 5A60     		str	r2, [r3, #4]
- 676              	.L50:
+ 663              		.loc 1 128 71 is_stmt 0 discriminator 1 view .LVU182
+ 664 0042 E36A     		ldr	r3, [r4, #44]
+ 665 0044 0322     		movs	r2, #3
+ 666 0046 5A60     		str	r2, [r3, #4]
+ 667              	.L50:
  129:ui.cpp        **** 
- 677              		.loc 1 129 14 is_stmt 1 view .LVU183
+ 668              		.loc 1 129 14 is_stmt 1 view .LVU183
  129:ui.cpp        **** 
- 678              		.loc 1 129 33 is_stmt 0 view .LVU184
- 679 0048 0421     		movs	r1, #4
- 680 004a 606A     		ldr	r0, [r4, #36]
- 681 004c FFF7FEFF 		bl	_ZNK5white10DaisyWhite11SwitchStateEj
- 682              	.LVL41:
+ 669              		.loc 1 129 33 is_stmt 0 view .LVU184
+ 670 0048 0421     		movs	r1, #4
+ 671 004a 606A     		ldr	r0, [r4, #36]
+ 672 004c FFF7FEFF 		bl	_ZNK5white10DaisyWhite11SwitchStateEj
+ 673              	.LVL41:
  129:ui.cpp        **** 
- 683              		.loc 1 129 44 view .LVU185
- 684 0050 38B1     		cbz	r0, .L52
+ 674              		.loc 1 129 44 view .LVU185
+ 675 0050 38B1     		cbz	r0, .L52
  129:ui.cpp        **** 
- 685              		.loc 1 129 63 discriminator 1 view .LVU186
- 686 0052 0521     		movs	r1, #5
- 687 0054 606A     		ldr	r0, [r4, #36]
- 688 0056 FFF7FEFF 		bl	_ZNK5white10DaisyWhite11SwitchStateEj
- 689              	.LVL42:
+ 676              		.loc 1 129 63 discriminator 1 view .LVU186
+ 677 0052 0521     		movs	r1, #5
+ 678 0054 606A     		ldr	r0, [r4, #36]
+ 679 0056 FFF7FEFF 		bl	_ZNK5white10DaisyWhite11SwitchStateEj
+ 680              	.LVL42:
  129:ui.cpp        **** 
- 690              		.loc 1 129 44 discriminator 1 view .LVU187
- 691 005a 10B1     		cbz	r0, .L52
+ 681              		.loc 1 129 44 discriminator 1 view .LVU187
+ 682 005a 10B1     		cbz	r0, .L52
  129:ui.cpp        **** 
- 692              		.loc 1 129 76 is_stmt 1 view .LVU188
+ 683              		.loc 1 129 76 is_stmt 1 view .LVU188
  129:ui.cpp        **** 
- 693              		.loc 1 129 100 is_stmt 0 view .LVU189
- 694 005c E36A     		ldr	r3, [r4, #44]
- 695 005e 0122     		movs	r2, #1
- 696 0060 5A60     		str	r2, [r3, #4]
- 697              	.L52:
+ 684              		.loc 1 129 100 is_stmt 0 view .LVU189
+ 685 005c E36A     		ldr	r3, [r4, #44]
+ 686 005e 0122     		movs	r2, #1
+ 687 0060 5A60     		str	r2, [r3, #4]
+ 688              	.L52:
  131:ui.cpp        **** 		            mode_ = UI_MODE_CALIBRATION_OUTS;
- 698              		.loc 1 131 5 is_stmt 1 view .LVU190
+ 689              		.loc 1 131 5 is_stmt 1 view .LVU190
  131:ui.cpp        **** 		            mode_ = UI_MODE_CALIBRATION_OUTS;
- 699              		.loc 1 131 30 is_stmt 0 view .LVU191
- 700 0062 0F21     		movs	r1, #15
- 701 0064 606A     		ldr	r0, [r4, #36]
- 702 0066 FFF7FEFF 		bl	_ZNK5white10DaisyWhite16SwitchRisingEdgeEj
- 703              	.LVL43:
+ 690              		.loc 1 131 30 is_stmt 0 view .LVU191
+ 691 0062 0F21     		movs	r1, #15
+ 692 0064 606A     		ldr	r0, [r4, #36]
+ 693 0066 FFF7FEFF 		bl	_ZNK5white10DaisyWhite16SwitchRisingEdgeEj
+ 694              	.LVL43:
  131:ui.cpp        **** 		            mode_ = UI_MODE_CALIBRATION_OUTS;
- 704              		.loc 1 131 5 view .LVU192
- 705 006a 48B1     		cbz	r0, .L41
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccbNf7fe.s 			page 23
+ 695              		.loc 1 131 5 view .LVU192
+ 696 006a 48B1     		cbz	r0, .L41
+ 132:ui.cpp        **** 					slipsseq_->isCvOutCal = true;
+ 697              		.loc 1 132 15 is_stmt 1 view .LVU193
+ 132:ui.cpp        **** 					slipsseq_->isCvOutCal = true;
+ 698              		.loc 1 132 21 is_stmt 0 view .LVU194
+ 699 006c 0323     		movs	r3, #3
+ 133:ui.cpp        **** 	            }
+ 700              		.loc 1 133 28 view .LVU195
+ 701 006e 0122     		movs	r2, #1
+ 132:ui.cpp        **** 					slipsseq_->isCvOutCal = true;
+ARM GAS  C:\Users\famil\AppData\Local\Temp\ccq24btF.s 			page 23
 
 
- 132:ui.cpp        **** 					slipsseq_->isCvOutCal = true;
- 706              		.loc 1 132 15 is_stmt 1 view .LVU193
- 132:ui.cpp        **** 					slipsseq_->isCvOutCal = true;
- 707              		.loc 1 132 21 is_stmt 0 view .LVU194
- 708 006c 0323     		movs	r3, #3
+ 702              		.loc 1 132 21 view .LVU196
+ 703 0070 84F82030 		strb	r3, [r4, #32]
  133:ui.cpp        **** 	            }
- 709              		.loc 1 133 28 view .LVU195
- 710 006e 0122     		movs	r2, #1
- 132:ui.cpp        **** 					slipsseq_->isCvOutCal = true;
- 711              		.loc 1 132 21 view .LVU196
- 712 0070 84F82030 		strb	r3, [r4, #32]
+ 704              		.loc 1 133 6 is_stmt 1 view .LVU197
  133:ui.cpp        **** 	            }
- 713              		.loc 1 133 6 is_stmt 1 view .LVU197
- 133:ui.cpp        **** 	            }
- 714              		.loc 1 133 28 is_stmt 0 view .LVU198
- 715 0074 E36A     		ldr	r3, [r4, #44]
- 716 0076 1A73     		strb	r2, [r3, #12]
- 717 0078 02E0     		b	.L41
- 718              	.L42:
+ 705              		.loc 1 133 28 is_stmt 0 view .LVU198
+ 706 0074 E36A     		ldr	r3, [r4, #44]
+ 707 0076 1A73     		strb	r2, [r3, #12]
+ 708 0078 02E0     		b	.L41
+ 709              	.L42:
  107:ui.cpp        ****             CalibrateC1();
- 719              		.loc 1 107 11 is_stmt 1 view .LVU199
+ 710              		.loc 1 107 11 is_stmt 1 view .LVU199
  108:ui.cpp        ****             break;
- 720              		.loc 1 108 13 view .LVU200
- 721              	.LVL44:
- 722              	.LBB25:
- 723              	.LBI25:
+ 711              		.loc 1 108 13 view .LVU200
+ 712              	.LVL44:
+ 713              	.LBB25:
+ 714              	.LBI25:
   89:ui.cpp        ****   
- 724              		.loc 1 89 6 view .LVU201
- 725              	.LBB26:
+ 715              		.loc 1 89 6 view .LVU201
+ 716              	.LBB26:
   91:ui.cpp        **** }
- 726              		.loc 1 91 3 view .LVU202
+ 717              		.loc 1 91 3 view .LVU202
   91:ui.cpp        **** }
- 727              		.loc 1 91 9 is_stmt 0 view .LVU203
- 728 007a 0223     		movs	r3, #2
- 729 007c 84F82030 		strb	r3, [r4, #32]
- 730              	.LVL45:
- 731              	.L41:
+ 718              		.loc 1 91 9 is_stmt 0 view .LVU203
+ 719 007a 0223     		movs	r3, #2
+ 720 007c 84F82030 		strb	r3, [r4, #32]
+ 721              	.LVL45:
+ 722              	.L41:
   91:ui.cpp        **** }
- 732              		.loc 1 91 9 view .LVU204
- 733              	.LBE26:
- 734              	.LBE25:
+ 723              		.loc 1 91 9 view .LVU204
+ 724              	.LBE26:
+ 725              	.LBE25:
  160:ui.cpp        **** 
- 735              		.loc 1 160 3 view .LVU205
- 736 0080 10BD     		pop	{r4, pc}
- 737              	.LVL46:
- 738              	.L46:
+ 726              		.loc 1 160 3 view .LVU205
+ 727 0080 10BD     		pop	{r4, pc}
+ 728              	.LVL46:
+ 729              	.L46:
  117:ui.cpp        **** 		            // generate a new sequence
- 739              		.loc 1 117 72 discriminator 2 view .LVU206
- 740 0082 606A     		ldr	r0, [r4, #36]
- 741 0084 00F2EC40 		addw	r0, r0, #1260
- 742 0088 FFF7FEFF 		bl	_ZN5daisy6GateIn4TrigEv
- 743              	.LVL47:
+ 730              		.loc 1 117 72 discriminator 2 view .LVU206
+ 731 0082 606A     		ldr	r0, [r4, #36]
+ 732 0084 00F2EC40 		addw	r0, r0, #1260
+ 733 0088 FFF7FEFF 		bl	_ZN5daisy6GateIn4TrigEv
+ 734              	.LVL47:
  117:ui.cpp        **** 		            // generate a new sequence
- 744              		.loc 1 117 49 discriminator 2 view .LVU207
- 745 008c 0028     		cmp	r0, #0
- 746 008e C9D1     		bne	.L48
- 747 0090 CBE7     		b	.L47
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccbNf7fe.s 			page 24
-
-
- 748              	.L43:
+ 735              		.loc 1 117 49 discriminator 2 view .LVU207
+ 736 008c 0028     		cmp	r0, #0
+ 737 008e C9D1     		bne	.L48
+ 738 0090 CBE7     		b	.L47
+ 739              	.L43:
  138:ui.cpp        **** 	 			{
- 749              		.loc 1 138 4 is_stmt 1 view .LVU208
+ 740              		.loc 1 138 4 is_stmt 1 view .LVU208
  139:ui.cpp        **** 					if (hw_->SwitchRisingEdge(hw_->S2)) {
- 750              		.loc 1 139 6 view .LVU209
+ 741              		.loc 1 139 6 view .LVU209
  140:ui.cpp        **** 						noteAdjust = noteAdjust + 0.005f;
- 751              		.loc 1 140 6 view .LVU210
+ 742              		.loc 1 140 6 view .LVU210
  140:ui.cpp        **** 						noteAdjust = noteAdjust + 0.005f;
- 752              		.loc 1 140 31 is_stmt 0 view .LVU211
- 753 0092 0E21     		movs	r1, #14
- 754 0094 606A     		ldr	r0, [r4, #36]
- 755 0096 FFF7FEFF 		bl	_ZNK5white10DaisyWhite16SwitchRisingEdgeEj
- 756              	.LVL48:
- 140:ui.cpp        **** 						noteAdjust = noteAdjust + 0.005f;
- 757              		.loc 1 140 6 view .LVU212
- 758 009a 38B1     		cbz	r0, .L54
- 141:ui.cpp        **** 					}
- 759              		.loc 1 141 7 is_stmt 1 view .LVU213
- 141:ui.cpp        **** 					}
- 760              		.loc 1 141 31 is_stmt 0 view .LVU214
- 761 009c D4ED027A 		vldr.32	s15, [r4, #8]
- 762 00a0 9FED1D7A 		vldr.32	s14, .L76
- 763 00a4 77EE877A 		vadd.f32	s15, s15, s14
- 141:ui.cpp        **** 					}
- 764              		.loc 1 141 18 view .LVU215
- 765 00a8 C4ED027A 		vstr.32	s15, [r4, #8]
- 766              	.L54:
- 143:ui.cpp        **** 						noteAdjust = noteAdjust - 0.005f;
- 767              		.loc 1 143 6 is_stmt 1 view .LVU216
- 143:ui.cpp        **** 						noteAdjust = noteAdjust - 0.005f;
- 768              		.loc 1 143 31 is_stmt 0 view .LVU217
- 769 00ac 0D21     		movs	r1, #13
- 770 00ae 606A     		ldr	r0, [r4, #36]
- 771 00b0 FFF7FEFF 		bl	_ZNK5white10DaisyWhite16SwitchRisingEdgeEj
- 772              	.LVL49:
- 143:ui.cpp        **** 						noteAdjust = noteAdjust - 0.005f;
- 773              		.loc 1 143 6 view .LVU218
- 774 00b4 38B1     		cbz	r0, .L55
- 144:ui.cpp        **** 					}
- 775              		.loc 1 144 7 is_stmt 1 view .LVU219
- 144:ui.cpp        **** 					}
- 776              		.loc 1 144 31 is_stmt 0 view .LVU220
- 777 00b6 D4ED027A 		vldr.32	s15, [r4, #8]
- 778 00ba 9FED177A 		vldr.32	s14, .L76
- 779 00be 77EEC77A 		vsub.f32	s15, s15, s14
- 144:ui.cpp        **** 					}
- 780              		.loc 1 144 18 view .LVU221
- 781 00c2 C4ED027A 		vstr.32	s15, [r4, #8]
- 782              	.L55:
- 147:ui.cpp        **** 						noteCal = noteCal + 0.5f;
- 783              		.loc 1 147 6 is_stmt 1 view .LVU222
- 147:ui.cpp        **** 						noteCal = noteCal + 0.5f;
- 784              		.loc 1 147 31 is_stmt 0 view .LVU223
- 785 00c6 0C21     		movs	r1, #12
- 786 00c8 606A     		ldr	r0, [r4, #36]
- 787 00ca FFF7FEFF 		bl	_ZNK5white10DaisyWhite16SwitchRisingEdgeEj
- 788              	.LVL50:
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccbNf7fe.s 			page 25
+ 743              		.loc 1 140 31 is_stmt 0 view .LVU211
+ARM GAS  C:\Users\famil\AppData\Local\Temp\ccq24btF.s 			page 24
 
 
+ 744 0092 0E21     		movs	r1, #14
+ 745 0094 606A     		ldr	r0, [r4, #36]
+ 746 0096 FFF7FEFF 		bl	_ZNK5white10DaisyWhite16SwitchRisingEdgeEj
+ 747              	.LVL48:
+ 140:ui.cpp        **** 						noteAdjust = noteAdjust + 0.005f;
+ 748              		.loc 1 140 6 view .LVU212
+ 749 009a 38B1     		cbz	r0, .L54
+ 141:ui.cpp        **** 					}
+ 750              		.loc 1 141 7 is_stmt 1 view .LVU213
+ 141:ui.cpp        **** 					}
+ 751              		.loc 1 141 31 is_stmt 0 view .LVU214
+ 752 009c D4ED027A 		vldr.32	s15, [r4, #8]
+ 753 00a0 9FED1D7A 		vldr.32	s14, .L76
+ 754 00a4 77EE877A 		vadd.f32	s15, s15, s14
+ 141:ui.cpp        **** 					}
+ 755              		.loc 1 141 18 view .LVU215
+ 756 00a8 C4ED027A 		vstr.32	s15, [r4, #8]
+ 757              	.L54:
+ 143:ui.cpp        **** 						noteAdjust = noteAdjust - 0.005f;
+ 758              		.loc 1 143 6 is_stmt 1 view .LVU216
+ 143:ui.cpp        **** 						noteAdjust = noteAdjust - 0.005f;
+ 759              		.loc 1 143 31 is_stmt 0 view .LVU217
+ 760 00ac 0D21     		movs	r1, #13
+ 761 00ae 606A     		ldr	r0, [r4, #36]
+ 762 00b0 FFF7FEFF 		bl	_ZNK5white10DaisyWhite16SwitchRisingEdgeEj
+ 763              	.LVL49:
+ 143:ui.cpp        **** 						noteAdjust = noteAdjust - 0.005f;
+ 764              		.loc 1 143 6 view .LVU218
+ 765 00b4 38B1     		cbz	r0, .L55
+ 144:ui.cpp        **** 					}
+ 766              		.loc 1 144 7 is_stmt 1 view .LVU219
+ 144:ui.cpp        **** 					}
+ 767              		.loc 1 144 31 is_stmt 0 view .LVU220
+ 768 00b6 D4ED027A 		vldr.32	s15, [r4, #8]
+ 769 00ba 9FED177A 		vldr.32	s14, .L76
+ 770 00be 77EEC77A 		vsub.f32	s15, s15, s14
+ 144:ui.cpp        **** 					}
+ 771              		.loc 1 144 18 view .LVU221
+ 772 00c2 C4ED027A 		vstr.32	s15, [r4, #8]
+ 773              	.L55:
  147:ui.cpp        **** 						noteCal = noteCal + 0.5f;
- 789              		.loc 1 147 6 view .LVU224
- 790 00ce 48B1     		cbz	r0, .L56
+ 774              		.loc 1 147 6 is_stmt 1 view .LVU222
+ 147:ui.cpp        **** 						noteCal = noteCal + 0.5f;
+ 775              		.loc 1 147 31 is_stmt 0 view .LVU223
+ 776 00c6 0C21     		movs	r1, #12
+ 777 00c8 606A     		ldr	r0, [r4, #36]
+ 778 00ca FFF7FEFF 		bl	_ZNK5white10DaisyWhite16SwitchRisingEdgeEj
+ 779              	.LVL50:
+ 147:ui.cpp        **** 						noteCal = noteCal + 0.5f;
+ 780              		.loc 1 147 6 view .LVU224
+ 781 00ce 48B1     		cbz	r0, .L56
  148:ui.cpp        **** 						noteAdjust = 0;
- 791              		.loc 1 148 7 is_stmt 1 view .LVU225
+ 782              		.loc 1 148 7 is_stmt 1 view .LVU225
  148:ui.cpp        **** 						noteAdjust = 0;
- 792              		.loc 1 148 25 is_stmt 0 view .LVU226
- 793 00d0 B6EE007A 		vmov.f32	s14, #5.0e-1
- 794 00d4 D4ED037A 		vldr.32	s15, [r4, #12]
+ 783              		.loc 1 148 25 is_stmt 0 view .LVU226
+ 784 00d0 B6EE007A 		vmov.f32	s14, #5.0e-1
+ 785 00d4 D4ED037A 		vldr.32	s15, [r4, #12]
+ARM GAS  C:\Users\famil\AppData\Local\Temp\ccq24btF.s 			page 25
+
+
  149:ui.cpp        **** 					}
- 795              		.loc 1 149 18 view .LVU227
- 796 00d8 0023     		movs	r3, #0
+ 786              		.loc 1 149 18 view .LVU227
+ 787 00d8 0023     		movs	r3, #0
  148:ui.cpp        **** 						noteAdjust = 0;
- 797              		.loc 1 148 25 view .LVU228
- 798 00da 77EE877A 		vadd.f32	s15, s15, s14
+ 788              		.loc 1 148 25 view .LVU228
+ 789 00da 77EE877A 		vadd.f32	s15, s15, s14
  149:ui.cpp        **** 					}
- 799              		.loc 1 149 18 view .LVU229
- 800 00de A360     		str	r3, [r4, #8]	@ float
+ 790              		.loc 1 149 18 view .LVU229
+ 791 00de A360     		str	r3, [r4, #8]	@ float
  148:ui.cpp        **** 						noteAdjust = 0;
- 801              		.loc 1 148 15 view .LVU230
- 802 00e0 C4ED037A 		vstr.32	s15, [r4, #12]
+ 792              		.loc 1 148 15 view .LVU230
+ 793 00e0 C4ED037A 		vstr.32	s15, [r4, #12]
  149:ui.cpp        **** 					}
- 803              		.loc 1 149 7 is_stmt 1 view .LVU231
- 804              	.L56:
+ 794              		.loc 1 149 7 is_stmt 1 view .LVU231
+ 795              	.L56:
  151:ui.cpp        **** 						noteCal = noteCal - 0.5f;
- 805              		.loc 1 151 6 view .LVU232
+ 796              		.loc 1 151 6 view .LVU232
  151:ui.cpp        **** 						noteCal = noteCal - 0.5f;
- 806              		.loc 1 151 31 is_stmt 0 view .LVU233
- 807 00e4 0B21     		movs	r1, #11
- 808 00e6 606A     		ldr	r0, [r4, #36]
- 809 00e8 FFF7FEFF 		bl	_ZNK5white10DaisyWhite16SwitchRisingEdgeEj
- 810              	.LVL51:
+ 797              		.loc 1 151 31 is_stmt 0 view .LVU233
+ 798 00e4 0B21     		movs	r1, #11
+ 799 00e6 606A     		ldr	r0, [r4, #36]
+ 800 00e8 FFF7FEFF 		bl	_ZNK5white10DaisyWhite16SwitchRisingEdgeEj
+ 801              	.LVL51:
  151:ui.cpp        **** 						noteCal = noteCal - 0.5f;
- 811              		.loc 1 151 6 view .LVU234
- 812 00ec 48B1     		cbz	r0, .L57
+ 802              		.loc 1 151 6 view .LVU234
+ 803 00ec 48B1     		cbz	r0, .L57
  152:ui.cpp        **** 						noteAdjust = 0;
- 813              		.loc 1 152 7 is_stmt 1 view .LVU235
+ 804              		.loc 1 152 7 is_stmt 1 view .LVU235
  152:ui.cpp        **** 						noteAdjust = 0;
- 814              		.loc 1 152 25 is_stmt 0 view .LVU236
- 815 00ee B6EE007A 		vmov.f32	s14, #5.0e-1
- 816 00f2 D4ED037A 		vldr.32	s15, [r4, #12]
+ 805              		.loc 1 152 25 is_stmt 0 view .LVU236
+ 806 00ee B6EE007A 		vmov.f32	s14, #5.0e-1
+ 807 00f2 D4ED037A 		vldr.32	s15, [r4, #12]
  153:ui.cpp        **** 					}
- 817              		.loc 1 153 18 view .LVU237
- 818 00f6 0023     		movs	r3, #0
+ 808              		.loc 1 153 18 view .LVU237
+ 809 00f6 0023     		movs	r3, #0
  152:ui.cpp        **** 						noteAdjust = 0;
- 819              		.loc 1 152 25 view .LVU238
- 820 00f8 77EEC77A 		vsub.f32	s15, s15, s14
+ 810              		.loc 1 152 25 view .LVU238
+ 811 00f8 77EEC77A 		vsub.f32	s15, s15, s14
  153:ui.cpp        **** 					}
- 821              		.loc 1 153 18 view .LVU239
- 822 00fc A360     		str	r3, [r4, #8]	@ float
+ 812              		.loc 1 153 18 view .LVU239
+ 813 00fc A360     		str	r3, [r4, #8]	@ float
  152:ui.cpp        **** 						noteAdjust = 0;
- 823              		.loc 1 152 15 view .LVU240
- 824 00fe C4ED037A 		vstr.32	s15, [r4, #12]
+ 814              		.loc 1 152 15 view .LVU240
+ 815 00fe C4ED037A 		vstr.32	s15, [r4, #12]
  153:ui.cpp        **** 					}
- 825              		.loc 1 153 7 is_stmt 1 view .LVU241
- 826              	.L57:
+ 816              		.loc 1 153 7 is_stmt 1 view .LVU241
+ 817              	.L57:
  156:ui.cpp        **** 				}
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccbNf7fe.s 			page 26
-
-
- 827              		.loc 1 156 6 view .LVU242
+ 818              		.loc 1 156 6 view .LVU242
  156:ui.cpp        **** 				}
- 828              		.loc 1 156 19 is_stmt 0 view .LVU243
- 829 0102 94ED030A 		vldr.32	s0, [r4, #12]
- 830 0106 2046     		mov	r0, r4
- 831 0108 D4ED027A 		vldr.32	s15, [r4, #8]
+ 819              		.loc 1 156 19 is_stmt 0 view .LVU243
+ 820 0102 94ED030A 		vldr.32	s0, [r4, #12]
+ 821 0106 2046     		mov	r0, r4
+ 822 0108 D4ED027A 		vldr.32	s15, [r4, #8]
  160:ui.cpp        **** 
- 832              		.loc 1 160 3 view .LVU244
- 833 010c BDE81040 		pop	{r4, lr}
- 834              		.cfi_restore 14
- 835              		.cfi_restore 4
- 836              		.cfi_def_cfa_offset 0
- 837              	.LVL52:
+ 823              		.loc 1 160 3 view .LVU244
+ 824 010c BDE81040 		pop	{r4, lr}
+ARM GAS  C:\Users\famil\AppData\Local\Temp\ccq24btF.s 			page 26
+
+
+ 825              		.cfi_restore 14
+ 826              		.cfi_restore 4
+ 827              		.cfi_def_cfa_offset 0
+ 828              	.LVL52:
  156:ui.cpp        **** 				}
- 838              		.loc 1 156 19 view .LVU245
- 839 0110 30EE270A 		vadd.f32	s0, s0, s15
- 840 0114 FFF7FEBF 		b	_ZN5slips2Ui13sendCvOutNoteEf
- 841              	.LVL53:
- 842              	.L77:
+ 829              		.loc 1 156 19 view .LVU245
+ 830 0110 30EE270A 		vadd.f32	s0, s0, s15
+ 831 0114 FFF7FEBF 		b	_ZN5slips2Ui13sendCvOutNoteEf
+ 832              	.LVL53:
+ 833              	.L77:
  156:ui.cpp        **** 				}
- 843              		.loc 1 156 19 view .LVU246
- 844              		.align	2
- 845              	.L76:
- 846 0118 0AD7A33B 		.word	1000593162
- 847              		.cfi_endproc
- 848              	.LFE5814:
- 850              		.section	.text._ZN5slips2Ui4PollEv,"ax",%progbits
- 851              		.align	1
- 852              		.global	_ZN5slips2Ui4PollEv
- 853              		.syntax unified
- 854              		.thumb
- 855              		.thumb_func
- 856              		.fpu fpv5-d16
- 858              	_ZN5slips2Ui4PollEv:
- 859              	.LVL54:
- 860              	.LFB5815:
+ 834              		.loc 1 156 19 view .LVU246
+ 835              		.align	2
+ 836              	.L76:
+ 837 0118 0AD7A33B 		.word	1000593162
+ 838              		.cfi_endproc
+ 839              	.LFE5815:
+ 841              		.section	.text._ZN5slips2Ui4PollEv,"ax",%progbits
+ 842              		.align	1
+ 843              		.global	_ZN5slips2Ui4PollEv
+ 844              		.syntax unified
+ 845              		.thumb
+ 846              		.thumb_func
+ 848              	_ZN5slips2Ui4PollEv:
+ 849              	.LVL54:
+ 850              	.LFB5816:
  162:ui.cpp        **** 
- 861              		.loc 1 162 17 is_stmt 1 view -0
- 862              		.cfi_startproc
- 863              		@ args = 0, pretend = 0, frame = 0
- 864              		@ frame_needed = 0, uses_anonymous_args = 0
- 865              		@ link register save eliminated.
+ 851              		.loc 1 162 17 is_stmt 1 view -0
+ 852              		.cfi_startproc
+ 853              		@ args = 0, pretend = 0, frame = 0
+ 854              		@ frame_needed = 0, uses_anonymous_args = 0
+ 855              		@ link register save eliminated.
  165:ui.cpp        ****   switch (ui_task_) {
- 866              		.loc 1 165 3 view .LVU248
+ 856              		.loc 1 165 3 view .LVU248
  165:ui.cpp        ****   switch (ui_task_) {
- 867              		.loc 1 165 24 is_stmt 0 view .LVU249
- 868 0000 4368     		ldr	r3, [r0, #4]
+ 857              		.loc 1 165 24 is_stmt 0 view .LVU249
+ 858 0000 4368     		ldr	r3, [r0, #4]
  165:ui.cpp        ****   switch (ui_task_) {
- 869              		.loc 1 165 29 view .LVU250
- 870 0002 0133     		adds	r3, r3, #1
- 871 0004 03F00103 		and	r3, r3, #1
- 872 0008 1946     		mov	r1, r3
- 873 000a 48BF     		it	mi
- 874 000c 5942     		rsbmi	r1, r3, #0
+ 859              		.loc 1 165 29 view .LVU250
+ 860 0002 0133     		adds	r3, r3, #1
+ 861 0004 03F00103 		and	r3, r3, #1
+ 862 0008 1946     		mov	r1, r3
+ 863 000a 48BF     		it	mi
+ 864 000c 5942     		rsbmi	r1, r3, #0
  165:ui.cpp        ****   switch (ui_task_) {
- 875              		.loc 1 165 12 view .LVU251
- 876 000e 4160     		str	r1, [r0, #4]
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccbNf7fe.s 			page 27
-
-
+ 865              		.loc 1 165 12 view .LVU251
+ 866 000e 4160     		str	r1, [r0, #4]
  166:ui.cpp        ****     case 0:
- 877              		.loc 1 166 3 is_stmt 1 view .LVU252
- 878 0010 13B1     		cbz	r3, .L79
- 879 0012 0129     		cmp	r1, #1
- 880 0014 02D0     		beq	.L80
- 881 0016 7047     		bx	lr
- 882              	.L79:
+ 867              		.loc 1 166 3 is_stmt 1 view .LVU252
+ 868 0010 13B1     		cbz	r3, .L79
+ 869 0012 0129     		cmp	r1, #1
+ 870 0014 02D0     		beq	.L80
+ 871 0016 7047     		bx	lr
+ 872              	.L79:
  167:ui.cpp        ****       UpdateLeds();
- 883              		.loc 1 167 5 view .LVU253
+ 873              		.loc 1 167 5 view .LVU253
  168:ui.cpp        ****       break;
- 884              		.loc 1 168 7 view .LVU254
+ARM GAS  C:\Users\famil\AppData\Local\Temp\ccq24btF.s 			page 27
+
+
+ 874              		.loc 1 168 7 view .LVU254
  168:ui.cpp        ****       break;
- 885              		.loc 1 168 17 is_stmt 0 view .LVU255
- 886 0018 FFF7FEBF 		b	_ZN5slips2Ui10UpdateLedsEv
- 887              	.LVL55:
- 888              	.L80:
+ 875              		.loc 1 168 17 is_stmt 0 view .LVU255
+ 876 0018 FFF7FEBF 		b	_ZN5slips2Ui10UpdateLedsEv
+ 877              	.LVL55:
+ 878              	.L80:
  171:ui.cpp        ****       ReadSwitches();
- 889              		.loc 1 171 5 is_stmt 1 view .LVU256
+ 879              		.loc 1 171 5 is_stmt 1 view .LVU256
  172:ui.cpp        ****       break;
- 890              		.loc 1 172 7 view .LVU257
+ 880              		.loc 1 172 7 view .LVU257
  172:ui.cpp        ****       break;
- 891              		.loc 1 172 19 is_stmt 0 view .LVU258
- 892 001c FFF7FEBF 		b	_ZN5slips2Ui12ReadSwitchesEv
- 893              	.LVL56:
+ 881              		.loc 1 172 19 is_stmt 0 view .LVU258
+ 882 001c FFF7FEBF 		b	_ZN5slips2Ui12ReadSwitchesEv
+ 883              	.LVL56:
  172:ui.cpp        ****       break;
- 894              		.loc 1 172 19 view .LVU259
- 895              		.cfi_endproc
- 896              	.LFE5815:
- 898              		.text
- 899              	.Letext0:
- 900              		.file 3 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\inc
- 901              		.file 4 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\inc
- 902              		.file 5 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\inc
- 903              		.file 6 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\lib\\gcc\\arm-none
- 904              		.file 7 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\inc
- 905              		.file 8 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\inc
- 906              		.file 9 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\inc
- 907              		.file 10 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
- 908              		.file 11 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
- 909              		.file 12 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
- 910              		.file 13 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
- 911              		.file 14 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
- 912              		.file 15 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
- 913              		.file 16 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
- 914              		.file 17 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
- 915              		.file 18 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
- 916              		.file 19 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
- 917              		.file 20 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
- 918              		.file 21 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
- 919              		.file 22 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
- 920              		.file 23 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
- 921              		.file 24 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
- 922              		.file 25 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
- 923              		.file 26 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
- 924              		.file 27 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
- 925              		.file 28 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
- 926              		.file 29 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccbNf7fe.s 			page 28
+ 884              		.loc 1 172 19 view .LVU259
+ 885              		.cfi_endproc
+ 886              	.LFE5816:
+ 888              		.text
+ 889              	.Letext0:
+ 890              		.file 3 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2021.10\\arm-none-eabi\\include\\
+ 891              		.file 4 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2021.10\\arm-none-eabi\\include\\
+ 892              		.file 5 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2021.10\\arm-none-eabi\\include\\
+ 893              		.file 6 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2021.10\\lib\\gcc\\arm-none-eabi\
+ 894              		.file 7 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2021.10\\arm-none-eabi\\include\\
+ 895              		.file 8 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2021.10\\arm-none-eabi\\include\\
+ 896              		.file 9 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2021.10\\arm-none-eabi\\include\\
+ 897              		.file 10 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2021.10\\arm-none-eabi\\include\
+ 898              		.file 11 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2021.10\\arm-none-eabi\\include\
+ 899              		.file 12 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2021.10\\arm-none-eabi\\include\
+ 900              		.file 13 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2021.10\\arm-none-eabi\\include\
+ 901              		.file 14 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2021.10\\arm-none-eabi\\include\
+ 902              		.file 15 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2021.10\\arm-none-eabi\\include\
+ 903              		.file 16 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2021.10\\arm-none-eabi\\include\
+ 904              		.file 17 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2021.10\\arm-none-eabi\\include\
+ 905              		.file 18 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2021.10\\arm-none-eabi\\include\
+ 906              		.file 19 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2021.10\\arm-none-eabi\\include\
+ 907              		.file 20 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2021.10\\arm-none-eabi\\include\
+ 908              		.file 21 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2021.10\\arm-none-eabi\\include\
+ 909              		.file 22 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2021.10\\arm-none-eabi\\include\
+ 910              		.file 23 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2021.10\\arm-none-eabi\\include\
+ 911              		.file 24 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2021.10\\arm-none-eabi\\include\
+ 912              		.file 25 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2021.10\\arm-none-eabi\\include\
+ 913              		.file 26 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2021.10\\arm-none-eabi\\include\
+ 914              		.file 27 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2021.10\\arm-none-eabi\\include\
+ 915              		.file 28 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2021.10\\arm-none-eabi\\include\
+ 916              		.file 29 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2021.10\\arm-none-eabi\\include\
+ 917              		.file 30 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2021.10\\arm-none-eabi\\include\
+ 918              		.file 31 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2021.10\\arm-none-eabi\\include\
+ 919              		.file 32 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2021.10\\arm-none-eabi\\include\
+ 920              		.file 33 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2021.10\\arm-none-eabi\\include\
+ 921              		.file 34 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2021.10\\arm-none-eabi\\include\
+ 922              		.file 35 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2021.10\\arm-none-eabi\\include\
+ 923              		.file 36 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2021.10\\arm-none-eabi\\include\
+ 924              		.file 37 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2021.10\\arm-none-eabi\\include\
+ 925              		.file 38 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2021.10\\arm-none-eabi\\include\
+ 926              		.file 39 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2021.10\\arm-none-eabi\\include\
+ARM GAS  C:\Users\famil\AppData\Local\Temp\ccq24btF.s 			page 28
 
 
- 927              		.file 30 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
- 928              		.file 31 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
- 929              		.file 32 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
- 930              		.file 33 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
- 931              		.file 34 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
- 932              		.file 35 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
- 933              		.file 36 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
- 934              		.file 37 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
- 935              		.file 38 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
- 936              		.file 39 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
- 937              		.file 40 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
- 938              		.file 41 "../../libdaisy/src/daisy_core.h"
- 939              		.file 42 "../../libdaisy/src/per/tim.h"
- 940              		.file 43 "../../libdaisy/src/sys/system.h"
- 941              		.file 44 "../../libdaisy/src/per/qspi.h"
- 942              		.file 45 "../../libdaisy/src/per/dac.h"
- 943              		.file 46 "../../libdaisy/src/per/gpio.h"
- 944              		.file 47 "../../libdaisy/src/per/i2c.h"
- 945              		.file 48 "../../libdaisy/src/per/sai.h"
- 946              		.file 49 "../../libdaisy/src/hid/audio.h"
- 947              		.file 50 "../../libdaisy/src/per/adc.h"
- 948              		.file 51 "../../libdaisy/src/hid/usb.h"
- 949              		.file 52 "../../libdaisy/src/hid/ctrl.h"
- 950              		.file 53 "../../libdaisy/src/hid/gatein.h"
- 951              		.file 54 "../../libdaisy/src/hid/parameter.h"
- 952              		.file 55 "../../libdaisy/src/util/wav_format.h"
- 953              		.file 56 "../../libdaisy/src/hid/led.h"
- 954              		.file 57 "../../libdaisy/src/dev/max11300.h"
- 955              		.file 58 "../../libdaisy/src/daisy_seed.h"
- 956              		.file 59 "../../libdaisy/src/dev/leddriver.h"
- 957              		.file 60 "../../libdaisy/src/dev/sr_4021.h"
- 958              		.file 61 "../../libdaisy/src/dev/sdram.h"
- 959              		.file 62 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\lib\\gcc\\arm-non
- 960              		.file 63 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
- 961              		.file 64 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
- 962              		.file 65 "../../libdaisy/../daisy_white.h"
- 963              		.file 66 "Settings.h"
- 964              		.file 67 "slipsSeq.h"
- 965              		.file 68 "ui.h"
- 966              		.file 69 "inc/Quantizer.h"
- 967              		.file 70 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
- 968              		.file 71 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
- 969              		.file 72 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2020-q4-major\\arm-none-eabi\\in
- 970              		.file 73 "inc/math.h"
- 971              		.file 74 "inc/common.h"
- 972              		.file 75 "inc/random.h"
- 973              		.file 76 "../../DaisySP/Source/Control/adenv.h"
- 974              		.file 77 "../../DaisySP/Source/Utility/dsp.h"
- 975              		.file 78 "../../DaisySP/Source/Dynamics/crossfade.h"
- 976              		.file 79 "../../DaisySP/Source/Utility/dcblock.h"
- 977              		.file 80 "../../DaisySP/Source/PhysicalModeling/pluck.h"
- 978              		.file 81 "../../DaisySP/Source/PhysicalModeling/PolyPluck.h"
- 979              		.file 82 "synth.h"
- 980              		.file 83 "<built-in>"
- 981              		.file 84 "../../libdaisy/src/dev/sr_595.h"
-ARM GAS  C:\Users\tomoff\AppData\Local\Temp\ccbNf7fe.s 			page 29
+ 927              		.file 40 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2021.10\\arm-none-eabi\\include\
+ 928              		.file 41 "../../libdaisy/src/daisy_core.h"
+ 929              		.file 42 "../../libdaisy/src/per/tim.h"
+ 930              		.file 43 "../../libdaisy/src/sys/system.h"
+ 931              		.file 44 "../../libdaisy/src/per/qspi.h"
+ 932              		.file 45 "../../libdaisy/src/per/dac.h"
+ 933              		.file 46 "../../libdaisy/src/per/gpio.h"
+ 934              		.file 47 "../../libdaisy/src/per/i2c.h"
+ 935              		.file 48 "../../libdaisy/src/per/sai.h"
+ 936              		.file 49 "../../libdaisy/src/hid/audio.h"
+ 937              		.file 50 "../../libdaisy/src/per/adc.h"
+ 938              		.file 51 "../../libdaisy/src/hid/usb.h"
+ 939              		.file 52 "../../libdaisy/src/hid/ctrl.h"
+ 940              		.file 53 "../../libdaisy/src/hid/gatein.h"
+ 941              		.file 54 "../../libdaisy/src/hid/parameter.h"
+ 942              		.file 55 "../../libdaisy/src/util/wav_format.h"
+ 943              		.file 56 "../../libdaisy/src/hid/led.h"
+ 944              		.file 57 "../../libdaisy/src/dev/max11300.h"
+ 945              		.file 58 "../../libdaisy/src/daisy_seed.h"
+ 946              		.file 59 "../../libdaisy/src/dev/leddriver.h"
+ 947              		.file 60 "../../libdaisy/src/dev/sr_4021.h"
+ 948              		.file 61 "../../libdaisy/src/dev/sdram.h"
+ 949              		.file 62 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2021.10\\lib\\gcc\\arm-none-eabi
+ 950              		.file 63 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2021.10\\arm-none-eabi\\include\
+ 951              		.file 64 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2021.10\\arm-none-eabi\\include\
+ 952              		.file 65 "../../libdaisy/../daisy_white.h"
+ 953              		.file 66 "Settings.h"
+ 954              		.file 67 "slipsSeq.h"
+ 955              		.file 68 "ui.h"
+ 956              		.file 69 "inc/Quantizer.h"
+ 957              		.file 70 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2021.10\\arm-none-eabi\\include\
+ 958              		.file 71 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2021.10\\arm-none-eabi\\include\
+ 959              		.file 72 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2021.10\\arm-none-eabi\\include\
+ 960              		.file 73 "inc/math.h"
+ 961              		.file 74 "inc/common.h"
+ 962              		.file 75 "inc/random.h"
+ 963              		.file 76 "../../DaisySP/Source/Control/adenv.h"
+ 964              		.file 77 "../../DaisySP/Source/Utility/dsp.h"
+ 965              		.file 78 "../../DaisySP/Source/Dynamics/crossfade.h"
+ 966              		.file 79 "../../DaisySP/Source/Utility/dcblock.h"
+ 967              		.file 80 "../../DaisySP/Source/PhysicalModeling/pluck.h"
+ 968              		.file 81 "../../DaisySP/Source/PhysicalModeling/PolyPluck.h"
+ 969              		.file 82 "synth.h"
+ 970              		.file 83 "<built-in>"
+ 971              		.file 84 "../../libdaisy/src/dev/sr_595.h"
+ARM GAS  C:\Users\famil\AppData\Local\Temp\ccq24btF.s 			page 29
 
 
 DEFINED SYMBOLS
                             *ABS*:00000000 ui.cpp
-C:\Users\tomoff\AppData\Local\Temp\ccbNf7fe.s:17     .text._ZN5slips2Ui4InitEPNS_8SettingsEPNS_8SlipsSeqEPN5white10DaisyWhiteE:00000000 $t
-C:\Users\tomoff\AppData\Local\Temp\ccbNf7fe.s:25     .text._ZN5slips2Ui4InitEPNS_8SettingsEPNS_8SlipsSeqEPN5white10DaisyWhiteE:00000000 _ZN5slips2Ui4InitEPNS_8SettingsEPNS_8SlipsSeqEPN5white10DaisyWhiteE
-C:\Users\tomoff\AppData\Local\Temp\ccbNf7fe.s:56     .text._ZN5slips2Ui15LoadAllSettingsEv:00000000 $t
-C:\Users\tomoff\AppData\Local\Temp\ccbNf7fe.s:63     .text._ZN5slips2Ui15LoadAllSettingsEv:00000000 _ZN5slips2Ui15LoadAllSettingsEv
-C:\Users\tomoff\AppData\Local\Temp\ccbNf7fe.s:74     .text._ZN5slips2Ui15SaveAllSettingsEv:00000000 $t
-C:\Users\tomoff\AppData\Local\Temp\ccbNf7fe.s:81     .text._ZN5slips2Ui15SaveAllSettingsEv:00000000 _ZN5slips2Ui15SaveAllSettingsEv
-C:\Users\tomoff\AppData\Local\Temp\ccbNf7fe.s:95     .text._ZN5slips2Ui16StartCalibrationEv:00000000 $t
-C:\Users\tomoff\AppData\Local\Temp\ccbNf7fe.s:102    .text._ZN5slips2Ui16StartCalibrationEv:00000000 _ZN5slips2Ui16StartCalibrationEv
-C:\Users\tomoff\AppData\Local\Temp\ccbNf7fe.s:120    .text._ZN5slips2Ui11CalibrateC1Ev:00000000 $t
-C:\Users\tomoff\AppData\Local\Temp\ccbNf7fe.s:127    .text._ZN5slips2Ui11CalibrateC1Ev:00000000 _ZN5slips2Ui11CalibrateC1Ev
-C:\Users\tomoff\AppData\Local\Temp\ccbNf7fe.s:145    .text._ZN5slips2Ui11CalibrateC3Ev:00000000 $t
-C:\Users\tomoff\AppData\Local\Temp\ccbNf7fe.s:152    .text._ZN5slips2Ui11CalibrateC3Ev:00000000 _ZN5slips2Ui11CalibrateC3Ev
-C:\Users\tomoff\AppData\Local\Temp\ccbNf7fe.s:163    .text._ZN5slips2Ui10SetStepLedEi:00000000 $t
-C:\Users\tomoff\AppData\Local\Temp\ccbNf7fe.s:170    .text._ZN5slips2Ui10SetStepLedEi:00000000 _ZN5slips2Ui10SetStepLedEi
-C:\Users\tomoff\AppData\Local\Temp\ccbNf7fe.s:208    .text._ZN5slips2Ui10SetStepLedEi:0000001c $d
-C:\Users\tomoff\AppData\Local\Temp\ccbNf7fe.s:241    .text._ZN5slips2Ui10SetStepLedEi:0000003c $t
-C:\Users\tomoff\AppData\Local\Temp\ccbNf7fe.s:393    .text._ZN5slips2Ui10UpdateLedsEv:00000000 $t
-C:\Users\tomoff\AppData\Local\Temp\ccbNf7fe.s:400    .text._ZN5slips2Ui10UpdateLedsEv:00000000 _ZN5slips2Ui10UpdateLedsEv
-C:\Users\tomoff\AppData\Local\Temp\ccbNf7fe.s:557    .text._ZN5slips2Ui13sendCvOutNoteEf:00000000 $t
-C:\Users\tomoff\AppData\Local\Temp\ccbNf7fe.s:564    .text._ZN5slips2Ui13sendCvOutNoteEf:00000000 _ZN5slips2Ui13sendCvOutNoteEf
-C:\Users\tomoff\AppData\Local\Temp\ccbNf7fe.s:590    .text._ZN5slips2Ui13sendCvOutNoteEf:00000018 $d
-C:\Users\tomoff\AppData\Local\Temp\ccbNf7fe.s:595    .text._ZN5slips2Ui12ReadSwitchesEv:00000000 $t
-C:\Users\tomoff\AppData\Local\Temp\ccbNf7fe.s:602    .text._ZN5slips2Ui12ReadSwitchesEv:00000000 _ZN5slips2Ui12ReadSwitchesEv
-C:\Users\tomoff\AppData\Local\Temp\ccbNf7fe.s:846    .text._ZN5slips2Ui12ReadSwitchesEv:00000118 $d
-C:\Users\tomoff\AppData\Local\Temp\ccbNf7fe.s:851    .text._ZN5slips2Ui4PollEv:00000000 $t
-C:\Users\tomoff\AppData\Local\Temp\ccbNf7fe.s:858    .text._ZN5slips2Ui4PollEv:00000000 _ZN5slips2Ui4PollEv
+C:\Users\famil\AppData\Local\Temp\ccq24btF.s:19     .text._ZN5slips2Ui4InitEPNS_8SettingsEPNS_8SlipsSeqEPN5white10DaisyWhiteE:00000000 $t
+C:\Users\famil\AppData\Local\Temp\ccq24btF.s:25     .text._ZN5slips2Ui4InitEPNS_8SettingsEPNS_8SlipsSeqEPN5white10DaisyWhiteE:00000000 _ZN5slips2Ui4InitEPNS_8SettingsEPNS_8SlipsSeqEPN5white10DaisyWhiteE
+C:\Users\famil\AppData\Local\Temp\ccq24btF.s:56     .text._ZN5slips2Ui15LoadAllSettingsEv:00000000 $t
+C:\Users\famil\AppData\Local\Temp\ccq24btF.s:62     .text._ZN5slips2Ui15LoadAllSettingsEv:00000000 _ZN5slips2Ui15LoadAllSettingsEv
+C:\Users\famil\AppData\Local\Temp\ccq24btF.s:73     .text._ZN5slips2Ui15SaveAllSettingsEv:00000000 $t
+C:\Users\famil\AppData\Local\Temp\ccq24btF.s:79     .text._ZN5slips2Ui15SaveAllSettingsEv:00000000 _ZN5slips2Ui15SaveAllSettingsEv
+C:\Users\famil\AppData\Local\Temp\ccq24btF.s:93     .text._ZN5slips2Ui16StartCalibrationEv:00000000 $t
+C:\Users\famil\AppData\Local\Temp\ccq24btF.s:99     .text._ZN5slips2Ui16StartCalibrationEv:00000000 _ZN5slips2Ui16StartCalibrationEv
+C:\Users\famil\AppData\Local\Temp\ccq24btF.s:117    .text._ZN5slips2Ui11CalibrateC1Ev:00000000 $t
+C:\Users\famil\AppData\Local\Temp\ccq24btF.s:123    .text._ZN5slips2Ui11CalibrateC1Ev:00000000 _ZN5slips2Ui11CalibrateC1Ev
+C:\Users\famil\AppData\Local\Temp\ccq24btF.s:141    .text._ZN5slips2Ui11CalibrateC3Ev:00000000 $t
+C:\Users\famil\AppData\Local\Temp\ccq24btF.s:147    .text._ZN5slips2Ui11CalibrateC3Ev:00000000 _ZN5slips2Ui11CalibrateC3Ev
+C:\Users\famil\AppData\Local\Temp\ccq24btF.s:158    .text._ZN5slips2Ui10SetStepLedEi:00000000 $t
+C:\Users\famil\AppData\Local\Temp\ccq24btF.s:164    .text._ZN5slips2Ui10SetStepLedEi:00000000 _ZN5slips2Ui10SetStepLedEi
+C:\Users\famil\AppData\Local\Temp\ccq24btF.s:202    .text._ZN5slips2Ui10SetStepLedEi:0000001c $d
+C:\Users\famil\AppData\Local\Temp\ccq24btF.s:235    .text._ZN5slips2Ui10SetStepLedEi:0000003c $t
+C:\Users\famil\AppData\Local\Temp\ccq24btF.s:387    .text._ZN5slips2Ui10UpdateLedsEv:00000000 $t
+C:\Users\famil\AppData\Local\Temp\ccq24btF.s:393    .text._ZN5slips2Ui10UpdateLedsEv:00000000 _ZN5slips2Ui10UpdateLedsEv
+C:\Users\famil\AppData\Local\Temp\ccq24btF.s:550    .text._ZN5slips2Ui13sendCvOutNoteEf:00000000 $t
+C:\Users\famil\AppData\Local\Temp\ccq24btF.s:556    .text._ZN5slips2Ui13sendCvOutNoteEf:00000000 _ZN5slips2Ui13sendCvOutNoteEf
+C:\Users\famil\AppData\Local\Temp\ccq24btF.s:582    .text._ZN5slips2Ui13sendCvOutNoteEf:00000018 $d
+C:\Users\famil\AppData\Local\Temp\ccq24btF.s:587    .text._ZN5slips2Ui12ReadSwitchesEv:00000000 $t
+C:\Users\famil\AppData\Local\Temp\ccq24btF.s:593    .text._ZN5slips2Ui12ReadSwitchesEv:00000000 _ZN5slips2Ui12ReadSwitchesEv
+C:\Users\famil\AppData\Local\Temp\ccq24btF.s:837    .text._ZN5slips2Ui12ReadSwitchesEv:00000118 $d
+C:\Users\famil\AppData\Local\Temp\ccq24btF.s:842    .text._ZN5slips2Ui4PollEv:00000000 $t
+C:\Users\famil\AppData\Local\Temp\ccq24btF.s:848    .text._ZN5slips2Ui4PollEv:00000000 _ZN5slips2Ui4PollEv
 
 UNDEFINED SYMBOLS
 _ZN5white10DaisyWhite11SetRGBColorENS0_13LeddriverLedsENS0_6ColorsE
