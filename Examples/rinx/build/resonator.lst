@@ -1,4 +1,4 @@
-ARM GAS  C:\Users\famil\AppData\Local\Temp\ccT0Wp7g.s 			page 1
+ARM GAS  C:\Users\famil\AppData\Local\Temp\ccKaHnOj.s 			page 1
 
 
    1              		.cpu cortex-m7
@@ -58,7 +58,7 @@ ARM GAS  C:\Users\famil\AppData\Local\Temp\ccT0Wp7g.s 			page 1
   28:../../stmlib/dsp/dsp.h **** 
   29:../../stmlib/dsp/dsp.h **** #ifndef STMLIB_UTILS_DSP_DSP_H_
   30:../../stmlib/dsp/dsp.h **** #define STMLIB_UTILS_DSP_DSP_H_
-ARM GAS  C:\Users\famil\AppData\Local\Temp\ccT0Wp7g.s 			page 2
+ARM GAS  C:\Users\famil\AppData\Local\Temp\ccKaHnOj.s 			page 2
 
 
   31:../../stmlib/dsp/dsp.h **** 
@@ -118,7 +118,7 @@ ARM GAS  C:\Users\famil\AppData\Local\Temp\ccT0Wp7g.s 			page 1
   62              		.loc 1 49 1 view .LVU14
   63 0024 A7EE200A 		vfma.f32	s0, s14, s1
   64              	.LVL7:
-ARM GAS  C:\Users\famil\AppData\Local\Temp\ccT0Wp7g.s 			page 3
+ARM GAS  C:\Users\famil\AppData\Local\Temp\ccKaHnOj.s 			page 3
 
 
   65              		.loc 1 49 1 view .LVU15
@@ -178,7 +178,7 @@ ARM GAS  C:\Users\famil\AppData\Local\Temp\ccT0Wp7g.s 			page 1
   41:dsp/resonator.cc **** 
   42:dsp/resonator.cc **** void Resonator::Init() {
   81              		.loc 2 42 24 is_stmt 1 view -0
-ARM GAS  C:\Users\famil\AppData\Local\Temp\ccT0Wp7g.s 			page 4
+ARM GAS  C:\Users\famil\AppData\Local\Temp\ccKaHnOj.s 			page 4
 
 
   82              		.cfi_startproc
@@ -238,7 +238,7 @@ ARM GAS  C:\Users\famil\AppData\Local\Temp\ccT0Wp7g.s 			page 1
   38:../../stmlib/dsp/filter.h **** namespace stmlib {
   39:../../stmlib/dsp/filter.h **** 
   40:../../stmlib/dsp/filter.h **** enum FilterMode {
-ARM GAS  C:\Users\famil\AppData\Local\Temp\ccT0Wp7g.s 			page 5
+ARM GAS  C:\Users\famil\AppData\Local\Temp\ccKaHnOj.s 			page 5
 
 
   41:../../stmlib/dsp/filter.h ****   FILTER_MODE_LOW_PASS,
@@ -298,7 +298,7 @@ ARM GAS  C:\Users\famil\AppData\Local\Temp\ccT0Wp7g.s 			page 1
   95:../../stmlib/dsp/filter.h ****   ~OnePole() { }
   96:../../stmlib/dsp/filter.h ****   
   97:../../stmlib/dsp/filter.h ****   void Init() {
-ARM GAS  C:\Users\famil\AppData\Local\Temp\ccT0Wp7g.s 			page 6
+ARM GAS  C:\Users\famil\AppData\Local\Temp\ccKaHnOj.s 			page 6
 
 
   98:../../stmlib/dsp/filter.h ****     set_f<FREQUENCY_DIRTY>(0.01f);
@@ -358,7 +358,7 @@ ARM GAS  C:\Users\famil\AppData\Local\Temp\ccT0Wp7g.s 			page 1
  152:../../stmlib/dsp/filter.h ****     } else if (mode == FILTER_MODE_HIGH_PASS) {
  153:../../stmlib/dsp/filter.h ****       return in - lp;
  154:../../stmlib/dsp/filter.h ****     } else {
-ARM GAS  C:\Users\famil\AppData\Local\Temp\ccT0Wp7g.s 			page 7
+ARM GAS  C:\Users\famil\AppData\Local\Temp\ccKaHnOj.s 			page 7
 
 
  155:../../stmlib/dsp/filter.h ****       return 0.0f;
@@ -418,7 +418,7 @@ ARM GAS  C:\Users\famil\AppData\Local\Temp\ccT0Wp7g.s 			page 1
  201:../../stmlib/dsp/filter.h ****     r_ = r;
  202:../../stmlib/dsp/filter.h ****     h_ = h;
  203:../../stmlib/dsp/filter.h ****   }
-ARM GAS  C:\Users\famil\AppData\Local\Temp\ccT0Wp7g.s 			page 8
+ARM GAS  C:\Users\famil\AppData\Local\Temp\ccKaHnOj.s 			page 8
 
 
  204:../../stmlib/dsp/filter.h ****   
@@ -478,7 +478,7 @@ ARM GAS  C:\Users\famil\AppData\Local\Temp\ccT0Wp7g.s 			page 1
  134              	.LBB72:
  135              	.LBI72:
  187:../../stmlib/dsp/filter.h ****     state_1_ = state_2_ = 0.0f;
-ARM GAS  C:\Users\famil\AppData\Local\Temp\ccT0Wp7g.s 			page 9
+ARM GAS  C:\Users\famil\AppData\Local\Temp\ccKaHnOj.s 			page 9
 
 
  136              		.loc 3 187 8 discriminator 2 view .LVU30
@@ -538,7 +538,7 @@ ARM GAS  C:\Users\famil\AppData\Local\Temp\ccT0Wp7g.s 			page 1
   24:dsp/resonator.h **** //
   25:dsp/resonator.h **** // -----------------------------------------------------------------------------
   26:dsp/resonator.h **** //
-ARM GAS  C:\Users\famil\AppData\Local\Temp\ccT0Wp7g.s 			page 10
+ARM GAS  C:\Users\famil\AppData\Local\Temp\ccKaHnOj.s 			page 10
 
 
   27:dsp/resonator.h **** // Resonator.
@@ -598,7 +598,7 @@ ARM GAS  C:\Users\famil\AppData\Local\Temp\ccT0Wp7g.s 			page 1
  175              		.loc 2 48 3 is_stmt 1 view .LVU44
  176              	.LBB83:
  177              	.LBI83:
-ARM GAS  C:\Users\famil\AppData\Local\Temp\ccT0Wp7g.s 			page 11
+ARM GAS  C:\Users\famil\AppData\Local\Temp\ccKaHnOj.s 			page 11
 
 
   58:dsp/resonator.h ****   }
@@ -658,7 +658,7 @@ ARM GAS  C:\Users\famil\AppData\Local\Temp\ccT0Wp7g.s 			page 1
   70:dsp/resonator.h ****   }
   71:dsp/resonator.h ****   
   72:dsp/resonator.h ****   inline void set_position(float position) {
-ARM GAS  C:\Users\famil\AppData\Local\Temp\ccT0Wp7g.s 			page 12
+ARM GAS  C:\Users\famil\AppData\Local\Temp\ccKaHnOj.s 			page 12
 
 
  217              		.loc 4 72 15 view .LVU60
@@ -718,7 +718,7 @@ ARM GAS  C:\Users\famil\AppData\Local\Temp\ccT0Wp7g.s 			page 1
  265              	.LFB1528:
   55:dsp/resonator.cc **** 
   56:dsp/resonator.cc **** int32_t Resonator::ComputeFilters() {
-ARM GAS  C:\Users\famil\AppData\Local\Temp\ccT0Wp7g.s 			page 13
+ARM GAS  C:\Users\famil\AppData\Local\Temp\ccKaHnOj.s 			page 13
 
 
  266              		.loc 2 56 37 is_stmt 1 view -0
@@ -778,7 +778,7 @@ ARM GAS  C:\Users\famil\AppData\Local\Temp\ccT0Wp7g.s 			page 1
  308 002c F7EE006A 		vmov.f32	s13, #1.0e+0
   63:dsp/resonator.cc ****   float brightness_attenuation = 1.0f - structure_;
  309              		.loc 2 63 13 view .LVU85
-ARM GAS  C:\Users\famil\AppData\Local\Temp\ccT0Wp7g.s 			page 14
+ARM GAS  C:\Users\famil\AppData\Local\Temp\ccKaHnOj.s 			page 14
 
 
  310 0030 DFED447A 		vldr.32	s15, .L19+12
@@ -838,7 +838,7 @@ ARM GAS  C:\Users\famil\AppData\Local\Temp\ccT0Wp7g.s 			page 1
  343 0060 1A46     		mov	r2, r3
  344              	.LBB102:
   72:dsp/resonator.cc ****   float q_loss_damping_rate = structure_ * (2.0f - structure_) * 0.1f;
-ARM GAS  C:\Users\famil\AppData\Local\Temp\ccT0Wp7g.s 			page 15
+ARM GAS  C:\Users\famil\AppData\Local\Temp\ccKaHnOj.s 			page 15
 
 
   73:dsp/resonator.cc ****   int32_t num_modes = 0;
@@ -898,7 +898,7 @@ ARM GAS  C:\Users\famil\AppData\Local\Temp\ccT0Wp7g.s 			page 1
  383              	.L13:
  384              	.LBB123:
  385              		.loc 2 74 25 discriminator 1 view .LVU118
-ARM GAS  C:\Users\famil\AppData\Local\Temp\ccT0Wp7g.s 			page 16
+ARM GAS  C:\Users\famil\AppData\Local\Temp\ccKaHnOj.s 			page 16
 
 
  386              	.LBB103:
@@ -958,7 +958,7 @@ ARM GAS  C:\Users\famil\AppData\Local\Temp\ccT0Wp7g.s 			page 1
   52:c:\program files (x86)\gnu arm embedded toolchain\10 2021.10\arm-none-eabi\include\c++\10.3.1\bits\stl_algobase.h ****  *  This is an internal header file, included by other library headers.
   53:c:\program files (x86)\gnu arm embedded toolchain\10 2021.10\arm-none-eabi\include\c++\10.3.1\bits\stl_algobase.h ****  *  Do not attempt to use it directly. @headername{algorithm}
   54:c:\program files (x86)\gnu arm embedded toolchain\10 2021.10\arm-none-eabi\include\c++\10.3.1\bits\stl_algobase.h ****  */
-ARM GAS  C:\Users\famil\AppData\Local\Temp\ccT0Wp7g.s 			page 17
+ARM GAS  C:\Users\famil\AppData\Local\Temp\ccKaHnOj.s 			page 17
 
 
   55:c:\program files (x86)\gnu arm embedded toolchain\10 2021.10\arm-none-eabi\include\c++\10.3.1\bits\stl_algobase.h **** 
@@ -1018,7 +1018,7 @@ ARM GAS  C:\Users\famil\AppData\Local\Temp\ccT0Wp7g.s 			page 1
  109:c:\program files (x86)\gnu arm embedded toolchain\10 2021.10\arm-none-eabi\include\c++\10.3.1\bits\stl_algobase.h ****   // See http://gcc.gnu.org/ml/libstdc++/2004-08/msg00167.html: in a
  110:c:\program files (x86)\gnu arm embedded toolchain\10 2021.10\arm-none-eabi\include\c++\10.3.1\bits\stl_algobase.h ****   // nutshell, we are partially implementing the resolution of DR 187,
  111:c:\program files (x86)\gnu arm embedded toolchain\10 2021.10\arm-none-eabi\include\c++\10.3.1\bits\stl_algobase.h ****   // when it's safe, i.e., the value_types are equal.
-ARM GAS  C:\Users\famil\AppData\Local\Temp\ccT0Wp7g.s 			page 18
+ARM GAS  C:\Users\famil\AppData\Local\Temp\ccKaHnOj.s 			page 18
 
 
  112:c:\program files (x86)\gnu arm embedded toolchain\10 2021.10\arm-none-eabi\include\c++\10.3.1\bits\stl_algobase.h ****   template<bool _BoolType>
@@ -1078,7 +1078,7 @@ ARM GAS  C:\Users\famil\AppData\Local\Temp\ccT0Wp7g.s 			page 1
  166:c:\program files (x86)\gnu arm embedded toolchain\10 2021.10\arm-none-eabi\include\c++\10.3.1\bits\stl_algobase.h ****       __glibcxx_function_requires(_ConvertibleConcept<_ValueType1,
  167:c:\program files (x86)\gnu arm embedded toolchain\10 2021.10\arm-none-eabi\include\c++\10.3.1\bits\stl_algobase.h **** 				  _ValueType2>)
  168:c:\program files (x86)\gnu arm embedded toolchain\10 2021.10\arm-none-eabi\include\c++\10.3.1\bits\stl_algobase.h ****       __glibcxx_function_requires(_ConvertibleConcept<_ValueType2,
-ARM GAS  C:\Users\famil\AppData\Local\Temp\ccT0Wp7g.s 			page 19
+ARM GAS  C:\Users\famil\AppData\Local\Temp\ccKaHnOj.s 			page 19
 
 
  169:c:\program files (x86)\gnu arm embedded toolchain\10 2021.10\arm-none-eabi\include\c++\10.3.1\bits\stl_algobase.h **** 				  _ValueType1>)
@@ -1138,7 +1138,7 @@ ARM GAS  C:\Users\famil\AppData\Local\Temp\ccT0Wp7g.s 			page 1
  223:c:\program files (x86)\gnu arm embedded toolchain\10 2021.10\arm-none-eabi\include\c++\10.3.1\bits\stl_algobase.h ****    *  This is the simple classic generic implementation.  It will work on
  224:c:\program files (x86)\gnu arm embedded toolchain\10 2021.10\arm-none-eabi\include\c++\10.3.1\bits\stl_algobase.h ****    *  temporary expressions, since they are only evaluated once, unlike a
  225:c:\program files (x86)\gnu arm embedded toolchain\10 2021.10\arm-none-eabi\include\c++\10.3.1\bits\stl_algobase.h ****    *  preprocessor macro.
-ARM GAS  C:\Users\famil\AppData\Local\Temp\ccT0Wp7g.s 			page 20
+ARM GAS  C:\Users\famil\AppData\Local\Temp\ccKaHnOj.s 			page 20
 
 
  226:c:\program files (x86)\gnu arm embedded toolchain\10 2021.10\arm-none-eabi\include\c++\10.3.1\bits\stl_algobase.h ****   */
@@ -1198,7 +1198,7 @@ ARM GAS  C:\Users\famil\AppData\Local\Temp\ccT0Wp7g.s 			page 1
   87:dsp/resonator.cc ****       stiffness *= 0.93f;
   88:dsp/resonator.cc ****     } else {
   89:dsp/resonator.cc ****       // This helps adding a few extra partials in the highest frequencies.
-ARM GAS  C:\Users\famil\AppData\Local\Temp\ccT0Wp7g.s 			page 21
+ARM GAS  C:\Users\famil\AppData\Local\Temp\ccKaHnOj.s 			page 21
 
 
   90:dsp/resonator.cc ****       stiffness *= 0.98f;
@@ -1258,7 +1258,7 @@ ARM GAS  C:\Users\famil\AppData\Local\Temp\ccT0Wp7g.s 			page 1
  463              	.LBB122:
  464              	.LBI105:
  223:../../stmlib/dsp/filter.h ****     g_ = OnePole::tan<approximation>(f);
-ARM GAS  C:\Users\famil\AppData\Local\Temp\ccT0Wp7g.s 			page 22
+ARM GAS  C:\Users\famil\AppData\Local\Temp\ccKaHnOj.s 			page 22
 
 
  465              		.loc 3 223 15 is_stmt 1 view .LVU140
@@ -1318,7 +1318,7 @@ ARM GAS  C:\Users\famil\AppData\Local\Temp\ccT0Wp7g.s 			page 1
  508              		.loc 2 87 7 view .LVU157
   87:dsp/resonator.cc ****     } else {
  509              		.loc 2 87 17 is_stmt 0 view .LVU158
-ARM GAS  C:\Users\famil\AppData\Local\Temp\ccT0Wp7g.s 			page 23
+ARM GAS  C:\Users\famil\AppData\Local\Temp\ccKaHnOj.s 			page 23
 
 
  510 0114 4CBF     		ite	mi
@@ -1378,7 +1378,7 @@ ARM GAS  C:\Users\famil\AppData\Local\Temp\ccT0Wp7g.s 			page 1
  551 013c 00000000 		.word	_ZN5rings13lut_stiffnessE
  552 0140 00000000 		.word	_ZN5rings13lut_4_decadesE
  553 0144 0000FA43 		.word	1140457472
-ARM GAS  C:\Users\famil\AppData\Local\Temp\ccT0Wp7g.s 			page 24
+ARM GAS  C:\Users\famil\AppData\Local\Temp\ccKaHnOj.s 			page 24
 
 
  554 0148 CDCC4C3E 		.word	1045220557
@@ -1438,7 +1438,7 @@ ARM GAS  C:\Users\famil\AppData\Local\Temp\ccT0Wp7g.s 			page 1
  603 0024 A6EE277A 		vfma.f32	s14, s12, s15
  604 0028 B0EE470A 		vmov.f32	s0, s14
  605              	.LVL48:
-ARM GAS  C:\Users\famil\AppData\Local\Temp\ccT0Wp7g.s 			page 25
+ARM GAS  C:\Users\famil\AppData\Local\Temp\ccKaHnOj.s 			page 25
 
 
  234:../../stmlib/dsp/filter.h ****     state_1_ = g_ * hp + bp;
@@ -1498,7 +1498,7 @@ ARM GAS  C:\Users\famil\AppData\Local\Temp\ccT0Wp7g.s 			page 1
  643              		.cfi_offset 4, -36
  644              		.cfi_offset 5, -32
  645              		.cfi_offset 6, -28
-ARM GAS  C:\Users\famil\AppData\Local\Temp\ccT0Wp7g.s 			page 26
+ARM GAS  C:\Users\famil\AppData\Local\Temp\ccKaHnOj.s 			page 26
 
 
  646              		.cfi_offset 7, -24
@@ -1558,7 +1558,7 @@ ARM GAS  C:\Users\famil\AppData\Local\Temp\ccT0Wp7g.s 			page 1
   23:../../stmlib/dsp/parameter_interpolator.h **** // See http://creativecommons.org/licenses/MIT/ for more information.
   24:../../stmlib/dsp/parameter_interpolator.h **** //
   25:../../stmlib/dsp/parameter_interpolator.h **** // -----------------------------------------------------------------------------
-ARM GAS  C:\Users\famil\AppData\Local\Temp\ccT0Wp7g.s 			page 27
+ARM GAS  C:\Users\famil\AppData\Local\Temp\ccKaHnOj.s 			page 27
 
 
   26:../../stmlib/dsp/parameter_interpolator.h **** //
@@ -1618,7 +1618,7 @@ ARM GAS  C:\Users\famil\AppData\Local\Temp\ccT0Wp7g.s 			page 1
  696              	.LBB155:
  697              	.LBI152:
   53:../../stmlib/dsp/parameter_interpolator.h ****     state_ = state;
-ARM GAS  C:\Users\famil\AppData\Local\Temp\ccT0Wp7g.s 			page 28
+ARM GAS  C:\Users\famil\AppData\Local\Temp\ccKaHnOj.s 			page 28
 
 
  698              		.loc 6 53 15 view .LVU202
@@ -1678,7 +1678,7 @@ ARM GAS  C:\Users\famil\AppData\Local\Temp\ccT0Wp7g.s 			page 1
   22:../../stmlib/dsp/cosine_oscillator.h **** // 
   23:../../stmlib/dsp/cosine_oscillator.h **** // See http://creativecommons.org/licenses/MIT/ for more information.
   24:../../stmlib/dsp/cosine_oscillator.h **** //
-ARM GAS  C:\Users\famil\AppData\Local\Temp\ccT0Wp7g.s 			page 29
+ARM GAS  C:\Users\famil\AppData\Local\Temp\ccKaHnOj.s 			page 29
 
 
   25:../../stmlib/dsp/cosine_oscillator.h **** // -----------------------------------------------------------------------------
@@ -1738,7 +1738,7 @@ ARM GAS  C:\Users\famil\AppData\Local\Temp\ccT0Wp7g.s 			page 1
   52:../../stmlib/dsp/cosine_oscillator.h ****       InitApproximate(frequency);
   53:../../stmlib/dsp/cosine_oscillator.h ****     } else {
   54:../../stmlib/dsp/cosine_oscillator.h ****       iir_coefficient_ = 2.0f * cosf(2.0f * float(M_PI) * frequency);
-ARM GAS  C:\Users\famil\AppData\Local\Temp\ccT0Wp7g.s 			page 30
+ARM GAS  C:\Users\famil\AppData\Local\Temp\ccKaHnOj.s 			page 30
 
 
   55:../../stmlib/dsp/cosine_oscillator.h ****       initial_amplitude_ = iir_coefficient_ * 0.25f;
@@ -1798,7 +1798,7 @@ ARM GAS  C:\Users\famil\AppData\Local\Temp\ccT0Wp7g.s 			page 1
  781              	.LBB165:
  782              		.loc 7 72 49 view .LVU234
  783 005e F0EE006A 		vmov.f32	s13, #2.0e+0
-ARM GAS  C:\Users\famil\AppData\Local\Temp\ccT0Wp7g.s 			page 31
+ARM GAS  C:\Users\famil\AppData\Local\Temp\ccKaHnOj.s 			page 31
 
 
  784              	.LBE165:
@@ -1858,7 +1858,7 @@ ARM GAS  C:\Users\famil\AppData\Local\Temp\ccT0Wp7g.s 			page 1
  823              		.loc 2 109 27 is_stmt 0 view .LVU244
  824 0082 F4EE007A 		vmov.f32	s15, #1.25e-1
  825              	.LBB191:
-ARM GAS  C:\Users\famil\AppData\Local\Temp\ccT0Wp7g.s 			page 32
+ARM GAS  C:\Users\famil\AppData\Local\Temp\ccKaHnOj.s 			page 32
 
 
  826              	.LBB176:
@@ -1918,7 +1918,7 @@ ARM GAS  C:\Users\famil\AppData\Local\Temp\ccT0Wp7g.s 			page 1
   81:../../stmlib/dsp/cosine_oscillator.h ****   inline float value() const {
   82:../../stmlib/dsp/cosine_oscillator.h ****     return y1_ + 0.5f;
   83:../../stmlib/dsp/cosine_oscillator.h ****   }
-ARM GAS  C:\Users\famil\AppData\Local\Temp\ccT0Wp7g.s 			page 33
+ARM GAS  C:\Users\famil\AppData\Local\Temp\ccKaHnOj.s 			page 33
 
 
   84:../../stmlib/dsp/cosine_oscillator.h **** 
@@ -1978,7 +1978,7 @@ ARM GAS  C:\Users\famil\AppData\Local\Temp\ccT0Wp7g.s 			page 1
  908              		.loc 2 115 73 is_stmt 0 view .LVU279
  909 00b4 B0EE6A0A 		vmov.f32	s0, s21
  910 00b8 FFF7FEFF 		bl	_ZN6stmlib3Svf7ProcessILNS_10FilterModeE1EEEff
-ARM GAS  C:\Users\famil\AppData\Local\Temp\ccT0Wp7g.s 			page 34
+ARM GAS  C:\Users\famil\AppData\Local\Temp\ccKaHnOj.s 			page 34
 
 
  911              	.LVL71:
@@ -2038,7 +2038,7 @@ ARM GAS  C:\Users\famil\AppData\Local\Temp\ccT0Wp7g.s 			page 1
  955              	.LBE178:
  956              	.LBE193:
  116:dsp/resonator.cc ****     }
-ARM GAS  C:\Users\famil\AppData\Local\Temp\ccT0Wp7g.s 			page 35
+ARM GAS  C:\Users\famil\AppData\Local\Temp\ccKaHnOj.s 			page 35
 
 
  117:dsp/resonator.cc ****     *out++ = odd;
@@ -2098,7 +2098,7 @@ ARM GAS  C:\Users\famil\AppData\Local\Temp\ccT0Wp7g.s 			page 1
  1000              		.cfi_restore 81
  1001              		.cfi_def_cfa_offset 40
  1002              	.LVL83:
-ARM GAS  C:\Users\famil\AppData\Local\Temp\ccT0Wp7g.s 			page 36
+ARM GAS  C:\Users\famil\AppData\Local\Temp\ccKaHnOj.s 			page 36
 
 
  1003              		.loc 2 120 1 view .LVU307
@@ -2133,24 +2133,24 @@ ARM GAS  C:\Users\famil\AppData\Local\Temp\ccT0Wp7g.s 			page 1
  1033              		.file 25 "dsp/dsp.h"
  1034              		.file 26 "dsp/../resources.h"
  1035              		.file 27 "<built-in>"
-ARM GAS  C:\Users\famil\AppData\Local\Temp\ccT0Wp7g.s 			page 37
+ARM GAS  C:\Users\famil\AppData\Local\Temp\ccKaHnOj.s 			page 37
 
 
 DEFINED SYMBOLS
                             *ABS*:00000000 resonator.cc
-C:\Users\famil\AppData\Local\Temp\ccT0Wp7g.s:19     .text._ZN6stmlib11InterpolateEPKfff:00000000 $t
-C:\Users\famil\AppData\Local\Temp\ccT0Wp7g.s:25     .text._ZN6stmlib11InterpolateEPKfff:00000000 _ZN6stmlib11InterpolateEPKfff
-C:\Users\famil\AppData\Local\Temp\ccT0Wp7g.s:71     .text._ZN5rings9Resonator4InitEv:00000000 $t
-C:\Users\famil\AppData\Local\Temp\ccT0Wp7g.s:77     .text._ZN5rings9Resonator4InitEv:00000000 _ZN5rings9Resonator4InitEv
-C:\Users\famil\AppData\Local\Temp\ccT0Wp7g.s:247    .text._ZN5rings9Resonator4InitEv:00000040 $d
-C:\Users\famil\AppData\Local\Temp\ccT0Wp7g.s:257    .text._ZN5rings9Resonator14ComputeFiltersEv:00000000 $t
-C:\Users\famil\AppData\Local\Temp\ccT0Wp7g.s:263    .text._ZN5rings9Resonator14ComputeFiltersEv:00000000 _ZN5rings9Resonator14ComputeFiltersEv
-C:\Users\famil\AppData\Local\Temp\ccT0Wp7g.s:550    .text._ZN5rings9Resonator14ComputeFiltersEv:00000138 $d
-C:\Users\famil\AppData\Local\Temp\ccT0Wp7g.s:568    .text._ZN6stmlib3Svf7ProcessILNS_10FilterModeE1EEEff:00000000 $t
-C:\Users\famil\AppData\Local\Temp\ccT0Wp7g.s:574    .text._ZN6stmlib3Svf7ProcessILNS_10FilterModeE1EEEff:00000000 _ZN6stmlib3Svf7ProcessILNS_10FilterModeE1EEEff
-C:\Users\famil\AppData\Local\Temp\ccT0Wp7g.s:625    .text._ZN5rings9Resonator7ProcessEPKfPfS3_j:00000000 $t
-C:\Users\famil\AppData\Local\Temp\ccT0Wp7g.s:631    .text._ZN5rings9Resonator7ProcessEPKfPfS3_j:00000000 _ZN5rings9Resonator7ProcessEPKfPfS3_j
-C:\Users\famil\AppData\Local\Temp\ccT0Wp7g.s:1010   .text._ZN5rings9Resonator7ProcessEPKfPfS3_j:000000f8 $d
+C:\Users\famil\AppData\Local\Temp\ccKaHnOj.s:19     .text._ZN6stmlib11InterpolateEPKfff:00000000 $t
+C:\Users\famil\AppData\Local\Temp\ccKaHnOj.s:25     .text._ZN6stmlib11InterpolateEPKfff:00000000 _ZN6stmlib11InterpolateEPKfff
+C:\Users\famil\AppData\Local\Temp\ccKaHnOj.s:71     .text._ZN5rings9Resonator4InitEv:00000000 $t
+C:\Users\famil\AppData\Local\Temp\ccKaHnOj.s:77     .text._ZN5rings9Resonator4InitEv:00000000 _ZN5rings9Resonator4InitEv
+C:\Users\famil\AppData\Local\Temp\ccKaHnOj.s:247    .text._ZN5rings9Resonator4InitEv:00000040 $d
+C:\Users\famil\AppData\Local\Temp\ccKaHnOj.s:257    .text._ZN5rings9Resonator14ComputeFiltersEv:00000000 $t
+C:\Users\famil\AppData\Local\Temp\ccKaHnOj.s:263    .text._ZN5rings9Resonator14ComputeFiltersEv:00000000 _ZN5rings9Resonator14ComputeFiltersEv
+C:\Users\famil\AppData\Local\Temp\ccKaHnOj.s:550    .text._ZN5rings9Resonator14ComputeFiltersEv:00000138 $d
+C:\Users\famil\AppData\Local\Temp\ccKaHnOj.s:568    .text._ZN6stmlib3Svf7ProcessILNS_10FilterModeE1EEEff:00000000 $t
+C:\Users\famil\AppData\Local\Temp\ccKaHnOj.s:574    .text._ZN6stmlib3Svf7ProcessILNS_10FilterModeE1EEEff:00000000 _ZN6stmlib3Svf7ProcessILNS_10FilterModeE1EEEff
+C:\Users\famil\AppData\Local\Temp\ccKaHnOj.s:625    .text._ZN5rings9Resonator7ProcessEPKfPfS3_j:00000000 $t
+C:\Users\famil\AppData\Local\Temp\ccKaHnOj.s:631    .text._ZN5rings9Resonator7ProcessEPKfPfS3_j:00000000 _ZN5rings9Resonator7ProcessEPKfPfS3_j
+C:\Users\famil\AppData\Local\Temp\ccKaHnOj.s:1010   .text._ZN5rings9Resonator7ProcessEPKfPfS3_j:000000f8 $d
 
 UNDEFINED SYMBOLS
 _ZN5rings13lut_stiffnessE

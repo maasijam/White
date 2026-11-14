@@ -1,4 +1,4 @@
-ARM GAS  C:\Users\famil\AppData\Local\Temp\cc0Czxze.s 			page 1
+ARM GAS  C:\Users\famil\AppData\Local\Temp\ccu1E2nr.s 			page 1
 
 
    1              		.cpu cortex-m7
@@ -58,7 +58,7 @@ ARM GAS  C:\Users\famil\AppData\Local\Temp\cc0Czxze.s 			page 1
   28:settings.h    **** 
   29:settings.h    **** #ifndef RINGS_SETTINGS_H_
   30:settings.h    **** #define RINGS_SETTINGS_H_
-ARM GAS  C:\Users\famil\AppData\Local\Temp\cc0Czxze.s 			page 2
+ARM GAS  C:\Users\famil\AppData\Local\Temp\ccu1E2nr.s 			page 2
 
 
   31:settings.h    **** 
@@ -118,7 +118,7 @@ ARM GAS  C:\Users\famil\AppData\Local\Temp\cc0Czxze.s 			page 1
   68 001c 00007042 		.word	1114636288
   69              		.cfi_endproc
   70              	.LFE2572:
-ARM GAS  C:\Users\famil\AppData\Local\Temp\cc0Czxze.s 			page 3
+ARM GAS  C:\Users\famil\AppData\Local\Temp\ccu1E2nr.s 			page 3
 
 
   72              		.weak	_ZN5rings15CalibrationDataC1Ev
@@ -178,7 +178,7 @@ ARM GAS  C:\Users\famil\AppData\Local\Temp\cc0Czxze.s 			page 1
   43:settings.cpp  ****   LoadState();
   44:settings.cpp  ****   //LoadCalibration();
   45:settings.cpp  **** 
-ARM GAS  C:\Users\famil\AppData\Local\Temp\cc0Czxze.s 			page 4
+ARM GAS  C:\Users\famil\AppData\Local\Temp\ccu1E2nr.s 			page 4
 
 
   46:settings.cpp  **** }
@@ -238,7 +238,7 @@ ARM GAS  C:\Users\famil\AppData\Local\Temp\cc0Czxze.s 			page 1
  125 0022 0429     		cmp	r1, #4
  126 0024 F4D9     		bls	.L6
   54:settings.cpp  ****     CONSTRAIN(state_.model, 0, 5);
-ARM GAS  C:\Users\famil\AppData\Local\Temp\cc0Czxze.s 			page 5
+ARM GAS  C:\Users\famil\AppData\Local\Temp\ccu1E2nr.s 			page 5
 
 
  127              		.loc 2 54 5 discriminator 4 view .LVU24
@@ -298,7 +298,7 @@ ARM GAS  C:\Users\famil\AppData\Local\Temp\cc0Czxze.s 			page 1
   40:../../libDaisy/src/util/PersistentStorage.h ****         FACTORY = 1,
   41:../../libDaisy/src/util/PersistentStorage.h ****         USER    = 2,
   42:../../libDaisy/src/util/PersistentStorage.h ****     };
-ARM GAS  C:\Users\famil\AppData\Local\Temp\cc0Czxze.s 			page 6
+ARM GAS  C:\Users\famil\AppData\Local\Temp\ccu1E2nr.s 			page 6
 
 
   43:../../libDaisy/src/util/PersistentStorage.h **** 
@@ -358,7 +358,7 @@ ARM GAS  C:\Users\famil\AppData\Local\Temp\cc0Czxze.s 			page 1
   97:../../libDaisy/src/util/PersistentStorage.h ****     {
   98:../../libDaisy/src/util/PersistentStorage.h ****         state_ = State::USER;
   99:../../libDaisy/src/util/PersistentStorage.h ****         StoreSettingsIfChanged();
-ARM GAS  C:\Users\famil\AppData\Local\Temp\cc0Czxze.s 			page 7
+ARM GAS  C:\Users\famil\AppData\Local\Temp\ccu1E2nr.s 			page 7
 
 
  100:../../libDaisy/src/util/PersistentStorage.h ****     }
@@ -418,7 +418,7 @@ ARM GAS  C:\Users\famil\AppData\Local\Temp\cc0Czxze.s 			page 1
   59:settings.h    ****         }
   60:settings.h    ****         else
   61:settings.h    ****         {
-ARM GAS  C:\Users\famil\AppData\Local\Temp\cc0Czxze.s 			page 8
+ARM GAS  C:\Users\famil\AppData\Local\Temp\ccu1E2nr.s 			page 8
 
 
   62:settings.h    ****             for(int i = 0; i < DaisyWhite::CV_LAST; i++)
@@ -478,7 +478,7 @@ ARM GAS  C:\Users\famil\AppData\Local\Temp\cc0Czxze.s 			page 1
  132:../../libDaisy/src/util/PersistentStorage.h ****             dsy_dma_invalidate_cache_for_buffer((uint8_t *)data_ptr, sizeof(s));
  187              		.loc 3 132 48 view .LVU39
  188 001c 0821     		movs	r1, #8
-ARM GAS  C:\Users\famil\AppData\Local\Temp\cc0Czxze.s 			page 9
+ARM GAS  C:\Users\famil\AppData\Local\Temp\ccu1E2nr.s 			page 9
 
 
  189 001e 2846     		mov	r0, r5
@@ -538,7 +538,7 @@ ARM GAS  C:\Users\famil\AppData\Local\Temp\cc0Czxze.s 			page 1
  209 002c 627B     		ldrb	r2, [r4, #13]	@ zero_extendqisi2
  210 002e 6B79     		ldrb	r3, [r5, #5]	@ zero_extendqisi2
  211 0030 9A42     		cmp	r2, r3
-ARM GAS  C:\Users\famil\AppData\Local\Temp\cc0Czxze.s 			page 10
+ARM GAS  C:\Users\famil\AppData\Local\Temp\ccu1E2nr.s 			page 10
 
 
  212 0032 07D1     		bne	.L11
@@ -598,7 +598,7 @@ ARM GAS  C:\Users\famil\AppData\Local\Temp\cc0Czxze.s 			page 1
  249              		.loc 3 145 5 view .LVU51
  250 005c 03B0     		add	sp, sp, #12
  251              		.cfi_def_cfa_offset 12
-ARM GAS  C:\Users\famil\AppData\Local\Temp\cc0Czxze.s 			page 11
+ARM GAS  C:\Users\famil\AppData\Local\Temp\ccu1E2nr.s 			page 11
 
 
  252              		@ sp needed
@@ -658,7 +658,7 @@ ARM GAS  C:\Users\famil\AppData\Local\Temp\cc0Czxze.s 			page 1
  297              		.loc 3 75 15 view .LVU63
  298 0018 0368     		ldr	r3, [r0]
  299              	.LVL20:
-ARM GAS  C:\Users\famil\AppData\Local\Temp\cc0Czxze.s 			page 12
+ARM GAS  C:\Users\famil\AppData\Local\Temp\ccu1E2nr.s 			page 12
 
 
   76:../../libDaisy/src/util/PersistentStorage.h ****         {
@@ -718,7 +718,7 @@ ARM GAS  C:\Users\famil\AppData\Local\Temp\cc0Czxze.s 			page 1
   60:settings.cpp  **** 
   61:settings.cpp  **** /** @brief Sets the cv offset from an externally array of data */
   62:settings.cpp  **** inline void Settings::GetStateData(State &state_data)
-ARM GAS  C:\Users\famil\AppData\Local\Temp\cc0Czxze.s 			page 13
+ARM GAS  C:\Users\famil\AppData\Local\Temp\ccu1E2nr.s 			page 13
 
 
   63:settings.cpp  **** {
@@ -778,7 +778,7 @@ ARM GAS  C:\Users\famil\AppData\Local\Temp\cc0Czxze.s 			page 1
  368              	.LBE83:
  369              	.LBE82:
  370              	.LBE81:
-ARM GAS  C:\Users\famil\AppData\Local\Temp\cc0Czxze.s 			page 14
+ARM GAS  C:\Users\famil\AppData\Local\Temp\ccu1E2nr.s 			page 14
 
 
  371              	.LBE80:
@@ -838,7 +838,7 @@ ARM GAS  C:\Users\famil\AppData\Local\Temp\cc0Czxze.s 			page 1
  414              	.LBE95:
  415              	.LBB100:
  416              	.LBB93:
-ARM GAS  C:\Users\famil\AppData\Local\Temp\cc0Czxze.s 			page 15
+ARM GAS  C:\Users\famil\AppData\Local\Temp\ccu1E2nr.s 			page 15
 
 
  417              	.LBB91:
@@ -898,7 +898,7 @@ ARM GAS  C:\Users\famil\AppData\Local\Temp\cc0Czxze.s 			page 1
  460              		.loc 2 93 1 view .LVU104
  461 0040 06B0     		add	sp, sp, #24
  462              		.cfi_def_cfa_offset 8
-ARM GAS  C:\Users\famil\AppData\Local\Temp\cc0Czxze.s 			page 16
+ARM GAS  C:\Users\famil\AppData\Local\Temp\ccu1E2nr.s 			page 16
 
 
  463              		@ sp needed
@@ -958,7 +958,7 @@ ARM GAS  C:\Users\famil\AppData\Local\Temp\cc0Czxze.s 			page 1
  509              		.loc 2 99 5 view .LVU113
   98:settings.cpp  ****     daisy::PersistentStorage<State> state_storage(hw_->seed.qspi);
  510              		.loc 2 98 1 is_stmt 0 view .LVU114
-ARM GAS  C:\Users\famil\AppData\Local\Temp\cc0Czxze.s 			page 17
+ARM GAS  C:\Users\famil\AppData\Local\Temp\ccu1E2nr.s 			page 17
 
 
  511 0000 30B5     		push	{r4, r5, lr}
@@ -1018,7 +1018,7 @@ ARM GAS  C:\Users\famil\AppData\Local\Temp\cc0Czxze.s 			page 1
   77:settings.h    ****   polyphony(2),
  556              		.loc 1 77 11 view .LVU125
  557 000e 0023     		movs	r3, #0
-ARM GAS  C:\Users\famil\AppData\Local\Temp\cc0Czxze.s 			page 18
+ARM GAS  C:\Users\famil\AppData\Local\Temp\ccu1E2nr.s 			page 18
 
 
  558              	.LVL39:
@@ -1078,7 +1078,7 @@ ARM GAS  C:\Users\famil\AppData\Local\Temp\cc0Czxze.s 			page 1
  603              		.loc 2 100 5 is_stmt 1 view .LVU133
  604              	.LBB144:
  605              	.LBI135:
-ARM GAS  C:\Users\famil\AppData\Local\Temp\cc0Czxze.s 			page 19
+ARM GAS  C:\Users\famil\AppData\Local\Temp\ccu1E2nr.s 			page 19
 
 
   77:settings.h    ****   polyphony(2),
@@ -1138,7 +1138,7 @@ ARM GAS  C:\Users\famil\AppData\Local\Temp\cc0Czxze.s 			page 1
  108:settings.cpp  **** }
  645              		.loc 2 108 1 view .LVU147
  646 0044 07B0     		add	sp, sp, #28
-ARM GAS  C:\Users\famil\AppData\Local\Temp\cc0Czxze.s 			page 20
+ARM GAS  C:\Users\famil\AppData\Local\Temp\ccu1E2nr.s 			page 20
 
 
  647              		.cfi_def_cfa_offset 12
@@ -1198,7 +1198,7 @@ ARM GAS  C:\Users\famil\AppData\Local\Temp\cc0Czxze.s 			page 1
  672              		.cfi_offset 4, -12
  673              		.cfi_offset 5, -8
  674              		.cfi_offset 14, -4
-ARM GAS  C:\Users\famil\AppData\Local\Temp\cc0Czxze.s 			page 21
+ARM GAS  C:\Users\famil\AppData\Local\Temp\ccu1E2nr.s 			page 21
 
 
  675              		.loc 2 138 64 view .LVU152
@@ -1258,7 +1258,7 @@ ARM GAS  C:\Users\famil\AppData\Local\Temp\cc0Czxze.s 			page 1
  720              	.LBB169:
   77:settings.h    ****   polyphony(2),
  721              		.loc 1 77 11 view .LVU162
-ARM GAS  C:\Users\famil\AppData\Local\Temp\cc0Czxze.s 			page 22
+ARM GAS  C:\Users\famil\AppData\Local\Temp\ccu1E2nr.s 			page 22
 
 
  722 000e 0023     		movs	r3, #0
@@ -1318,7 +1318,7 @@ ARM GAS  C:\Users\famil\AppData\Local\Temp\cc0Czxze.s 			page 1
  766              		.loc 1 77 3 view .LVU172
   77:settings.h    ****   polyphony(2),
  767              		.loc 1 77 3 is_stmt 0 view .LVU173
-ARM GAS  C:\Users\famil\AppData\Local\Temp\cc0Czxze.s 			page 23
+ARM GAS  C:\Users\famil\AppData\Local\Temp\ccu1E2nr.s 			page 23
 
 
  768              	.LBE189:
@@ -1378,7 +1378,7 @@ ARM GAS  C:\Users\famil\AppData\Local\Temp\cc0Czxze.s 			page 1
  810              		.cfi_def_cfa_offset 12
  811              		@ sp needed
  812 004e 30BD     		pop	{r4, r5, pc}
-ARM GAS  C:\Users\famil\AppData\Local\Temp\cc0Czxze.s 			page 24
+ARM GAS  C:\Users\famil\AppData\Local\Temp\ccu1E2nr.s 			page 24
 
 
  813              		.loc 2 145 1 view .LVU188
@@ -1438,7 +1438,7 @@ ARM GAS  C:\Users\famil\AppData\Local\Temp\cc0Czxze.s 			page 1
  861              	.LVL57:
  111:../../libDaisy/src/util/PersistentStorage.h ****     {
  862              		.loc 3 111 12 view .LVU197
-ARM GAS  C:\Users\famil\AppData\Local\Temp\cc0Czxze.s 			page 25
+ARM GAS  C:\Users\famil\AppData\Local\Temp\ccu1E2nr.s 			page 25
 
 
  863              	.LBE209:
@@ -1498,7 +1498,7 @@ ARM GAS  C:\Users\famil\AppData\Local\Temp\cc0Czxze.s 			page 1
   52:settings.h    ****         {
  906              		.loc 1 52 9 view .LVU209
  907              	.LBB222:
-ARM GAS  C:\Users\famil\AppData\Local\Temp\cc0Czxze.s 			page 26
+ARM GAS  C:\Users\famil\AppData\Local\Temp\ccu1E2nr.s 			page 26
 
 
  908              	.LBB219:
@@ -1558,7 +1558,7 @@ ARM GAS  C:\Users\famil\AppData\Local\Temp\cc0Czxze.s 			page 1
  953              	.LVL64:
  954              	.L23:
   62:settings.h    ****             {
-ARM GAS  C:\Users\famil\AppData\Local\Temp\cc0Czxze.s 			page 27
+ARM GAS  C:\Users\famil\AppData\Local\Temp\ccu1E2nr.s 			page 27
 
 
  955              		.loc 1 62 30 is_stmt 0 view .LVU219
@@ -1618,7 +1618,7 @@ ARM GAS  C:\Users\famil\AppData\Local\Temp\cc0Czxze.s 			page 1
  1007              		.cfi_offset 7, -8
  1008              		.cfi_offset 14, -4
   68:../../libDaisy/src/util/PersistentStorage.h ****         settings_         = defaults;
-ARM GAS  C:\Users\famil\AppData\Local\Temp\cc0Czxze.s 			page 28
+ARM GAS  C:\Users\famil\AppData\Local\Temp\ccu1E2nr.s 			page 28
 
 
  1009              		.loc 3 68 9 view .LVU226
@@ -1678,7 +1678,7 @@ ARM GAS  C:\Users\famil\AppData\Local\Temp\cc0Czxze.s 			page 1
  1050 0042 0368     		ldr	r3, [r0]
   72:../../libDaisy/src/util/PersistentStorage.h **** 
  1051              		.loc 3 72 59 view .LVU240
-ARM GAS  C:\Users\famil\AppData\Local\Temp\cc0Czxze.s 			page 29
+ARM GAS  C:\Users\famil\AppData\Local\Temp\ccu1E2nr.s 			page 29
 
 
  1052 0044 0446     		mov	r4, r0
@@ -1738,7 +1738,7 @@ ARM GAS  C:\Users\famil\AppData\Local\Temp\cc0Czxze.s 			page 1
  1093              	.LFE2626:
  1095              		.section	.text._ZN5rings8Settings15LoadCalibrationEv,"ax",%progbits
  1096              		.align	1
-ARM GAS  C:\Users\famil\AppData\Local\Temp\cc0Czxze.s 			page 30
+ARM GAS  C:\Users\famil\AppData\Local\Temp\ccu1E2nr.s 			page 30
 
 
  1097              		.global	_ZN5rings8Settings15LoadCalibrationEv
@@ -1798,7 +1798,7 @@ ARM GAS  C:\Users\famil\AppData\Local\Temp\cc0Czxze.s 			page 1
  1143 0010 FFF7FEFF 		bl	_ZN5rings15CalibrationDataC1Ev
  1144              	.LVL83:
   52:../../libDaisy/src/util/PersistentStorage.h ****     {
-ARM GAS  C:\Users\famil\AppData\Local\Temp\cc0Czxze.s 			page 31
+ARM GAS  C:\Users\famil\AppData\Local\Temp\ccu1E2nr.s 			page 31
 
 
  1145              		.loc 3 52 28 view .LVU263
@@ -1858,7 +1858,7 @@ ARM GAS  C:\Users\famil\AppData\Local\Temp\cc0Czxze.s 			page 1
  1187 0040 86E80300 		stm	r6, {r0, r1}
  1188              	.LBE236:
  1189              	.LBI235:
-ARM GAS  C:\Users\famil\AppData\Local\Temp\cc0Czxze.s 			page 32
+ARM GAS  C:\Users\famil\AppData\Local\Temp\ccu1E2nr.s 			page 32
 
 
   69:settings.cpp  **** {
@@ -1918,7 +1918,7 @@ ARM GAS  C:\Users\famil\AppData\Local\Temp\cc0Czxze.s 			page 1
  1235              		.cfi_offset 4, -12
  1236              		.cfi_offset 5, -8
  1237              		.cfi_offset 14, -4
-ARM GAS  C:\Users\famil\AppData\Local\Temp\cc0Czxze.s 			page 33
+ARM GAS  C:\Users\famil\AppData\Local\Temp\ccu1E2nr.s 			page 33
 
 
  1238 0002 A3B0     		sub	sp, sp, #140
@@ -1978,7 +1978,7 @@ ARM GAS  C:\Users\famil\AppData\Local\Temp\cc0Czxze.s 			page 1
  1282              	.LBE250:
  1283              	.LBE252:
  1284              	.LBE254:
-ARM GAS  C:\Users\famil\AppData\Local\Temp\cc0Czxze.s 			page 34
+ARM GAS  C:\Users\famil\AppData\Local\Temp\ccu1E2nr.s 			page 34
 
 
  126:settings.cpp  ****     cal_storage.Init(default_cal, FLASH_BLOCK);
@@ -2038,7 +2038,7 @@ ARM GAS  C:\Users\famil\AppData\Local\Temp\cc0Czxze.s 			page 1
  1324              	.LBE257:
  1325              	.LBE259:
  1326              	.LBB260:
-ARM GAS  C:\Users\famil\AppData\Local\Temp\cc0Czxze.s 			page 35
+ARM GAS  C:\Users\famil\AppData\Local\Temp\ccu1E2nr.s 			page 35
 
 
  1327              	.LBB261:
@@ -2098,7 +2098,7 @@ ARM GAS  C:\Users\famil\AppData\Local\Temp\cc0Czxze.s 			page 1
  1371              		.file 8 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2021.10\\arm-none-eabi\\include\\
  1372              		.file 9 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2021.10\\arm-none-eabi\\include\\
  1373              		.file 10 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2021.10\\arm-none-eabi\\include\
-ARM GAS  C:\Users\famil\AppData\Local\Temp\cc0Czxze.s 			page 36
+ARM GAS  C:\Users\famil\AppData\Local\Temp\ccu1E2nr.s 			page 36
 
 
  1374              		.file 11 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2021.10\\arm-none-eabi\\include\
@@ -2143,41 +2143,41 @@ ARM GAS  C:\Users\famil\AppData\Local\Temp\cc0Czxze.s 			page 1
  1413              		.file 50 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2021.10\\lib\\gcc\\arm-none-eabi
  1414              		.file 51 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2021.10\\arm-none-eabi\\include\
  1415              		.file 52 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2021.10\\arm-none-eabi\\include\
- 1416              		.file 53 "../../libDaisy/../daisy_white.h"
+ 1416              		.file 53 "g:\\_git\\white\\daisy_white.h"
  1417              		.file 54 "../../libDaisy/src/dev/sr_595.h"
  1418              		.file 55 "<built-in>"
  1419              		.file 56 "../../libDaisy/src/sys/dma.h"
-ARM GAS  C:\Users\famil\AppData\Local\Temp\cc0Czxze.s 			page 37
+ARM GAS  C:\Users\famil\AppData\Local\Temp\ccu1E2nr.s 			page 37
 
 
 DEFINED SYMBOLS
                             *ABS*:00000000 settings.cpp
-C:\Users\famil\AppData\Local\Temp\cc0Czxze.s:19     .text._ZN5rings15CalibrationDataC2Ev:00000000 $t
-C:\Users\famil\AppData\Local\Temp\cc0Czxze.s:25     .text._ZN5rings15CalibrationDataC2Ev:00000000 _ZN5rings15CalibrationDataC2Ev
-C:\Users\famil\AppData\Local\Temp\cc0Czxze.s:68     .text._ZN5rings15CalibrationDataC2Ev:0000001c $d
-C:\Users\famil\AppData\Local\Temp\cc0Czxze.s:25     .text._ZN5rings15CalibrationDataC2Ev:00000000 _ZN5rings15CalibrationDataC1Ev
-C:\Users\famil\AppData\Local\Temp\cc0Czxze.s:75     .text._ZN5rings8Settings12SetStateDataENS_5StateE:00000000 $t
-C:\Users\famil\AppData\Local\Temp\cc0Czxze.s:81     .text._ZN5rings8Settings12SetStateDataENS_5StateE:00000000 _ZN5rings8Settings12SetStateDataENS_5StateE
-C:\Users\famil\AppData\Local\Temp\cc0Czxze.s:134    .text._ZN5daisy17PersistentStorageIN5rings5StateEE22StoreSettingsIfChangedEv:00000000 $t
-C:\Users\famil\AppData\Local\Temp\cc0Czxze.s:140    .text._ZN5daisy17PersistentStorageIN5rings5StateEE22StoreSettingsIfChangedEv:00000000 _ZN5daisy17PersistentStorageIN5rings5StateEE22StoreSettingsIfChangedEv
-C:\Users\famil\AppData\Local\Temp\cc0Czxze.s:259    .text._ZN5daisy17PersistentStorageIN5rings5StateEE4InitERKS2_m:00000000 $t
-C:\Users\famil\AppData\Local\Temp\cc0Czxze.s:265    .text._ZN5daisy17PersistentStorageIN5rings5StateEE4InitERKS2_m:00000000 _ZN5daisy17PersistentStorageIN5rings5StateEE4InitERKS2_m
-C:\Users\famil\AppData\Local\Temp\cc0Czxze.s:334    .text._ZN5rings8Settings9LoadStateEv:00000000 $t
-C:\Users\famil\AppData\Local\Temp\cc0Czxze.s:340    .text._ZN5rings8Settings9LoadStateEv:00000000 _ZN5rings8Settings9LoadStateEv
-C:\Users\famil\AppData\Local\Temp\cc0Czxze.s:470    .text._ZN5rings8Settings4InitEPN5white10DaisyWhiteE:00000000 $t
-C:\Users\famil\AppData\Local\Temp\cc0Czxze.s:476    .text._ZN5rings8Settings4InitEPN5white10DaisyWhiteE:00000000 _ZN5rings8Settings4InitEPN5white10DaisyWhiteE
-C:\Users\famil\AppData\Local\Temp\cc0Czxze.s:496    .text._ZN5rings8Settings9SaveStateEv:00000000 $t
-C:\Users\famil\AppData\Local\Temp\cc0Czxze.s:502    .text._ZN5rings8Settings9SaveStateEv:00000000 _ZN5rings8Settings9SaveStateEv
-C:\Users\famil\AppData\Local\Temp\cc0Czxze.s:655    .text._ZN5rings8Settings12RestoreStateEv:00000000 $t
-C:\Users\famil\AppData\Local\Temp\cc0Czxze.s:661    .text._ZN5rings8Settings12RestoreStateEv:00000000 _ZN5rings8Settings12RestoreStateEv
-C:\Users\famil\AppData\Local\Temp\cc0Czxze.s:818    .text._ZN5daisy17PersistentStorageIN5rings15CalibrationDataEE22StoreSettingsIfChangedEv:00000000 $t
-C:\Users\famil\AppData\Local\Temp\cc0Czxze.s:824    .text._ZN5daisy17PersistentStorageIN5rings15CalibrationDataEE22StoreSettingsIfChangedEv:00000000 _ZN5daisy17PersistentStorageIN5rings15CalibrationDataEE22StoreSettingsIfChangedEv
-C:\Users\famil\AppData\Local\Temp\cc0Czxze.s:987    .text._ZN5daisy17PersistentStorageIN5rings15CalibrationDataEE4InitERKS2_m:00000000 $t
-C:\Users\famil\AppData\Local\Temp\cc0Czxze.s:993    .text._ZN5daisy17PersistentStorageIN5rings15CalibrationDataEE4InitERKS2_m:00000000 _ZN5daisy17PersistentStorageIN5rings15CalibrationDataEE4InitERKS2_m
-C:\Users\famil\AppData\Local\Temp\cc0Czxze.s:1096   .text._ZN5rings8Settings15LoadCalibrationEv:00000000 $t
-C:\Users\famil\AppData\Local\Temp\cc0Czxze.s:1102   .text._ZN5rings8Settings15LoadCalibrationEv:00000000 _ZN5rings8Settings15LoadCalibrationEv
-C:\Users\famil\AppData\Local\Temp\cc0Czxze.s:1218   .text._ZN5rings8Settings15SaveCalibrationEv:00000000 $t
-C:\Users\famil\AppData\Local\Temp\cc0Czxze.s:1224   .text._ZN5rings8Settings15SaveCalibrationEv:00000000 _ZN5rings8Settings15SaveCalibrationEv
+C:\Users\famil\AppData\Local\Temp\ccu1E2nr.s:19     .text._ZN5rings15CalibrationDataC2Ev:00000000 $t
+C:\Users\famil\AppData\Local\Temp\ccu1E2nr.s:25     .text._ZN5rings15CalibrationDataC2Ev:00000000 _ZN5rings15CalibrationDataC2Ev
+C:\Users\famil\AppData\Local\Temp\ccu1E2nr.s:68     .text._ZN5rings15CalibrationDataC2Ev:0000001c $d
+C:\Users\famil\AppData\Local\Temp\ccu1E2nr.s:25     .text._ZN5rings15CalibrationDataC2Ev:00000000 _ZN5rings15CalibrationDataC1Ev
+C:\Users\famil\AppData\Local\Temp\ccu1E2nr.s:75     .text._ZN5rings8Settings12SetStateDataENS_5StateE:00000000 $t
+C:\Users\famil\AppData\Local\Temp\ccu1E2nr.s:81     .text._ZN5rings8Settings12SetStateDataENS_5StateE:00000000 _ZN5rings8Settings12SetStateDataENS_5StateE
+C:\Users\famil\AppData\Local\Temp\ccu1E2nr.s:134    .text._ZN5daisy17PersistentStorageIN5rings5StateEE22StoreSettingsIfChangedEv:00000000 $t
+C:\Users\famil\AppData\Local\Temp\ccu1E2nr.s:140    .text._ZN5daisy17PersistentStorageIN5rings5StateEE22StoreSettingsIfChangedEv:00000000 _ZN5daisy17PersistentStorageIN5rings5StateEE22StoreSettingsIfChangedEv
+C:\Users\famil\AppData\Local\Temp\ccu1E2nr.s:259    .text._ZN5daisy17PersistentStorageIN5rings5StateEE4InitERKS2_m:00000000 $t
+C:\Users\famil\AppData\Local\Temp\ccu1E2nr.s:265    .text._ZN5daisy17PersistentStorageIN5rings5StateEE4InitERKS2_m:00000000 _ZN5daisy17PersistentStorageIN5rings5StateEE4InitERKS2_m
+C:\Users\famil\AppData\Local\Temp\ccu1E2nr.s:334    .text._ZN5rings8Settings9LoadStateEv:00000000 $t
+C:\Users\famil\AppData\Local\Temp\ccu1E2nr.s:340    .text._ZN5rings8Settings9LoadStateEv:00000000 _ZN5rings8Settings9LoadStateEv
+C:\Users\famil\AppData\Local\Temp\ccu1E2nr.s:470    .text._ZN5rings8Settings4InitEPN5white10DaisyWhiteE:00000000 $t
+C:\Users\famil\AppData\Local\Temp\ccu1E2nr.s:476    .text._ZN5rings8Settings4InitEPN5white10DaisyWhiteE:00000000 _ZN5rings8Settings4InitEPN5white10DaisyWhiteE
+C:\Users\famil\AppData\Local\Temp\ccu1E2nr.s:496    .text._ZN5rings8Settings9SaveStateEv:00000000 $t
+C:\Users\famil\AppData\Local\Temp\ccu1E2nr.s:502    .text._ZN5rings8Settings9SaveStateEv:00000000 _ZN5rings8Settings9SaveStateEv
+C:\Users\famil\AppData\Local\Temp\ccu1E2nr.s:655    .text._ZN5rings8Settings12RestoreStateEv:00000000 $t
+C:\Users\famil\AppData\Local\Temp\ccu1E2nr.s:661    .text._ZN5rings8Settings12RestoreStateEv:00000000 _ZN5rings8Settings12RestoreStateEv
+C:\Users\famil\AppData\Local\Temp\ccu1E2nr.s:818    .text._ZN5daisy17PersistentStorageIN5rings15CalibrationDataEE22StoreSettingsIfChangedEv:00000000 $t
+C:\Users\famil\AppData\Local\Temp\ccu1E2nr.s:824    .text._ZN5daisy17PersistentStorageIN5rings15CalibrationDataEE22StoreSettingsIfChangedEv:00000000 _ZN5daisy17PersistentStorageIN5rings15CalibrationDataEE22StoreSettingsIfChangedEv
+C:\Users\famil\AppData\Local\Temp\ccu1E2nr.s:987    .text._ZN5daisy17PersistentStorageIN5rings15CalibrationDataEE4InitERKS2_m:00000000 $t
+C:\Users\famil\AppData\Local\Temp\ccu1E2nr.s:993    .text._ZN5daisy17PersistentStorageIN5rings15CalibrationDataEE4InitERKS2_m:00000000 _ZN5daisy17PersistentStorageIN5rings15CalibrationDataEE4InitERKS2_m
+C:\Users\famil\AppData\Local\Temp\ccu1E2nr.s:1096   .text._ZN5rings8Settings15LoadCalibrationEv:00000000 $t
+C:\Users\famil\AppData\Local\Temp\ccu1E2nr.s:1102   .text._ZN5rings8Settings15LoadCalibrationEv:00000000 _ZN5rings8Settings15LoadCalibrationEv
+C:\Users\famil\AppData\Local\Temp\ccu1E2nr.s:1218   .text._ZN5rings8Settings15SaveCalibrationEv:00000000 $t
+C:\Users\famil\AppData\Local\Temp\ccu1E2nr.s:1224   .text._ZN5rings8Settings15SaveCalibrationEv:00000000 _ZN5rings8Settings15SaveCalibrationEv
                            .group:00000000 _ZN5rings15CalibrationDataC5Ev
 
 UNDEFINED SYMBOLS

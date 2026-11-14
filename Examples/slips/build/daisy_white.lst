@@ -1,4 +1,4 @@
-ARM GAS  C:\Users\famil\AppData\Local\Temp\ccR5mGeR.s 			page 1
+ARM GAS  C:\Users\famil\AppData\Local\Temp\ccvqIDi4.s 			page 1
 
 
    1              		.cpu cortex-m7
@@ -58,7 +58,7 @@ ARM GAS  C:\Users\famil\AppData\Local\Temp\ccR5mGeR.s 			page 1
   28:../../libdaisy/src/hid/gatein.h ****      *
   29:../../libdaisy/src/hid/gatein.h ****      *  @note the default for invert is true because it is typical to use
   30:../../libdaisy/src/hid/gatein.h ****      *  an inverting input circuit (e.g. a BJT circuit) for eurorack gate inputs.
-ARM GAS  C:\Users\famil\AppData\Local\Temp\ccR5mGeR.s 			page 2
+ARM GAS  C:\Users\famil\AppData\Local\Temp\ccvqIDi4.s 			page 2
 
 
   31:../../libdaisy/src/hid/gatein.h ****      */
@@ -118,7 +118,7 @@ ARM GAS  C:\Users\famil\AppData\Local\Temp\ccR5mGeR.s 			page 1
   56              	.LBB62:
   57              		.loc 1 57 54 is_stmt 0 view .LVU7
   58 000e FFF7FEFF 		bl	_ZN5daisy4GPIO4ReadEv
-ARM GAS  C:\Users\famil\AppData\Local\Temp\ccR5mGeR.s 			page 3
+ARM GAS  C:\Users\famil\AppData\Local\Temp\ccvqIDi4.s 			page 3
 
 
   59              	.LVL2:
@@ -178,7 +178,7 @@ ARM GAS  C:\Users\famil\AppData\Local\Temp\ccR5mGeR.s 			page 1
   33:../../daisy_white.cpp ****     = {I2CHandle::Config::Peripheral::I2C_1,
   34:../../daisy_white.cpp ****        {{DSY_GPIOB, 8}, {DSY_GPIOB, 9}},
   35:../../daisy_white.cpp ****        I2CHandle::Config::Speed::I2C_1MHZ};
-ARM GAS  C:\Users\famil\AppData\Local\Temp\ccR5mGeR.s 			page 4
+ARM GAS  C:\Users\famil\AppData\Local\Temp\ccvqIDi4.s 			page 4
 
 
   36:../../daisy_white.cpp **** 
@@ -238,7 +238,7 @@ ARM GAS  C:\Users\famil\AppData\Local\Temp\ccR5mGeR.s 			page 1
   90:../../daisy_white.cpp ****         } 
   91:../../daisy_white.cpp ****     } 
   92:../../daisy_white.cpp **** 
-ARM GAS  C:\Users\famil\AppData\Local\Temp\ccR5mGeR.s 			page 5
+ARM GAS  C:\Users\famil\AppData\Local\Temp\ccvqIDi4.s 			page 5
 
 
   93:../../daisy_white.cpp ****     // LEDs
@@ -298,7 +298,7 @@ ARM GAS  C:\Users\famil\AppData\Local\Temp\ccR5mGeR.s 			page 1
   87              		@ link register save eliminated.
  143:../../daisy_white.cpp ****     return seed.AudioSampleRate();
   88              		.loc 2 143 5 view .LVU12
-ARM GAS  C:\Users\famil\AppData\Local\Temp\ccR5mGeR.s 			page 6
+ARM GAS  C:\Users\famil\AppData\Local\Temp\ccvqIDi4.s 			page 6
 
 
   89              		.loc 2 143 32 is_stmt 0 view .LVU13
@@ -358,7 +358,7 @@ ARM GAS  C:\Users\famil\AppData\Local\Temp\ccR5mGeR.s 			page 1
  132              		@ frame_needed = 0, uses_anonymous_args = 0
  133              		@ link register save eliminated.
  159:../../daisy_white.cpp ****     return seed.AudioCallbackRate();
-ARM GAS  C:\Users\famil\AppData\Local\Temp\ccR5mGeR.s 			page 7
+ARM GAS  C:\Users\famil\AppData\Local\Temp\ccvqIDi4.s 			page 7
 
 
  134              		.loc 2 159 5 view .LVU20
@@ -418,7 +418,7 @@ ARM GAS  C:\Users\famil\AppData\Local\Temp\ccR5mGeR.s 			page 1
  182 0000 FFF7FEBF 		b	_ZN5daisy9DaisySeed10StartAudioEPFvPKfPfjE
  183              	.LVL13:
  184              		.loc 2 169 20 view .LVU30
-ARM GAS  C:\Users\famil\AppData\Local\Temp\ccR5mGeR.s 			page 8
+ARM GAS  C:\Users\famil\AppData\Local\Temp\ccvqIDi4.s 			page 8
 
 
  185              		.cfi_endproc
@@ -478,7 +478,7 @@ ARM GAS  C:\Users\famil\AppData\Local\Temp\ccR5mGeR.s 			page 1
  234              		.section	.text._ZN5white10DaisyWhite19ChangeAudioCallbackEPFvPKfPfjE,"ax",%progbits
  235              		.align	1
  236              		.global	_ZN5white10DaisyWhite19ChangeAudioCallbackEPFvPKfPfjE
-ARM GAS  C:\Users\famil\AppData\Local\Temp\ccR5mGeR.s 			page 9
+ARM GAS  C:\Users\famil\AppData\Local\Temp\ccvqIDi4.s 			page 9
 
 
  237              		.syntax unified
@@ -538,7 +538,7 @@ ARM GAS  C:\Users\famil\AppData\Local\Temp\ccR5mGeR.s 			page 1
  285              		.global	_ZN5white10DaisyWhite7StopAdcEv
  286              		.syntax unified
  287              		.thumb
-ARM GAS  C:\Users\famil\AppData\Local\Temp\ccR5mGeR.s 			page 10
+ARM GAS  C:\Users\famil\AppData\Local\Temp\ccvqIDi4.s 			page 10
 
 
  288              		.thumb_func
@@ -598,7 +598,7 @@ ARM GAS  C:\Users\famil\AppData\Local\Temp\ccR5mGeR.s 			page 1
  332              		.syntax unified
  333              		.thumb
  334              		.thumb_func
-ARM GAS  C:\Users\famil\AppData\Local\Temp\ccR5mGeR.s 			page 11
+ARM GAS  C:\Users\famil\AppData\Local\Temp\ccvqIDi4.s 			page 11
 
 
  336              	_ZN5white10DaisyWhite21ProcessAnalogControlsEv:
@@ -658,7 +658,7 @@ ARM GAS  C:\Users\famil\AppData\Local\Temp\ccR5mGeR.s 			page 1
  378              	.LBB65:
  210:../../daisy_white.cpp ****     }
  211:../../daisy_white.cpp ****     for(size_t i = 0; i < CV_LAST; i++)
-ARM GAS  C:\Users\famil\AppData\Local\Temp\ccR5mGeR.s 			page 12
+ARM GAS  C:\Users\famil\AppData\Local\Temp\ccvqIDi4.s 			page 12
 
 
  212:../../daisy_white.cpp ****     {
@@ -718,7 +718,7 @@ ARM GAS  C:\Users\famil\AppData\Local\Temp\ccR5mGeR.s 			page 1
  423              	.LVL34:
  424              		.loc 2 219 30 view .LVU80
  425 000a 80F00100 		eor	r0, r0, #1
-ARM GAS  C:\Users\famil\AppData\Local\Temp\ccR5mGeR.s 			page 13
+ARM GAS  C:\Users\famil\AppData\Local\Temp\ccvqIDi4.s 			page 13
 
 
  220:../../daisy_white.cpp **** }
@@ -778,7 +778,7 @@ ARM GAS  C:\Users\famil\AppData\Local\Temp\ccR5mGeR.s 			page 1
  476              		.loc 2 226 1 is_stmt 1 view -0
  477              		.cfi_startproc
  478              		@ args = 0, pretend = 0, frame = 0
-ARM GAS  C:\Users\famil\AppData\Local\Temp\ccR5mGeR.s 			page 14
+ARM GAS  C:\Users\famil\AppData\Local\Temp\ccvqIDi4.s 			page 14
 
 
  479              		@ frame_needed = 0, uses_anonymous_args = 0
@@ -838,7 +838,7 @@ ARM GAS  C:\Users\famil\AppData\Local\Temp\ccR5mGeR.s 			page 1
  236:../../daisy_white.cpp ****     switches_sr_.Update();
  237:../../daisy_white.cpp ****     for(size_t i = 0; i < 16; i++)
  238:../../daisy_white.cpp ****     {
-ARM GAS  C:\Users\famil\AppData\Local\Temp\ccR5mGeR.s 			page 15
+ARM GAS  C:\Users\famil\AppData\Local\Temp\ccvqIDi4.s 			page 15
 
 
  239:../../daisy_white.cpp ****         uint16_t keyidx, keyoffset;
@@ -898,7 +898,7 @@ ARM GAS  C:\Users\famil\AppData\Local\Temp\ccR5mGeR.s 			page 1
   28:../../libdaisy/src/hid/ctrl.h ****     \param sr is the samplerate in Hz that the Process function will be called at.
   29:../../libdaisy/src/hid/ctrl.h ****     \param flip determines whether the input is flipped (i.e. 1.f - input) or not before being proc
   30:../../libdaisy/src/hid/ctrl.h ****     \param invert determines whether the input is inverted (i.e. -1.f * input) or note before being
-ARM GAS  C:\Users\famil\AppData\Local\Temp\ccR5mGeR.s 			page 16
+ARM GAS  C:\Users\famil\AppData\Local\Temp\ccvqIDi4.s 			page 16
 
 
   31:../../libdaisy/src/hid/ctrl.h ****     \param slew_seconds is the slew time in seconds that it takes for the control to change to a ne
@@ -958,7 +958,7 @@ ARM GAS  C:\Users\famil\AppData\Local\Temp\ccR5mGeR.s 			page 1
  569              		@ link register save eliminated.
  255:../../daisy_white.cpp ****     //return (cv[idx].Value());
  256:../../daisy_white.cpp ****     return cv[idx < CV_LAST ? idx : 0].Value();
-ARM GAS  C:\Users\famil\AppData\Local\Temp\ccR5mGeR.s 			page 17
+ARM GAS  C:\Users\famil\AppData\Local\Temp\ccvqIDi4.s 			page 17
 
 
  570              		.loc 2 256 5 view .LVU107
@@ -1018,7 +1018,7 @@ ARM GAS  C:\Users\famil\AppData\Local\Temp\ccR5mGeR.s 			page 1
  620              	.LFE2595:
  622              		.section	.text._ZN5white10DaisyWhite7DelayMsEj,"ax",%progbits
  623              		.align	1
-ARM GAS  C:\Users\famil\AppData\Local\Temp\ccR5mGeR.s 			page 18
+ARM GAS  C:\Users\famil\AppData\Local\Temp\ccvqIDi4.s 			page 18
 
 
  624              		.global	_ZN5white10DaisyWhite7DelayMsEj
@@ -1078,7 +1078,7 @@ ARM GAS  C:\Users\famil\AppData\Local\Temp\ccR5mGeR.s 			page 1
  670              		.loc 2 270 1 view .LVU127
  671 0002 0546     		mov	r5, r0
  672 0004 00F14004 		add	r4, r0, #64
-ARM GAS  C:\Users\famil\AppData\Local\Temp\ccR5mGeR.s 			page 19
+ARM GAS  C:\Users\famil\AppData\Local\Temp\ccvqIDi4.s 			page 19
 
 
  673 0008 00F5E076 		add	r6, r0, #448
@@ -1138,7 +1138,7 @@ ARM GAS  C:\Users\famil\AppData\Local\Temp\ccR5mGeR.s 			page 1
  159:../../daisy_white.cpp **** }
  712              		.loc 2 159 34 is_stmt 0 discriminator 2 view .LVU141
  713 0022 2846     		mov	r0, r5
-ARM GAS  C:\Users\famil\AppData\Local\Temp\ccR5mGeR.s 			page 20
+ARM GAS  C:\Users\famil\AppData\Local\Temp\ccvqIDi4.s 			page 20
 
 
  714 0024 FFF7FEFF 		bl	_ZNK5daisy9DaisySeed17AudioCallbackRateEv
@@ -1198,7 +1198,7 @@ ARM GAS  C:\Users\famil\AppData\Local\Temp\ccR5mGeR.s 			page 1
  759              		.loc 2 137 28 view .LVU154
  760 0004 FFF7FEFF 		bl	_ZN5daisy9DaisySeed18SetAudioSampleRateENS_9SaiHandle6Config10SampleRateE
  761              	.LVL61:
-ARM GAS  C:\Users\famil\AppData\Local\Temp\ccR5mGeR.s 			page 21
+ARM GAS  C:\Users\famil\AppData\Local\Temp\ccvqIDi4.s 			page 21
 
 
  138:../../daisy_white.cpp **** }
@@ -1258,7 +1258,7 @@ ARM GAS  C:\Users\famil\AppData\Local\Temp\ccR5mGeR.s 			page 1
  150:../../daisy_white.cpp **** 
  806              		.loc 2 150 1 view .LVU167
  807 000a BDE81040 		pop	{r4, lr}
-ARM GAS  C:\Users\famil\AppData\Local\Temp\ccR5mGeR.s 			page 22
+ARM GAS  C:\Users\famil\AppData\Local\Temp\ccvqIDi4.s 			page 22
 
 
  808              		.cfi_restore 14
@@ -1318,7 +1318,7 @@ ARM GAS  C:\Users\famil\AppData\Local\Temp\ccR5mGeR.s 			page 1
  859              	.LFB2599:
  284:../../daisy_white.cpp **** }
  285:../../daisy_white.cpp **** 
-ARM GAS  C:\Users\famil\AppData\Local\Temp\ccR5mGeR.s 			page 23
+ARM GAS  C:\Users\famil\AppData\Local\Temp\ccvqIDi4.s 			page 23
 
 
  286:../../daisy_white.cpp **** void DaisyWhite::SetCvOut2(uint16_t val)
@@ -1378,7 +1378,7 @@ ARM GAS  C:\Users\famil\AppData\Local\Temp\ccR5mGeR.s 			page 1
  906 000c 7047     		bx	lr
  907              		.cfi_endproc
  908              	.LFE2600:
-ARM GAS  C:\Users\famil\AppData\Local\Temp\ccR5mGeR.s 			page 24
+ARM GAS  C:\Users\famil\AppData\Local\Temp\ccvqIDi4.s 			page 24
 
 
  910              		.section	.text._ZNK5white10DaisyWhite16SwitchRisingEdgeEj,"ax",%progbits
@@ -1438,7 +1438,7 @@ ARM GAS  C:\Users\famil\AppData\Local\Temp\ccR5mGeR.s 			page 1
  958              	.LVL83:
  959              		.loc 2 303 36 view .LVU197
  960 0002 91F8D605 		ldrb	r0, [r1, #1494]	@ zero_extendqisi2
-ARM GAS  C:\Users\famil\AppData\Local\Temp\ccR5mGeR.s 			page 25
+ARM GAS  C:\Users\famil\AppData\Local\Temp\ccvqIDi4.s 			page 25
 
 
  961              	.LVL84:
@@ -1498,7 +1498,7 @@ ARM GAS  C:\Users\famil\AppData\Local\Temp\ccR5mGeR.s 			page 1
  341:../../daisy_white.cpp ****                                      LED_2_G,
  342:../../daisy_white.cpp ****                                      LED_3_G,
  343:../../daisy_white.cpp ****                                      LED_4_G};
-ARM GAS  C:\Users\famil\AppData\Local\Temp\ccR5mGeR.s 			page 26
+ARM GAS  C:\Users\famil\AppData\Local\Temp\ccvqIDi4.s 			page 26
 
 
  344:../../daisy_white.cpp ****     uint8_t b_addr[4] = {LED_1_B,
@@ -1558,7 +1558,7 @@ ARM GAS  C:\Users\famil\AppData\Local\Temp\ccR5mGeR.s 			page 1
  372:../../daisy_white.cpp ****     case GREEN:
  373:../../daisy_white.cpp ****         SetRgbLeds(idx,0.f,0.7f,0.f);
  374:../../daisy_white.cpp ****         break;
-ARM GAS  C:\Users\famil\AppData\Local\Temp\ccR5mGeR.s 			page 27
+ARM GAS  C:\Users\famil\AppData\Local\Temp\ccvqIDi4.s 			page 27
 
 
  375:../../daisy_white.cpp ****     case BLUE:
@@ -1618,7 +1618,7 @@ ARM GAS  C:\Users\famil\AppData\Local\Temp\ccR5mGeR.s 			page 1
  1015              		.loc 2 421 12 is_stmt 0 view .LVU207
  1016 0000 30EE200A 		vadd.f32	s0, s0, s1
  1017              	.LVL89:
-ARM GAS  C:\Users\famil\AppData\Local\Temp\ccR5mGeR.s 			page 28
+ARM GAS  C:\Users\famil\AppData\Local\Temp\ccvqIDi4.s 			page 28
 
 
  422:../../daisy_white.cpp **** 
@@ -1678,7 +1678,7 @@ ARM GAS  C:\Users\famil\AppData\Local\Temp\ccR5mGeR.s 			page 1
    4:../../libdaisy/src/dev/sr_4021.h **** #include "per/gpio.h"
    5:../../libdaisy/src/dev/sr_4021.h **** #include "sys/system.h"
    6:../../libdaisy/src/dev/sr_4021.h **** 
-ARM GAS  C:\Users\famil\AppData\Local\Temp\ccR5mGeR.s 			page 29
+ARM GAS  C:\Users\famil\AppData\Local\Temp\ccvqIDi4.s 			page 29
 
 
    7:../../libdaisy/src/dev/sr_4021.h **** namespace daisy
@@ -1738,7 +1738,7 @@ ARM GAS  C:\Users\famil\AppData\Local\Temp\ccR5mGeR.s 			page 1
   61:../../libdaisy/src/dev/sr_4021.h ****         latch_.pull = DSY_GPIO_NOPULL;
   62:../../libdaisy/src/dev/sr_4021.h ****         latch_.pin  = cfg.latch;
   63:../../libdaisy/src/dev/sr_4021.h ****         dsy_gpio_init(&latch_);
-ARM GAS  C:\Users\famil\AppData\Local\Temp\ccR5mGeR.s 			page 30
+ARM GAS  C:\Users\famil\AppData\Local\Temp\ccvqIDi4.s 			page 30
 
 
   64:../../libdaisy/src/dev/sr_4021.h ****         for(size_t i = 0; i < num_parallel; i++)
@@ -1798,7 +1798,7 @@ ARM GAS  C:\Users\famil\AppData\Local\Temp\ccR5mGeR.s 			page 1
   83:../../libdaisy/src/dev/sr_4021.h ****         System::DelayTicks(1);
  1090              		.loc 4 83 27 view .LVU224
  1091 001e 0120     		movs	r0, #1
-ARM GAS  C:\Users\famil\AppData\Local\Temp\ccR5mGeR.s 			page 31
+ARM GAS  C:\Users\famil\AppData\Local\Temp\ccvqIDi4.s 			page 31
 
 
  1092 0020 FFF7FEFF 		bl	_ZN5daisy6System10DelayTicksEm
@@ -1858,7 +1858,7 @@ ARM GAS  C:\Users\famil\AppData\Local\Temp\ccR5mGeR.s 			page 1
  1130              		.loc 4 90 33 view .LVU234
  1131              	.LBE80:
  1132              		.loc 4 96 27 is_stmt 0 view .LVU235
-ARM GAS  C:\Users\famil\AppData\Local\Temp\ccR5mGeR.s 			page 32
+ARM GAS  C:\Users\famil\AppData\Local\Temp\ccvqIDi4.s 			page 32
 
 
  1133 0054 3046     		mov	r0, r6
@@ -1918,7 +1918,7 @@ ARM GAS  C:\Users\famil\AppData\Local\Temp\ccR5mGeR.s 			page 1
  236:../../daisy_white.cpp ****     for(size_t i = 0; i < 16; i++)
  1179              		.loc 2 236 24 view .LVU246
  1180 0008 FFF7FEFF 		bl	_ZN5daisy17ShiftRegister4021ILj2ELj1EE6UpdateEv
-ARM GAS  C:\Users\famil\AppData\Local\Temp\ccR5mGeR.s 			page 33
+ARM GAS  C:\Users\famil\AppData\Local\Temp\ccvqIDi4.s 			page 33
 
 
  1181              	.LVL107:
@@ -1978,7 +1978,7 @@ ARM GAS  C:\Users\famil\AppData\Local\Temp\ccR5mGeR.s 			page 1
  1217 001a 102A     		cmp	r2, #16
  1218              	.LBB87:
  241:../../daisy_white.cpp ****         switches_state_[keyidx]
-ARM GAS  C:\Users\famil\AppData\Local\Temp\ccR5mGeR.s 			page 34
+ARM GAS  C:\Users\famil\AppData\Local\Temp\ccvqIDi4.s 			page 34
 
 
  1219              		.loc 2 241 24 discriminator 4 view .LVU260
@@ -2038,7 +2038,7 @@ ARM GAS  C:\Users\famil\AppData\Local\Temp\ccR5mGeR.s 			page 1
  1262              		.weak	_ZN5daisy16LedDriverPca9685ILi1ELb1EE6SetLedEif
  1263              		.syntax unified
  1264              		.thumb
-ARM GAS  C:\Users\famil\AppData\Local\Temp\ccR5mGeR.s 			page 35
+ARM GAS  C:\Users\famil\AppData\Local\Temp\ccvqIDi4.s 			page 35
 
 
  1265              		.thumb_func
@@ -2098,7 +2098,7 @@ ARM GAS  C:\Users\famil\AppData\Local\Temp\ccR5mGeR.s 			page 1
   50:../../libdaisy/src/dev/leddriver.h ****     /** Buffer type for the entire DMA buffer. */
   51:../../libdaisy/src/dev/leddriver.h ****     using DmaBuffer = PCA9685TransmitBuffer[numDrivers];
   52:../../libdaisy/src/dev/leddriver.h **** 
-ARM GAS  C:\Users\famil\AppData\Local\Temp\ccR5mGeR.s 			page 36
+ARM GAS  C:\Users\famil\AppData\Local\Temp\ccvqIDi4.s 			page 36
 
 
   53:../../libdaisy/src/dev/leddriver.h ****     /** Initialises the driver. 
@@ -2158,7 +2158,7 @@ ARM GAS  C:\Users\famil\AppData\Local\Temp\ccR5mGeR.s 			page 1
  107:../../libdaisy/src/dev/leddriver.h **** 
  108:../../libdaisy/src/dev/leddriver.h ****     /** Sets a single led to a gamma corrected brightness between 0.0f and 1.0f. */
  109:../../libdaisy/src/dev/leddriver.h ****     void SetLed(int ledIndex, float brightness)
-ARM GAS  C:\Users\famil\AppData\Local\Temp\ccR5mGeR.s 			page 37
+ARM GAS  C:\Users\famil\AppData\Local\Temp\ccvqIDi4.s 			page 37
 
 
  1271              		.loc 5 109 10 is_stmt 1 view -0
@@ -2218,7 +2218,7 @@ ARM GAS  C:\Users\famil\AppData\Local\Temp\ccR5mGeR.s 			page 1
  154:../../libdaisy/src/dev/leddriver.h ****         {
  155:../../libdaisy/src/dev/leddriver.h ****             for(int d = 0; d < numDrivers; d++)
  156:../../libdaisy/src/dev/leddriver.h ****                 for(int ch = 0; ch < 16; ch++)
-ARM GAS  C:\Users\famil\AppData\Local\Temp\ccR5mGeR.s 			page 38
+ARM GAS  C:\Users\famil\AppData\Local\Temp\ccvqIDi4.s 			page 38
 
 
  157:../../libdaisy/src/dev/leddriver.h ****                     draw_buffer_[d].leds[ch].off
@@ -2278,7 +2278,7 @@ ARM GAS  C:\Users\famil\AppData\Local\Temp\ccR5mGeR.s 			page 1
  211:../../libdaisy/src/dev/leddriver.h ****             draw_buffer_[d].leds[ch].off     = startCycle;
  212:../../libdaisy/src/dev/leddriver.h ****             transmit_buffer_[d].registerAddr = PCA9685_LED0;
  213:../../libdaisy/src/dev/leddriver.h ****             transmit_buffer_[d].leds[ch].on  = startCycle;
-ARM GAS  C:\Users\famil\AppData\Local\Temp\ccR5mGeR.s 			page 39
+ARM GAS  C:\Users\famil\AppData\Local\Temp\ccvqIDi4.s 			page 39
 
 
  214:../../libdaisy/src/dev/leddriver.h ****             transmit_buffer_[d].leds[ch].off = startCycle;
@@ -2338,7 +2338,7 @@ ARM GAS  C:\Users\famil\AppData\Local\Temp\ccR5mGeR.s 			page 1
  1287              		.cfi_offset 14, -4
  1288              	.LBB104:
  1289              	.LBB102:
-ARM GAS  C:\Users\famil\AppData\Local\Temp\ccR5mGeR.s 			page 40
+ARM GAS  C:\Users\famil\AppData\Local\Temp\ccvqIDi4.s 			page 40
 
 
  261:../../libdaisy/src/dev/leddriver.h ****     {
@@ -2398,7 +2398,7 @@ ARM GAS  C:\Users\famil\AppData\Local\Temp\ccR5mGeR.s 			page 1
  1332              		.loc 5 129 53 view .LVU289
  1333 0032 C1F30713 		ubfx	r3, r1, #4, #8
  1334 0036 01F00F01 		and	r1, r1, #15
-ARM GAS  C:\Users\famil\AppData\Local\Temp\ccR5mGeR.s 			page 41
+ARM GAS  C:\Users\famil\AppData\Local\Temp\ccvqIDi4.s 			page 41
 
 
  1335              	.LVL118:
@@ -2458,7 +2458,7 @@ ARM GAS  C:\Users\famil\AppData\Local\Temp\ccR5mGeR.s 			page 1
  1379              	.LVL123:
  1380              		.loc 5 262 27 view .LVU301
  1381 0070 D6E7     		b	.L62
-ARM GAS  C:\Users\famil\AppData\Local\Temp\ccR5mGeR.s 			page 42
+ARM GAS  C:\Users\famil\AppData\Local\Temp\ccvqIDi4.s 			page 42
 
 
  1382              	.L67:
@@ -2518,7 +2518,7 @@ ARM GAS  C:\Users\famil\AppData\Local\Temp\ccR5mGeR.s 			page 1
  1429              		.loc 2 340 5 is_stmt 1 view .LVU310
  340:../../daisy_white.cpp ****                                      LED_2_G,
  1430              		.loc 2 340 13 is_stmt 0 view .LVU311
-ARM GAS  C:\Users\famil\AppData\Local\Temp\ccR5mGeR.s 			page 43
+ARM GAS  C:\Users\famil\AppData\Local\Temp\ccvqIDi4.s 			page 43
 
 
  1431 0018 03F10133 		add	r3, r3, #16843009
@@ -2578,7 +2578,7 @@ ARM GAS  C:\Users\famil\AppData\Local\Temp\ccR5mGeR.s 			page 1
  1472              	.LVL130:
  353:../../daisy_white.cpp **** void DaisyWhite::SetGreenLeds(size_t idx, float bright)
  1473              		.loc 2 353 1 view .LVU325
-ARM GAS  C:\Users\famil\AppData\Local\Temp\ccR5mGeR.s 			page 44
+ARM GAS  C:\Users\famil\AppData\Local\Temp\ccvqIDi4.s 			page 44
 
 
  1474 0058 10BD     		pop	{r4, pc}
@@ -2638,7 +2638,7 @@ ARM GAS  C:\Users\famil\AppData\Local\Temp\ccR5mGeR.s 			page 1
  1524 0018 9FED291A 		vldr.32	s2, .L95
  1525 001c F0EE410A 		vmov.f32	s1, s2
  1526              	.L92:
-ARM GAS  C:\Users\famil\AppData\Local\Temp\ccR5mGeR.s 			page 45
+ARM GAS  C:\Users\famil\AppData\Local\Temp\ccvqIDi4.s 			page 45
 
 
  388:../../daisy_white.cpp ****         break;
@@ -2698,7 +2698,7 @@ ARM GAS  C:\Users\famil\AppData\Local\Temp\ccR5mGeR.s 			page 1
  1565              	.L94:
  400:../../daisy_white.cpp ****         break;
  1566              		.loc 2 400 19 view .LVU348
-ARM GAS  C:\Users\famil\AppData\Local\Temp\ccR5mGeR.s 			page 46
+ARM GAS  C:\Users\famil\AppData\Local\Temp\ccvqIDi4.s 			page 46
 
 
  1567 0052 F0EE410A 		vmov.f32	s1, s2
@@ -2758,7 +2758,7 @@ ARM GAS  C:\Users\famil\AppData\Local\Temp\ccR5mGeR.s 			page 1
  1606              	.L78:
  399:../../daisy_white.cpp ****         SetRgbLeds(idx,0.f,0.5f,0.5f);
  1607              		.loc 2 399 5 is_stmt 1 view .LVU364
-ARM GAS  C:\Users\famil\AppData\Local\Temp\ccR5mGeR.s 			page 47
+ARM GAS  C:\Users\famil\AppData\Local\Temp\ccvqIDi4.s 			page 47
 
 
  400:../../daisy_white.cpp ****         break;
@@ -2818,7 +2818,7 @@ ARM GAS  C:\Users\famil\AppData\Local\Temp\ccR5mGeR.s 			page 1
  1646              	.L95:
  1647 00c0 00000000 		.word	0
  1648 00c4 3333333F 		.word	1060320051
-ARM GAS  C:\Users\famil\AppData\Local\Temp\ccR5mGeR.s 			page 48
+ARM GAS  C:\Users\famil\AppData\Local\Temp\ccvqIDi4.s 			page 48
 
 
  1649 00c8 9A99993E 		.word	1050253722
@@ -2878,7 +2878,7 @@ ARM GAS  C:\Users\famil\AppData\Local\Temp\ccR5mGeR.s 			page 1
  1700              		@ frame_needed = 0, uses_anonymous_args = 0
  309:../../daisy_white.cpp ****     {
  1701              		.loc 2 309 5 view .LVU388
-ARM GAS  C:\Users\famil\AppData\Local\Temp\ccR5mGeR.s 			page 49
+ARM GAS  C:\Users\famil\AppData\Local\Temp\ccvqIDi4.s 			page 49
 
 
  1702              	.LBB113:
@@ -2938,7 +2938,7 @@ ARM GAS  C:\Users\famil\AppData\Local\Temp\ccR5mGeR.s 			page 1
  1745              	.LBE116:
  1746              	.LBB117:
  320:../../daisy_white.cpp ****     }
-ARM GAS  C:\Users\famil\AppData\Local\Temp\ccR5mGeR.s 			page 50
+ARM GAS  C:\Users\famil\AppData\Local\Temp\ccvqIDi4.s 			page 50
 
 
  1747              		.loc 2 320 9 is_stmt 1 discriminator 2 view .LVU400
@@ -2998,7 +2998,7 @@ ARM GAS  C:\Users\famil\AppData\Local\Temp\ccR5mGeR.s 			page 1
  356:../../daisy_white.cpp **** }
  1788              		.loc 2 356 23 view .LVU414
  1789 0046 04F53070 		add	r0, r4, #704
-ARM GAS  C:\Users\famil\AppData\Local\Temp\ccR5mGeR.s 			page 51
+ARM GAS  C:\Users\famil\AppData\Local\Temp\ccvqIDi4.s 			page 51
 
 
  1790 004a FFF7FEFF 		bl	_ZN5daisy16LedDriverPca9685ILi1ELb1EE6SetLedEif
@@ -3058,7 +3058,7 @@ ARM GAS  C:\Users\famil\AppData\Local\Temp\ccR5mGeR.s 			page 1
  1838 0012 0F30     		adds	r0, r0, #15
  1839              	.LVL148:
  223:../../libdaisy/src/dev/leddriver.h ****             oe_pin_gpio_.mode = DSY_GPIO_MODE_OUTPUT_PP;
-ARM GAS  C:\Users\famil\AppData\Local\Temp\ccR5mGeR.s 			page 52
+ARM GAS  C:\Users\famil\AppData\Local\Temp\ccvqIDi4.s 			page 52
 
 
  1840              		.loc 5 223 13 view .LVU423
@@ -3118,7 +3118,7 @@ ARM GAS  C:\Users\famil\AppData\Local\Temp\ccR5mGeR.s 			page 1
  236:../../libdaisy/src/dev/leddriver.h ****             i2c_.TransmitBlocking(address, buffer, 2, 1);
  1881              		.loc 5 236 23 view .LVU437
  1882 0044 8DF81550 		strb	r5, [sp, #21]
-ARM GAS  C:\Users\famil\AppData\Local\Temp\ccR5mGeR.s 			page 53
+ARM GAS  C:\Users\famil\AppData\Local\Temp\ccvqIDi4.s 			page 53
 
 
  237:../../libdaisy/src/dev/leddriver.h ****             System::Delay(20);
@@ -3178,7 +3178,7 @@ ARM GAS  C:\Users\famil\AppData\Local\Temp\ccR5mGeR.s 			page 1
  1923              		.loc 5 247 26 view .LVU451
  1924 0086 1420     		movs	r0, #20
  1925 0088 FFF7FEFF 		bl	_ZN5daisy6System5DelayEm
-ARM GAS  C:\Users\famil\AppData\Local\Temp\ccR5mGeR.s 			page 54
+ARM GAS  C:\Users\famil\AppData\Local\Temp\ccvqIDi4.s 			page 54
 
 
  1926              	.LVL159:
@@ -3238,7 +3238,7 @@ ARM GAS  C:\Users\famil\AppData\Local\Temp\ccR5mGeR.s 			page 1
   45:../../daisy_white.cpp ****     seed.Init(boost);
  1971              		.loc 2 45 5 view .LVU463
   44:../../daisy_white.cpp ****     seed.Configure();
-ARM GAS  C:\Users\famil\AppData\Local\Temp\ccR5mGeR.s 			page 55
+ARM GAS  C:\Users\famil\AppData\Local\Temp\ccvqIDi4.s 			page 55
 
 
  1972              		.loc 2 44 1 is_stmt 0 view .LVU464
@@ -3298,7 +3298,7 @@ ARM GAS  C:\Users\famil\AppData\Local\Temp\ccR5mGeR.s 			page 1
  2014 002c 0022     		movs	r2, #0
  2015 002e 04A9     		add	r1, sp, #16
   52:../../daisy_white.cpp ****     gate_in[0].Init(&gateIn1_gpio,false);
-ARM GAS  C:\Users\famil\AppData\Local\Temp\ccR5mGeR.s 			page 56
+ARM GAS  C:\Users\famil\AppData\Local\Temp\ccvqIDi4.s 			page 56
 
 
  2016              		.loc 2 52 57 view .LVU477
@@ -3358,7 +3358,7 @@ ARM GAS  C:\Users\famil\AppData\Local\Temp\ccR5mGeR.s 			page 1
  2061 008c 1020     		movs	r0, #16
  2062 008e FFF7FEFF 		bl	_ZN5daisy9DaisySeed6GetPinEh
  2063              	.LVL173:
-ARM GAS  C:\Users\famil\AppData\Local\Temp\ccR5mGeR.s 			page 57
+ARM GAS  C:\Users\famil\AppData\Local\Temp\ccvqIDi4.s 			page 57
 
 
  2064 0092 ADF82800 		strh	r0, [sp, #40]	@ movhi
@@ -3418,7 +3418,7 @@ ARM GAS  C:\Users\famil\AppData\Local\Temp\ccR5mGeR.s 			page 1
  2114              		.loc 2 77 18 is_stmt 0 view .LVU490
  2115 0110 0623     		movs	r3, #6
  2116 0112 0322     		movs	r2, #3
-ARM GAS  C:\Users\famil\AppData\Local\Temp\ccR5mGeR.s 			page 58
+ARM GAS  C:\Users\famil\AppData\Local\Temp\ccvqIDi4.s 			page 58
 
 
  2117 0114 21A9     		add	r1, sp, #132
@@ -3478,7 +3478,7 @@ ARM GAS  C:\Users\famil\AppData\Local\Temp\ccR5mGeR.s 			page 1
  2160              	.L113:
   86:../../daisy_white.cpp ****             cv[i-8].InitBipolarCv(seed.adc.GetMuxPtr(1, i-8), AudioCallbackRate()); 
  2161              		.loc 2 86 16 is_stmt 1 view .LVU502
-ARM GAS  C:\Users\famil\AppData\Local\Temp\ccR5mGeR.s 			page 59
+ARM GAS  C:\Users\famil\AppData\Local\Temp\ccvqIDi4.s 			page 59
 
 
  2162 0144 A5F10803 		sub	r3, r5, #8
@@ -3538,7 +3538,7 @@ ARM GAS  C:\Users\famil\AppData\Local\Temp\ccR5mGeR.s 			page 1
  2205              	.LBI159:
  2206              		.file 6 "../../libdaisy/src/per/i2c.h"
    1:../../libdaisy/src/per/i2c.h **** #pragma once
-ARM GAS  C:\Users\famil\AppData\Local\Temp\ccR5mGeR.s 			page 60
+ARM GAS  C:\Users\famil\AppData\Local\Temp\ccvqIDi4.s 			page 60
 
 
    2:../../libdaisy/src/per/i2c.h **** #include "daisy_core.h"
@@ -3598,7 +3598,7 @@ ARM GAS  C:\Users\famil\AppData\Local\Temp\ccR5mGeR.s 			page 1
   56:../../libdaisy/src/per/i2c.h ****         Peripheral periph; /**< & */
   57:../../libdaisy/src/per/i2c.h ****         struct
   58:../../libdaisy/src/per/i2c.h ****         {
-ARM GAS  C:\Users\famil\AppData\Local\Temp\ccR5mGeR.s 			page 61
+ARM GAS  C:\Users\famil\AppData\Local\Temp\ccvqIDi4.s 			page 61
 
 
   59:../../libdaisy/src/per/i2c.h ****             dsy_gpio_pin scl; /**< & */
@@ -3658,7 +3658,7 @@ ARM GAS  C:\Users\famil\AppData\Local\Temp\ccR5mGeR.s 			page 1
  2234              	.LVL197:
   98:../../daisy_white.cpp **** 
  2235              		.loc 2 98 5 is_stmt 1 view .LVU522
-ARM GAS  C:\Users\famil\AppData\Local\Temp\ccR5mGeR.s 			page 62
+ARM GAS  C:\Users\famil\AppData\Local\Temp\ccvqIDi4.s 			page 62
 
 
  2236              	.LBB165:
@@ -3718,7 +3718,7 @@ ARM GAS  C:\Users\famil\AppData\Local\Temp\ccR5mGeR.s 			page 1
  2276              		.loc 5 202 10 is_stmt 1 view .LVU536
  2277              	.LBB169:
  204:../../libdaisy/src/dev/leddriver.h ****         {
-ARM GAS  C:\Users\famil\AppData\Local\Temp\ccR5mGeR.s 			page 63
+ARM GAS  C:\Users\famil\AppData\Local\Temp\ccvqIDi4.s 			page 63
 
 
  2278              		.loc 5 204 30 view .LVU537
@@ -3778,7 +3778,7 @@ ARM GAS  C:\Users\famil\AppData\Local\Temp\ccR5mGeR.s 			page 1
  204:../../libdaisy/src/dev/leddriver.h ****         {
  2319              		.loc 5 204 30 view .LVU551
  2320 01da E5D1     		bne	.L117
-ARM GAS  C:\Users\famil\AppData\Local\Temp\ccR5mGeR.s 			page 64
+ARM GAS  C:\Users\famil\AppData\Local\Temp\ccvqIDi4.s 			page 64
 
 
  2321              	.LVL205:
@@ -3838,7 +3838,7 @@ ARM GAS  C:\Users\famil\AppData\Local\Temp\ccR5mGeR.s 			page 1
  2361              	.LBE181:
  104:../../daisy_white.cpp ****     switches_sr_.Init(switches_cfg);
  2362              		.loc 2 104 53 view .LVU566
-ARM GAS  C:\Users\famil\AppData\Local\Temp\ccR5mGeR.s 			page 65
+ARM GAS  C:\Users\famil\AppData\Local\Temp\ccvqIDi4.s 			page 65
 
 
  2363 01fa FFF7FEFF 		bl	_ZN5daisy9DaisySeed6GetPinEh
@@ -3898,7 +3898,7 @@ ARM GAS  C:\Users\famil\AppData\Local\Temp\ccR5mGeR.s 			page 1
   60:../../libdaisy/src/dev/sr_4021.h ****         latch_.pull = DSY_GPIO_NOPULL;
  2402              		.loc 4 60 21 view .LVU582
  2403 023c 84F8D075 		strb	r7, [r4, #1488]
-ARM GAS  C:\Users\famil\AppData\Local\Temp\ccR5mGeR.s 			page 66
+ARM GAS  C:\Users\famil\AppData\Local\Temp\ccvqIDi4.s 			page 66
 
 
   63:../../libdaisy/src/dev/sr_4021.h ****         for(size_t i = 0; i < num_parallel; i++)
@@ -3958,7 +3958,7 @@ ARM GAS  C:\Users\famil\AppData\Local\Temp\ccR5mGeR.s 			page 1
  2441 0268 0223     		movs	r3, #2
  110:../../daisy_white.cpp ****     cfg.chn        = DacHandle::Channel::BOTH;
  2442              		.loc 2 110 20 view .LVU600
-ARM GAS  C:\Users\famil\AppData\Local\Temp\ccR5mGeR.s 			page 67
+ARM GAS  C:\Users\famil\AppData\Local\Temp\ccvqIDi4.s 			page 67
 
 
  2443 026a 1896     		str	r6, [sp, #96]
@@ -4018,7 +4018,7 @@ ARM GAS  C:\Users\famil\AppData\Local\Temp\ccR5mGeR.s 			page 1
  2481 0298 FFF7FEFF 		bl	_ZN5daisy9DaisySeed6GetPinEh
  2482              	.LVL221:
  2483 029c ADF84800 		strh	r0, [sp, #72]	@ movhi
-ARM GAS  C:\Users\famil\AppData\Local\Temp\ccR5mGeR.s 			page 68
+ARM GAS  C:\Users\famil\AppData\Local\Temp\ccvqIDi4.s 			page 68
 
 
  2484 02a0 2846     		mov	r0, r5
@@ -4078,7 +4078,7 @@ ARM GAS  C:\Users\famil\AppData\Local\Temp\ccR5mGeR.s 			page 1
  127:../../daisy_white.cpp ****     dsy_gpio_init(&gate_out[1]);
  2521              		.loc 2 127 49 is_stmt 0 view .LVU634
  2522 02d0 0E20     		movs	r0, #14
-ARM GAS  C:\Users\famil\AppData\Local\Temp\ccR5mGeR.s 			page 69
+ARM GAS  C:\Users\famil\AppData\Local\Temp\ccvqIDi4.s 			page 69
 
 
  2523 02d2 FFF7FEFF 		bl	_ZN5daisy9DaisySeed6GetPinEh
@@ -4138,7 +4138,7 @@ ARM GAS  C:\Users\famil\AppData\Local\Temp\ccR5mGeR.s 			page 1
  2566 02fe DFED030A 		vldr.32	s1, .L123
  2567 0302 A6F58070 		sub	r0, r6, #256
  2568 0306 1A46     		mov	r2, r3
-ARM GAS  C:\Users\famil\AppData\Local\Temp\ccR5mGeR.s 			page 70
+ARM GAS  C:\Users\famil\AppData\Local\Temp\ccvqIDi4.s 			page 70
 
 
  2569 0308 0399     		ldr	r1, [sp, #12]
@@ -4198,7 +4198,7 @@ ARM GAS  C:\Users\famil\AppData\Local\Temp\ccR5mGeR.s 			page 1
  2617 0012 03DD     		ble	.L126
  172:../../libdaisy/src/dev/leddriver.h ****             return;
  2618              		.loc 5 172 33 view .LVU654
-ARM GAS  C:\Users\famil\AppData\Local\Temp\ccR5mGeR.s 			page 71
+ARM GAS  C:\Users\famil\AppData\Local\Temp\ccvqIDi4.s 			page 71
 
 
  2619 0014 FF23     		movs	r3, #255
@@ -4258,7 +4258,7 @@ ARM GAS  C:\Users\famil\AppData\Local\Temp\ccR5mGeR.s 			page 1
  2663 0040 EAD0     		beq	.L125
  187:../../libdaisy/src/dev/leddriver.h ****         }
  2664              		.loc 5 187 22 view .LVU665
-ARM GAS  C:\Users\famil\AppData\Local\Temp\ccR5mGeR.s 			page 72
+ARM GAS  C:\Users\famil\AppData\Local\Temp\ccvqIDi4.s 			page 72
 
 
  2665 0042 2046     		mov	r0, r4
@@ -4318,7 +4318,7 @@ ARM GAS  C:\Users\famil\AppData\Local\Temp\ccR5mGeR.s 			page 1
  2714              		.loc 2 326 1 is_stmt 0 view .LVU672
  2715 0000 70B5     		push	{r4, r5, r6, lr}
  2716              		.cfi_def_cfa_offset 16
-ARM GAS  C:\Users\famil\AppData\Local\Temp\ccR5mGeR.s 			page 73
+ARM GAS  C:\Users\famil\AppData\Local\Temp\ccvqIDi4.s 			page 73
 
 
  2717              		.cfi_offset 4, -16
@@ -4378,7 +4378,7 @@ ARM GAS  C:\Users\famil\AppData\Local\Temp\ccR5mGeR.s 			page 1
  156:../../libdaisy/src/dev/leddriver.h ****                     draw_buffer_[d].leds[ch].off
  2758              		.loc 5 156 17 view .LVU686
  2759 0026 0133     		adds	r3, r3, #1
-ARM GAS  C:\Users\famil\AppData\Local\Temp\ccR5mGeR.s 			page 74
+ARM GAS  C:\Users\famil\AppData\Local\Temp\ccvqIDi4.s 			page 74
 
 
  2760              	.LVL246:
@@ -4438,7 +4438,7 @@ ARM GAS  C:\Users\famil\AppData\Local\Temp\ccR5mGeR.s 			page 1
  328:../../daisy_white.cpp ****     {
  2799              		.loc 2 328 25 discriminator 2 view .LVU702
  2800 004a AC42     		cmp	r4, r5
-ARM GAS  C:\Users\famil\AppData\Local\Temp\ccR5mGeR.s 			page 75
+ARM GAS  C:\Users\famil\AppData\Local\Temp\ccvqIDi4.s 			page 75
 
 
  2801 004c F9D1     		bne	.L136
@@ -4498,7 +4498,7 @@ ARM GAS  C:\Users\famil\AppData\Local\Temp\ccR5mGeR.s 			page 1
  2847              		@ frame_needed = 0, uses_anonymous_args = 0
  2848              		@ link register save eliminated.
  2849              	.LBB209:
-ARM GAS  C:\Users\famil\AppData\Local\Temp\ccR5mGeR.s 			page 76
+ARM GAS  C:\Users\famil\AppData\Local\Temp\ccvqIDi4.s 			page 76
 
 
  2850              	.LBI209:
@@ -4558,7 +4558,7 @@ ARM GAS  C:\Users\famil\AppData\Local\Temp\ccR5mGeR.s 			page 1
  2895              		.align	2
  2896 0000 00000000 		.word	_GLOBAL__sub_I__ZN5white10DaisyWhite4InitEb(target1)
  2897              		.section	.rodata
-ARM GAS  C:\Users\famil\AppData\Local\Temp\ccR5mGeR.s 			page 77
+ARM GAS  C:\Users\famil\AppData\Local\Temp\ccvqIDi4.s 			page 77
 
 
  2898              		.align	2
@@ -4618,7 +4618,7 @@ ARM GAS  C:\Users\famil\AppData\Local\Temp\ccR5mGeR.s 			page 1
  2950              		.file 23 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2021.10\\arm-none-eabi\\include\
  2951              		.file 24 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2021.10\\arm-none-eabi\\include\
  2952              		.file 25 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2021.10\\arm-none-eabi\\include\
-ARM GAS  C:\Users\famil\AppData\Local\Temp\ccR5mGeR.s 			page 78
+ARM GAS  C:\Users\famil\AppData\Local\Temp\ccvqIDi4.s 			page 78
 
 
  2953              		.file 26 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2021.10\\arm-none-eabi\\include\
@@ -4648,127 +4648,127 @@ ARM GAS  C:\Users\famil\AppData\Local\Temp\ccR5mGeR.s 			page 1
  2977              		.file 50 "../../daisy_white.h"
  2978              		.file 51 "../../libdaisy/src/dev/sr_595.h"
  2979              		.file 52 "<built-in>"
-ARM GAS  C:\Users\famil\AppData\Local\Temp\ccR5mGeR.s 			page 79
+ARM GAS  C:\Users\famil\AppData\Local\Temp\ccvqIDi4.s 			page 79
 
 
 DEFINED SYMBOLS
                             *ABS*:00000000 daisy_white.cpp
-C:\Users\famil\AppData\Local\Temp\ccR5mGeR.s:19     .text._ZN5daisy6GateIn5StateEv:00000000 $t
-C:\Users\famil\AppData\Local\Temp\ccR5mGeR.s:25     .text._ZN5daisy6GateIn5StateEv:00000000 _ZN5daisy6GateIn5StateEv
-C:\Users\famil\AppData\Local\Temp\ccR5mGeR.s:73     .text._ZN5white10DaisyWhite15AudioSampleRateEv:00000000 $t
-C:\Users\famil\AppData\Local\Temp\ccR5mGeR.s:79     .text._ZN5white10DaisyWhite15AudioSampleRateEv:00000000 _ZN5white10DaisyWhite15AudioSampleRateEv
-C:\Users\famil\AppData\Local\Temp\ccR5mGeR.s:97     .text._ZN5white10DaisyWhite14AudioBlockSizeEv:00000000 $t
-C:\Users\famil\AppData\Local\Temp\ccR5mGeR.s:103    .text._ZN5white10DaisyWhite14AudioBlockSizeEv:00000000 _ZN5white10DaisyWhite14AudioBlockSizeEv
-C:\Users\famil\AppData\Local\Temp\ccR5mGeR.s:120    .text._ZN5white10DaisyWhite17AudioCallbackRateEv:00000000 $t
-C:\Users\famil\AppData\Local\Temp\ccR5mGeR.s:126    .text._ZN5white10DaisyWhite17AudioCallbackRateEv:00000000 _ZN5white10DaisyWhite17AudioCallbackRateEv
-C:\Users\famil\AppData\Local\Temp\ccR5mGeR.s:143    .text._ZN5white10DaisyWhite10StartAudioEPFvPKPKfPPfjE:00000000 $t
-C:\Users\famil\AppData\Local\Temp\ccR5mGeR.s:149    .text._ZN5white10DaisyWhite10StartAudioEPFvPKPKfPPfjE:00000000 _ZN5white10DaisyWhite10StartAudioEPFvPKPKfPPfjE
-C:\Users\famil\AppData\Local\Temp\ccR5mGeR.s:166    .text._ZN5white10DaisyWhite10StartAudioEPFvPKfPfjE:00000000 $t
-C:\Users\famil\AppData\Local\Temp\ccR5mGeR.s:172    .text._ZN5white10DaisyWhite10StartAudioEPFvPKfPfjE:00000000 _ZN5white10DaisyWhite10StartAudioEPFvPKfPfjE
-C:\Users\famil\AppData\Local\Temp\ccR5mGeR.s:189    .text._ZN5white10DaisyWhite9StopAudioEv:00000000 $t
-C:\Users\famil\AppData\Local\Temp\ccR5mGeR.s:195    .text._ZN5white10DaisyWhite9StopAudioEv:00000000 _ZN5white10DaisyWhite9StopAudioEv
-C:\Users\famil\AppData\Local\Temp\ccR5mGeR.s:212    .text._ZN5white10DaisyWhite19ChangeAudioCallbackEPFvPKPKfPPfjE:00000000 $t
-C:\Users\famil\AppData\Local\Temp\ccR5mGeR.s:218    .text._ZN5white10DaisyWhite19ChangeAudioCallbackEPFvPKPKfPPfjE:00000000 _ZN5white10DaisyWhite19ChangeAudioCallbackEPFvPKPKfPPfjE
-C:\Users\famil\AppData\Local\Temp\ccR5mGeR.s:235    .text._ZN5white10DaisyWhite19ChangeAudioCallbackEPFvPKfPfjE:00000000 $t
-C:\Users\famil\AppData\Local\Temp\ccR5mGeR.s:241    .text._ZN5white10DaisyWhite19ChangeAudioCallbackEPFvPKfPfjE:00000000 _ZN5white10DaisyWhite19ChangeAudioCallbackEPFvPKfPfjE
-C:\Users\famil\AppData\Local\Temp\ccR5mGeR.s:258    .text._ZN5white10DaisyWhite8StartAdcEv:00000000 $t
-C:\Users\famil\AppData\Local\Temp\ccR5mGeR.s:264    .text._ZN5white10DaisyWhite8StartAdcEv:00000000 _ZN5white10DaisyWhite8StartAdcEv
-C:\Users\famil\AppData\Local\Temp\ccR5mGeR.s:284    .text._ZN5white10DaisyWhite7StopAdcEv:00000000 $t
-C:\Users\famil\AppData\Local\Temp\ccR5mGeR.s:290    .text._ZN5white10DaisyWhite7StopAdcEv:00000000 _ZN5white10DaisyWhite7StopAdcEv
-C:\Users\famil\AppData\Local\Temp\ccR5mGeR.s:310    .text._ZN5white10DaisyWhite8StartDacEv:00000000 $t
-C:\Users\famil\AppData\Local\Temp\ccR5mGeR.s:316    .text._ZN5white10DaisyWhite8StartDacEv:00000000 _ZN5white10DaisyWhite8StartDacEv
-C:\Users\famil\AppData\Local\Temp\ccR5mGeR.s:330    .text._ZN5white10DaisyWhite21ProcessAnalogControlsEv:00000000 $t
-C:\Users\famil\AppData\Local\Temp\ccR5mGeR.s:336    .text._ZN5white10DaisyWhite21ProcessAnalogControlsEv:00000000 _ZN5white10DaisyWhite21ProcessAnalogControlsEv
-C:\Users\famil\AppData\Local\Temp\ccR5mGeR.s:399    .text._ZN5white10DaisyWhite7GateIn1Ev:00000000 $t
-C:\Users\famil\AppData\Local\Temp\ccR5mGeR.s:405    .text._ZN5white10DaisyWhite7GateIn1Ev:00000000 _ZN5white10DaisyWhite7GateIn1Ev
-C:\Users\famil\AppData\Local\Temp\ccR5mGeR.s:433    .text._ZN5white10DaisyWhite7GateIn2Ev:00000000 $t
-C:\Users\famil\AppData\Local\Temp\ccR5mGeR.s:439    .text._ZN5white10DaisyWhite7GateIn2Ev:00000000 _ZN5white10DaisyWhite7GateIn2Ev
-C:\Users\famil\AppData\Local\Temp\ccR5mGeR.s:467    .text._ZN5white10DaisyWhite7TrigIn1Ev:00000000 $t
-C:\Users\famil\AppData\Local\Temp\ccR5mGeR.s:473    .text._ZN5white10DaisyWhite7TrigIn1Ev:00000000 _ZN5white10DaisyWhite7TrigIn1Ev
-C:\Users\famil\AppData\Local\Temp\ccR5mGeR.s:493    .text._ZN5white10DaisyWhite7TrigIn2Ev:00000000 $t
-C:\Users\famil\AppData\Local\Temp\ccR5mGeR.s:499    .text._ZN5white10DaisyWhite7TrigIn2Ev:00000000 _ZN5white10DaisyWhite7TrigIn2Ev
-C:\Users\famil\AppData\Local\Temp\ccR5mGeR.s:519    .text._ZNK5white10DaisyWhite12GetKnobValueEi:00000000 $t
-C:\Users\famil\AppData\Local\Temp\ccR5mGeR.s:525    .text._ZNK5white10DaisyWhite12GetKnobValueEi:00000000 _ZNK5white10DaisyWhite12GetKnobValueEi
-C:\Users\famil\AppData\Local\Temp\ccR5mGeR.s:556    .text._ZNK5white10DaisyWhite10GetCvValueEi:00000000 $t
-C:\Users\famil\AppData\Local\Temp\ccR5mGeR.s:562    .text._ZNK5white10DaisyWhite10GetCvValueEi:00000000 _ZNK5white10DaisyWhite10GetCvValueEi
-C:\Users\famil\AppData\Local\Temp\ccR5mGeR.s:592    .text._ZN5white10DaisyWhite5GetCvEj:00000000 $t
-C:\Users\famil\AppData\Local\Temp\ccR5mGeR.s:598    .text._ZN5white10DaisyWhite5GetCvEj:00000000 _ZN5white10DaisyWhite5GetCvEj
-C:\Users\famil\AppData\Local\Temp\ccR5mGeR.s:623    .text._ZN5white10DaisyWhite7DelayMsEj:00000000 $t
-C:\Users\famil\AppData\Local\Temp\ccR5mGeR.s:629    .text._ZN5white10DaisyWhite7DelayMsEj:00000000 _ZN5white10DaisyWhite7DelayMsEj
-C:\Users\famil\AppData\Local\Temp\ccR5mGeR.s:646    .text._ZN5white10DaisyWhite17SetHidUpdateRatesEv:00000000 $t
-C:\Users\famil\AppData\Local\Temp\ccR5mGeR.s:652    .text._ZN5white10DaisyWhite17SetHidUpdateRatesEv:00000000 _ZN5white10DaisyWhite17SetHidUpdateRatesEv
-C:\Users\famil\AppData\Local\Temp\ccR5mGeR.s:738    .text._ZN5white10DaisyWhite18SetAudioSampleRateEN5daisy9SaiHandle6Config10SampleRateE:00000000 $t
-C:\Users\famil\AppData\Local\Temp\ccR5mGeR.s:744    .text._ZN5white10DaisyWhite18SetAudioSampleRateEN5daisy9SaiHandle6Config10SampleRateE:00000000 _ZN5white10DaisyWhite18SetAudioSampleRateEN5daisy9SaiHandle6Config10SampleRateE
-C:\Users\famil\AppData\Local\Temp\ccR5mGeR.s:779    .text._ZN5white10DaisyWhite17SetAudioBlockSizeEj:00000000 $t
-C:\Users\famil\AppData\Local\Temp\ccR5mGeR.s:785    .text._ZN5white10DaisyWhite17SetAudioBlockSizeEj:00000000 _ZN5white10DaisyWhite17SetAudioBlockSizeEj
-C:\Users\famil\AppData\Local\Temp\ccR5mGeR.s:820    .text._ZN5white10DaisyWhite9SetCvOut1Et:00000000 $t
-C:\Users\famil\AppData\Local\Temp\ccR5mGeR.s:826    .text._ZN5white10DaisyWhite9SetCvOut1Et:00000000 _ZN5white10DaisyWhite9SetCvOut1Et
-C:\Users\famil\AppData\Local\Temp\ccR5mGeR.s:851    .text._ZN5white10DaisyWhite9SetCvOut2Et:00000000 $t
-C:\Users\famil\AppData\Local\Temp\ccR5mGeR.s:857    .text._ZN5white10DaisyWhite9SetCvOut2Et:00000000 _ZN5white10DaisyWhite9SetCvOut2Et
-C:\Users\famil\AppData\Local\Temp\ccR5mGeR.s:882    .text._ZNK5white10DaisyWhite11SwitchStateEj:00000000 $t
-C:\Users\famil\AppData\Local\Temp\ccR5mGeR.s:888    .text._ZNK5white10DaisyWhite11SwitchStateEj:00000000 _ZNK5white10DaisyWhite11SwitchStateEj
-C:\Users\famil\AppData\Local\Temp\ccR5mGeR.s:911    .text._ZNK5white10DaisyWhite16SwitchRisingEdgeEj:00000000 $t
-ARM GAS  C:\Users\famil\AppData\Local\Temp\ccR5mGeR.s 			page 80
+C:\Users\famil\AppData\Local\Temp\ccvqIDi4.s:19     .text._ZN5daisy6GateIn5StateEv:00000000 $t
+C:\Users\famil\AppData\Local\Temp\ccvqIDi4.s:25     .text._ZN5daisy6GateIn5StateEv:00000000 _ZN5daisy6GateIn5StateEv
+C:\Users\famil\AppData\Local\Temp\ccvqIDi4.s:73     .text._ZN5white10DaisyWhite15AudioSampleRateEv:00000000 $t
+C:\Users\famil\AppData\Local\Temp\ccvqIDi4.s:79     .text._ZN5white10DaisyWhite15AudioSampleRateEv:00000000 _ZN5white10DaisyWhite15AudioSampleRateEv
+C:\Users\famil\AppData\Local\Temp\ccvqIDi4.s:97     .text._ZN5white10DaisyWhite14AudioBlockSizeEv:00000000 $t
+C:\Users\famil\AppData\Local\Temp\ccvqIDi4.s:103    .text._ZN5white10DaisyWhite14AudioBlockSizeEv:00000000 _ZN5white10DaisyWhite14AudioBlockSizeEv
+C:\Users\famil\AppData\Local\Temp\ccvqIDi4.s:120    .text._ZN5white10DaisyWhite17AudioCallbackRateEv:00000000 $t
+C:\Users\famil\AppData\Local\Temp\ccvqIDi4.s:126    .text._ZN5white10DaisyWhite17AudioCallbackRateEv:00000000 _ZN5white10DaisyWhite17AudioCallbackRateEv
+C:\Users\famil\AppData\Local\Temp\ccvqIDi4.s:143    .text._ZN5white10DaisyWhite10StartAudioEPFvPKPKfPPfjE:00000000 $t
+C:\Users\famil\AppData\Local\Temp\ccvqIDi4.s:149    .text._ZN5white10DaisyWhite10StartAudioEPFvPKPKfPPfjE:00000000 _ZN5white10DaisyWhite10StartAudioEPFvPKPKfPPfjE
+C:\Users\famil\AppData\Local\Temp\ccvqIDi4.s:166    .text._ZN5white10DaisyWhite10StartAudioEPFvPKfPfjE:00000000 $t
+C:\Users\famil\AppData\Local\Temp\ccvqIDi4.s:172    .text._ZN5white10DaisyWhite10StartAudioEPFvPKfPfjE:00000000 _ZN5white10DaisyWhite10StartAudioEPFvPKfPfjE
+C:\Users\famil\AppData\Local\Temp\ccvqIDi4.s:189    .text._ZN5white10DaisyWhite9StopAudioEv:00000000 $t
+C:\Users\famil\AppData\Local\Temp\ccvqIDi4.s:195    .text._ZN5white10DaisyWhite9StopAudioEv:00000000 _ZN5white10DaisyWhite9StopAudioEv
+C:\Users\famil\AppData\Local\Temp\ccvqIDi4.s:212    .text._ZN5white10DaisyWhite19ChangeAudioCallbackEPFvPKPKfPPfjE:00000000 $t
+C:\Users\famil\AppData\Local\Temp\ccvqIDi4.s:218    .text._ZN5white10DaisyWhite19ChangeAudioCallbackEPFvPKPKfPPfjE:00000000 _ZN5white10DaisyWhite19ChangeAudioCallbackEPFvPKPKfPPfjE
+C:\Users\famil\AppData\Local\Temp\ccvqIDi4.s:235    .text._ZN5white10DaisyWhite19ChangeAudioCallbackEPFvPKfPfjE:00000000 $t
+C:\Users\famil\AppData\Local\Temp\ccvqIDi4.s:241    .text._ZN5white10DaisyWhite19ChangeAudioCallbackEPFvPKfPfjE:00000000 _ZN5white10DaisyWhite19ChangeAudioCallbackEPFvPKfPfjE
+C:\Users\famil\AppData\Local\Temp\ccvqIDi4.s:258    .text._ZN5white10DaisyWhite8StartAdcEv:00000000 $t
+C:\Users\famil\AppData\Local\Temp\ccvqIDi4.s:264    .text._ZN5white10DaisyWhite8StartAdcEv:00000000 _ZN5white10DaisyWhite8StartAdcEv
+C:\Users\famil\AppData\Local\Temp\ccvqIDi4.s:284    .text._ZN5white10DaisyWhite7StopAdcEv:00000000 $t
+C:\Users\famil\AppData\Local\Temp\ccvqIDi4.s:290    .text._ZN5white10DaisyWhite7StopAdcEv:00000000 _ZN5white10DaisyWhite7StopAdcEv
+C:\Users\famil\AppData\Local\Temp\ccvqIDi4.s:310    .text._ZN5white10DaisyWhite8StartDacEv:00000000 $t
+C:\Users\famil\AppData\Local\Temp\ccvqIDi4.s:316    .text._ZN5white10DaisyWhite8StartDacEv:00000000 _ZN5white10DaisyWhite8StartDacEv
+C:\Users\famil\AppData\Local\Temp\ccvqIDi4.s:330    .text._ZN5white10DaisyWhite21ProcessAnalogControlsEv:00000000 $t
+C:\Users\famil\AppData\Local\Temp\ccvqIDi4.s:336    .text._ZN5white10DaisyWhite21ProcessAnalogControlsEv:00000000 _ZN5white10DaisyWhite21ProcessAnalogControlsEv
+C:\Users\famil\AppData\Local\Temp\ccvqIDi4.s:399    .text._ZN5white10DaisyWhite7GateIn1Ev:00000000 $t
+C:\Users\famil\AppData\Local\Temp\ccvqIDi4.s:405    .text._ZN5white10DaisyWhite7GateIn1Ev:00000000 _ZN5white10DaisyWhite7GateIn1Ev
+C:\Users\famil\AppData\Local\Temp\ccvqIDi4.s:433    .text._ZN5white10DaisyWhite7GateIn2Ev:00000000 $t
+C:\Users\famil\AppData\Local\Temp\ccvqIDi4.s:439    .text._ZN5white10DaisyWhite7GateIn2Ev:00000000 _ZN5white10DaisyWhite7GateIn2Ev
+C:\Users\famil\AppData\Local\Temp\ccvqIDi4.s:467    .text._ZN5white10DaisyWhite7TrigIn1Ev:00000000 $t
+C:\Users\famil\AppData\Local\Temp\ccvqIDi4.s:473    .text._ZN5white10DaisyWhite7TrigIn1Ev:00000000 _ZN5white10DaisyWhite7TrigIn1Ev
+C:\Users\famil\AppData\Local\Temp\ccvqIDi4.s:493    .text._ZN5white10DaisyWhite7TrigIn2Ev:00000000 $t
+C:\Users\famil\AppData\Local\Temp\ccvqIDi4.s:499    .text._ZN5white10DaisyWhite7TrigIn2Ev:00000000 _ZN5white10DaisyWhite7TrigIn2Ev
+C:\Users\famil\AppData\Local\Temp\ccvqIDi4.s:519    .text._ZNK5white10DaisyWhite12GetKnobValueEi:00000000 $t
+C:\Users\famil\AppData\Local\Temp\ccvqIDi4.s:525    .text._ZNK5white10DaisyWhite12GetKnobValueEi:00000000 _ZNK5white10DaisyWhite12GetKnobValueEi
+C:\Users\famil\AppData\Local\Temp\ccvqIDi4.s:556    .text._ZNK5white10DaisyWhite10GetCvValueEi:00000000 $t
+C:\Users\famil\AppData\Local\Temp\ccvqIDi4.s:562    .text._ZNK5white10DaisyWhite10GetCvValueEi:00000000 _ZNK5white10DaisyWhite10GetCvValueEi
+C:\Users\famil\AppData\Local\Temp\ccvqIDi4.s:592    .text._ZN5white10DaisyWhite5GetCvEj:00000000 $t
+C:\Users\famil\AppData\Local\Temp\ccvqIDi4.s:598    .text._ZN5white10DaisyWhite5GetCvEj:00000000 _ZN5white10DaisyWhite5GetCvEj
+C:\Users\famil\AppData\Local\Temp\ccvqIDi4.s:623    .text._ZN5white10DaisyWhite7DelayMsEj:00000000 $t
+C:\Users\famil\AppData\Local\Temp\ccvqIDi4.s:629    .text._ZN5white10DaisyWhite7DelayMsEj:00000000 _ZN5white10DaisyWhite7DelayMsEj
+C:\Users\famil\AppData\Local\Temp\ccvqIDi4.s:646    .text._ZN5white10DaisyWhite17SetHidUpdateRatesEv:00000000 $t
+C:\Users\famil\AppData\Local\Temp\ccvqIDi4.s:652    .text._ZN5white10DaisyWhite17SetHidUpdateRatesEv:00000000 _ZN5white10DaisyWhite17SetHidUpdateRatesEv
+C:\Users\famil\AppData\Local\Temp\ccvqIDi4.s:738    .text._ZN5white10DaisyWhite18SetAudioSampleRateEN5daisy9SaiHandle6Config10SampleRateE:00000000 $t
+C:\Users\famil\AppData\Local\Temp\ccvqIDi4.s:744    .text._ZN5white10DaisyWhite18SetAudioSampleRateEN5daisy9SaiHandle6Config10SampleRateE:00000000 _ZN5white10DaisyWhite18SetAudioSampleRateEN5daisy9SaiHandle6Config10SampleRateE
+C:\Users\famil\AppData\Local\Temp\ccvqIDi4.s:779    .text._ZN5white10DaisyWhite17SetAudioBlockSizeEj:00000000 $t
+C:\Users\famil\AppData\Local\Temp\ccvqIDi4.s:785    .text._ZN5white10DaisyWhite17SetAudioBlockSizeEj:00000000 _ZN5white10DaisyWhite17SetAudioBlockSizeEj
+C:\Users\famil\AppData\Local\Temp\ccvqIDi4.s:820    .text._ZN5white10DaisyWhite9SetCvOut1Et:00000000 $t
+C:\Users\famil\AppData\Local\Temp\ccvqIDi4.s:826    .text._ZN5white10DaisyWhite9SetCvOut1Et:00000000 _ZN5white10DaisyWhite9SetCvOut1Et
+C:\Users\famil\AppData\Local\Temp\ccvqIDi4.s:851    .text._ZN5white10DaisyWhite9SetCvOut2Et:00000000 $t
+C:\Users\famil\AppData\Local\Temp\ccvqIDi4.s:857    .text._ZN5white10DaisyWhite9SetCvOut2Et:00000000 _ZN5white10DaisyWhite9SetCvOut2Et
+C:\Users\famil\AppData\Local\Temp\ccvqIDi4.s:882    .text._ZNK5white10DaisyWhite11SwitchStateEj:00000000 $t
+C:\Users\famil\AppData\Local\Temp\ccvqIDi4.s:888    .text._ZNK5white10DaisyWhite11SwitchStateEj:00000000 _ZNK5white10DaisyWhite11SwitchStateEj
+C:\Users\famil\AppData\Local\Temp\ccvqIDi4.s:911    .text._ZNK5white10DaisyWhite16SwitchRisingEdgeEj:00000000 $t
+ARM GAS  C:\Users\famil\AppData\Local\Temp\ccvqIDi4.s 			page 80
 
 
-C:\Users\famil\AppData\Local\Temp\ccR5mGeR.s:917    .text._ZNK5white10DaisyWhite16SwitchRisingEdgeEj:00000000 _ZNK5white10DaisyWhite16SwitchRisingEdgeEj
-C:\Users\famil\AppData\Local\Temp\ccR5mGeR.s:941    .text._ZNK5white10DaisyWhite17SwitchFallingEdgeEj:00000000 $t
-C:\Users\famil\AppData\Local\Temp\ccR5mGeR.s:947    .text._ZNK5white10DaisyWhite17SwitchFallingEdgeEj:00000000 _ZNK5white10DaisyWhite17SwitchFallingEdgeEj
-C:\Users\famil\AppData\Local\Temp\ccR5mGeR.s:971    .text._ZN5white10DaisyWhite18SetGreenDirectLedsENS0_10DirectLedsEf:00000000 $t
-C:\Users\famil\AppData\Local\Temp\ccR5mGeR.s:977    .text._ZN5white10DaisyWhite18SetGreenDirectLedsENS0_10DirectLedsEf:00000000 _ZN5white10DaisyWhite18SetGreenDirectLedsENS0_10DirectLedsEf
-C:\Users\famil\AppData\Local\Temp\ccR5mGeR.s:999    .text._ZN5white10DaisyWhite11CVKnobComboEff:00000000 $t
-C:\Users\famil\AppData\Local\Temp\ccR5mGeR.s:1005   .text._ZN5white10DaisyWhite11CVKnobComboEff:00000000 _ZN5white10DaisyWhite11CVKnobComboEff
-C:\Users\famil\AppData\Local\Temp\ccR5mGeR.s:1042   .text._ZN5white10DaisyWhite11CVKnobComboEff:00000028 $d
-C:\Users\famil\AppData\Local\Temp\ccR5mGeR.s:1047   .text._ZN5daisy17ShiftRegister4021ILj2ELj1EE6UpdateEv:00000000 $t
-C:\Users\famil\AppData\Local\Temp\ccR5mGeR.s:1053   .text._ZN5daisy17ShiftRegister4021ILj2ELj1EE6UpdateEv:00000000 _ZN5daisy17ShiftRegister4021ILj2ELj1EE6UpdateEv
-C:\Users\famil\AppData\Local\Temp\ccR5mGeR.s:1153   .text._ZN5white10DaisyWhite22ProcessDigitalControlsEv:00000000 $t
-C:\Users\famil\AppData\Local\Temp\ccR5mGeR.s:1159   .text._ZN5white10DaisyWhite22ProcessDigitalControlsEv:00000000 _ZN5white10DaisyWhite22ProcessDigitalControlsEv
-C:\Users\famil\AppData\Local\Temp\ccR5mGeR.s:1261   .text._ZN5daisy16LedDriverPca9685ILi1ELb1EE6SetLedEif:00000000 $t
-C:\Users\famil\AppData\Local\Temp\ccR5mGeR.s:1267   .text._ZN5daisy16LedDriverPca9685ILi1ELb1EE6SetLedEif:00000000 _ZN5daisy16LedDriverPca9685ILi1ELb1EE6SetLedEif
-C:\Users\famil\AppData\Local\Temp\ccR5mGeR.s:1385   .text._ZN5daisy16LedDriverPca9685ILi1ELb1EE6SetLedEif:00000074 $d
-C:\Users\famil\AppData\Local\Temp\ccR5mGeR.s:1393   .text._ZN5white10DaisyWhite10SetRgbLedsENS0_13LeddriverLedsEfff:00000000 $t
-C:\Users\famil\AppData\Local\Temp\ccR5mGeR.s:1399   .text._ZN5white10DaisyWhite10SetRgbLedsENS0_13LeddriverLedsEfff:00000000 _ZN5white10DaisyWhite10SetRgbLedsENS0_13LeddriverLedsEfff
-C:\Users\famil\AppData\Local\Temp\ccR5mGeR.s:1480   .text._ZN5white10DaisyWhite10SetRgbLedsENS0_13LeddriverLedsEfff:0000005c $d
-C:\Users\famil\AppData\Local\Temp\ccR5mGeR.s:1485   .text._ZN5white10DaisyWhite11SetRGBColorENS0_13LeddriverLedsENS0_6ColorsE:00000000 $t
-C:\Users\famil\AppData\Local\Temp\ccR5mGeR.s:1491   .text._ZN5white10DaisyWhite11SetRGBColorENS0_13LeddriverLedsENS0_6ColorsE:00000000 _ZN5white10DaisyWhite11SetRGBColorENS0_13LeddriverLedsENS0_6ColorsE
-C:\Users\famil\AppData\Local\Temp\ccR5mGeR.s:1504   .text._ZN5white10DaisyWhite11SetRGBColorENS0_13LeddriverLedsENS0_6ColorsE:00000008 $d
-C:\Users\famil\AppData\Local\Temp\ccR5mGeR.s:1647   .text._ZN5white10DaisyWhite11SetRGBColorENS0_13LeddriverLedsENS0_6ColorsE:000000c0 $d
-C:\Users\famil\AppData\Local\Temp\ccR5mGeR.s:1657   .text._ZN5white10DaisyWhite12SetGreenLedsEjf:00000000 $t
-C:\Users\famil\AppData\Local\Temp\ccR5mGeR.s:1663   .text._ZN5white10DaisyWhite12SetGreenLedsEjf:00000000 _ZN5white10DaisyWhite12SetGreenLedsEjf
-C:\Users\famil\AppData\Local\Temp\ccR5mGeR.s:1688   .text._ZN5white10DaisyWhite9ClearLedsEv:00000000 $t
-C:\Users\famil\AppData\Local\Temp\ccR5mGeR.s:1694   .text._ZN5white10DaisyWhite9ClearLedsEv:00000000 _ZN5white10DaisyWhite9ClearLedsEv
-C:\Users\famil\AppData\Local\Temp\ccR5mGeR.s:1797   .text._ZN5white10DaisyWhite9ClearLedsEv:00000050 $d
-C:\Users\famil\AppData\Local\Temp\ccR5mGeR.s:1805   .text._ZN5daisy16LedDriverPca9685ILi1ELb1EE17InitializeDriversEv:00000000 $t
-C:\Users\famil\AppData\Local\Temp\ccR5mGeR.s:1811   .text._ZN5daisy16LedDriverPca9685ILi1ELb1EE17InitializeDriversEv:00000000 _ZN5daisy16LedDriverPca9685ILi1ELb1EE17InitializeDriversEv
-C:\Users\famil\AppData\Local\Temp\ccR5mGeR.s:1958   .text._ZN5white10DaisyWhite4InitEb:00000000 $t
-C:\Users\famil\AppData\Local\Temp\ccR5mGeR.s:1964   .text._ZN5white10DaisyWhite4InitEb:00000000 _ZN5white10DaisyWhite4InitEb
-C:\Users\famil\AppData\Local\Temp\ccR5mGeR.s:2574   .text._ZN5white10DaisyWhite4InitEb:0000030c $d
-C:\Users\famil\AppData\Local\Temp\ccR5mGeR.s:2584   .text._ZN5daisy16LedDriverPca9685ILi1ELb1EE20ContinueTransmissionEv:00000000 $t
-C:\Users\famil\AppData\Local\Temp\ccR5mGeR.s:2590   .text._ZN5daisy16LedDriverPca9685ILi1ELb1EE20ContinueTransmissionEv:00000000 _ZN5daisy16LedDriverPca9685ILi1ELb1EE20ContinueTransmissionEv
-C:\Users\famil\AppData\Local\Temp\ccR5mGeR.s:2693   .text._ZN5daisy16LedDriverPca9685ILi1ELb1EE20ContinueTransmissionEv:00000058 $d
-C:\Users\famil\AppData\Local\Temp\ccR5mGeR.s:2816   .text._ZN5daisy16LedDriverPca9685ILi1ELb1EE14TxCpltCallbackEPvNS_9I2CHandle6ResultE:00000000 _ZN5daisy16LedDriverPca9685ILi1ELb1EE14TxCpltCallbackEPvNS_9I2CHandle6ResultE
-C:\Users\famil\AppData\Local\Temp\ccR5mGeR.s:2700   .text._ZN5white10DaisyWhite10UpdateLedsEv:00000000 $t
-C:\Users\famil\AppData\Local\Temp\ccR5mGeR.s:2706   .text._ZN5white10DaisyWhite10UpdateLedsEv:00000000 _ZN5white10DaisyWhite10UpdateLedsEv
-C:\Users\famil\AppData\Local\Temp\ccR5mGeR.s:2810   .text._ZN5daisy16LedDriverPca9685ILi1ELb1EE14TxCpltCallbackEPvNS_9I2CHandle6ResultE:00000000 $t
-C:\Users\famil\AppData\Local\Temp\ccR5mGeR.s:2837   .text.startup._GLOBAL__sub_I__ZN5white10DaisyWhite4InitEb:00000000 $t
-C:\Users\famil\AppData\Local\Temp\ccR5mGeR.s:2842   .text.startup._GLOBAL__sub_I__ZN5white10DaisyWhite4InitEb:00000000 _GLOBAL__sub_I__ZN5white10DaisyWhite4InitEb
-C:\Users\famil\AppData\Local\Temp\ccR5mGeR.s:2890   .text.startup._GLOBAL__sub_I__ZN5white10DaisyWhite4InitEb:0000000c $d
-C:\Users\famil\AppData\Local\Temp\ccR5mGeR.s:2895   .init_array:00000000 $d
-C:\Users\famil\AppData\Local\Temp\ccR5mGeR.s:2898   .rodata:00000000 $d
-C:\Users\famil\AppData\Local\Temp\ccR5mGeR.s:2908   .rodata._ZL20field_led_i2c_config:00000000 $d
-C:\Users\famil\AppData\Local\Temp\ccR5mGeR.s:2912   .rodata._ZL20field_led_i2c_config:00000000 _ZL20field_led_i2c_config
-C:\Users\famil\AppData\Local\Temp\ccR5mGeR.s:2926   .sram1_bss:00000000 _ZL22field_led_dma_buffer_a
-C:\Users\famil\AppData\Local\Temp\ccR5mGeR.s:2927   .sram1_bss:00000000 $d
-C:\Users\famil\AppData\Local\Temp\ccR5mGeR.s:2930   .sram1_bss:00000041 _ZL22field_led_dma_buffer_b
-C:\Users\famil\AppData\Local\Temp\ccR5mGeR.s:1519   .text._ZN5white10DaisyWhite11SetRGBColorENS0_13LeddriverLedsENS0_6ColorsE:00000017 $d
-C:\Users\famil\AppData\Local\Temp\ccR5mGeR.s:1519   .text._ZN5white10DaisyWhite11SetRGBColorENS0_13LeddriverLedsENS0_6ColorsE:00000018 $t
+C:\Users\famil\AppData\Local\Temp\ccvqIDi4.s:917    .text._ZNK5white10DaisyWhite16SwitchRisingEdgeEj:00000000 _ZNK5white10DaisyWhite16SwitchRisingEdgeEj
+C:\Users\famil\AppData\Local\Temp\ccvqIDi4.s:941    .text._ZNK5white10DaisyWhite17SwitchFallingEdgeEj:00000000 $t
+C:\Users\famil\AppData\Local\Temp\ccvqIDi4.s:947    .text._ZNK5white10DaisyWhite17SwitchFallingEdgeEj:00000000 _ZNK5white10DaisyWhite17SwitchFallingEdgeEj
+C:\Users\famil\AppData\Local\Temp\ccvqIDi4.s:971    .text._ZN5white10DaisyWhite18SetGreenDirectLedsENS0_10DirectLedsEf:00000000 $t
+C:\Users\famil\AppData\Local\Temp\ccvqIDi4.s:977    .text._ZN5white10DaisyWhite18SetGreenDirectLedsENS0_10DirectLedsEf:00000000 _ZN5white10DaisyWhite18SetGreenDirectLedsENS0_10DirectLedsEf
+C:\Users\famil\AppData\Local\Temp\ccvqIDi4.s:999    .text._ZN5white10DaisyWhite11CVKnobComboEff:00000000 $t
+C:\Users\famil\AppData\Local\Temp\ccvqIDi4.s:1005   .text._ZN5white10DaisyWhite11CVKnobComboEff:00000000 _ZN5white10DaisyWhite11CVKnobComboEff
+C:\Users\famil\AppData\Local\Temp\ccvqIDi4.s:1042   .text._ZN5white10DaisyWhite11CVKnobComboEff:00000028 $d
+C:\Users\famil\AppData\Local\Temp\ccvqIDi4.s:1047   .text._ZN5daisy17ShiftRegister4021ILj2ELj1EE6UpdateEv:00000000 $t
+C:\Users\famil\AppData\Local\Temp\ccvqIDi4.s:1053   .text._ZN5daisy17ShiftRegister4021ILj2ELj1EE6UpdateEv:00000000 _ZN5daisy17ShiftRegister4021ILj2ELj1EE6UpdateEv
+C:\Users\famil\AppData\Local\Temp\ccvqIDi4.s:1153   .text._ZN5white10DaisyWhite22ProcessDigitalControlsEv:00000000 $t
+C:\Users\famil\AppData\Local\Temp\ccvqIDi4.s:1159   .text._ZN5white10DaisyWhite22ProcessDigitalControlsEv:00000000 _ZN5white10DaisyWhite22ProcessDigitalControlsEv
+C:\Users\famil\AppData\Local\Temp\ccvqIDi4.s:1261   .text._ZN5daisy16LedDriverPca9685ILi1ELb1EE6SetLedEif:00000000 $t
+C:\Users\famil\AppData\Local\Temp\ccvqIDi4.s:1267   .text._ZN5daisy16LedDriverPca9685ILi1ELb1EE6SetLedEif:00000000 _ZN5daisy16LedDriverPca9685ILi1ELb1EE6SetLedEif
+C:\Users\famil\AppData\Local\Temp\ccvqIDi4.s:1385   .text._ZN5daisy16LedDriverPca9685ILi1ELb1EE6SetLedEif:00000074 $d
+C:\Users\famil\AppData\Local\Temp\ccvqIDi4.s:1393   .text._ZN5white10DaisyWhite10SetRgbLedsENS0_13LeddriverLedsEfff:00000000 $t
+C:\Users\famil\AppData\Local\Temp\ccvqIDi4.s:1399   .text._ZN5white10DaisyWhite10SetRgbLedsENS0_13LeddriverLedsEfff:00000000 _ZN5white10DaisyWhite10SetRgbLedsENS0_13LeddriverLedsEfff
+C:\Users\famil\AppData\Local\Temp\ccvqIDi4.s:1480   .text._ZN5white10DaisyWhite10SetRgbLedsENS0_13LeddriverLedsEfff:0000005c $d
+C:\Users\famil\AppData\Local\Temp\ccvqIDi4.s:1485   .text._ZN5white10DaisyWhite11SetRGBColorENS0_13LeddriverLedsENS0_6ColorsE:00000000 $t
+C:\Users\famil\AppData\Local\Temp\ccvqIDi4.s:1491   .text._ZN5white10DaisyWhite11SetRGBColorENS0_13LeddriverLedsENS0_6ColorsE:00000000 _ZN5white10DaisyWhite11SetRGBColorENS0_13LeddriverLedsENS0_6ColorsE
+C:\Users\famil\AppData\Local\Temp\ccvqIDi4.s:1504   .text._ZN5white10DaisyWhite11SetRGBColorENS0_13LeddriverLedsENS0_6ColorsE:00000008 $d
+C:\Users\famil\AppData\Local\Temp\ccvqIDi4.s:1647   .text._ZN5white10DaisyWhite11SetRGBColorENS0_13LeddriverLedsENS0_6ColorsE:000000c0 $d
+C:\Users\famil\AppData\Local\Temp\ccvqIDi4.s:1657   .text._ZN5white10DaisyWhite12SetGreenLedsEjf:00000000 $t
+C:\Users\famil\AppData\Local\Temp\ccvqIDi4.s:1663   .text._ZN5white10DaisyWhite12SetGreenLedsEjf:00000000 _ZN5white10DaisyWhite12SetGreenLedsEjf
+C:\Users\famil\AppData\Local\Temp\ccvqIDi4.s:1688   .text._ZN5white10DaisyWhite9ClearLedsEv:00000000 $t
+C:\Users\famil\AppData\Local\Temp\ccvqIDi4.s:1694   .text._ZN5white10DaisyWhite9ClearLedsEv:00000000 _ZN5white10DaisyWhite9ClearLedsEv
+C:\Users\famil\AppData\Local\Temp\ccvqIDi4.s:1797   .text._ZN5white10DaisyWhite9ClearLedsEv:00000050 $d
+C:\Users\famil\AppData\Local\Temp\ccvqIDi4.s:1805   .text._ZN5daisy16LedDriverPca9685ILi1ELb1EE17InitializeDriversEv:00000000 $t
+C:\Users\famil\AppData\Local\Temp\ccvqIDi4.s:1811   .text._ZN5daisy16LedDriverPca9685ILi1ELb1EE17InitializeDriversEv:00000000 _ZN5daisy16LedDriverPca9685ILi1ELb1EE17InitializeDriversEv
+C:\Users\famil\AppData\Local\Temp\ccvqIDi4.s:1958   .text._ZN5white10DaisyWhite4InitEb:00000000 $t
+C:\Users\famil\AppData\Local\Temp\ccvqIDi4.s:1964   .text._ZN5white10DaisyWhite4InitEb:00000000 _ZN5white10DaisyWhite4InitEb
+C:\Users\famil\AppData\Local\Temp\ccvqIDi4.s:2574   .text._ZN5white10DaisyWhite4InitEb:0000030c $d
+C:\Users\famil\AppData\Local\Temp\ccvqIDi4.s:2584   .text._ZN5daisy16LedDriverPca9685ILi1ELb1EE20ContinueTransmissionEv:00000000 $t
+C:\Users\famil\AppData\Local\Temp\ccvqIDi4.s:2590   .text._ZN5daisy16LedDriverPca9685ILi1ELb1EE20ContinueTransmissionEv:00000000 _ZN5daisy16LedDriverPca9685ILi1ELb1EE20ContinueTransmissionEv
+C:\Users\famil\AppData\Local\Temp\ccvqIDi4.s:2693   .text._ZN5daisy16LedDriverPca9685ILi1ELb1EE20ContinueTransmissionEv:00000058 $d
+C:\Users\famil\AppData\Local\Temp\ccvqIDi4.s:2816   .text._ZN5daisy16LedDriverPca9685ILi1ELb1EE14TxCpltCallbackEPvNS_9I2CHandle6ResultE:00000000 _ZN5daisy16LedDriverPca9685ILi1ELb1EE14TxCpltCallbackEPvNS_9I2CHandle6ResultE
+C:\Users\famil\AppData\Local\Temp\ccvqIDi4.s:2700   .text._ZN5white10DaisyWhite10UpdateLedsEv:00000000 $t
+C:\Users\famil\AppData\Local\Temp\ccvqIDi4.s:2706   .text._ZN5white10DaisyWhite10UpdateLedsEv:00000000 _ZN5white10DaisyWhite10UpdateLedsEv
+C:\Users\famil\AppData\Local\Temp\ccvqIDi4.s:2810   .text._ZN5daisy16LedDriverPca9685ILi1ELb1EE14TxCpltCallbackEPvNS_9I2CHandle6ResultE:00000000 $t
+C:\Users\famil\AppData\Local\Temp\ccvqIDi4.s:2837   .text.startup._GLOBAL__sub_I__ZN5white10DaisyWhite4InitEb:00000000 $t
+C:\Users\famil\AppData\Local\Temp\ccvqIDi4.s:2842   .text.startup._GLOBAL__sub_I__ZN5white10DaisyWhite4InitEb:00000000 _GLOBAL__sub_I__ZN5white10DaisyWhite4InitEb
+C:\Users\famil\AppData\Local\Temp\ccvqIDi4.s:2890   .text.startup._GLOBAL__sub_I__ZN5white10DaisyWhite4InitEb:0000000c $d
+C:\Users\famil\AppData\Local\Temp\ccvqIDi4.s:2895   .init_array:00000000 $d
+C:\Users\famil\AppData\Local\Temp\ccvqIDi4.s:2898   .rodata:00000000 $d
+C:\Users\famil\AppData\Local\Temp\ccvqIDi4.s:2908   .rodata._ZL20field_led_i2c_config:00000000 $d
+C:\Users\famil\AppData\Local\Temp\ccvqIDi4.s:2912   .rodata._ZL20field_led_i2c_config:00000000 _ZL20field_led_i2c_config
+C:\Users\famil\AppData\Local\Temp\ccvqIDi4.s:2926   .sram1_bss:00000000 _ZL22field_led_dma_buffer_a
+C:\Users\famil\AppData\Local\Temp\ccvqIDi4.s:2927   .sram1_bss:00000000 $d
+C:\Users\famil\AppData\Local\Temp\ccvqIDi4.s:2930   .sram1_bss:00000041 _ZL22field_led_dma_buffer_b
+C:\Users\famil\AppData\Local\Temp\ccvqIDi4.s:1519   .text._ZN5white10DaisyWhite11SetRGBColorENS0_13LeddriverLedsENS0_6ColorsE:00000017 $d
+C:\Users\famil\AppData\Local\Temp\ccvqIDi4.s:1519   .text._ZN5white10DaisyWhite11SetRGBColorENS0_13LeddriverLedsENS0_6ColorsE:00000018 $t
 
 UNDEFINED SYMBOLS
 _ZN5daisy4GPIO4ReadEv
 _ZN5daisy9DaisySeed15AudioSampleRateEv
 _ZN5daisy9DaisySeed14AudioBlockSizeEv
 _ZNK5daisy9DaisySeed17AudioCallbackRateEv
-ARM GAS  C:\Users\famil\AppData\Local\Temp\ccR5mGeR.s 			page 81
+ARM GAS  C:\Users\famil\AppData\Local\Temp\ccvqIDi4.s 			page 81
 
 
 _ZN5daisy9DaisySeed10StartAudioEPFvPKPKfPPfjE

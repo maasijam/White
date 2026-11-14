@@ -93,27 +93,26 @@ build/settings.o: settings.cpp \
  ../../libdaisy/Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_ll_usb.h \
  ../../libdaisy/Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_pcd_ex.h \
  ../../libdaisy/Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_hcd.h \
- settings.h ../../libdaisy/../daisy_white.h \
- ../../libdaisy/src/daisy_seed.h ../../libdaisy/src/daisy.h \
- ../../libdaisy/src/daisy_core.h ../../libdaisy/src/version.h \
- ../../libdaisy/src/sys/system.h ../../libdaisy/src/per/tim.h \
- ../../libdaisy/src/per/qspi.h ../../libdaisy/src/per/dac.h \
- ../../libdaisy/src/per/gpio.h ../../libdaisy/src/dev/leddriver.h \
- ../../libdaisy/src/per/i2c.h ../../libdaisy/src/dev/mpr121.h \
- ../../libdaisy/src/dev/sdram.h ../../libdaisy/src/dev/sr_4021.h \
- ../../libdaisy/src/sys/system.h ../../libdaisy/src/hid/audio.h \
- ../../libdaisy/src/per/sai.h ../../libdaisy/src/util/unique_id.h \
- ../../libdaisy/src/per/adc.h ../../libdaisy/src/per/uart.h \
- ../../libdaisy/src/hid/midi.h ../../libdaisy/src/util/ringbuffer.h \
- ../../libdaisy/src/hid/MidiEvent.h ../../libdaisy/src/hid/usb_midi.h \
- ../../libdaisy/src/hid/usb.h ../../libdaisy/src/hid/encoder.h \
- ../../libdaisy/src/hid/switch.h ../../libdaisy/src/hid/switch3.h \
- ../../libdaisy/src/hid/ctrl.h ../../libdaisy/src/hid/gatein.h \
- ../../libdaisy/src/hid/parameter.h ../../libdaisy/src/hid/logger.h \
- ../../libdaisy/src/hid/logger_impl.h ../../libdaisy/src/hid/usb_host.h \
- ../../libdaisy/src/per/sdmmc.h ../../libdaisy/src/per/spi.h \
- ../../libdaisy/src/per/spiMultislave.h ../../libdaisy/src/per/rng.h \
- ../../libdaisy/src/hid/disp/display.h \
+ settings.h g:\_git\white\daisy_white.h ../../libdaisy/src/daisy_seed.h \
+ ../../libdaisy/src/daisy.h ../../libdaisy/src/daisy_core.h \
+ ../../libdaisy/src/version.h ../../libdaisy/src/sys/system.h \
+ ../../libdaisy/src/per/tim.h ../../libdaisy/src/per/qspi.h \
+ ../../libdaisy/src/per/dac.h ../../libdaisy/src/per/gpio.h \
+ ../../libdaisy/src/dev/leddriver.h ../../libdaisy/src/per/i2c.h \
+ ../../libdaisy/src/dev/mpr121.h ../../libdaisy/src/dev/sdram.h \
+ ../../libdaisy/src/dev/sr_4021.h ../../libdaisy/src/sys/system.h \
+ ../../libdaisy/src/hid/audio.h ../../libdaisy/src/per/sai.h \
+ ../../libdaisy/src/util/unique_id.h ../../libdaisy/src/per/adc.h \
+ ../../libdaisy/src/per/uart.h ../../libdaisy/src/hid/midi.h \
+ ../../libdaisy/src/util/ringbuffer.h ../../libdaisy/src/hid/MidiEvent.h \
+ ../../libdaisy/src/hid/usb_midi.h ../../libdaisy/src/hid/usb.h \
+ ../../libdaisy/src/hid/encoder.h ../../libdaisy/src/hid/switch.h \
+ ../../libdaisy/src/hid/switch3.h ../../libdaisy/src/hid/ctrl.h \
+ ../../libdaisy/src/hid/gatein.h ../../libdaisy/src/hid/parameter.h \
+ ../../libdaisy/src/hid/logger.h ../../libdaisy/src/hid/logger_impl.h \
+ ../../libdaisy/src/hid/usb_host.h ../../libdaisy/src/per/sdmmc.h \
+ ../../libdaisy/src/per/spi.h ../../libdaisy/src/per/spiMultislave.h \
+ ../../libdaisy/src/per/rng.h ../../libdaisy/src/hid/disp/display.h \
  ../../libdaisy/src/util/oled_fonts.h \
  ../../libdaisy/src/hid/disp/graphics_common.h \
  ../../libdaisy/src/hid/disp/oled_display.h \
@@ -241,7 +240,7 @@ build/settings.o: settings.cpp \
 ../../libdaisy/Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_pcd_ex.h:
 ../../libdaisy/Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_hcd.h:
 settings.h:
-../../libdaisy/../daisy_white.h:
+g:\_git\white\daisy_white.h:
 ../../libdaisy/src/daisy_seed.h:
 ../../libdaisy/src/daisy.h:
 ../../libdaisy/src/daisy_core.h:

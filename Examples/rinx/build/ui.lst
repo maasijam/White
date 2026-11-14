@@ -1,4 +1,4 @@
-ARM GAS  C:\Users\famil\AppData\Local\Temp\ccaCPAQv.s 			page 1
+ARM GAS  C:\Users\famil\AppData\Local\Temp\ccYuUgFJ.s 			page 1
 
 
    1              		.cpu cortex-m7
@@ -58,7 +58,7 @@ ARM GAS  C:\Users\famil\AppData\Local\Temp\ccaCPAQv.s 			page 1
   28:dsp/part.h    **** 
   29:dsp/part.h    **** #ifndef RINGS_DSP_PART_H_
   30:dsp/part.h    **** #define RINGS_DSP_PART_H_
-ARM GAS  C:\Users\famil\AppData\Local\Temp\ccaCPAQv.s 			page 2
+ARM GAS  C:\Users\famil\AppData\Local\Temp\ccYuUgFJ.s 			page 2
 
 
   31:dsp/part.h    **** 
@@ -118,7 +118,7 @@ ARM GAS  C:\Users\famil\AppData\Local\Temp\ccaCPAQv.s 			page 1
   85:dsp/part.h    ****   inline void set_polyphony(int32_t polyphony) {
   29              		.loc 1 85 15 view -0
   30              		.cfi_startproc
-ARM GAS  C:\Users\famil\AppData\Local\Temp\ccaCPAQv.s 			page 3
+ARM GAS  C:\Users\famil\AppData\Local\Temp\ccYuUgFJ.s 			page 3
 
 
   31              		@ args = 0, pretend = 0, frame = 0
@@ -178,7 +178,7 @@ ARM GAS  C:\Users\famil\AppData\Local\Temp\ccaCPAQv.s 			page 1
   79 0030 E6EE877A 		vfma.f32	s15, s13, s14
   80              		.loc 1 89 16 discriminator 2 view .LVU19
   81 0034 E3EC017A 		vstmia.32	r3!, {s15}
-ARM GAS  C:\Users\famil\AppData\Local\Temp\ccaCPAQv.s 			page 4
+ARM GAS  C:\Users\famil\AppData\Local\Temp\ccYuUgFJ.s 			page 4
 
 
   88:dsp/part.h    ****     for (int32_t i = old_polyphony; i < polyphony_; ++i) {
@@ -238,7 +238,7 @@ ARM GAS  C:\Users\famil\AppData\Local\Temp\ccaCPAQv.s 			page 1
   20:dsp/string_synth_part.h **** // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
   21:dsp/string_synth_part.h **** // THE SOFTWARE.
   22:dsp/string_synth_part.h **** // 
-ARM GAS  C:\Users\famil\AppData\Local\Temp\ccaCPAQv.s 			page 5
+ARM GAS  C:\Users\famil\AppData\Local\Temp\ccYuUgFJ.s 			page 5
 
 
   23:dsp/string_synth_part.h **** // See http://creativecommons.org/licenses/MIT/ for more information.
@@ -298,7 +298,7 @@ ARM GAS  C:\Users\famil\AppData\Local\Temp\ccaCPAQv.s 			page 1
   77:dsp/string_synth_part.h ****   void Init(uint16_t* reverb_buffer);
   78:dsp/string_synth_part.h ****   
   79:dsp/string_synth_part.h ****   void Process(
-ARM GAS  C:\Users\famil\AppData\Local\Temp\ccaCPAQv.s 			page 6
+ARM GAS  C:\Users\famil\AppData\Local\Temp\ccYuUgFJ.s 			page 6
 
 
   80:dsp/string_synth_part.h ****       const PerformanceState& performance_state,
@@ -358,7 +358,7 @@ ARM GAS  C:\Users\famil\AppData\Local\Temp\ccaCPAQv.s 			page 1
  154              		.loc 2 90 5 discriminator 2 view .LVU43
  155 0030 0133     		adds	r3, r3, #1
  156              	.LVL12:
-ARM GAS  C:\Users\famil\AppData\Local\Temp\ccaCPAQv.s 			page 7
+ARM GAS  C:\Users\famil\AppData\Local\Temp\ccYuUgFJ.s 			page 7
 
 
  157              		.loc 2 91 23 discriminator 2 view .LVU44
@@ -418,7 +418,7 @@ ARM GAS  C:\Users\famil\AppData\Local\Temp\ccaCPAQv.s 			page 1
    9:ui.cpp        **** // copies of the Software, and to permit persons to whom the Software is
   10:ui.cpp        **** // furnished to do so, subject to the following conditions:
   11:ui.cpp        **** // 
-ARM GAS  C:\Users\famil\AppData\Local\Temp\ccaCPAQv.s 			page 8
+ARM GAS  C:\Users\famil\AppData\Local\Temp\ccYuUgFJ.s 			page 8
 
 
   12:ui.cpp        **** // The above copyright notice and this permission notice shall be included in
@@ -478,7 +478,7 @@ ARM GAS  C:\Users\famil\AppData\Local\Temp\ccaCPAQv.s 			page 1
  205              		.cfi_offset 4, -16
  206              		.cfi_offset 5, -12
  207              		.cfi_offset 6, -8
-ARM GAS  C:\Users\famil\AppData\Local\Temp\ccaCPAQv.s 			page 9
+ARM GAS  C:\Users\famil\AppData\Local\Temp\ccYuUgFJ.s 			page 9
 
 
  208              		.cfi_offset 14, -4
@@ -538,7 +538,7 @@ ARM GAS  C:\Users\famil\AppData\Local\Temp\ccaCPAQv.s 			page 1
  247              		.loc 3 66 20 is_stmt 0 view .LVU74
  248 0020 A06A     		ldr	r0, [r4, #40]
  249              	.LVL20:
-ARM GAS  C:\Users\famil\AppData\Local\Temp\ccaCPAQv.s 			page 10
+ARM GAS  C:\Users\famil\AppData\Local\Temp\ccYuUgFJ.s 			page 10
 
 
  250              		.loc 3 66 20 view .LVU75
@@ -598,7 +598,7 @@ ARM GAS  C:\Users\famil\AppData\Local\Temp\ccaCPAQv.s 			page 1
   51:settings.h    ****     {
   52:settings.h    ****         if(pitch_scale != rhs.pitch_scale)
   53:settings.h    ****         {
-ARM GAS  C:\Users\famil\AppData\Local\Temp\ccaCPAQv.s 			page 11
+ARM GAS  C:\Users\famil\AppData\Local\Temp\ccYuUgFJ.s 			page 11
 
 
   54:settings.h    ****             return false;
@@ -658,7 +658,7 @@ ARM GAS  C:\Users\famil\AppData\Local\Temp\ccaCPAQv.s 			page 1
  108:settings.h    ****     bool operator!=(const State &rhs) { return !operator==(rhs); }
  109:settings.h    **** 
  110:settings.h    **** };
-ARM GAS  C:\Users\famil\AppData\Local\Temp\ccaCPAQv.s 			page 12
+ARM GAS  C:\Users\famil\AppData\Local\Temp\ccYuUgFJ.s 			page 12
 
 
  111:settings.h    **** 
@@ -718,7 +718,7 @@ ARM GAS  C:\Users\famil\AppData\Local\Temp\ccaCPAQv.s 			page 1
   70:ui.cpp        ****       state->color_blind = 1; 
   71:ui.cpp        ****     }
   72:ui.cpp        ****     settings_->SaveState();
-ARM GAS  C:\Users\famil\AppData\Local\Temp\ccaCPAQv.s 			page 13
+ARM GAS  C:\Users\famil\AppData\Local\Temp\ccYuUgFJ.s 			page 13
 
 
  263              		.loc 3 72 5 view .LVU78
@@ -778,7 +778,7 @@ ARM GAS  C:\Users\famil\AppData\Local\Temp\ccaCPAQv.s 			page 1
  302              	.LBB123:
  303              	.LBB122:
  304              		.loc 1 97 14 view .LVU94
-ARM GAS  C:\Users\famil\AppData\Local\Temp\ccaCPAQv.s 			page 14
+ARM GAS  C:\Users\famil\AppData\Local\Temp\ccYuUgFJ.s 			page 14
 
 
  305 004e 1EBF     		ittt	ne
@@ -838,7 +838,7 @@ ARM GAS  C:\Users\famil\AppData\Local\Temp\ccaCPAQv.s 			page 1
  349 0070 B5FBF2F3 		udiv	r3, r5, r2
   99:dsp/string_synth_part.h ****       clear_fx_ = true;
  350              		.loc 2 99 36 view .LVU113
-ARM GAS  C:\Users\famil\AppData\Local\Temp\ccaCPAQv.s 			page 15
+ARM GAS  C:\Users\famil\AppData\Local\Temp\ccYuUgFJ.s 			page 15
 
 
  351 0074 B1FBF2F2 		udiv	r2, r1, r2
@@ -898,7 +898,7 @@ ARM GAS  C:\Users\famil\AppData\Local\Temp\ccaCPAQv.s 			page 1
  393              		.syntax unified
  394              		.thumb
  395              		.thumb_func
-ARM GAS  C:\Users\famil\AppData\Local\Temp\ccaCPAQv.s 			page 16
+ARM GAS  C:\Users\famil\AppData\Local\Temp\ccYuUgFJ.s 			page 16
 
 
  397              	_ZN5rings2Ui9SaveStateEv:
@@ -958,7 +958,7 @@ ARM GAS  C:\Users\famil\AppData\Local\Temp\ccaCPAQv.s 			page 1
  438              		.loc 3 89 3 is_stmt 1 view .LVU145
  439              		.loc 3 89 23 is_stmt 0 view .LVU146
  440 0010 FFF7FEBF 		b	_ZN5rings8Settings9SaveStateEv
-ARM GAS  C:\Users\famil\AppData\Local\Temp\ccaCPAQv.s 			page 17
+ARM GAS  C:\Users\famil\AppData\Local\Temp\ccYuUgFJ.s 			page 17
 
 
  441              	.LVL35:
@@ -1018,7 +1018,7 @@ ARM GAS  C:\Users\famil\AppData\Local\Temp\ccaCPAQv.s 			page 1
  489              		@ args = 0, pretend = 0, frame = 24
  490              		@ frame_needed = 0, uses_anonymous_args = 0
   99:ui.cpp        ****   // 1kHz.
-ARM GAS  C:\Users\famil\AppData\Local\Temp\ccaCPAQv.s 			page 18
+ARM GAS  C:\Users\famil\AppData\Local\Temp\ccYuUgFJ.s 			page 18
 
 
  100:ui.cpp        ****   system_clock.GetTick();
@@ -1078,7 +1078,7 @@ ARM GAS  C:\Users\famil\AppData\Local\Temp\ccaCPAQv.s 			page 1
  114:ui.cpp        ****     hw_->SetRGBColor(RGB_LED_3,GREEN);
  115:ui.cpp        ****     break;
  116:ui.cpp        ****   case 2:
-ARM GAS  C:\Users\famil\AppData\Local\Temp\ccaCPAQv.s 			page 19
+ARM GAS  C:\Users\famil\AppData\Local\Temp\ccYuUgFJ.s 			page 19
 
 
  117:ui.cpp        ****     hw_->SetRGBColor(RGB_LED_3,BLUE);
@@ -1138,7 +1138,7 @@ ARM GAS  C:\Users\famil\AppData\Local\Temp\ccaCPAQv.s 			page 1
  557              		.loc 3 142 50 is_stmt 0 view .LVU171
  558 0044 FFF7FEFF 		bl	_ZN5daisy6System6GetNowEv
  559              	.LVL44:
-ARM GAS  C:\Users\famil\AppData\Local\Temp\ccaCPAQv.s 			page 20
+ARM GAS  C:\Users\famil\AppData\Local\Temp\ccYuUgFJ.s 			page 20
 
 
  560              		.loc 3 142 55 view .LVU172
@@ -1198,7 +1198,7 @@ ARM GAS  C:\Users\famil\AppData\Local\Temp\ccaCPAQv.s 			page 1
  605              	.LBB209:
  606              	.LBB193:
  607              	.LBB135:
-ARM GAS  C:\Users\famil\AppData\Local\Temp\ccaCPAQv.s 			page 21
+ARM GAS  C:\Users\famil\AppData\Local\Temp\ccYuUgFJ.s 			page 21
 
 
  608              		.loc 3 148 32 is_stmt 0 view .LVU187
@@ -1258,7 +1258,7 @@ ARM GAS  C:\Users\famil\AppData\Local\Temp\ccaCPAQv.s 			page 1
  648              		.loc 3 158 57 view .LVU204
  649 00c2 C009     		lsrs	r0, r0, #7
  650              		.loc 3 158 63 view .LVU205
-ARM GAS  C:\Users\famil\AppData\Local\Temp\ccaCPAQv.s 			page 22
+ARM GAS  C:\Users\famil\AppData\Local\Temp\ccYuUgFJ.s 			page 22
 
 
  651 00c4 B0FBF3F2 		udiv	r2, r0, r3
@@ -1318,7 +1318,7 @@ ARM GAS  C:\Users\famil\AppData\Local\Temp\ccaCPAQv.s 			page 1
  695 00e6 0ADD     		ble	.L42
  696              	.LVL59:
  164:ui.cpp        ****           uint8_t poly_green_brightness = part_->polyphony() <= 3
-ARM GAS  C:\Users\famil\AppData\Local\Temp\ccaCPAQv.s 			page 23
+ARM GAS  C:\Users\famil\AppData\Local\Temp\ccYuUgFJ.s 			page 23
 
 
  697              		.loc 3 164 11 is_stmt 1 discriminator 1 view .LVU219
@@ -1378,7 +1378,7 @@ ARM GAS  C:\Users\famil\AppData\Local\Temp\ccaCPAQv.s 			page 1
  744 00fc 01E0     		b	.L46
  745              	.LVL65:
  746              	.L42:
-ARM GAS  C:\Users\famil\AppData\Local\Temp\ccaCPAQv.s 			page 24
+ARM GAS  C:\Users\famil\AppData\Local\Temp\ccYuUgFJ.s 			page 24
 
 
  167:ui.cpp        ****           if (part_->polyphony() == 1 || part_->polyphony() == 4) {
@@ -1438,7 +1438,7 @@ ARM GAS  C:\Users\famil\AppData\Local\Temp\ccaCPAQv.s 			page 1
  178:ui.cpp        ****               pwm_counter < mode_red_brightness[part_->model()],
  179:ui.cpp        ****               pwm_counter < mode_green_brightness[part_->model()]);*/
  180:ui.cpp        ****           hw_->SetRgbLeds(hw_->RGB_LED_4,(pwm_counter < mode_red_brightness[part_->model()] ? 1.f :
-ARM GAS  C:\Users\famil\AppData\Local\Temp\ccaCPAQv.s 			page 25
+ARM GAS  C:\Users\famil\AppData\Local\Temp\ccYuUgFJ.s 			page 25
 
 
  788              		.loc 3 180 11 is_stmt 1 view .LVU241
@@ -1498,7 +1498,7 @@ ARM GAS  C:\Users\famil\AppData\Local\Temp\ccaCPAQv.s 			page 1
  182:ui.cpp        ****           //leds_.set(0, part_->polyphony() >= 2, part_->polyphony() <= 2);
  183:ui.cpp        ****           //leds_.set(1, part_->model() >= 1, part_->model() <= 1);
  184:ui.cpp        **** 
-ARM GAS  C:\Users\famil\AppData\Local\Temp\ccaCPAQv.s 			page 26
+ARM GAS  C:\Users\famil\AppData\Local\Temp\ccYuUgFJ.s 			page 26
 
 
  185:ui.cpp        ****           hw_->SetRgbLeds(hw_->RGB_LED_1,(part_->polyphony() >= 2 ? 1.f : 0.f),(part_->polyphony() 
@@ -1558,7 +1558,7 @@ ARM GAS  C:\Users\famil\AppData\Local\Temp\ccaCPAQv.s 			page 1
  869              		.loc 3 204 26 is_stmt 0 view .LVU265
  870 0180 B0EE410A 		vmov.f32	s0, s2
  871              	.LVL74:
-ARM GAS  C:\Users\famil\AppData\Local\Temp\ccaCPAQv.s 			page 27
+ARM GAS  C:\Users\famil\AppData\Local\Temp\ccYuUgFJ.s 			page 27
 
 
  872              	.L121:
@@ -1618,7 +1618,7 @@ ARM GAS  C:\Users\famil\AppData\Local\Temp\ccaCPAQv.s 			page 1
  256:ui.cpp        **** 
  257:ui.cpp        ****     case UI_MODE_EASTER_EGG_OUTRO:
  258:ui.cpp        ****       {
-ARM GAS  C:\Users\famil\AppData\Local\Temp\ccaCPAQv.s 			page 28
+ARM GAS  C:\Users\famil\AppData\Local\Temp\ccYuUgFJ.s 			page 28
 
 
  259:ui.cpp        ****         uint8_t pwm_counter = 7;
@@ -1678,7 +1678,7 @@ ARM GAS  C:\Users\famil\AppData\Local\Temp\ccaCPAQv.s 			page 1
  906              		.loc 1 84 45 is_stmt 0 view .LVU275
  907 0190 1B69     		ldr	r3, [r3, #16]
  908              	.LVL78:
-ARM GAS  C:\Users\famil\AppData\Local\Temp\ccaCPAQv.s 			page 29
+ARM GAS  C:\Users\famil\AppData\Local\Temp\ccYuUgFJ.s 			page 29
 
 
   84:dsp/part.h    ****   inline void set_polyphony(int32_t polyphony) {
@@ -1738,7 +1738,7 @@ ARM GAS  C:\Users\famil\AppData\Local\Temp\ccaCPAQv.s 			page 1
  952              		.loc 1 94 25 is_stmt 1 discriminator 8 view .LVU286
  953              	.LBB163:
   94:dsp/part.h    ****   inline void set_model(ResonatorModel model) {
-ARM GAS  C:\Users\famil\AppData\Local\Temp\ccaCPAQv.s 			page 30
+ARM GAS  C:\Users\famil\AppData\Local\Temp\ccYuUgFJ.s 			page 30
 
 
  954              		.loc 1 94 41 discriminator 8 view .LVU287
@@ -1798,7 +1798,7 @@ ARM GAS  C:\Users\famil\AppData\Local\Temp\ccaCPAQv.s 			page 1
  996 01cc 236B     		ldr	r3, [r4, #48]
  997              	.LBE166:
  998              	.LBE165:
-ARM GAS  C:\Users\famil\AppData\Local\Temp\ccaCPAQv.s 			page 31
+ARM GAS  C:\Users\famil\AppData\Local\Temp\ccYuUgFJ.s 			page 31
 
 
  189:ui.cpp        ****             //leds_.set(0, true, pwm_counter < triangle);
@@ -1858,7 +1858,7 @@ ARM GAS  C:\Users\famil\AppData\Local\Temp\ccaCPAQv.s 			page 1
  1042              	.LBE216:
  1043              	.LBE229:
   94:dsp/part.h    ****   inline void set_model(ResonatorModel model) {
-ARM GAS  C:\Users\famil\AppData\Local\Temp\ccaCPAQv.s 			page 32
+ARM GAS  C:\Users\famil\AppData\Local\Temp\ccYuUgFJ.s 			page 32
 
 
  1044              		.loc 1 94 41 is_stmt 1 view .LVU311
@@ -1918,7 +1918,7 @@ ARM GAS  C:\Users\famil\AppData\Local\Temp\ccaCPAQv.s 			page 1
  1089              	.LVL90:
  1090              	.L58:
  197:ui.cpp        ****           }
-ARM GAS  C:\Users\famil\AppData\Local\Temp\ccaCPAQv.s 			page 33
+ARM GAS  C:\Users\famil\AppData\Local\Temp\ccYuUgFJ.s 			page 33
 
 
  1091              		.loc 3 197 13 is_stmt 1 discriminator 6 view .LVU321
@@ -1978,7 +1978,7 @@ ARM GAS  C:\Users\famil\AppData\Local\Temp\ccaCPAQv.s 			page 1
  211:ui.cpp        ****       //leds_.set(1, false, false);
  1137              		.loc 3 211 7 view .LVU330
  211:ui.cpp        ****       //leds_.set(1, false, false);
-ARM GAS  C:\Users\famil\AppData\Local\Temp\ccaCPAQv.s 			page 34
+ARM GAS  C:\Users\famil\AppData\Local\Temp\ccYuUgFJ.s 			page 34
 
 
  1138              		.loc 3 211 22 is_stmt 0 view .LVU331
@@ -2038,7 +2038,7 @@ ARM GAS  C:\Users\famil\AppData\Local\Temp\ccaCPAQv.s 			page 1
  1182              	.LVL99:
  1183              	.L123:
  1184              		.loc 3 275 22 view .LVU342
-ARM GAS  C:\Users\famil\AppData\Local\Temp\ccaCPAQv.s 			page 35
+ARM GAS  C:\Users\famil\AppData\Local\Temp\ccYuUgFJ.s 			page 35
 
 
  1185 02a8 0321     		movs	r1, #3
@@ -2098,7 +2098,7 @@ ARM GAS  C:\Users\famil\AppData\Local\Temp\ccaCPAQv.s 			page 1
  1230 02fe CDED010A 		vstr.32	s1, [sp, #4]	@ int
  1231 0302 FFF7FEFF 		bl	_ZN5white10DaisyWhite10SetRgbLedsENS0_13LeddriverLedsEfff
  1232              	.LVL105:
-ARM GAS  C:\Users\famil\AppData\Local\Temp\ccaCPAQv.s 			page 36
+ARM GAS  C:\Users\famil\AppData\Local\Temp\ccYuUgFJ.s 			page 36
 
 
  234:ui.cpp        ****       break;
@@ -2158,7 +2158,7 @@ ARM GAS  C:\Users\famil\AppData\Local\Temp\ccaCPAQv.s 			page 1
  1271              	.LVL112:
  241:ui.cpp        ****         triangle_1 = triangle_1 < 16 ? triangle_1 : 31 - triangle_1;
  1272              		.loc 3 241 9 is_stmt 1 view .LVU370
-ARM GAS  C:\Users\famil\AppData\Local\Temp\ccaCPAQv.s 			page 37
+ARM GAS  C:\Users\famil\AppData\Local\Temp\ccYuUgFJ.s 			page 37
 
 
  248:ui.cpp        ****         /*leds_.set(
@@ -2218,7 +2218,7 @@ ARM GAS  C:\Users\famil\AppData\Local\Temp\ccaCPAQv.s 			page 1
  1311 0366 B0EE489A 		vmovhi.f32	s18, s16
  1312 036a B342     		cmp	r3, r6
  1313 036c 98BF     		it	ls
-ARM GAS  C:\Users\famil\AppData\Local\Temp\ccaCPAQv.s 			page 38
+ARM GAS  C:\Users\famil\AppData\Local\Temp\ccYuUgFJ.s 			page 38
 
 
  1314 036e B0EE688A 		vmovls.f32	s16, s17
@@ -2278,7 +2278,7 @@ ARM GAS  C:\Users\famil\AppData\Local\Temp\ccaCPAQv.s 			page 1
  261:ui.cpp        ****         triangle_1 = triangle_1 < 16 ? triangle_1 : 31 - triangle_1;
  1354              		.loc 3 261 50 view .LVU401
  1355 03a2 FFF7FEFF 		bl	_ZN5daisy6System6GetNowEv
-ARM GAS  C:\Users\famil\AppData\Local\Temp\ccaCPAQv.s 			page 39
+ARM GAS  C:\Users\famil\AppData\Local\Temp\ccYuUgFJ.s 			page 39
 
 
  1356              	.LVL123:
@@ -2338,7 +2338,7 @@ ARM GAS  C:\Users\famil\AppData\Local\Temp\ccaCPAQv.s 			page 1
  1395 03d4 F0EE400A 		vmov.f32	s1, s0
  1396              	.L69:
  265:ui.cpp        ****         //leds_.set(1, triangle_2 > pwm_counter, triangle_2 < pwm_counter);
-ARM GAS  C:\Users\famil\AppData\Local\Temp\ccaCPAQv.s 			page 40
+ARM GAS  C:\Users\famil\AppData\Local\Temp\ccYuUgFJ.s 			page 40
 
 
  1397              		.loc 3 265 24 discriminator 8 view .LVU417
@@ -2398,7 +2398,7 @@ ARM GAS  C:\Users\famil\AppData\Local\Temp\ccaCPAQv.s 			page 1
  1438              		.cfi_restore 82
  1439              		.cfi_restore 83
  1440              		.cfi_restore 80
-ARM GAS  C:\Users\famil\AppData\Local\Temp\ccaCPAQv.s 			page 41
+ARM GAS  C:\Users\famil\AppData\Local\Temp\ccYuUgFJ.s 			page 41
 
 
  1441              		.cfi_restore 81
@@ -2458,7 +2458,7 @@ ARM GAS  C:\Users\famil\AppData\Local\Temp\ccaCPAQv.s 			page 1
  1488              	.LBB191:
  1489              	.LBB179:
  1490              	.LBB171:
-ARM GAS  C:\Users\famil\AppData\Local\Temp\ccaCPAQv.s 			page 42
+ARM GAS  C:\Users\famil\AppData\Local\Temp\ccYuUgFJ.s 			page 42
 
 
  1491              	.LBB155:
@@ -2518,7 +2518,7 @@ ARM GAS  C:\Users\famil\AppData\Local\Temp\ccaCPAQv.s 			page 1
  1538              		.loc 3 283 29 is_stmt 1 view -0
  1539              		.cfi_startproc
  1540              		@ args = 0, pretend = 0, frame = 0
-ARM GAS  C:\Users\famil\AppData\Local\Temp\ccaCPAQv.s 			page 43
+ARM GAS  C:\Users\famil\AppData\Local\Temp\ccYuUgFJ.s 			page 43
 
 
  1541              		@ frame_needed = 0, uses_anonymous_args = 0
@@ -2578,7 +2578,7 @@ ARM GAS  C:\Users\famil\AppData\Local\Temp\ccaCPAQv.s 			page 1
   21:cv_scaler.h   **** // THE SOFTWARE.
   22:cv_scaler.h   **** // 
   23:cv_scaler.h   **** // See http://creativecommons.org/licenses/MIT/ for more information.
-ARM GAS  C:\Users\famil\AppData\Local\Temp\ccaCPAQv.s 			page 44
+ARM GAS  C:\Users\famil\AppData\Local\Temp\ccYuUgFJ.s 			page 44
 
 
   24:cv_scaler.h   **** //
@@ -2638,7 +2638,7 @@ ARM GAS  C:\Users\famil\AppData\Local\Temp\ccaCPAQv.s 			page 1
   78:cv_scaler.h   **** 
   79:cv_scaler.h   **** class NormalizationDetector {
   80:cv_scaler.h   ****  public:
-ARM GAS  C:\Users\famil\AppData\Local\Temp\ccaCPAQv.s 			page 45
+ARM GAS  C:\Users\famil\AppData\Local\Temp\ccYuUgFJ.s 			page 45
 
 
   81:cv_scaler.h   ****   NormalizationDetector() { }
@@ -2698,7 +2698,7 @@ ARM GAS  C:\Users\famil\AppData\Local\Temp\ccaCPAQv.s 			page 1
  135:cv_scaler.h   ****         adc_lp_[ADC_CHANNEL_ATTENUVERTER_BRIGHTNESS] < -1.00f &&
  136:cv_scaler.h   ****         adc_lp_[ADC_CHANNEL_ATTENUVERTER_FREQUENCY] > 1.00f &&
  137:cv_scaler.h   ****         adc_lp_[ADC_CHANNEL_ATTENUVERTER_DAMPING] < -1.00f &&
-ARM GAS  C:\Users\famil\AppData\Local\Temp\ccaCPAQv.s 			page 46
+ARM GAS  C:\Users\famil\AppData\Local\Temp\ccYuUgFJ.s 			page 46
 
 
  138:cv_scaler.h   ****         adc_lp_[ADC_CHANNEL_ATTENUVERTER_STRUCTURE] > 1.00f &&
@@ -2758,7 +2758,7 @@ ARM GAS  C:\Users\famil\AppData\Local\Temp\ccaCPAQv.s 			page 1
   39:../../libDaisy/src/hid/ctrl.h ****     /** 
   40:../../libDaisy/src/hid/ctrl.h ****     This Initializes the AnalogControl for a -5V to 5V inverted input
   41:../../libDaisy/src/hid/ctrl.h ****     All of the Init details are the same otherwise
-ARM GAS  C:\Users\famil\AppData\Local\Temp\ccaCPAQv.s 			page 47
+ARM GAS  C:\Users\famil\AppData\Local\Temp\ccYuUgFJ.s 			page 47
 
 
   42:../../libDaisy/src/hid/ctrl.h ****     \param *adcptr Pointer to analog digital converter
@@ -2818,7 +2818,7 @@ ARM GAS  C:\Users\famil\AppData\Local\Temp\ccaCPAQv.s 			page 1
  150:cv_scaler.h   ****       calibration_data_->offset[i] = hw_->cv[i].Value();
  1613              		.loc 5 150 7 is_stmt 0 view .LVU464
  1614 000c 1268     		ldr	r2, [r2]
-ARM GAS  C:\Users\famil\AppData\Local\Temp\ccaCPAQv.s 			page 48
+ARM GAS  C:\Users\famil\AppData\Local\Temp\ccYuUgFJ.s 			page 48
 
 
  1615              	.LVL141:
@@ -2878,7 +2878,7 @@ ARM GAS  C:\Users\famil\AppData\Local\Temp\ccaCPAQv.s 			page 1
  1663              		.loc 3 293 24 is_stmt 1 view -0
  1664              		.cfi_startproc
  1665              		@ args = 0, pretend = 0, frame = 0
-ARM GAS  C:\Users\famil\AppData\Local\Temp\ccaCPAQv.s 			page 49
+ARM GAS  C:\Users\famil\AppData\Local\Temp\ccYuUgFJ.s 			page 49
 
 
  1666              		@ frame_needed = 0, uses_anonymous_args = 0
@@ -2938,7 +2938,7 @@ ARM GAS  C:\Users\famil\AppData\Local\Temp\ccaCPAQv.s 			page 1
  1706              		.cfi_def_cfa_offset 8
  1707              		.cfi_offset 4, -8
  1708              		.cfi_offset 14, -4
-ARM GAS  C:\Users\famil\AppData\Local\Temp\ccaCPAQv.s 			page 50
+ARM GAS  C:\Users\famil\AppData\Local\Temp\ccYuUgFJ.s 			page 50
 
 
  1709              	.LBB269:
@@ -2998,7 +2998,7 @@ ARM GAS  C:\Users\famil\AppData\Local\Temp\ccaCPAQv.s 			page 1
  1757 0048 C3ED007A 		vstr.32	s15, [r3]
  162:cv_scaler.h   ****           calibration_data_->pitch_scale * c1;
  163:cv_scaler.h   ****       return true;
-ARM GAS  C:\Users\famil\AppData\Local\Temp\ccaCPAQv.s 			page 51
+ARM GAS  C:\Users\famil\AppData\Local\Temp\ccYuUgFJ.s 			page 51
 
 
  1758              		.loc 5 163 7 is_stmt 1 view .LVU511
@@ -3058,7 +3058,7 @@ ARM GAS  C:\Users\famil\AppData\Local\Temp\ccaCPAQv.s 			page 1
  1805              	_ZN5rings2Ui12ReadSwitchesEv:
  1806              	.LVL155:
  1807              	.LFB2965:
-ARM GAS  C:\Users\famil\AppData\Local\Temp\ccaCPAQv.s 			page 52
+ARM GAS  C:\Users\famil\AppData\Local\Temp\ccYuUgFJ.s 			page 52
 
 
  302:ui.cpp        **** /*
@@ -3118,7 +3118,7 @@ ARM GAS  C:\Users\famil\AppData\Local\Temp\ccaCPAQv.s 			page 1
  1820              		.loc 3 339 25 view .LVU527
  1821 0002 0446     		mov	r4, r0
  1822              		.loc 3 341 30 view .LVU528
-ARM GAS  C:\Users\famil\AppData\Local\Temp\ccaCPAQv.s 			page 53
+ARM GAS  C:\Users\famil\AppData\Local\Temp\ccYuUgFJ.s 			page 53
 
 
  1823 0004 806B     		ldr	r0, [r0, #56]
@@ -3178,7 +3178,7 @@ ARM GAS  C:\Users\famil\AppData\Local\Temp\ccaCPAQv.s 			page 1
  1856 001a A06B     		ldr	r0, [r4, #56]
  1857 001c FFF7FEFF 		bl	_ZNK5white10DaisyWhite16SwitchRisingEdgeEj
  1858              	.LVL159:
-ARM GAS  C:\Users\famil\AppData\Local\Temp\ccaCPAQv.s 			page 54
+ARM GAS  C:\Users\famil\AppData\Local\Temp\ccYuUgFJ.s 			page 54
 
 
  1859              		.loc 3 361 15 view .LVU540
@@ -3238,7 +3238,7 @@ ARM GAS  C:\Users\famil\AppData\Local\Temp\ccaCPAQv.s 			page 1
  1899              		.loc 3 371 45 is_stmt 0 view .LVU556
  1900 003a 2946     		mov	r1, r5
  1901 003c 606B     		ldr	r0, [r4, #52]
-ARM GAS  C:\Users\famil\AppData\Local\Temp\ccaCPAQv.s 			page 55
+ARM GAS  C:\Users\famil\AppData\Local\Temp\ccYuUgFJ.s 			page 55
 
 
  1902 003e FFF7FEFF 		bl	_ZN5rings15StringSynthPart13set_polyphonyEl
@@ -3298,7 +3298,7 @@ ARM GAS  C:\Users\famil\AppData\Local\Temp\ccaCPAQv.s 			page 1
  1940              	.LVL170:
   94:dsp/part.h    ****   inline void set_model(ResonatorModel model) {
  1941              		.loc 1 94 48 view .LVU569
-ARM GAS  C:\Users\famil\AppData\Local\Temp\ccaCPAQv.s 			page 56
+ARM GAS  C:\Users\famil\AppData\Local\Temp\ccYuUgFJ.s 			page 56
 
 
  1942              	.LBE310:
@@ -3358,7 +3358,7 @@ ARM GAS  C:\Users\famil\AppData\Local\Temp\ccaCPAQv.s 			page 1
  1983              		.loc 1 98 14 view .LVU583
  1984 0074 1EBF     		ittt	ne
  1985 0076 0122     		movne	r2, #1
-ARM GAS  C:\Users\famil\AppData\Local\Temp\ccaCPAQv.s 			page 57
+ARM GAS  C:\Users\famil\AppData\Local\Temp\ccYuUgFJ.s 			page 57
 
 
  1986              	.LVL174:
@@ -3418,7 +3418,7 @@ ARM GAS  C:\Users\famil\AppData\Local\Temp\ccaCPAQv.s 			page 1
  2027              		.loc 2 102 5 is_stmt 1 view .LVU602
  2028              	.LVL176:
  2029              		.loc 2 102 5 is_stmt 0 view .LVU603
-ARM GAS  C:\Users\famil\AppData\Local\Temp\ccaCPAQv.s 			page 58
+ARM GAS  C:\Users\famil\AppData\Local\Temp\ccYuUgFJ.s 			page 58
 
 
  2030              	.LBE317:
@@ -3478,7 +3478,7 @@ ARM GAS  C:\Users\famil\AppData\Local\Temp\ccaCPAQv.s 			page 1
  348:ui.cpp        ****             break;
  2070              		.loc 3 348 13 view .LVU618
  348:ui.cpp        ****             break;
-ARM GAS  C:\Users\famil\AppData\Local\Temp\ccaCPAQv.s 			page 59
+ARM GAS  C:\Users\famil\AppData\Local\Temp\ccYuUgFJ.s 			page 59
 
 
  2071              		.loc 3 348 24 is_stmt 0 view .LVU619
@@ -3538,7 +3538,7 @@ ARM GAS  C:\Users\famil\AppData\Local\Temp\ccaCPAQv.s 			page 1
  2120              		.thumb
  2121              		.thumb_func
  2123              	_ZN5rings2Ui4PollEv:
-ARM GAS  C:\Users\famil\AppData\Local\Temp\ccaCPAQv.s 			page 60
+ARM GAS  C:\Users\famil\AppData\Local\Temp\ccYuUgFJ.s 			page 60
 
 
  2124              	.LVL184:
@@ -3598,7 +3598,7 @@ ARM GAS  C:\Users\famil\AppData\Local\Temp\ccaCPAQv.s 			page 1
  421:ui.cpp        **** }
  2153              		.loc 3 421 1 is_stmt 0 view .LVU636
  2154 001e 5DF8044B 		ldr	r4, [sp], #4
-ARM GAS  C:\Users\famil\AppData\Local\Temp\ccaCPAQv.s 			page 61
+ARM GAS  C:\Users\famil\AppData\Local\Temp\ccYuUgFJ.s 			page 61
 
 
  2155              		.cfi_remember_state
@@ -3658,7 +3658,7 @@ ARM GAS  C:\Users\famil\AppData\Local\Temp\ccaCPAQv.s 			page 1
  2203              		.file 22 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2021.10\\arm-none-eabi\\include\
  2204              		.file 23 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2021.10\\arm-none-eabi\\include\
  2205              		.file 24 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2021.10\\arm-none-eabi\\include\
-ARM GAS  C:\Users\famil\AppData\Local\Temp\ccaCPAQv.s 			page 62
+ARM GAS  C:\Users\famil\AppData\Local\Temp\ccYuUgFJ.s 			page 62
 
 
  2206              		.file 25 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2021.10\\arm-none-eabi\\include\
@@ -3695,7 +3695,7 @@ ARM GAS  C:\Users\famil\AppData\Local\Temp\ccaCPAQv.s 			page 1
  2237              		.file 56 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2021.10\\lib\\gcc\\arm-none-eabi
  2238              		.file 57 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2021.10\\arm-none-eabi\\include\
  2239              		.file 58 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2021.10\\arm-none-eabi\\include\
- 2240              		.file 59 "../../libDaisy/../daisy_white.h"
+ 2240              		.file 59 "g:\\_git\\white\\daisy_white.h"
  2241              		.file 60 "ui.h"
  2242              		.file 61 "dsp/patch.h"
  2243              		.file 62 "dsp/performance_state.h"
@@ -3716,40 +3716,40 @@ ARM GAS  C:\Users\famil\AppData\Local\Temp\ccaCPAQv.s 			page 1
  2258              		.file 77 "dsp/string_synth_voice.h"
  2259              		.file 78 "../../libDaisy/src/dev/sr_595.h"
  2260              		.file 79 "<built-in>"
-ARM GAS  C:\Users\famil\AppData\Local\Temp\ccaCPAQv.s 			page 63
+ARM GAS  C:\Users\famil\AppData\Local\Temp\ccYuUgFJ.s 			page 63
 
 
 DEFINED SYMBOLS
                             *ABS*:00000000 ui.cpp
-C:\Users\famil\AppData\Local\Temp\ccaCPAQv.s:19     .text._ZN5rings4Part13set_polyphonyEl:00000000 $t
-C:\Users\famil\AppData\Local\Temp\ccaCPAQv.s:25     .text._ZN5rings4Part13set_polyphonyEl:00000000 _ZN5rings4Part13set_polyphonyEl
-C:\Users\famil\AppData\Local\Temp\ccaCPAQv.s:98     .text._ZN5rings4Part13set_polyphonyEl:00000040 $d
-C:\Users\famil\AppData\Local\Temp\ccaCPAQv.s:103    .text._ZN5rings15StringSynthPart13set_polyphonyEl:00000000 $t
-C:\Users\famil\AppData\Local\Temp\ccaCPAQv.s:109    .text._ZN5rings15StringSynthPart13set_polyphonyEl:00000000 _ZN5rings15StringSynthPart13set_polyphonyEl
-C:\Users\famil\AppData\Local\Temp\ccaCPAQv.s:182    .text._ZN5rings15StringSynthPart13set_polyphonyEl:0000004c $d
-C:\Users\famil\AppData\Local\Temp\ccaCPAQv.s:187    .text._ZN5rings2Ui4InitEPNS_8SettingsEPNS_8CvScalerEPNS_4PartEPNS_15StringSynthPartEPN5white10DaisyWhiteE:00000000 $t
-C:\Users\famil\AppData\Local\Temp\ccaCPAQv.s:193    .text._ZN5rings2Ui4InitEPNS_8SettingsEPNS_8CvScalerEPNS_4PartEPNS_15StringSynthPartEPN5white10DaisyWhiteE:00000000 _ZN5rings2Ui4InitEPNS_8SettingsEPNS_8CvScalerEPNS_4PartEPNS_15StringSynthPartEPN5white10DaisyWhiteE
-C:\Users\famil\AppData\Local\Temp\ccaCPAQv.s:391    .text._ZN5rings2Ui9SaveStateEv:00000000 $t
-C:\Users\famil\AppData\Local\Temp\ccaCPAQv.s:397    .text._ZN5rings2Ui9SaveStateEv:00000000 _ZN5rings2Ui9SaveStateEv
-C:\Users\famil\AppData\Local\Temp\ccaCPAQv.s:446    .text._ZN5rings2Ui20AnimateEasterEggLedsEv:00000000 $t
-C:\Users\famil\AppData\Local\Temp\ccaCPAQv.s:452    .text._ZN5rings2Ui20AnimateEasterEggLedsEv:00000000 _ZN5rings2Ui20AnimateEasterEggLedsEv
-C:\Users\famil\AppData\Local\Temp\ccaCPAQv.s:478    .text._ZN5rings2Ui10UpdateLedsEv:00000000 $t
-C:\Users\famil\AppData\Local\Temp\ccaCPAQv.s:484    .text._ZN5rings2Ui10UpdateLedsEv:00000000 _ZN5rings2Ui10UpdateLedsEv
-C:\Users\famil\AppData\Local\Temp\ccaCPAQv.s:542    .text._ZN5rings2Ui10UpdateLedsEv:00000034 $d
-C:\Users\famil\AppData\Local\Temp\ccaCPAQv.s:550    .text._ZN5rings2Ui10UpdateLedsEv:00000044 $t
-C:\Users\famil\AppData\Local\Temp\ccaCPAQv.s:1328   .text._ZN5rings2Ui10UpdateLedsEv:0000038c $d
-C:\Users\famil\AppData\Local\Temp\ccaCPAQv.s:1339   .text._ZN5rings2Ui10UpdateLedsEv:00000390 $t
-C:\Users\famil\AppData\Local\Temp\ccaCPAQv.s:1529   .text._ZN5rings2Ui16StartCalibrationEv:00000000 $t
-C:\Users\famil\AppData\Local\Temp\ccaCPAQv.s:1535   .text._ZN5rings2Ui16StartCalibrationEv:00000000 _ZN5rings2Ui16StartCalibrationEv
-C:\Users\famil\AppData\Local\Temp\ccaCPAQv.s:1553   .text._ZN5rings2Ui11CalibrateC1Ev:00000000 $t
-C:\Users\famil\AppData\Local\Temp\ccaCPAQv.s:1559   .text._ZN5rings2Ui11CalibrateC1Ev:00000000 _ZN5rings2Ui11CalibrateC1Ev
-C:\Users\famil\AppData\Local\Temp\ccaCPAQv.s:1654   .text._ZN5rings2Ui11CalibrateC3Ev:00000000 $t
-C:\Users\famil\AppData\Local\Temp\ccaCPAQv.s:1660   .text._ZN5rings2Ui11CalibrateC3Ev:00000000 _ZN5rings2Ui11CalibrateC3Ev
-C:\Users\famil\AppData\Local\Temp\ccaCPAQv.s:1793   .text._ZN5rings2Ui11CalibrateC3Ev:0000005c $d
-C:\Users\famil\AppData\Local\Temp\ccaCPAQv.s:1799   .text._ZN5rings2Ui12ReadSwitchesEv:00000000 $t
-C:\Users\famil\AppData\Local\Temp\ccaCPAQv.s:1805   .text._ZN5rings2Ui12ReadSwitchesEv:00000000 _ZN5rings2Ui12ReadSwitchesEv
-C:\Users\famil\AppData\Local\Temp\ccaCPAQv.s:2117   .text._ZN5rings2Ui4PollEv:00000000 $t
-C:\Users\famil\AppData\Local\Temp\ccaCPAQv.s:2123   .text._ZN5rings2Ui4PollEv:00000000 _ZN5rings2Ui4PollEv
+C:\Users\famil\AppData\Local\Temp\ccYuUgFJ.s:19     .text._ZN5rings4Part13set_polyphonyEl:00000000 $t
+C:\Users\famil\AppData\Local\Temp\ccYuUgFJ.s:25     .text._ZN5rings4Part13set_polyphonyEl:00000000 _ZN5rings4Part13set_polyphonyEl
+C:\Users\famil\AppData\Local\Temp\ccYuUgFJ.s:98     .text._ZN5rings4Part13set_polyphonyEl:00000040 $d
+C:\Users\famil\AppData\Local\Temp\ccYuUgFJ.s:103    .text._ZN5rings15StringSynthPart13set_polyphonyEl:00000000 $t
+C:\Users\famil\AppData\Local\Temp\ccYuUgFJ.s:109    .text._ZN5rings15StringSynthPart13set_polyphonyEl:00000000 _ZN5rings15StringSynthPart13set_polyphonyEl
+C:\Users\famil\AppData\Local\Temp\ccYuUgFJ.s:182    .text._ZN5rings15StringSynthPart13set_polyphonyEl:0000004c $d
+C:\Users\famil\AppData\Local\Temp\ccYuUgFJ.s:187    .text._ZN5rings2Ui4InitEPNS_8SettingsEPNS_8CvScalerEPNS_4PartEPNS_15StringSynthPartEPN5white10DaisyWhiteE:00000000 $t
+C:\Users\famil\AppData\Local\Temp\ccYuUgFJ.s:193    .text._ZN5rings2Ui4InitEPNS_8SettingsEPNS_8CvScalerEPNS_4PartEPNS_15StringSynthPartEPN5white10DaisyWhiteE:00000000 _ZN5rings2Ui4InitEPNS_8SettingsEPNS_8CvScalerEPNS_4PartEPNS_15StringSynthPartEPN5white10DaisyWhiteE
+C:\Users\famil\AppData\Local\Temp\ccYuUgFJ.s:391    .text._ZN5rings2Ui9SaveStateEv:00000000 $t
+C:\Users\famil\AppData\Local\Temp\ccYuUgFJ.s:397    .text._ZN5rings2Ui9SaveStateEv:00000000 _ZN5rings2Ui9SaveStateEv
+C:\Users\famil\AppData\Local\Temp\ccYuUgFJ.s:446    .text._ZN5rings2Ui20AnimateEasterEggLedsEv:00000000 $t
+C:\Users\famil\AppData\Local\Temp\ccYuUgFJ.s:452    .text._ZN5rings2Ui20AnimateEasterEggLedsEv:00000000 _ZN5rings2Ui20AnimateEasterEggLedsEv
+C:\Users\famil\AppData\Local\Temp\ccYuUgFJ.s:478    .text._ZN5rings2Ui10UpdateLedsEv:00000000 $t
+C:\Users\famil\AppData\Local\Temp\ccYuUgFJ.s:484    .text._ZN5rings2Ui10UpdateLedsEv:00000000 _ZN5rings2Ui10UpdateLedsEv
+C:\Users\famil\AppData\Local\Temp\ccYuUgFJ.s:542    .text._ZN5rings2Ui10UpdateLedsEv:00000034 $d
+C:\Users\famil\AppData\Local\Temp\ccYuUgFJ.s:550    .text._ZN5rings2Ui10UpdateLedsEv:00000044 $t
+C:\Users\famil\AppData\Local\Temp\ccYuUgFJ.s:1328   .text._ZN5rings2Ui10UpdateLedsEv:0000038c $d
+C:\Users\famil\AppData\Local\Temp\ccYuUgFJ.s:1339   .text._ZN5rings2Ui10UpdateLedsEv:00000390 $t
+C:\Users\famil\AppData\Local\Temp\ccYuUgFJ.s:1529   .text._ZN5rings2Ui16StartCalibrationEv:00000000 $t
+C:\Users\famil\AppData\Local\Temp\ccYuUgFJ.s:1535   .text._ZN5rings2Ui16StartCalibrationEv:00000000 _ZN5rings2Ui16StartCalibrationEv
+C:\Users\famil\AppData\Local\Temp\ccYuUgFJ.s:1553   .text._ZN5rings2Ui11CalibrateC1Ev:00000000 $t
+C:\Users\famil\AppData\Local\Temp\ccYuUgFJ.s:1559   .text._ZN5rings2Ui11CalibrateC1Ev:00000000 _ZN5rings2Ui11CalibrateC1Ev
+C:\Users\famil\AppData\Local\Temp\ccYuUgFJ.s:1654   .text._ZN5rings2Ui11CalibrateC3Ev:00000000 $t
+C:\Users\famil\AppData\Local\Temp\ccYuUgFJ.s:1660   .text._ZN5rings2Ui11CalibrateC3Ev:00000000 _ZN5rings2Ui11CalibrateC3Ev
+C:\Users\famil\AppData\Local\Temp\ccYuUgFJ.s:1793   .text._ZN5rings2Ui11CalibrateC3Ev:0000005c $d
+C:\Users\famil\AppData\Local\Temp\ccYuUgFJ.s:1799   .text._ZN5rings2Ui12ReadSwitchesEv:00000000 $t
+C:\Users\famil\AppData\Local\Temp\ccYuUgFJ.s:1805   .text._ZN5rings2Ui12ReadSwitchesEv:00000000 _ZN5rings2Ui12ReadSwitchesEv
+C:\Users\famil\AppData\Local\Temp\ccYuUgFJ.s:2117   .text._ZN5rings2Ui4PollEv:00000000 $t
+C:\Users\famil\AppData\Local\Temp\ccYuUgFJ.s:2123   .text._ZN5rings2Ui4PollEv:00000000 _ZN5rings2Ui4PollEv
 
 UNDEFINED SYMBOLS
 _ZNK5white10DaisyWhite16SwitchRisingEdgeEj

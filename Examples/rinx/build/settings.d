@@ -93,7 +93,7 @@ build/settings.o: settings.cpp \
  ../../libDaisy/Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_ll_usb.h \
  ../../libDaisy/Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_pcd_ex.h \
  ../../libDaisy/Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_hcd.h \
- settings.h ../../stmlib/stmlib.h ../../libDaisy/../daisy_white.h \
+ settings.h ../../stmlib/stmlib.h g:\_git\white\daisy_white.h \
  ../../libDaisy/src/daisy_seed.h ../../libDaisy/src/daisy.h \
  ../../libDaisy/src/daisy_core.h ../../libDaisy/src/version.h \
  ../../libDaisy/src/sys/system.h ../../libDaisy/src/per/tim.h \
@@ -242,7 +242,7 @@ build/settings.o: settings.cpp \
 ../../libDaisy/Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_hcd.h:
 settings.h:
 ../../stmlib/stmlib.h:
-../../libDaisy/../daisy_white.h:
+g:\_git\white\daisy_white.h:
 ../../libDaisy/src/daisy_seed.h:
 ../../libDaisy/src/daisy.h:
 ../../libDaisy/src/daisy_core.h:
