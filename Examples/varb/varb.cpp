@@ -19,6 +19,9 @@
 //   S1 / Gate In 1 : Freeze  (every S1 press / gate rising edge toggles freeze;
 //                    optionally PLATEAU_FREEZE_GATE_HOLD = gate holds freeze)
 //   S8 / Gate In 2 : Clear   (trigger on either)
+//   S0B            : LFO mode. S0B active -> Mod speed/shape/depth drive an
+//                    internal LFO on CV OUT 1 (tank modulation stays at the
+//                    Plateau defaults). S0A / centre position = normal Plateau.
 //   S4             : Tuned mode (toggle)
 //   S5             : Diffuse input (toggle)
 //
@@ -65,6 +68,16 @@ static constexpr float kCvScale = 1.0f;
 /** Startzustand "Diffuse Input" (S5 schaltet um). Plateau-Original: 1 = an */
 #define PLATEAU_DIFFUSE_DEFAULT 1
 
+/** S0A/S0B (ON-OFF-ON toggle): S0B active = LFO on CV OUT 1.
+ *  0: contact closed reads as "not SwitchState()" (active-high, like the
+ *     buttons on this board). 1: closed contact = SwitchState() true. */
+#define PLATEAU_LFO_SW_ACTIVE_LOW 0
+
+/** CV OUT 1 scaling: SetCvOut1() takes 0..4095 = 0..5 V (unipolar).
+ *  The LFO swings around the centre: depth 100 % = 0..5 V, depth 0 = 2.5 V. */
+static constexpr float kCvOutCenter = 2048.f;
+static constexpr float kCvOutSpan   = 2047.f;
+
 /** Gate polarity. DaisyWhite::GateIn1()/GateIn2() returned true at rest (no
  *  signal patched) on this hardware, so the logic level is inverted here.
  *  Set to 0 if your gate inputs behave as GateIn1()/GateIn2() describe. */
@@ -74,6 +87,12 @@ static constexpr float kCvScale = 1.0f;
  *  1: Gate In 1 *holds* freeze while it is high (momentary, as in Plateau).
  *  Mode 1 shows freeze permanently if the gate input rests "high"! */
 #define PLATEAU_FREEZE_GATE_HOLD 0
+
+/** GREEN_LED_3 = LFO rising phase, GREEN_LED_4 = LFO falling phase.
+ *  Mod depth sets the brightness.
+ *  0: the lit LED fades with the LFO level (rising LED ramps up, falling LED
+ *     ramps down), 1: plain on/off by phase. */
+#define PLATEAU_SHAPE_LED_BINARY 0
 
 /** 1: LEDs show inputs instead (RGB1 = Gate1 active, RGB2 = Gate2 active,
  *     RGB3 = SwitchState(S1), RGB4 = freeze toggle). For wiring/polarity checks. */
@@ -95,6 +114,8 @@ static volatile bool diffuseInput = (PLATEAU_DIFFUSE_DEFAULT != 0);
 static volatile bool gateFreeze   = false;
 static volatile bool clearing     = false;
 
+static bool lfoMode        = false; // audio-thread only
+static bool lfoModePrev    = false;
 static bool prevGateFreeze = false;
 static bool prevGateClear  = false;
 static int  warmupBlocks   = 100; // ~100 ms: ignore edges while inputs settle
@@ -109,6 +130,23 @@ static inline bool Gate1()
 static inline bool Gate2()
 {
     return hw.GateIn2() != (PLATEAU_GATE_INVERT != 0);
+}
+
+static inline bool LfoSwitchActive()
+{
+    const bool s = hw.SwitchState(DaisyWhite::S0B);
+#if PLATEAU_LFO_SW_ACTIVE_LOW
+    return s;
+#else
+    return !s;
+#endif
+}
+
+static inline uint16_t LfoToDac(float v) // v: -1..1
+{
+    float x = kCvOutCenter + v * kCvOutSpan;
+    x       = x < 0.f ? 0.f : (x > 4095.f ? 4095.f : x);
+    return static_cast<uint16_t>(x);
 }
 
 static inline float KnobCv(int knob, int cvIdx)
@@ -169,6 +207,8 @@ static void UpdateControls()
     c.tuned        = tunedMode;
     c.diffuseInput = diffuseInput;
     c.freeze       = freezeToggle || gateFreeze;
+    lfoMode        = armed && LfoSwitchActive();
+    c.lfoToCv      = lfoMode;
     reverb.SetControls(c);
 
     clearing = reverb.IsClearing();
@@ -191,7 +231,14 @@ static void AudioCallback(AudioHandle::InputBuffer  in,
     reverb.Update(); // sliced buffer wipe during "clear"
 
     for(size_t i = 0; i < size; i++)
+    {
         reverb.Process(in[0][i], in[1][i], out[0][i], out[1][i]);
+        if(lfoMode)
+            hw.SetCvOut1(LfoToDac(reverb.CvLfoValue()));
+    }
+    if(!lfoMode && lfoModePrev)
+        hw.SetCvOut1(0); // leaving LFO mode: park CV OUT 1 at 0 V
+    lfoModePrev = lfoMode;
 }
 
 // ---------------------------------------------------------------------------
@@ -235,6 +282,17 @@ int main(void)
         hw.SetRGBColor(DaisyWhite::RGB_LED_4,
                        diffuseInput ? DaisyWhite::DARKGREEN : DaisyWhite::OFF);
 #endif
+        {
+            // GREEN_LED_3 / 4: LFO rising / falling phase, depth = intensity
+            const plateau::PlateauReverb::LfoDisplay d = reverb.GetLfoDisplay();
+#if PLATEAU_SHAPE_LED_BINARY
+            const float level = d.depth;
+#else
+            const float level = d.depth * 0.5f * (d.value + 1.f);
+#endif
+            hw.SetGreenLeds(DaisyWhite::GREEN_LED_3, d.rising ? level : 0.f);
+            hw.SetGreenLeds(DaisyWhite::GREEN_LED_4, d.rising ? 0.f : level);
+        }
         hw.UpdateLeds();
 #endif
         hw.DelayMs(10);

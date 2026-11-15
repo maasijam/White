@@ -35,6 +35,11 @@ constexpr float kMaxTimeScale       = 4.f;   // "sizeMax" of Plateau
 constexpr float kMaxModDepth        = 16.f;
 constexpr float kLfoMaxExcursion    = 16.f;
 constexpr float kMaxPreDelaySec     = 0.5f;
+constexpr float kDefaultModDepth    = 0.03125f; // Plateau default (0.5 of 16)
+constexpr float kCvLfoBaseHz        = 0.1f;     // x speed multiplier 1..100
+/** true: fade the wet signal out/in around the tuned<->normal switch and jump
+ *  the size instantly. false: size glides (smoothed) like any other change. */
+constexpr bool  kDuckOnTunedSwitch  = true;
 constexpr float kMaxScale           = kMaxSampleRate / kDattorroSampleRate;
 
 constexpr int32_t kMaxTap = static_cast<int32_t>(2974.f * kMaxScale) + 2;
@@ -302,8 +307,10 @@ class TriSawLFO
   public:
     void Init(float sr, float freq, float startPhase)
     {
-        sr_   = sr;
-        step_ = startPhase;
+        sr_     = sr;
+        step_   = startPhase;
+        rising_ = true;
+        last_   = 0.f;
         SetRevPoint(0.5f);
         SetFrequency(freq);
     }
@@ -326,18 +333,21 @@ class TriSawLFO
     inline float Process()
     {
         if(step_ > 1.0)
-        {
             step_ -= 1.0;
-            rising_ = true;
-        }
-        if(step_ >= rev_)
-            rising_ = false;
+        // Derived from the phase every sample (stateless): stays within -1..1
+        // even if the shape (reverse point) is changed in the middle of a cycle.
+        rising_ = step_ < rev_;
 
         const float s = static_cast<float>(step_);
         float       o = rising_ ? s * riseRate_ : s * fallRate_ - fallRate_;
         step_ += stepSize_;
-        return o * 2.f - 1.f;
+        last_ = o * 2.f - 1.f;
+        return last_;
     }
+
+    /** Last output (-1..1) and whether the LFO is in its rising phase */
+    float Value() const { return last_; }
+    bool  Rising() const { return rising_; }
 
   private:
     double step_     = 0.0; // double: tiny increments (0.1 Hz / 48 kHz)
@@ -345,6 +355,7 @@ class TriSawLFO
     float  sr_ = 48000.f, freq_ = 1.f, rev_ = 0.5f;
     float  riseRate_ = 2.f, fallRate_ = -2.f;
     bool   rising_ = true;
+    float  last_   = 0.f;
 };
 
 // ---------------------------------------------------------------------------
@@ -534,6 +545,10 @@ class Dattorro1997Tank
         rightApf2_.SetGain(g);
     }
 
+    /** LFO 1 as seen by the LEDs */
+    float TankLfoValue() const { return lfo1_.Value(); }
+    bool  TankLfoRising() const { return lfo1_.Rising(); }
+
     /** Resets filter/feedback state; the delay memory is wiped by the owner */
     void ResetState()
     {
@@ -708,6 +723,8 @@ class Dattorro
     void SetTankModSpeed(float s) { tank_.SetModSpeed(s); }
     void SetTankModDepth(float d) { tank_.SetModDepth(d); }
     void SetTankModShape(float s) { tank_.SetModShape(s); }
+    float TankLfoValue() const { return tank_.TankLfoValue(); }
+    bool  TankLfoRising() const { return tank_.TankLfoRising(); }
 
   private:
     static constexpr float kInApf1 = 141.f, kInApf2 = 107.f, kInApf3 = 379.f,
@@ -753,6 +770,9 @@ class PlateauReverb
         bool  tuned        = false;
         bool  diffuseInput = true;
         bool  freeze       = false;
+        /** true: mod speed/shape/depth drive a separate LFO for a CV output,
+         *  the tank modulation then stays at the Plateau defaults. */
+        bool  lfoToCv      = false;
     };
 
     bool Init(float sampleRate, float* mem, size_t memFloats)
@@ -760,6 +780,12 @@ class PlateauReverb
         sampleRate_ = sampleRate > kMaxSampleRate ? kMaxSampleRate : sampleRate;
         ready_      = dattorro_.Init(sampleRate_, mem, memFloats);
         clearStep_  = 1.f / (0.004f * sampleRate_); // 4 ms fades like Plateau
+        cvLfo_.Init(sampleRate_, kCvLfoBaseHz, 0.f);
+        duckDownStep_ = 1.f / (kDuckDownSec * sampleRate_);
+        duckUpStep_   = 1.f / (kDuckUpSec * sampleRate_);
+        duck_         = DuckState::Idle;
+        duckGain_     = 1.f;
+        tuned_        = false;
         state_      = ClearState::Idle;
         clearGain_  = 1.f;
         SetControls(Controls());
@@ -817,10 +843,39 @@ class PlateauReverb
         dattorro_.SetTankFilterLowCutPitch(lo);
         dattorro_.SetTankFilterHighCutPitch(hi);
 
-        const float ms = Clampf(c.modSpeed, 0.f, 1.f);
-        dattorro_.SetTankModSpeed(ms * ms * 99.f + 1.f);
-        dattorro_.SetTankModShape(0.001f + Clampf(c.modShape, 0.f, 1.f) * 0.998f);
-        dattorro_.SetTankModDepth(kMaxModDepth * Clampf(c.modDepth, 0.f, 1.f));
+        const float ms        = Clampf(c.modSpeed, 0.f, 1.f);
+        const float speedMul  = ms * ms * 99.f + 1.f;
+        const float shape     = 0.001f + Clampf(c.modShape, 0.f, 1.f) * 0.998f;
+        const float depthNorm = Clampf(c.modDepth, 0.f, 1.f);
+        lfoToCv_              = c.lfoToCv;
+        ledDepth_             = depthNorm;
+        if(lfoToCv_)
+        {
+            // tank: fixed Plateau default modulation
+            dattorro_.SetTankModSpeed(1.f);
+            dattorro_.SetTankModShape(0.5f);
+            dattorro_.SetTankModDepth(kMaxModDepth * kDefaultModDepth);
+            // knobs drive the CV LFO instead
+            cvLfo_.SetFrequency(kCvLfoBaseHz * speedMul);
+            cvLfo_.SetRevPoint(shape);
+            cvLfoAmpT_ = depthNorm;
+        }
+        else
+        {
+            dattorro_.SetTankModSpeed(speedMul);
+            dattorro_.SetTankModShape(shape);
+            dattorro_.SetTankModDepth(kMaxModDepth * depthNorm);
+            cvLfoAmpT_ = 0.f;
+        }
+
+        // Tuned <-> normal changes the delay lengths by a factor of ~70.
+        // Duck the wet signal around the jump instead of sweeping the delays.
+        if(c.tuned != tuned_)
+        {
+            tuned_ = c.tuned;
+            if(kDuckOnTunedSwitch)
+                duck_ = DuckState::Down;
+        }
 
         dattorro_.EnableInputDiffusion(c.diffuseInput);
         if(c.freeze != frozen_)
@@ -838,6 +893,34 @@ class PlateauReverb
     }
     bool IsClearing() const { return state_ != ClearState::Idle; }
     bool IsFrozen() const { return frozen_; }
+    bool IsLfoToCv() const { return lfoToCv_; }
+
+    /** State of the LFO the user is currently shaping (for LEDs):
+     *  tank LFO 1 normally, the CV LFO in LFO-to-CV mode. */
+    struct LfoDisplay
+    {
+        float value;   // -1..1
+        bool  rising;  // true while the waveform rises
+        float depth;   // mod depth 0..1 (knob + CV)
+    };
+    LfoDisplay GetLfoDisplay() const
+    {
+        LfoDisplay d;
+        d.depth = ledDepth_;
+        if(lfoToCv_)
+        {
+            d.value  = cvLfo_.Value();
+            d.rising = cvLfo_.Rising();
+        }
+        else
+        {
+            d.value  = dattorro_.TankLfoValue();
+            d.rising = dattorro_.TankLfoRising();
+        }
+        return d;
+    }
+    /** CV LFO output, -1..1 (0 unless lfoToCv). Valid after Process(). */
+    float CvLfoValue() const { return cvLfoValue_; }
 
     /** Call once per audio block: does the sliced buffer wipe. */
     void Update()
@@ -852,7 +935,8 @@ class PlateauReverb
         Slew(wet_, wetT_, kSlew);
         Slew(level_, levelT_, kSlew);
 
-        Slew(timeScale_, timeScaleT_, kSizeSlew);
+        if(duck_ != DuckState::Down)
+            Slew(timeScale_, timeScaleT_, kSizeSlew);
         if(timeScale_ != appliedTimeScale_)
         {
             appliedTimeScale_ = timeScale_;
@@ -870,17 +954,36 @@ class PlateauReverb
         {
             const float g = clearGain_ * level_;
             dattorro_.Process(inL * g, inR * g);
-            wetL = dattorro_.GetLeftOutput() * wet_ * clearGain_;
-            wetR = dattorro_.GetRightOutput() * wet_ * clearGain_;
+            const float wg = wet_ * clearGain_ * duckGain_;
+            wetL           = dattorro_.GetLeftOutput() * wg;
+            wetR           = dattorro_.GetRightOutput() * wg;
         }
 
         StepClearEnvelope();
+        StepDuck();
+
+        if(lfoToCv_)
+        {
+            Slew(cvLfoAmp_, cvLfoAmpT_, kSlew);
+            cvLfoValue_ = cvLfo_.Process() * cvLfoAmp_;
+        }
+        else
+        {
+            cvLfoAmp_   = 0.f;
+            cvLfoValue_ = 0.f;
+        }
 
         outL = SoftClip(inL * dry_ + wetL);
         outR = SoftClip(inR * dry_ + wetR);
     }
 
   private:
+    enum class DuckState
+    {
+        Idle,
+        Down,
+        Up
+    };
     enum class ClearState
     {
         Idle,
@@ -892,6 +995,8 @@ class PlateauReverb
     static constexpr float  kSizeMin = 0.0025f;
     static constexpr float  kSlew = 0.002f;      // dry/wet/level smoothing
     static constexpr float  kSizeSlew = 0.002f;  // size/pre-delay smoothing
+    static constexpr float  kDuckDownSec = 0.005f; // wet fade out before tuned switch
+    static constexpr float  kDuckUpSec   = 0.030f; // wet fade in after the jump
     static constexpr size_t kClearSliceFloats = 8192; // per audio block
 
     /** DJ style filter: 0.5 = open, left = low-pass closes, right = high-pass
@@ -915,6 +1020,32 @@ class PlateauReverb
         {
             lowPitch  = 0.f;
             highPitch = 10.f;
+        }
+    }
+
+    inline void StepDuck()
+    {
+        if(duck_ == DuckState::Down)
+        {
+            duckGain_ -= duckDownStep_;
+            if(duckGain_ <= 0.f)
+            {
+                // wet is silent now: jump to the new size, then fade back in
+                duckGain_         = 0.f;
+                timeScale_        = timeScaleT_;
+                appliedTimeScale_ = timeScale_;
+                dattorro_.SetTimeScale(timeScale_);
+                duck_ = DuckState::Up;
+            }
+        }
+        else if(duck_ == DuckState::Up)
+        {
+            duckGain_ += duckUpStep_;
+            if(duckGain_ >= 1.f)
+            {
+                duckGain_ = 1.f;
+                duck_     = DuckState::Idle;
+            }
         }
     }
 
@@ -949,6 +1080,15 @@ class PlateauReverb
     float      sampleRate_ = 48000.f;
     ClearState state_      = ClearState::Idle;
     float      clearGain_  = 1.f, clearStep_ = 1.f / 192.f;
+
+    DuckState duck_ = DuckState::Idle;
+    float     duckGain_ = 1.f, duckDownStep_ = 0.01f, duckUpStep_ = 0.001f;
+    bool      tuned_ = false;
+
+    TriSawLFO cvLfo_;
+    bool      lfoToCv_ = false;
+    float     ledDepth_ = 0.f;
+    float     cvLfoAmp_ = 0.f, cvLfoAmpT_ = 0.f, cvLfoValue_ = 0.f;
 
     float dry_ = 1.f, wet_ = 0.5f, level_ = 1.f;
     float dryT_ = 1.f, wetT_ = 0.5f, levelT_ = 1.f;
