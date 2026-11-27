@@ -33,9 +33,16 @@ static const char kDefaultOptionsText[] =
     "pmod 0 //Play option: 0 classic, 1 momentary, 2 trigger loop (toggle 1 on the panel overrides)\r\n"
     "ckop 0 //Clock option: 0 hybrid gene shift/time stretch, 1 gene shift only, 2 time stretch only (toggle 0 overrides)\r\n"
     "cvop 0 //CV out: 0 envelope follower on CV out 1, 1 gene ramp on CV out 1\r\n"
+    "mcrm 0 //Morph chord mode: 0 fixed (2nd/3rd/4th gene = mcr1/mcr2/mcr3), 1 random (every gene picks one of mcr1..3)\r\n"
     "mcr1 2.00000 //Morph chord ratio of 2nd gene\r\n"
     "mcr2 3.00000 //Morph chord ratio of 3rd gene\r\n"
-    "mcr3 4.00000 //Morph chord ratio of 4th gene\r\n";
+    "mcr3 4.00000 //Morph chord ratio of 4th gene\r\n"
+    "//\r\n"
+    "// mcr1..mcr3 detune the 2nd..4th gene of the overlapping stack when Morph is at its highest settings.\r\n"
+    "// 1.00000 = unison, negative = that gene plays in reverse. Range 0.06250 (-4 octaves) to 16.00000 (+4 octaves).\r\n"
+    "// 12-TET ratios (semitones up): 1 = 1.05946, 2 = 1.12246, 3 = 1.18921, 4 = 1.25992, 5 = 1.33484,\r\n"
+    "// 6 = 1.41421, 7 = 1.49831, 8 = 1.58740, 9 = 1.68179, 10 = 1.78180, 11 = 1.88775, 12 = 2.00000 (octave).\r\n"
+    "// Octave down = 0.50000, fifth down = 0.66742, 2 octaves up = 4.00000.\r\n";
 
 namespace detail
 {
@@ -112,6 +119,7 @@ inline int ParseOptions(const char* text, size_t len, Options& o)
         else if(!std::strcmp(key, "pmod")) { detail::setInt(o.pmod, v, 2); found++; }
         else if(!std::strcmp(key, "ckop")) { detail::setInt(o.ckop, v, 2); found++; }
         else if(!std::strcmp(key, "cvop")) { detail::setInt(o.cvop, v, 1); found++; }
+        else if(!std::strcmp(key, "mcrm")) { detail::setInt(o.mcrm, v, 1); found++; }
         else if(!std::strcmp(key, "vsop") || !std::strcmp(key, "pmin")) { found++; } // accepted, ignored
         else if(key[0] == 'm' && key[1] == 'c' && key[2] == 'r' && key[3] >= '1' && key[3] <= '3'
                 && key[4] == 0)

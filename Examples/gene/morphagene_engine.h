@@ -42,6 +42,7 @@ struct Options
     uint8_t pmod = 0; // 0 classic, 1 momentary, 2 trigger loop
     uint8_t ckop = 0; // 0 hybrid, 1 gene shift only, 2 time stretch only
     uint8_t cvop = 0; // CV out 1: 0 envelope follower, 1 gene ramp
+    uint8_t mcrm = 0; // morph chord ratios: 0 fixed (gene 2..4 = mcr1..3), 1 random per gene
     float   mcr[3] = {2.f, 3.f, 4.f}; // morph chord ratios (negative = reverse)
 };
 
@@ -725,6 +726,15 @@ class Engine
     const Status& GetStatus() const { return st_; }
 
     // direct access for tests
+    // pitch ratios of the currently sounding genes (for tests / debugging)
+    int ActiveRatios(float* r, int maxn) const
+    {
+        int n = 0;
+        for(const Voice& v : voices_)
+            if(v.active && !v.killing && n < maxn)
+                r[n++] = v.ratio;
+        return n;
+    }
     uint32_t NumSplices() { return reel().n; }
     uint32_t ReelLength() { return reel().len; }
     uint32_t Selected() const { return sel_; }
@@ -979,6 +989,7 @@ class Engine
             if(v.active)
                 v.killing = true;
         force_spawn_ = true;
+        gene_seq_    = 0;
     }
     void killAll()
     {
@@ -1037,9 +1048,23 @@ class Engine
         const float    Lf = (float)L;
         const float    D  = geneDur(Lf);
 
+        // Morph chord ratios (only with Morph at its highest settings, the closer to the end of
+        // the travel the more likely a gene is detuned).
+        //  mcrm 0: genes come in a repeating stack of four: the 1st stays at unison, the 2nd..4th
+        //          are detuned by mcr1..mcr3 (like the Morphagene).
+        //  mcrm 1: every gene picks one of mcr1..mcr3 at random.
         float ratio = 1.f;
-        if(mi_.pitch > 0.f && rnd01() < mi_.pitch)
-            ratio = opt_.mcr[std::min(2, (int)(rnd01() * 3.f))];
+        const int inst = (int)(gene_seq_++ & 3u);
+        if(mi_.pitch > 0.f)
+        {
+            if(opt_.mcrm)
+            {
+                if(rnd01() < mi_.pitch)
+                    ratio = opt_.mcr[std::min(2, (int)(rnd01() * 3.f))];
+            }
+            else if(inst > 0 && rnd01() < mi_.pitch)
+                ratio = opt_.mcr[inst - 1];
+        }
         float pan = 0.5f;
         if(mi_.pan > 0.f)
             pan = 0.5f + (rnd01() - 0.5f) * mi_.pan;
@@ -1429,7 +1454,7 @@ class Engine
 
     uint32_t eosg_cnt_ = 0, eosg_len_ = 384, erase_cnt_ = 0;
     float    kill_step_ = 0.01f, fade_min_ = 96.f, min_gene_ = 32.f, rec_ramp_ = 0.005f;
-    uint32_t rng_ = 12345u;
+    uint32_t rng_ = 12345u, gene_seq_ = 0;
 
     Btn b_rec_, b_spl_, b_sh_;
 

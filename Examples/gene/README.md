@@ -42,7 +42,7 @@ Final value = `main knob + attenuverter × CV`, clamped.
 | 0 | **S.O.S.** | Mix of live input (CCW) and recorded loop (CW). Also sets what gets recorded: the audible mix. |
 | 1 | **Gene-Size** | CCW = whole splice loops. Turning up shrinks the playback window (gene) exponentially down to ~0.7 ms. Gene length is a *time*, independent of Vari-Speed. |
 | 2 | **Vari-Speed** | Bipolar speed/direction. Centre = stop, ±50 % travel = original speed, full CW = +1 octave, reverse to the left. Slows down to about −26 semitones before stopping. Affects playback only, never recording. |
-| 3 | **Morph** | Low: gaps between genes. About 1/1: seamless loop. Higher: 2, 3, 4 overlapping genes, then panning (≈ 60 %) and random pitch-up (> 75 %, ratios ×2/×3/×4). |
+| 3 | **Morph** | Low: gaps between genes. About 1/1: seamless loop. Higher: 2, 3, 4 overlapping genes, then panning (≈ 60 %) and, beyond ≈ 75 %, detuning of genes 2–4 by the ratios `mcr1`–`mcr3` (see section 9a). |
 | 4 | **Slide** | Start point of the gene inside the splice (scrubbing, non-linear traversal). Applied at the start of each gene. |
 | 5 | **Organize** | Selects the splice (evenly distributed over the travel). Takes effect at the end of the current gene/splice. In Reel mode it selects the reel. |
 | 6 | S.O.S. attenuverter | Scales/inverts CV 5 |
@@ -185,12 +185,55 @@ and the default (0) stays active. Only the first 8 KB of the file are read.
 | `pmod` | Classic play gate | 1: momentary, 2: trigger loop (Toggle 1 overrides when not in the middle) |
 | `ckop` | Hybrid | 1: gene shift, 2: time stretch (Toggle 0 overrides when not in the middle) |
 | `cvop` | CV Out 1 = envelope, CV Out 2 = ramp | 1: swapped |
-| `mcr1` `mcr2` `mcr3` | 2.0 / 3.0 / 4.0 | Morph chord ratios of genes 2–4, −16 … 16 (negative = reverse, min. magnitude 0.0625) |
+| `mcrm` | 0: fixed – 2nd/3rd/4th gene = `mcr1`/`mcr2`/`mcr3` | 1: random – every gene picks one of `mcr1`…`mcr3` (section 9a) |
+| `mcr1` `mcr2` `mcr3` | 2.0 / 3.0 / 4.0 | Morph chord ratios of genes 2–4, −16 … 16 (negative = reverse, min. magnitude 0.0625), see section 9a |
 | `vsop`, `pmin` | – | Accepted but **not implemented** (ignored) |
 
 If `options.txt` is missing, empty or unreadable (no valid option found), it is replaced by the commented default file.
 If no card is inserted, or mounting fails, all options stay at their defaults
 (`g_opt` in `main.cpp`).
+
+---
+
+### 9a. Morph chord ratios (`mcr1`, `mcr2`, `mcr3`)
+
+With Morph at its highest settings the genes are stacked four deep (the 4th gene appears beyond about 2:30).
+`mcrm` selects how the ratios are assigned. **`mcrm 0` (default):** each of the four overlapping genes gets its own
+playback-speed ratio:
+
+| Gene in the stack | Ratio |
+|-------------------|-------|
+| 1st | always 1.0 (unison) |
+| 2nd | `mcr1` |
+| 3rd | `mcr2` |
+| 4th | `mcr3` |
+
+**`mcrm 1` (random):** there is no fixed assignment. Every new gene picks one of `mcr1`, `mcr2`, `mcr3` at random, so the
+stack changes constantly and, at the end of the Morph travel, no gene stays at unison (below that, genes are detuned with
+a probability that rises from 0 at ≈ 75 % to 100 %, the rest play at unison). This gives a more shimmering, unpredictable
+texture than the fixed chord.
+
+- A ratio multiplies the playback speed of that gene, i.e. it detunes it by `12 · log2(ratio)` semitones:
+  2.0 = +1 octave, 3.0 = +1 octave and a fifth, 4.0 = +2 octaves (defaults), 1.0 = no detuning, 0.5 = −1 octave.
+- Range 0.0625 (−4 octaves) to 16.0 (+4 octaves). A **negative** value plays that gene in reverse (−2.0 = reverse and +1 octave).
+  Values outside the range are ignored and the previous value is kept.
+- It only takes effect at the highest Morph settings: the detuning fades in from about 75 % of the Morph travel
+  (a gene is detuned with a probability that rises to 100 % at the end of the travel), below that all genes play at
+  unison. In fixed mode the 1st gene of the stack is never detuned.
+- The ratio is relative to the current Vari-Speed, so pitch and playback speed of those genes change together.
+- Because it is part of the audible output, it is also recorded: with Time Lag Accumulation the detuning accumulates.
+
+Useful values (semitones up): 1 = 1.05946, 2 = 1.12246, 3 = 1.18921 (minor third), 4 = 1.25992 (major third),
+5 = 1.33484 (fourth), 6 = 1.41421, 7 = 1.49831 (fifth), 8 = 1.58740, 9 = 1.68179, 10 = 1.78180, 11 = 1.88775,
+12 = 2.0 (octave). Octave down = 0.5, fifth down = 0.66742.
+
+| Chord | mcr1 | mcr2 | mcr3 |
+|-------|------|------|------|
+| Major triad + octave | 1.25992 | 1.49831 | 2.00000 |
+| Minor triad + octave | 1.18921 | 1.49831 | 2.00000 |
+| Fifths stack | 1.49831 | 2.00000 | 2.99661 |
+| Octaves (up and down) | 2.00000 | 0.50000 | 4.00000 |
+| Chorus (+10, −10, +20 cents) | 1.00579 | 0.99425 | 1.01162 |
 
 ---
 
