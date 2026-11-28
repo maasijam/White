@@ -1,0 +1,1359 @@
+ARM GAS  C:\Users\famil\AppData\Local\Temp\ccO4EBm0.s 			page 1
+
+
+   1              		.cpu cortex-m7
+   2              		.arch armv7e-m
+   3              		.fpu fpv5-d16
+   4              		.eabi_attribute 28, 1
+   5              		.eabi_attribute 20, 1
+   6              		.eabi_attribute 21, 1
+   7              		.eabi_attribute 23, 3
+   8              		.eabi_attribute 24, 1
+   9              		.eabi_attribute 25, 1
+  10              		.eabi_attribute 26, 1
+  11              		.eabi_attribute 30, 4
+  12              		.eabi_attribute 34, 1
+  13              		.eabi_attribute 18, 4
+  14              		.file	"speech_engine.cc"
+  15              		.text
+  16              	.Ltext0:
+  17              		.cfi_sections	.debug_frame
+  18              		.section	.text._ZN6plaits12SpeechEngine5ResetEv,"ax",%progbits
+  19              		.align	1
+  20              		.global	_ZN6plaits12SpeechEngine5ResetEv
+  21              		.syntax unified
+  22              		.thumb
+  23              		.thumb_func
+  25              	_ZN6plaits12SpeechEngine5ResetEv:
+  26              	.LVL0:
+  27              	.LFB1613:
+  28              		.file 1 "dsp/engine/speech_engine.cc"
+   1:dsp/engine/speech_engine.cc **** // Copyright 2016 Emilie Gillet.
+   2:dsp/engine/speech_engine.cc **** //
+   3:dsp/engine/speech_engine.cc **** // Author: Emilie Gillet (emilie.o.gillet@gmail.com)
+   4:dsp/engine/speech_engine.cc **** //
+   5:dsp/engine/speech_engine.cc **** // Permission is hereby granted, free of charge, to any person obtaining a copy
+   6:dsp/engine/speech_engine.cc **** // of this software and associated documentation files (the "Software"), to deal
+   7:dsp/engine/speech_engine.cc **** // in the Software without restriction, including without limitation the rights
+   8:dsp/engine/speech_engine.cc **** // to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+   9:dsp/engine/speech_engine.cc **** // copies of the Software, and to permit persons to whom the Software is
+  10:dsp/engine/speech_engine.cc **** // furnished to do so, subject to the following conditions:
+  11:dsp/engine/speech_engine.cc **** // 
+  12:dsp/engine/speech_engine.cc **** // The above copyright notice and this permission notice shall be included in
+  13:dsp/engine/speech_engine.cc **** // all copies or substantial portions of the Software.
+  14:dsp/engine/speech_engine.cc **** // 
+  15:dsp/engine/speech_engine.cc **** // THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+  16:dsp/engine/speech_engine.cc **** // IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+  17:dsp/engine/speech_engine.cc **** // FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+  18:dsp/engine/speech_engine.cc **** // AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+  19:dsp/engine/speech_engine.cc **** // LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+  20:dsp/engine/speech_engine.cc **** // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+  21:dsp/engine/speech_engine.cc **** // THE SOFTWARE.
+  22:dsp/engine/speech_engine.cc **** // 
+  23:dsp/engine/speech_engine.cc **** // See http://creativecommons.org/licenses/MIT/ for more information.
+  24:dsp/engine/speech_engine.cc **** //
+  25:dsp/engine/speech_engine.cc **** // -----------------------------------------------------------------------------
+  26:dsp/engine/speech_engine.cc **** //
+  27:dsp/engine/speech_engine.cc **** // Various flavours of speech synthesis.
+  28:dsp/engine/speech_engine.cc **** 
+  29:dsp/engine/speech_engine.cc **** #include "speech_engine.h"
+  30:dsp/engine/speech_engine.cc **** 
+ARM GAS  C:\Users\famil\AppData\Local\Temp\ccO4EBm0.s 			page 2
+
+
+  31:dsp/engine/speech_engine.cc **** #include "../speech/lpc_speech_synth_words.h"
+  32:dsp/engine/speech_engine.cc **** 
+  33:dsp/engine/speech_engine.cc **** namespace plaits {
+  34:dsp/engine/speech_engine.cc **** 
+  35:dsp/engine/speech_engine.cc **** using namespace std;
+  36:dsp/engine/speech_engine.cc **** using namespace stmlib;
+  37:dsp/engine/speech_engine.cc **** 
+  38:dsp/engine/speech_engine.cc **** void SpeechEngine::Init(BufferAllocator* allocator) {
+  39:dsp/engine/speech_engine.cc ****   sam_speech_synth_.Init();
+  40:dsp/engine/speech_engine.cc ****   naive_speech_synth_.Init();
+  41:dsp/engine/speech_engine.cc ****   lpc_speech_synth_word_bank_.Init(
+  42:dsp/engine/speech_engine.cc ****       word_banks_,
+  43:dsp/engine/speech_engine.cc ****       LPC_SPEECH_SYNTH_NUM_WORD_BANKS,
+  44:dsp/engine/speech_engine.cc ****       allocator);
+  45:dsp/engine/speech_engine.cc ****   lpc_speech_synth_controller_.Init(&lpc_speech_synth_word_bank_);
+  46:dsp/engine/speech_engine.cc ****   word_bank_quantizer_.Init();
+  47:dsp/engine/speech_engine.cc ****   
+  48:dsp/engine/speech_engine.cc ****   temp_buffer_[0] = allocator->Allocate<float>(kMaxBlockSize);
+  49:dsp/engine/speech_engine.cc ****   temp_buffer_[1] = allocator->Allocate<float>(kMaxBlockSize);
+  50:dsp/engine/speech_engine.cc ****   
+  51:dsp/engine/speech_engine.cc ****   prosody_amount_ = 0.0f;
+  52:dsp/engine/speech_engine.cc ****   speed_ = 1.0f;
+  53:dsp/engine/speech_engine.cc **** }
+  54:dsp/engine/speech_engine.cc **** 
+  55:dsp/engine/speech_engine.cc **** void SpeechEngine::Reset() {
+  29              		.loc 1 55 28 view -0
+  30              		.cfi_startproc
+  31              		@ args = 0, pretend = 0, frame = 0
+  32              		@ frame_needed = 0, uses_anonymous_args = 0
+  33              		@ link register save eliminated.
+  56:dsp/engine/speech_engine.cc ****   lpc_speech_synth_word_bank_.Reset();
+  34              		.loc 1 56 3 view .LVU1
+  35              		.loc 1 56 36 is_stmt 0 view .LVU2
+  36 0000 00F5B470 		add	r0, r0, #360
+  37              	.LVL1:
+  38              		.loc 1 56 36 view .LVU3
+  39 0004 FFF7FEBF 		b	_ZN6plaits22LPCSpeechSynthWordBank5ResetEv
+  40              	.LVL2:
+  41              		.loc 1 56 36 view .LVU4
+  42              		.cfi_endproc
+  43              	.LFE1613:
+  45              		.section	.text._ZN6plaits12SpeechEngine6RenderERKNS_16EngineParametersEPfS4_jPb,"ax",%progbits
+  46              		.align	1
+  47              		.global	_ZN6plaits12SpeechEngine6RenderERKNS_16EngineParametersEPfS4_jPb
+  48              		.syntax unified
+  49              		.thumb
+  50              		.thumb_func
+  52              	_ZN6plaits12SpeechEngine6RenderERKNS_16EngineParametersEPfS4_jPb:
+  53              	.LVL3:
+  54              	.LFB1614:
+  57:dsp/engine/speech_engine.cc **** }
+  58:dsp/engine/speech_engine.cc **** 
+  59:dsp/engine/speech_engine.cc **** void SpeechEngine::Render(
+  60:dsp/engine/speech_engine.cc ****     const EngineParameters& parameters,
+  61:dsp/engine/speech_engine.cc ****     float* out,
+  62:dsp/engine/speech_engine.cc ****     float* aux,
+  63:dsp/engine/speech_engine.cc ****     size_t size,
+ARM GAS  C:\Users\famil\AppData\Local\Temp\ccO4EBm0.s 			page 3
+
+
+  64:dsp/engine/speech_engine.cc ****     bool* already_enveloped) {
+  55              		.loc 1 64 30 is_stmt 1 view -0
+  56              		.cfi_startproc
+  57              		@ args = 8, pretend = 0, frame = 8
+  58              		@ frame_needed = 0, uses_anonymous_args = 0
+  65:dsp/engine/speech_engine.cc ****   const float f0 = NoteToFrequency(parameters.note);
+  59              		.loc 1 65 3 view .LVU6
+  60              	.LBB18:
+  61              	.LBI18:
+  62              		.file 2 "dsp/engine/engine.h"
+   1:dsp/engine/engine.h **** // Copyright 2016 Emilie Gillet.
+   2:dsp/engine/engine.h **** //
+   3:dsp/engine/engine.h **** // Author: Emilie Gillet (emilie.o.gillet@gmail.com)
+   4:dsp/engine/engine.h **** //
+   5:dsp/engine/engine.h **** // Permission is hereby granted, free of charge, to any person obtaining a copy
+   6:dsp/engine/engine.h **** // of this software and associated documentation files (the "Software"), to deal
+   7:dsp/engine/engine.h **** // in the Software without restriction, including without limitation the rights
+   8:dsp/engine/engine.h **** // to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+   9:dsp/engine/engine.h **** // copies of the Software, and to permit persons to whom the Software is
+  10:dsp/engine/engine.h **** // furnished to do so, subject to the following conditions:
+  11:dsp/engine/engine.h **** // 
+  12:dsp/engine/engine.h **** // The above copyright notice and this permission notice shall be included in
+  13:dsp/engine/engine.h **** // all copies or substantial portions of the Software.
+  14:dsp/engine/engine.h **** // 
+  15:dsp/engine/engine.h **** // THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+  16:dsp/engine/engine.h **** // IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+  17:dsp/engine/engine.h **** // FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+  18:dsp/engine/engine.h **** // AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+  19:dsp/engine/engine.h **** // LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+  20:dsp/engine/engine.h **** // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+  21:dsp/engine/engine.h **** // THE SOFTWARE.
+  22:dsp/engine/engine.h **** // 
+  23:dsp/engine/engine.h **** // See http://creativecommons.org/licenses/MIT/ for more information.
+  24:dsp/engine/engine.h **** //
+  25:dsp/engine/engine.h **** // -----------------------------------------------------------------------------
+  26:dsp/engine/engine.h **** //
+  27:dsp/engine/engine.h **** // Base class for all engines.
+  28:dsp/engine/engine.h **** 
+  29:dsp/engine/engine.h **** #ifndef PLAITS_DSP_ENGINE_ENGINE_H_
+  30:dsp/engine/engine.h **** #define PLAITS_DSP_ENGINE_ENGINE_H_
+  31:dsp/engine/engine.h **** 
+  32:dsp/engine/engine.h **** #include "../dsp.h"
+  33:dsp/engine/engine.h **** 
+  34:dsp/engine/engine.h **** #include "stmlib/dsp/units.h"
+  35:dsp/engine/engine.h **** #include "stmlib/utils/buffer_allocator.h"
+  36:dsp/engine/engine.h **** 
+  37:dsp/engine/engine.h **** namespace plaits {
+  38:dsp/engine/engine.h **** 
+  39:dsp/engine/engine.h **** inline float NoteToFrequency(float midi_note) {
+  63              		.loc 2 39 14 view .LVU7
+  64              	.LBB19:
+  40:dsp/engine/engine.h ****   midi_note -= 9.0f;
+  65              		.loc 2 40 3 view .LVU8
+  66              		.loc 2 40 13 is_stmt 0 view .LVU9
+  67 0000 B2EE027A 		vmov.f32	s14, #9.0e+0
+  68 0004 D1ED017A 		vldr.32	s15, [r1, #4]
+  69              	.LBE19:
+ARM GAS  C:\Users\famil\AppData\Local\Temp\ccO4EBm0.s 			page 4
+
+
+  70              	.LBE18:
+  64:dsp/engine/speech_engine.cc ****   const float f0 = NoteToFrequency(parameters.note);
+  71              		.loc 1 64 30 view .LVU10
+  72 0008 2DE9F043 		push	{r4, r5, r6, r7, r8, r9, lr}
+  73              		.cfi_def_cfa_offset 28
+  74              		.cfi_offset 4, -28
+  75              		.cfi_offset 5, -24
+  76              		.cfi_offset 6, -20
+  77              		.cfi_offset 7, -16
+  78              		.cfi_offset 8, -12
+  79              		.cfi_offset 9, -8
+  80              		.cfi_offset 14, -4
+  81              	.LBB36:
+  82              	.LBB28:
+  83              		.loc 2 40 13 view .LVU11
+  84 000c 77EEC77A 		vsub.f32	s15, s15, s14
+  85              	.LVL4:
+  41:dsp/engine/engine.h ****   CONSTRAIN(midi_note, -128.0f, 127.0f);
+  86              		.loc 2 41 3 is_stmt 1 view .LVU12
+  87 0010 9FED897A 		vldr.32	s14, .L28
+  88              	.LBE28:
+  89              	.LBE36:
+  64:dsp/engine/speech_engine.cc ****   const float f0 = NoteToFrequency(parameters.note);
+  90              		.loc 1 64 30 is_stmt 0 view .LVU13
+  91 0014 9046     		mov	r8, r2
+  92 0016 0546     		mov	r5, r0
+  93 0018 0E46     		mov	r6, r1
+  94 001a 1F46     		mov	r7, r3
+  95              	.LBB37:
+  96              	.LBB29:
+  97              		.loc 2 41 3 view .LVU14
+  98 001c F4EEC77A 		vcmpe.f32	s15, s14
+  99              	.LBE29:
+ 100              	.LBE37:
+  64:dsp/engine/speech_engine.cc ****   const float f0 = NoteToFrequency(parameters.note);
+ 101              		.loc 1 64 30 view .LVU15
+ 102 0020 2DED028B 		vpush.64	{d8}
+ 103              		.cfi_def_cfa_offset 36
+ 104              		.cfi_offset 80, -36
+ 105              		.cfi_offset 81, -32
+ 106              	.LBB38:
+ 107              	.LBB30:
+ 108              		.loc 2 41 3 view .LVU16
+ 109 0024 F1EE10FA 		vmrs	APSR_nzcv, FPSCR
+ 110              	.LBE30:
+ 111              	.LBE38:
+  64:dsp/engine/speech_engine.cc ****   const float f0 = NoteToFrequency(parameters.note);
+ 112              		.loc 1 64 30 view .LVU17
+ 113 0028 87B0     		sub	sp, sp, #28
+ 114              		.cfi_def_cfa_offset 64
+  64:dsp/engine/speech_engine.cc ****   const float f0 = NoteToFrequency(parameters.note);
+ 115              		.loc 1 64 30 view .LVU18
+ 116 002a DDE91092 		ldrd	r9, r2, [sp, #64]
+ 117              	.LVL5:
+ 118              	.LBB39:
+ 119              	.LBB31:
+ 120              		.loc 2 41 3 view .LVU19
+ARM GAS  C:\Users\famil\AppData\Local\Temp\ccO4EBm0.s 			page 5
+
+
+ 121 002e 00F19B80 		bmi	.L16
+ 122              		.loc 2 41 3 is_stmt 1 view .LVU20
+ 123 0032 9FED827A 		vldr.32	s14, .L28+4
+ 124 0036 F4EE477A 		vcmp.f32	s15, s14
+ 125 003a F1EE10FA 		vmrs	APSR_nzcv, FPSCR
+ 126 003e 77FE277A 		vselgt.f32	s15, s14, s15
+ 127              	.LVL6:
+ 128              	.L3:
+ 129              		.loc 2 41 40 view .LVU21
+  42:dsp/engine/engine.h ****   return a0 * 0.25f * stmlib::SemitonesToRatio(midi_note);
+ 130              		.loc 2 42 3 view .LVU22
+ 131              	.LBB20:
+ 132              	.LBI20:
+ 133              		.file 3 "../../stmlib/dsp/units.h"
+   1:../../stmlib/dsp/units.h **** // Copyright 2014 Emilie Gillet.
+   2:../../stmlib/dsp/units.h **** //
+   3:../../stmlib/dsp/units.h **** // Author: Emilie Gillet (emilie.o.gillet@gmail.com)
+   4:../../stmlib/dsp/units.h **** //
+   5:../../stmlib/dsp/units.h **** // Permission is hereby granted, free of charge, to any person obtaining a copy
+   6:../../stmlib/dsp/units.h **** // of this software and associated documentation files (the "Software"), to deal
+   7:../../stmlib/dsp/units.h **** // in the Software without restriction, including without limitation the rights
+   8:../../stmlib/dsp/units.h **** // to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+   9:../../stmlib/dsp/units.h **** // copies of the Software, and to permit persons to whom the Software is
+  10:../../stmlib/dsp/units.h **** // furnished to do so, subject to the following conditions:
+  11:../../stmlib/dsp/units.h **** // 
+  12:../../stmlib/dsp/units.h **** // The above copyright notice and this permission notice shall be included in
+  13:../../stmlib/dsp/units.h **** // all copies or substantial portions of the Software.
+  14:../../stmlib/dsp/units.h **** // 
+  15:../../stmlib/dsp/units.h **** // THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+  16:../../stmlib/dsp/units.h **** // IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+  17:../../stmlib/dsp/units.h **** // FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+  18:../../stmlib/dsp/units.h **** // AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+  19:../../stmlib/dsp/units.h **** // LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+  20:../../stmlib/dsp/units.h **** // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+  21:../../stmlib/dsp/units.h **** // THE SOFTWARE.
+  22:../../stmlib/dsp/units.h **** // 
+  23:../../stmlib/dsp/units.h **** // See http://creativecommons.org/licenses/MIT/ for more information.
+  24:../../stmlib/dsp/units.h **** //
+  25:../../stmlib/dsp/units.h **** // -----------------------------------------------------------------------------
+  26:../../stmlib/dsp/units.h **** //
+  27:../../stmlib/dsp/units.h **** // Conversion from semitones to frequency ratio.
+  28:../../stmlib/dsp/units.h **** 
+  29:../../stmlib/dsp/units.h **** #ifndef STMLIB_DSP_UNITS_H_
+  30:../../stmlib/dsp/units.h **** #define STMLIB_DSP_UNITS_H_
+  31:../../stmlib/dsp/units.h **** 
+  32:../../stmlib/dsp/units.h **** #include "stmlib/stmlib.h"
+  33:../../stmlib/dsp/units.h **** #include "stmlib/dsp/dsp.h"
+  34:../../stmlib/dsp/units.h **** 
+  35:../../stmlib/dsp/units.h **** namespace stmlib {
+  36:../../stmlib/dsp/units.h **** 
+  37:../../stmlib/dsp/units.h **** extern const float lut_pitch_ratio_high[257];
+  38:../../stmlib/dsp/units.h **** extern const float lut_pitch_ratio_low[257];
+  39:../../stmlib/dsp/units.h **** 
+  40:../../stmlib/dsp/units.h **** inline float SemitonesToRatio(float semitones) {
+ 134              		.loc 3 40 14 view .LVU23
+ 135              	.LBB21:
+  41:../../stmlib/dsp/units.h ****   float pitch = semitones + 128.0f;
+ARM GAS  C:\Users\famil\AppData\Local\Temp\ccO4EBm0.s 			page 6
+
+
+ 136              		.loc 3 41 3 view .LVU24
+ 137              		.loc 3 41 9 is_stmt 0 view .LVU25
+ 138 0042 9FED7F7A 		vldr.32	s14, .L28+8
+ 139              	.LBE21:
+ 140              	.LBE20:
+ 141              	.LBE31:
+ 142              	.LBE39:
+ 143              	.LBB40:
+  66:dsp/engine/speech_engine.cc ****   
+  67:dsp/engine/speech_engine.cc ****   const float group = parameters.harmonics * 6.f;
+  68:dsp/engine/speech_engine.cc ****   
+  69:dsp/engine/speech_engine.cc ****   // Interpolates between the 3 models: naive, SAM, LPC.
+  70:dsp/engine/speech_engine.cc ****   if (group <= 2.0f) {
+ 144              		.loc 1 70 3 view .LVU26
+ 145 0046 F0EE008A 		vmov.f32	s17, #2.0e+0
+ 146              	.LBE40:
+ 147              	.LBB75:
+ 148              	.LBB32:
+ 149              	.LBB25:
+ 150              	.LBB22:
+  42:../../stmlib/dsp/units.h ****   MAKE_INTEGRAL_FRACTIONAL(pitch)
+  43:../../stmlib/dsp/units.h **** 
+  44:../../stmlib/dsp/units.h ****   return lut_pitch_ratio_high[pitch_integral] * \
+  45:../../stmlib/dsp/units.h ****       lut_pitch_ratio_low[static_cast<int32_t>(pitch_fractional * 256.0f)];
+ 151              		.loc 3 45 74 view .LVU27
+ 152 004a 7E49     		ldr	r1, .L28+12
+ 153              	.LVL7:
+  41:../../stmlib/dsp/units.h ****   MAKE_INTEGRAL_FRACTIONAL(pitch)
+ 154              		.loc 3 41 9 view .LVU28
+ 155 004c 77EE877A 		vadd.f32	s15, s15, s14
+ 156              	.LVL8:
+  42:../../stmlib/dsp/units.h ****   MAKE_INTEGRAL_FRACTIONAL(pitch)
+ 157              		.loc 3 42 3 is_stmt 1 view .LVU29
+ 158              	.LBE22:
+ 159              	.LBE25:
+ 160              	.LBE32:
+ 161              	.LBE75:
+  67:dsp/engine/speech_engine.cc ****   
+ 162              		.loc 1 67 15 is_stmt 0 view .LVU30
+ 163 0050 96ED048A 		vldr.32	s16, [r6, #16]
+ 164              	.LBB76:
+ 165              	.LBB41:
+  71:dsp/engine/speech_engine.cc ****     *already_enveloped = false;
+  72:dsp/engine/speech_engine.cc ****     
+  73:dsp/engine/speech_engine.cc ****     float blend = group;
+  74:dsp/engine/speech_engine.cc ****     if (group <= 1.0f) {
+  75:dsp/engine/speech_engine.cc ****       naive_speech_synth_.Render(
+  76:dsp/engine/speech_engine.cc ****           parameters.trigger == TRIGGER_RISING_EDGE,
+ 166              		.loc 1 76 22 view .LVU31
+ 167 0054 D6F800C0 		ldr	ip, [r6]
+  77:dsp/engine/speech_engine.cc ****           f0,
+  78:dsp/engine/speech_engine.cc ****           parameters.morph,
+ 168              		.loc 1 78 22 view .LVU32
+ 169 0058 D6ED031A 		vldr.32	s3, [r6, #12]
+ 170              	.LBE41:
+ 171              	.LBE76:
+ 172              	.LBB77:
+ARM GAS  C:\Users\famil\AppData\Local\Temp\ccO4EBm0.s 			page 7
+
+
+ 173              	.LBB33:
+ 174              	.LBB26:
+ 175              	.LBB23:
+  42:../../stmlib/dsp/units.h **** 
+ 176              		.loc 3 42 3 view .LVU33
+ 177 005c BDEEE77A 		vcvt.s32.f32	s14, s15
+ 178              	.LVL9:
+  42:../../stmlib/dsp/units.h **** 
+ 179              		.loc 3 42 3 is_stmt 1 view .LVU34
+  44:../../stmlib/dsp/units.h ****       lut_pitch_ratio_low[static_cast<int32_t>(pitch_fractional * 256.0f)];
+ 180              		.loc 3 44 3 view .LVU35
+  44:../../stmlib/dsp/units.h ****       lut_pitch_ratio_low[static_cast<int32_t>(pitch_fractional * 256.0f)];
+ 181              		.loc 3 44 3 is_stmt 0 view .LVU36
+ 182              	.LBE23:
+ 183              	.LBE26:
+ 184              	.LBE33:
+ 185              	.LBE77:
+ 186              	.LBB78:
+ 187              	.LBB43:
+  79:dsp/engine/speech_engine.cc ****           parameters.timbre,
+ 188              		.loc 1 79 22 view .LVU37
+ 189 0060 96ED022A 		vldr.32	s4, [r6, #8]
+ 190              	.LBE43:
+ 191              	.LBE78:
+ 192              	.LBB79:
+ 193              	.LBB34:
+ 194              	.LBB27:
+ 195              	.LBB24:
+  42:../../stmlib/dsp/units.h **** 
+ 196              		.loc 3 42 3 view .LVU38
+ 197 0064 F8EEC76A 		vcvt.f32.s32	s13, s14
+  44:../../stmlib/dsp/units.h ****       lut_pitch_ratio_low[static_cast<int32_t>(pitch_fractional * 256.0f)];
+ 198              		.loc 3 44 45 view .LVU39
+ 199 0068 17EE100A 		vmov	r0, s14	@ int
+ 200              	.LVL10:
+  42:../../stmlib/dsp/units.h **** 
+ 201              		.loc 3 42 3 view .LVU40
+ 202 006c 77EEE67A 		vsub.f32	s15, s15, s13
+ 203              		.loc 3 45 27 view .LVU41
+ 204 0070 FEEECC7A 		vcvt.s32.f32	s15, s15, #8
+ 205              		.loc 3 45 74 view .LVU42
+ 206 0074 17EE903A 		vmov	r3, s15	@ int
+ 207              	.LVL11:
+ 208              		.loc 3 45 74 view .LVU43
+ 209 0078 01EB8301 		add	r1, r1, r3, lsl #2
+  44:../../stmlib/dsp/units.h ****       lut_pitch_ratio_low[static_cast<int32_t>(pitch_fractional * 256.0f)];
+ 210              		.loc 3 44 45 view .LVU44
+ 211 007c 724B     		ldr	r3, .L28+16
+ 212 007e 03EB8003 		add	r3, r3, r0, lsl #2
+ 213              		.loc 3 45 74 view .LVU45
+ 214 0082 91ED000A 		vldr.32	s0, [r1]
+ 215 0086 D3ED007A 		vldr.32	s15, [r3]
+ 216 008a 20EE270A 		vmul.f32	s0, s0, s15
+ 217              	.LBE24:
+ 218              	.LBE27:
+ 219              		.loc 2 42 57 view .LVU46
+ 220 008e DFED6F7A 		vldr.32	s15, .L28+20
+ARM GAS  C:\Users\famil\AppData\Local\Temp\ccO4EBm0.s 			page 8
+
+
+ 221 0092 20EE270A 		vmul.f32	s0, s0, s15
+ 222              	.LVL12:
+ 223              		.loc 2 42 57 view .LVU47
+ 224              	.LBE34:
+ 225              	.LBE79:
+  67:dsp/engine/speech_engine.cc ****   
+ 226              		.loc 1 67 3 is_stmt 1 view .LVU48
+  67:dsp/engine/speech_engine.cc ****   
+ 227              		.loc 1 67 15 is_stmt 0 view .LVU49
+ 228 0096 F1EE087A 		vmov.f32	s15, #6.0e+0
+ 229 009a 28EE278A 		vmul.f32	s16, s16, s15
+ 230              	.LVL13:
+  70:dsp/engine/speech_engine.cc ****     *already_enveloped = false;
+ 231              		.loc 1 70 3 is_stmt 1 view .LVU50
+ 232              	.LBB80:
+ 233 009e B4EEE88A 		vcmpe.f32	s16, s17
+ 234 00a2 F1EE10FA 		vmrs	APSR_nzcv, FPSCR
+ 235 00a6 78D8     		bhi	.L25
+ 236              	.LBB44:
+  71:dsp/engine/speech_engine.cc ****     
+ 237              		.loc 1 71 5 view .LVU51
+  74:dsp/engine/speech_engine.cc ****       naive_speech_synth_.Render(
+ 238              		.loc 1 74 5 is_stmt 0 view .LVU52
+ 239 00a8 F7EE002A 		vmov.f32	s5, #1.0e+0
+  71:dsp/engine/speech_engine.cc ****     
+ 240              		.loc 1 71 24 view .LVU53
+ 241 00ac 0023     		movs	r3, #0
+ 242 00ae 1370     		strb	r3, [r2]
+  73:dsp/engine/speech_engine.cc ****     if (group <= 1.0f) {
+ 243              		.loc 1 73 5 is_stmt 1 view .LVU54
+ 244              	.LVL14:
+  74:dsp/engine/speech_engine.cc ****       naive_speech_synth_.Render(
+ 245              		.loc 1 74 5 view .LVU55
+ 246 00b0 B4EEE28A 		vcmpe.f32	s16, s5
+ 247 00b4 F1EE10FA 		vmrs	APSR_nzcv, FPSCR
+ 248 00b8 59D8     		bhi	.L26
+  75:dsp/engine/speech_engine.cc ****           parameters.trigger == TRIGGER_RISING_EDGE,
+ 249              		.loc 1 75 7 view .LVU56
+  75:dsp/engine/speech_engine.cc ****           parameters.trigger == TRIGGER_RISING_EDGE,
+ 250              		.loc 1 75 33 is_stmt 0 view .LVU57
+ 251 00ba 0CF1FF34 		add	r4, ip, #-1
+ 252 00be B0EE421A 		vmov.f32	s2, s4
+ 253 00c2 F0EE610A 		vmov.f32	s1, s3
+ 254 00c6 3B46     		mov	r3, r7
+ 255 00c8 6142     		rsbs	r1, r4, #0
+ 256 00ca D5F80022 		ldr	r2, [r5, #512]
+ 257 00ce 05F11400 		add	r0, r5, #20
+ 258 00d2 8DED050A 		vstr.32	s0, [sp, #20]	@ int
+ 259 00d6 6141     		adcs	r1, r1, r4
+ 260 00d8 CDE90089 		strd	r8, r9, [sp]
+ 261 00dc FFF7FEFF 		bl	_ZN6plaits16NaiveSpeechSynth6RenderEbfffPfS1_S1_j
+ 262              	.LVL15:
+ 263              	.L27:
+  80:dsp/engine/speech_engine.cc ****           temp_buffer_[0],
+  81:dsp/engine/speech_engine.cc ****           aux,
+  82:dsp/engine/speech_engine.cc ****           out,
+  83:dsp/engine/speech_engine.cc ****           size);
+ARM GAS  C:\Users\famil\AppData\Local\Temp\ccO4EBm0.s 			page 9
+
+
+  84:dsp/engine/speech_engine.cc ****     } else {
+  85:dsp/engine/speech_engine.cc ****       lpc_speech_synth_controller_.Render(
+  86:dsp/engine/speech_engine.cc ****           parameters.trigger & TRIGGER_UNPATCHED,
+  87:dsp/engine/speech_engine.cc ****           parameters.trigger & TRIGGER_RISING_EDGE,
+  88:dsp/engine/speech_engine.cc ****           -1,
+  89:dsp/engine/speech_engine.cc ****           f0,
+  90:dsp/engine/speech_engine.cc ****           0.0f,
+  91:dsp/engine/speech_engine.cc ****           0.0f,
+  92:dsp/engine/speech_engine.cc ****           parameters.morph,
+  93:dsp/engine/speech_engine.cc ****           parameters.timbre,
+  94:dsp/engine/speech_engine.cc ****           1.0f,
+  95:dsp/engine/speech_engine.cc ****           aux,
+  96:dsp/engine/speech_engine.cc ****           out,
+  97:dsp/engine/speech_engine.cc ****           size);
+  98:dsp/engine/speech_engine.cc ****       blend = 2.0f - blend;
+  99:dsp/engine/speech_engine.cc ****     }
+ 100:dsp/engine/speech_engine.cc ****   
+ 101:dsp/engine/speech_engine.cc ****     sam_speech_synth_.Render(
+ 264              		.loc 1 101 29 view .LVU58
+ 265 00e0 3168     		ldr	r1, [r6]
+ 266 00e2 CDF80090 		str	r9, [sp]
+ 267 00e6 08EB8909 		add	r9, r8, r9, lsl #2
+ 268 00ea 481E     		subs	r0, r1, #1
+  98:dsp/engine/speech_engine.cc ****     }
+ 269              		.loc 1 98 13 view .LVU59
+ 270 00ec 9DED050A 		vldr.32	s0, [sp, #20]	@ int
+ 271              	.LVL16:
+ 272              		.loc 1 101 5 is_stmt 1 view .LVU60
+ 273              		.loc 1 101 29 is_stmt 0 view .LVU61
+ 274 00f0 96ED021A 		vldr.32	s2, [r6, #8]
+ 275 00f4 4142     		rsbs	r1, r0, #0
+ 276 00f6 D6ED030A 		vldr.32	s1, [r6, #12]
+ 277 00fa D5E98023 		ldrd	r2, r3, [r5, #512]
+ 278 00fe 4141     		adcs	r1, r1, r0
+ 279 0100 05F1B000 		add	r0, r5, #176
+ 280 0104 FFF7FEFF 		bl	_ZN6plaits14SAMSpeechSynth6RenderEbfffPfS1_j
+ 281              	.LVL17:
+ 102:dsp/engine/speech_engine.cc ****         parameters.trigger == TRIGGER_RISING_EDGE,
+ 103:dsp/engine/speech_engine.cc ****         f0,
+ 104:dsp/engine/speech_engine.cc ****         parameters.morph,
+ 105:dsp/engine/speech_engine.cc ****         parameters.timbre,
+ 106:dsp/engine/speech_engine.cc ****         temp_buffer_[0],
+ 107:dsp/engine/speech_engine.cc ****         temp_buffer_[1],
+ 108:dsp/engine/speech_engine.cc ****         size);
+ 109:dsp/engine/speech_engine.cc ****     
+ 110:dsp/engine/speech_engine.cc ****     blend *= blend * (3.0f - 2.0f * blend);
+ 282              		.loc 1 110 5 is_stmt 1 view .LVU62
+ 283              		.loc 1 110 28 is_stmt 0 view .LVU63
+ 284 0108 F0EE087A 		vmov.f32	s15, #3.0e+0
+ 111:dsp/engine/speech_engine.cc ****     blend *= blend * (3.0f - 2.0f * blend);
+ 285              		.loc 1 111 11 view .LVU64
+ 286 010c 4246     		mov	r2, r8
+ 110:dsp/engine/speech_engine.cc ****     blend *= blend * (3.0f - 2.0f * blend);
+ 287              		.loc 1 110 28 view .LVU65
+ 288 010e B0EE677A 		vmov.f32	s14, s15
+ 289 0112 A8EE687A 		vfms.f32	s14, s16, s17
+ 110:dsp/engine/speech_engine.cc ****     blend *= blend * (3.0f - 2.0f * blend);
+ARM GAS  C:\Users\famil\AppData\Local\Temp\ccO4EBm0.s 			page 10
+
+
+ 290              		.loc 1 110 20 view .LVU66
+ 291 0116 27EE087A 		vmul.f32	s14, s14, s16
+ 110:dsp/engine/speech_engine.cc ****     blend *= blend * (3.0f - 2.0f * blend);
+ 292              		.loc 1 110 11 view .LVU67
+ 293 011a 27EE087A 		vmul.f32	s14, s14, s16
+ 294              	.LVL18:
+ 295              		.loc 1 111 5 is_stmt 1 view .LVU68
+ 296              		.loc 1 111 28 is_stmt 0 view .LVU69
+ 297 011e E7EE687A 		vfms.f32	s15, s14, s17
+ 298              		.loc 1 111 20 view .LVU70
+ 299 0122 27EE878A 		vmul.f32	s16, s15, s14
+ 300              		.loc 1 111 11 view .LVU71
+ 301 0126 28EE078A 		vmul.f32	s16, s16, s14
+ 302              	.LVL19:
+ 112:dsp/engine/speech_engine.cc ****     for (size_t i = 0; i < size; ++i) {
+ 303              		.loc 1 112 5 is_stmt 1 view .LVU72
+ 304              	.L11:
+ 305              	.LBB42:
+ 306              		.loc 1 112 26 discriminator 3 view .LVU73
+ 307 012a 9145     		cmp	r9, r2
+ 308 012c 7AD0     		beq	.L2
+ 113:dsp/engine/speech_engine.cc ****       aux[i] += (temp_buffer_[0][i] - aux[i]) * blend;
+ 309              		.loc 1 113 7 discriminator 2 view .LVU74
+ 310 012e A2EB0800 		sub	r0, r2, r8
+ 311              		.loc 1 113 35 is_stmt 0 discriminator 2 view .LVU75
+ 312 0132 D5F80032 		ldr	r3, [r5, #512]
+ 313              		.loc 1 113 14 discriminator 2 view .LVU76
+ 314 0136 D7ED007A 		vldr.32	s15, [r7]
+ 315              		.loc 1 113 35 discriminator 2 view .LVU77
+ 316 013a 0344     		add	r3, r3, r0
+ 114:dsp/engine/speech_engine.cc ****       out[i] += (temp_buffer_[1][i] - out[i]) * blend;
+ 317              		.loc 1 114 35 discriminator 2 view .LVU78
+ 318 013c D5F80412 		ldr	r1, [r5, #516]
+ 113:dsp/engine/speech_engine.cc ****       aux[i] += (temp_buffer_[0][i] - aux[i]) * blend;
+ 319              		.loc 1 113 37 discriminator 2 view .LVU79
+ 320 0140 93ED007A 		vldr.32	s14, [r3]
+ 321              		.loc 1 114 35 discriminator 2 view .LVU80
+ 322 0144 0144     		add	r1, r1, r0
+ 113:dsp/engine/speech_engine.cc ****       aux[i] += (temp_buffer_[0][i] - aux[i]) * blend;
+ 323              		.loc 1 113 37 discriminator 2 view .LVU81
+ 324 0146 37EE677A 		vsub.f32	s14, s14, s15
+ 113:dsp/engine/speech_engine.cc ****       aux[i] += (temp_buffer_[0][i] - aux[i]) * blend;
+ 325              		.loc 1 113 14 discriminator 2 view .LVU82
+ 326 014a E7EE087A 		vfma.f32	s15, s14, s16
+ 327 014e E7EC017A 		vstmia.32	r7!, {s15}
+ 328              		.loc 1 114 7 is_stmt 1 discriminator 2 view .LVU83
+ 329              		.loc 1 114 14 is_stmt 0 discriminator 2 view .LVU84
+ 330 0152 D2ED007A 		vldr.32	s15, [r2]
+ 331              		.loc 1 114 37 discriminator 2 view .LVU85
+ 332 0156 91ED007A 		vldr.32	s14, [r1]
+ 333 015a 37EE677A 		vsub.f32	s14, s14, s15
+ 334              		.loc 1 114 14 discriminator 2 view .LVU86
+ 335 015e E7EE087A 		vfma.f32	s15, s14, s16
+ 336 0162 E2EC017A 		vstmia.32	r2!, {s15}
+ 112:dsp/engine/speech_engine.cc ****     for (size_t i = 0; i < size; ++i) {
+ 337              		.loc 1 112 5 is_stmt 1 discriminator 2 view .LVU87
+ 338 0166 E0E7     		b	.L11
+ARM GAS  C:\Users\famil\AppData\Local\Temp\ccO4EBm0.s 			page 11
+
+
+ 339              	.LVL20:
+ 340              	.L16:
+ 112:dsp/engine/speech_engine.cc ****     for (size_t i = 0; i < size; ++i) {
+ 341              		.loc 1 112 5 is_stmt 0 discriminator 2 view .LVU88
+ 342              	.LBE42:
+ 343              	.LBE44:
+ 344              	.LBE80:
+ 345              	.LBB81:
+ 346              	.LBB35:
+  41:dsp/engine/engine.h ****   return a0 * 0.25f * stmlib::SemitonesToRatio(midi_note);
+ 347              		.loc 2 41 3 view .LVU89
+ 348 0168 F0EE477A 		vmov.f32	s15, s14
+ 349              	.LVL21:
+  41:dsp/engine/engine.h ****   return a0 * 0.25f * stmlib::SemitonesToRatio(midi_note);
+ 350              		.loc 2 41 3 view .LVU90
+ 351 016c 69E7     		b	.L3
+ 352              	.LVL22:
+ 353              	.L26:
+  41:dsp/engine/engine.h ****   return a0 * 0.25f * stmlib::SemitonesToRatio(midi_note);
+ 354              		.loc 2 41 3 view .LVU91
+ 355              	.LBE35:
+ 356              	.LBE81:
+ 357              	.LBB82:
+ 358              	.LBB45:
+  85:dsp/engine/speech_engine.cc ****           parameters.trigger & TRIGGER_UNPATCHED,
+ 359              		.loc 1 85 7 is_stmt 1 view .LVU92
+  85:dsp/engine/speech_engine.cc ****           parameters.trigger & TRIGGER_UNPATCHED,
+ 360              		.loc 1 85 42 is_stmt 0 view .LVU93
+ 361 016e 9FED381A 		vldr.32	s2, .L28+24
+ 362 0172 4FF0FF33 		mov	r3, #-1
+ 363 0176 0CF00102 		and	r2, ip, #1
+ 364 017a CCF34001 		ubfx	r1, ip, #1, #1
+ 365 017e F0EE410A 		vmov.f32	s1, s2
+ 366 0182 05F1D400 		add	r0, r5, #212
+ 367 0186 0097     		str	r7, [sp]
+ 368 0188 8DED050A 		vstr.32	s0, [sp, #20]	@ int
+ 369 018c CDE90189 		strd	r8, r9, [sp, #4]
+ 370 0190 FFF7FEFF 		bl	_ZN6plaits24LPCSpeechSynthController6RenderEbbiffffffPfS1_j
+ 371              	.LVL23:
+  98:dsp/engine/speech_engine.cc ****     }
+ 372              		.loc 1 98 7 is_stmt 1 view .LVU94
+  98:dsp/engine/speech_engine.cc ****     }
+ 373              		.loc 1 98 13 is_stmt 0 view .LVU95
+ 374 0194 38EEC88A 		vsub.f32	s16, s17, s16
+ 375              	.LVL24:
+  98:dsp/engine/speech_engine.cc ****     }
+ 376              		.loc 1 98 13 view .LVU96
+ 377 0198 A2E7     		b	.L27
+ 378              	.LVL25:
+ 379              	.L25:
+  98:dsp/engine/speech_engine.cc ****     }
+ 380              		.loc 1 98 13 view .LVU97
+ 381              	.LBE45:
+ 382              	.LBB46:
+ 115:dsp/engine/speech_engine.cc ****     }
+ 116:dsp/engine/speech_engine.cc ****   } else {
+ 117:dsp/engine/speech_engine.cc ****     // Change phonemes/words for LPC.
+ARM GAS  C:\Users\famil\AppData\Local\Temp\ccO4EBm0.s 			page 12
+
+
+ 118:dsp/engine/speech_engine.cc ****     const int word_bank = word_bank_quantizer_.Process(
+ 383              		.loc 1 118 5 is_stmt 1 view .LVU98
+ 384              	.LBB47:
+ 385              	.LBI47:
+ 386              		.file 4 "../../stmlib/dsp/hysteresis_quantizer.h"
+   1:../../stmlib/dsp/hysteresis_quantizer.h **** // Copyright 2015 Emilie Gillet.
+   2:../../stmlib/dsp/hysteresis_quantizer.h **** //
+   3:../../stmlib/dsp/hysteresis_quantizer.h **** // Author: Emilie Gillet (emilie.o.gillet@gmail.com)
+   4:../../stmlib/dsp/hysteresis_quantizer.h **** //
+   5:../../stmlib/dsp/hysteresis_quantizer.h **** // Permission is hereby granted, free of charge, to any person obtaining a copy
+   6:../../stmlib/dsp/hysteresis_quantizer.h **** // of this software and associated documentation files (the "Software"), to deal
+   7:../../stmlib/dsp/hysteresis_quantizer.h **** // in the Software without restriction, including without limitation the rights
+   8:../../stmlib/dsp/hysteresis_quantizer.h **** // to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+   9:../../stmlib/dsp/hysteresis_quantizer.h **** // copies of the Software, and to permit persons to whom the Software is
+  10:../../stmlib/dsp/hysteresis_quantizer.h **** // furnished to do so, subject to the following conditions:
+  11:../../stmlib/dsp/hysteresis_quantizer.h **** // 
+  12:../../stmlib/dsp/hysteresis_quantizer.h **** // The above copyright notice and this permission notice shall be included in
+  13:../../stmlib/dsp/hysteresis_quantizer.h **** // all copies or substantial portions of the Software.
+  14:../../stmlib/dsp/hysteresis_quantizer.h **** // 
+  15:../../stmlib/dsp/hysteresis_quantizer.h **** // THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+  16:../../stmlib/dsp/hysteresis_quantizer.h **** // IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+  17:../../stmlib/dsp/hysteresis_quantizer.h **** // FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+  18:../../stmlib/dsp/hysteresis_quantizer.h **** // AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+  19:../../stmlib/dsp/hysteresis_quantizer.h **** // LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+  20:../../stmlib/dsp/hysteresis_quantizer.h **** // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+  21:../../stmlib/dsp/hysteresis_quantizer.h **** // THE SOFTWARE.
+  22:../../stmlib/dsp/hysteresis_quantizer.h **** // 
+  23:../../stmlib/dsp/hysteresis_quantizer.h **** // See http://creativecommons.org/licenses/MIT/ for more information.
+  24:../../stmlib/dsp/hysteresis_quantizer.h **** //
+  25:../../stmlib/dsp/hysteresis_quantizer.h **** // -----------------------------------------------------------------------------
+  26:../../stmlib/dsp/hysteresis_quantizer.h **** //
+  27:../../stmlib/dsp/hysteresis_quantizer.h **** // Quantize a float in [0, 1] to an integer in [0, num_steps[. Apply hysteresis
+  28:../../stmlib/dsp/hysteresis_quantizer.h **** // to prevent jumps near the decision boundary.
+  29:../../stmlib/dsp/hysteresis_quantizer.h **** 
+  30:../../stmlib/dsp/hysteresis_quantizer.h **** #ifndef STMLIB_DSP_HYSTERESIS_QUANTIZER_H_
+  31:../../stmlib/dsp/hysteresis_quantizer.h **** #define STMLIB_DSP_HYSTERESIS_QUANTIZER_H_
+  32:../../stmlib/dsp/hysteresis_quantizer.h **** 
+  33:../../stmlib/dsp/hysteresis_quantizer.h **** #include "stmlib/stmlib.h"
+  34:../../stmlib/dsp/hysteresis_quantizer.h **** 
+  35:../../stmlib/dsp/hysteresis_quantizer.h **** namespace stmlib {
+  36:../../stmlib/dsp/hysteresis_quantizer.h **** 
+  37:../../stmlib/dsp/hysteresis_quantizer.h **** class HysteresisQuantizer {
+  38:../../stmlib/dsp/hysteresis_quantizer.h ****  public:
+  39:../../stmlib/dsp/hysteresis_quantizer.h ****   HysteresisQuantizer() { }
+  40:../../stmlib/dsp/hysteresis_quantizer.h ****   ~HysteresisQuantizer() { }
+  41:../../stmlib/dsp/hysteresis_quantizer.h **** 
+  42:../../stmlib/dsp/hysteresis_quantizer.h ****   void Init() {
+  43:../../stmlib/dsp/hysteresis_quantizer.h ****     quantized_value_ = 0;
+  44:../../stmlib/dsp/hysteresis_quantizer.h ****   }
+  45:../../stmlib/dsp/hysteresis_quantizer.h **** 
+  46:../../stmlib/dsp/hysteresis_quantizer.h ****   inline int Process(float value, int num_steps) {
+ 387              		.loc 4 46 14 view .LVU99
+ 388              	.LBE47:
+ 389              	.LBE46:
+ 390              	.LBE82:
+  47:../../stmlib/dsp/hysteresis_quantizer.h ****     return Process(value, num_steps, 0.25f);
+ 391              		.loc 4 47 5 view .LVU100
+ARM GAS  C:\Users\famil\AppData\Local\Temp\ccO4EBm0.s 			page 13
+
+
+ 392              	.LBB83:
+ 393              	.LBB70:
+ 394              	.LBB64:
+ 395              	.LBB48:
+ 396              	.LBI48:
+  48:../../stmlib/dsp/hysteresis_quantizer.h ****   }
+  49:../../stmlib/dsp/hysteresis_quantizer.h **** 
+  50:../../stmlib/dsp/hysteresis_quantizer.h ****   inline int Process(float value, int num_steps, float hysteresis) {
+ 397              		.loc 4 50 14 view .LVU101
+ 398              	.LBE48:
+ 399              	.LBE64:
+ 400              	.LBE70:
+ 401              	.LBE83:
+  51:../../stmlib/dsp/hysteresis_quantizer.h ****     return Process(0, value, num_steps, hysteresis);
+ 402              		.loc 4 51 5 view .LVU102
+ 403              	.LBB84:
+ 404              	.LBB71:
+ 405              	.LBB65:
+ 406              	.LBB59:
+ 407              	.LBB49:
+ 408              	.LBI49:
+  52:../../stmlib/dsp/hysteresis_quantizer.h ****   }
+  53:../../stmlib/dsp/hysteresis_quantizer.h **** 
+  54:../../stmlib/dsp/hysteresis_quantizer.h ****   inline int Process(int base, float value, int num_steps, float hysteresis) {
+ 409              		.loc 4 54 14 view .LVU103
+ 410              	.LBB50:
+  55:../../stmlib/dsp/hysteresis_quantizer.h ****     value *= static_cast<float>(num_steps - 1);
+ 411              		.loc 4 55 5 view .LVU104
+  56:../../stmlib/dsp/hysteresis_quantizer.h ****     value += static_cast<float>(base);
+ 412              		.loc 4 56 5 view .LVU105
+ 413              	.LBE50:
+ 414              	.LBE49:
+ 415              	.LBE59:
+ 416              	.LBE65:
+ 119:dsp/engine/speech_engine.cc ****         (group - 2.0f) * 0.275f,
+ 417              		.loc 1 119 16 is_stmt 0 view .LVU106
+ 418 019a 38EE688A 		vsub.f32	s16, s16, s17
+ 419              	.LVL26:
+ 118:dsp/engine/speech_engine.cc ****         (group - 2.0f) * 0.275f,
+ 420              		.loc 1 118 55 view .LVU107
+ 421 019e DFED2D7A 		vldr.32	s15, .L28+28
+ 422              	.LVL27:
+ 423              	.LBB66:
+ 424              	.LBB60:
+ 425              	.LBB55:
+ 426              	.LBB51:
+ 427              		.loc 4 56 11 view .LVU108
+ 428 01a2 B1EE047A 		vmov.f32	s14, #5.0e+0
+ 429              	.LBE51:
+ 430              	.LBE55:
+ 431              	.LBE60:
+ 432              	.LBE66:
+ 433              	.LBE71:
+ 434              	.LBB72:
+  86:dsp/engine/speech_engine.cc ****           parameters.trigger & TRIGGER_RISING_EDGE,
+ 435              		.loc 1 86 30 view .LVU109
+ 436 01a6 0CF00201 		and	r1, ip, #2
+ARM GAS  C:\Users\famil\AppData\Local\Temp\ccO4EBm0.s 			page 14
+
+
+ 437              	.LBE72:
+ 438              	.LBB73:
+ 439              	.LBB67:
+ 440              	.LBB61:
+ 441              	.LBB56:
+ 442              	.LBB52:
+  57:../../stmlib/dsp/hysteresis_quantizer.h ****     float hysteresis_feedback = value > static_cast<float>(quantized_value_)
+  58:../../stmlib/dsp/hysteresis_quantizer.h ****         ? -hysteresis
+ 443              		.loc 4 58 9 view .LVU110
+ 444 01aa F5EE006A 		vmov.f32	s13, #2.5e-1
+ 445              	.LBE52:
+ 446              	.LBE56:
+ 447              	.LBE61:
+ 448              	.LBE67:
+ 118:dsp/engine/speech_engine.cc ****         (group - 2.0f) * 0.275f,
+ 449              		.loc 1 118 55 view .LVU111
+ 450 01ae 28EE278A 		vmul.f32	s16, s16, s15
+ 451              	.LBB68:
+ 452              	.LBB62:
+ 453              	.LBB57:
+ 454              	.LBB53:
+  56:../../stmlib/dsp/hysteresis_quantizer.h ****     float hysteresis_feedback = value > static_cast<float>(quantized_value_)
+ 455              		.loc 4 56 11 view .LVU112
+ 456 01b2 DFED277A 		vldr.32	s15, .L28+24
+ 457 01b6 E8EE077A 		vfma.f32	s15, s16, s14
+ 458              	.LVL28:
+  57:../../stmlib/dsp/hysteresis_quantizer.h ****     float hysteresis_feedback = value > static_cast<float>(quantized_value_)
+ 459              		.loc 4 57 5 is_stmt 1 view .LVU113
+  57:../../stmlib/dsp/hysteresis_quantizer.h ****     float hysteresis_feedback = value > static_cast<float>(quantized_value_)
+ 460              		.loc 4 57 41 is_stmt 0 view .LVU114
+ 461 01ba 95ED047A 		vldr.32	s14, [r5, #16]	@ int
+ 462 01be B8EEC77A 		vcvt.f32.s32	s14, s14
+ 463              		.loc 4 58 9 view .LVU115
+ 464 01c2 F4EEC77A 		vcmpe.f32	s15, s14
+ 465 01c6 BDEE007A 		vmov.f32	s14, #-2.5e-1
+ 466 01ca F1EE10FA 		vmrs	APSR_nzcv, FPSCR
+ 467 01ce 37FE267A 		vselgt.f32	s14, s14, s13
+ 468              	.LVL29:
+  59:../../stmlib/dsp/hysteresis_quantizer.h ****         : hysteresis;
+  60:../../stmlib/dsp/hysteresis_quantizer.h ****     int q = static_cast<int>(value + hysteresis_feedback + 0.5f);
+ 469              		.loc 4 60 5 is_stmt 1 view .LVU116
+  61:../../stmlib/dsp/hysteresis_quantizer.h ****     CONSTRAIN(q, 0, num_steps - 1);
+ 470              		.loc 4 61 5 view .LVU117
+  60:../../stmlib/dsp/hysteresis_quantizer.h ****     CONSTRAIN(q, 0, num_steps - 1);
+ 471              		.loc 4 60 36 is_stmt 0 view .LVU118
+ 472 01d2 77EE877A 		vadd.f32	s15, s15, s14
+ 473              	.LVL30:
+  60:../../stmlib/dsp/hysteresis_quantizer.h ****     CONSTRAIN(q, 0, num_steps - 1);
+ 474              		.loc 4 60 58 view .LVU119
+ 475 01d6 B6EE007A 		vmov.f32	s14, #5.0e-1
+ 476              	.LVL31:
+  60:../../stmlib/dsp/hysteresis_quantizer.h ****     CONSTRAIN(q, 0, num_steps - 1);
+ 477              		.loc 4 60 58 view .LVU120
+ 478 01da 77EE877A 		vadd.f32	s15, s15, s14
+  60:../../stmlib/dsp/hysteresis_quantizer.h ****     CONSTRAIN(q, 0, num_steps - 1);
+ 479              		.loc 4 60 9 view .LVU121
+ 480 01de FDEEE77A 		vcvt.s32.f32	s15, s15
+ARM GAS  C:\Users\famil\AppData\Local\Temp\ccO4EBm0.s 			page 15
+
+
+ 481 01e2 17EE904A 		vmov	r4, s15	@ int
+ 482 01e6 052C     		cmp	r4, #5
+ 483              	.LVL32:
+  60:../../stmlib/dsp/hysteresis_quantizer.h ****     CONSTRAIN(q, 0, num_steps - 1);
+ 484              		.loc 4 60 9 view .LVU122
+ 485 01e8 A8BF     		it	ge
+ 486 01ea 0524     		movge	r4, #5
+ 487 01ec 24EAE474 		bic	r4, r4, r4, asr #31
+ 488              	.LVL33:
+ 489              		.loc 4 61 35 is_stmt 1 view .LVU123
+  62:../../stmlib/dsp/hysteresis_quantizer.h ****     quantized_value_ = q;
+ 490              		.loc 4 62 5 view .LVU124
+ 491              	.LBE53:
+ 492              	.LBE57:
+ 493              	.LBE62:
+ 494              	.LBE68:
+ 120:dsp/engine/speech_engine.cc ****         LPC_SPEECH_SYNTH_NUM_WORD_BANKS + 1) - 1;
+ 495              		.loc 1 120 48 is_stmt 0 view .LVU125
+ 496 01f0 631E     		subs	r3, r4, #1
+ 497              	.LBB69:
+ 498              	.LBB63:
+ 499              	.LBB58:
+ 500              	.LBB54:
+ 501              		.loc 4 62 22 view .LVU126
+ 502 01f2 2C61     		str	r4, [r5, #16]
+  63:../../stmlib/dsp/hysteresis_quantizer.h ****     return q;
+ 503              		.loc 4 63 5 is_stmt 1 view .LVU127
+ 504              	.LVL34:
+ 505              		.loc 4 63 5 is_stmt 0 view .LVU128
+ 506              	.LBE54:
+ 507              	.LBE58:
+ 508              	.LBE63:
+ 509              	.LBE69:
+ 121:dsp/engine/speech_engine.cc ****     
+ 122:dsp/engine/speech_engine.cc ****     const bool replay_prosody = word_bank >= 0 && \
+ 510              		.loc 1 122 5 is_stmt 1 view .LVU129
+ 511              		.loc 1 122 48 is_stmt 0 view .LVU130
+ 512 01f4 DCB1     		cbz	r4, .L18
+ 513              		.loc 1 122 48 discriminator 1 view .LVU131
+ 514 01f6 B1FA81F4 		clz	r4, r1
+ 515 01fa 6409     		lsrs	r4, r4, #5
+ 516              	.L14:
+ 517              	.LVL35:
+ 123:dsp/engine/speech_engine.cc ****         !(parameters.trigger & TRIGGER_UNPATCHED);
+ 124:dsp/engine/speech_engine.cc ****     
+ 125:dsp/engine/speech_engine.cc ****     *already_enveloped = replay_prosody;
+ 518              		.loc 1 125 5 is_stmt 1 discriminator 6 view .LVU132
+ 126:dsp/engine/speech_engine.cc ****     
+ 127:dsp/engine/speech_engine.cc ****     lpc_speech_synth_controller_.Render(
+ 519              		.loc 1 127 40 is_stmt 0 discriminator 6 view .LVU133
+ 520 01fc 0039     		subs	r1, r1, #0
+ 125:dsp/engine/speech_engine.cc ****     
+ 521              		.loc 1 125 24 discriminator 6 view .LVU134
+ 522 01fe 1470     		strb	r4, [r2]
+ 523              		.loc 1 127 5 is_stmt 1 discriminator 6 view .LVU135
+ 524              		.loc 1 127 40 is_stmt 0 discriminator 6 view .LVU136
+ 525 0200 05F1D400 		add	r0, r5, #212
+ARM GAS  C:\Users\famil\AppData\Local\Temp\ccO4EBm0.s 			page 16
+
+
+ 526 0204 0CF00102 		and	r2, ip, #1
+ 527 0208 18BF     		it	ne
+ 528 020a 0121     		movne	r1, #1
+ 529 020c D5ED820A 		vldr.32	s1, [r5, #520]
+ 530 0210 95ED831A 		vldr.32	s2, [r5, #524]
+ 531 0214 6CB1     		cbz	r4, .L19
+ 532              	.LVL36:
+ 533              		.loc 1 127 40 discriminator 1 view .LVU137
+ 534 0216 D6ED052A 		vldr.32	s5, [r6, #20]
+ 535              	.LVL37:
+ 536              	.L15:
+ 537              		.loc 1 127 40 discriminator 4 view .LVU138
+ 538 021a 0097     		str	r7, [sp]
+ 539              	.LVL38:
+ 540              		.loc 1 127 40 discriminator 4 view .LVU139
+ 541 021c CDE90189 		strd	r8, r9, [sp, #4]
+ 542 0220 FFF7FEFF 		bl	_ZN6plaits24LPCSpeechSynthController6RenderEbbiffffffPfS1_j
+ 543              	.LVL39:
+ 544              	.L2:
+ 545              		.loc 1 127 40 discriminator 4 view .LVU140
+ 546              	.LBE73:
+ 547              	.LBE84:
+ 128:dsp/engine/speech_engine.cc ****         parameters.trigger & TRIGGER_UNPATCHED,
+ 129:dsp/engine/speech_engine.cc ****         parameters.trigger & TRIGGER_RISING_EDGE,
+ 130:dsp/engine/speech_engine.cc ****         word_bank,
+ 131:dsp/engine/speech_engine.cc ****         f0,
+ 132:dsp/engine/speech_engine.cc ****         prosody_amount_,
+ 133:dsp/engine/speech_engine.cc ****         speed_,
+ 134:dsp/engine/speech_engine.cc ****         parameters.morph,
+ 135:dsp/engine/speech_engine.cc ****         parameters.timbre,
+ 136:dsp/engine/speech_engine.cc ****         replay_prosody ? parameters.accent : 1.0f,
+ 137:dsp/engine/speech_engine.cc ****         aux,
+ 138:dsp/engine/speech_engine.cc ****         out,
+ 139:dsp/engine/speech_engine.cc ****         size);
+ 140:dsp/engine/speech_engine.cc ****   }
+ 141:dsp/engine/speech_engine.cc **** }
+ 548              		.loc 1 141 1 view .LVU141
+ 549 0224 07B0     		add	sp, sp, #28
+ 550              		.cfi_remember_state
+ 551              		.cfi_def_cfa_offset 36
+ 552              		@ sp needed
+ 553 0226 BDEC028B 		vldm	sp!, {d8}
+ 554              		.cfi_restore 80
+ 555              		.cfi_restore 81
+ 556              		.cfi_def_cfa_offset 28
+ 557 022a BDE8F083 		pop	{r4, r5, r6, r7, r8, r9, pc}
+ 558              	.LVL40:
+ 559              	.L18:
+ 560              		.cfi_restore_state
+ 561              	.LBB85:
+ 562              	.LBB74:
+ 122:dsp/engine/speech_engine.cc ****         !(parameters.trigger & TRIGGER_UNPATCHED);
+ 563              		.loc 1 122 48 view .LVU142
+ 564 022e 0024     		movs	r4, #0
+ 565 0230 E4E7     		b	.L14
+ 566              	.LVL41:
+ 567              	.L19:
+ARM GAS  C:\Users\famil\AppData\Local\Temp\ccO4EBm0.s 			page 17
+
+
+ 127:dsp/engine/speech_engine.cc ****         parameters.trigger & TRIGGER_UNPATCHED,
+ 568              		.loc 1 127 40 view .LVU143
+ 569 0232 F7EE002A 		vmov.f32	s5, #1.0e+0
+ 570 0236 F0E7     		b	.L15
+ 571              	.L29:
+ 572              		.align	2
+ 573              	.L28:
+ 574 0238 000000C3 		.word	-1023410176
+ 575 023c 0000FE42 		.word	1123942400
+ 576 0240 00000043 		.word	1124073472
+ 577 0244 00000000 		.word	_ZN6stmlib19lut_pitch_ratio_lowE
+ 578 0248 00000000 		.word	_ZN6stmlib20lut_pitch_ratio_highE
+ 579 024c 51969639 		.word	966170193
+ 580 0250 00000000 		.word	0
+ 581 0254 CDCC8C3E 		.word	1049414861
+ 582              	.LBE74:
+ 583              	.LBE85:
+ 584              		.cfi_endproc
+ 585              	.LFE1614:
+ 587              		.section	.text._ZN6plaits12SpeechEngine4InitEPN6stmlib15BufferAllocatorE,"ax",%progbits
+ 588              		.align	1
+ 589              		.global	_ZN6plaits12SpeechEngine4InitEPN6stmlib15BufferAllocatorE
+ 590              		.syntax unified
+ 591              		.thumb
+ 592              		.thumb_func
+ 594              	_ZN6plaits12SpeechEngine4InitEPN6stmlib15BufferAllocatorE:
+ 595              	.LVL42:
+ 596              	.LFB1612:
+  38:dsp/engine/speech_engine.cc ****   sam_speech_synth_.Init();
+ 597              		.loc 1 38 53 is_stmt 1 view -0
+ 598              		.cfi_startproc
+ 599              		@ args = 0, pretend = 0, frame = 0
+ 600              		@ frame_needed = 0, uses_anonymous_args = 0
+  39:dsp/engine/speech_engine.cc ****   naive_speech_synth_.Init();
+ 601              		.loc 1 39 3 view .LVU145
+  38:dsp/engine/speech_engine.cc ****   sam_speech_synth_.Init();
+ 602              		.loc 1 38 53 is_stmt 0 view .LVU146
+ 603 0000 70B5     		push	{r4, r5, r6, lr}
+ 604              		.cfi_def_cfa_offset 16
+ 605              		.cfi_offset 4, -16
+ 606              		.cfi_offset 5, -12
+ 607              		.cfi_offset 6, -8
+ 608              		.cfi_offset 14, -4
+  38:dsp/engine/speech_engine.cc ****   sam_speech_synth_.Init();
+ 609              		.loc 1 38 53 view .LVU147
+ 610 0002 0446     		mov	r4, r0
+ 611 0004 0D46     		mov	r5, r1
+  39:dsp/engine/speech_engine.cc ****   naive_speech_synth_.Init();
+ 612              		.loc 1 39 25 view .LVU148
+ 613 0006 B030     		adds	r0, r0, #176
+ 614              	.LVL43:
+  41:dsp/engine/speech_engine.cc ****       word_banks_,
+ 615              		.loc 1 41 35 view .LVU149
+ 616 0008 04F5B476 		add	r6, r4, #360
+  39:dsp/engine/speech_engine.cc ****   naive_speech_synth_.Init();
+ 617              		.loc 1 39 25 view .LVU150
+ 618 000c FFF7FEFF 		bl	_ZN6plaits14SAMSpeechSynth4InitEv
+ARM GAS  C:\Users\famil\AppData\Local\Temp\ccO4EBm0.s 			page 18
+
+
+ 619              	.LVL44:
+  40:dsp/engine/speech_engine.cc ****   lpc_speech_synth_word_bank_.Init(
+ 620              		.loc 1 40 3 is_stmt 1 view .LVU151
+  40:dsp/engine/speech_engine.cc ****   lpc_speech_synth_word_bank_.Init(
+ 621              		.loc 1 40 27 is_stmt 0 view .LVU152
+ 622 0010 04F11400 		add	r0, r4, #20
+ 623 0014 FFF7FEFF 		bl	_ZN6plaits16NaiveSpeechSynth4InitEv
+ 624              	.LVL45:
+  41:dsp/engine/speech_engine.cc ****       word_banks_,
+ 625              		.loc 1 41 3 is_stmt 1 view .LVU153
+  41:dsp/engine/speech_engine.cc ****       word_banks_,
+ 626              		.loc 1 41 35 is_stmt 0 view .LVU154
+ 627 0018 2B46     		mov	r3, r5
+ 628 001a 0522     		movs	r2, #5
+ 629 001c 1649     		ldr	r1, .L35
+ 630 001e 3046     		mov	r0, r6
+ 631 0020 FFF7FEFF 		bl	_ZN6plaits22LPCSpeechSynthWordBank4InitEPKNS_26LPCSpeechSynthWordBankDataEiPN6stmlib15BufferAll
+ 632              	.LVL46:
+  45:dsp/engine/speech_engine.cc ****   word_bank_quantizer_.Init();
+ 633              		.loc 1 45 3 is_stmt 1 view .LVU155
+  45:dsp/engine/speech_engine.cc ****   word_bank_quantizer_.Init();
+ 634              		.loc 1 45 36 is_stmt 0 view .LVU156
+ 635 0024 3146     		mov	r1, r6
+ 636 0026 04F1D400 		add	r0, r4, #212
+ 637 002a FFF7FEFF 		bl	_ZN6plaits24LPCSpeechSynthController4InitEPNS_22LPCSpeechSynthWordBankE
+ 638              	.LVL47:
+  46:dsp/engine/speech_engine.cc ****   
+ 639              		.loc 1 46 3 is_stmt 1 view .LVU157
+ 640              	.LBB96:
+ 641              	.LBI96:
+  42:../../stmlib/dsp/hysteresis_quantizer.h ****     quantized_value_ = 0;
+ 642              		.loc 4 42 8 view .LVU158
+ 643              	.LBB97:
+  43:../../stmlib/dsp/hysteresis_quantizer.h ****   }
+ 644              		.loc 4 43 5 view .LVU159
+ 645              	.LBE97:
+ 646              	.LBE96:
+ 647              	.LBB100:
+ 648              	.LBB101:
+ 649              	.LBB102:
+ 650              		.file 5 "../../stmlib/utils/buffer_allocator.h"
+   1:../../stmlib/utils/buffer_allocator.h **** // Copyright 2014 Emilie Gillet.
+   2:../../stmlib/utils/buffer_allocator.h **** //
+   3:../../stmlib/utils/buffer_allocator.h **** // Author: Emilie Gillet (emilie.o.gillet@gmail.com)
+   4:../../stmlib/utils/buffer_allocator.h **** //
+   5:../../stmlib/utils/buffer_allocator.h **** // Permission is hereby granted, free of charge, to any person obtaining a copy
+   6:../../stmlib/utils/buffer_allocator.h **** // of this software and associated documentation files (the "Software"), to deal
+   7:../../stmlib/utils/buffer_allocator.h **** // in the Software without restriction, including without limitation the rights
+   8:../../stmlib/utils/buffer_allocator.h **** // to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+   9:../../stmlib/utils/buffer_allocator.h **** // copies of the Software, and to permit persons to whom the Software is
+  10:../../stmlib/utils/buffer_allocator.h **** // furnished to do so, subject to the following conditions:
+  11:../../stmlib/utils/buffer_allocator.h **** // 
+  12:../../stmlib/utils/buffer_allocator.h **** // The above copyright notice and this permission notice shall be included in
+  13:../../stmlib/utils/buffer_allocator.h **** // all copies or substantial portions of the Software.
+  14:../../stmlib/utils/buffer_allocator.h **** // 
+  15:../../stmlib/utils/buffer_allocator.h **** // THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+  16:../../stmlib/utils/buffer_allocator.h **** // IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ARM GAS  C:\Users\famil\AppData\Local\Temp\ccO4EBm0.s 			page 19
+
+
+  17:../../stmlib/utils/buffer_allocator.h **** // FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+  18:../../stmlib/utils/buffer_allocator.h **** // AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+  19:../../stmlib/utils/buffer_allocator.h **** // LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+  20:../../stmlib/utils/buffer_allocator.h **** // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+  21:../../stmlib/utils/buffer_allocator.h **** // THE SOFTWARE.
+  22:../../stmlib/utils/buffer_allocator.h **** // 
+  23:../../stmlib/utils/buffer_allocator.h **** // See http://creativecommons.org/licenses/MIT/ for more information.
+  24:../../stmlib/utils/buffer_allocator.h **** //
+  25:../../stmlib/utils/buffer_allocator.h **** // -----------------------------------------------------------------------------
+  26:../../stmlib/utils/buffer_allocator.h **** //
+  27:../../stmlib/utils/buffer_allocator.h **** // Stream buffer for serialization.
+  28:../../stmlib/utils/buffer_allocator.h **** 
+  29:../../stmlib/utils/buffer_allocator.h **** #ifndef STMLIB_UTILS_BUFFER_ALLOCATOR_H_
+  30:../../stmlib/utils/buffer_allocator.h **** #define STMLIB_UTILS_BUFFER_ALLOCATOR_H_
+  31:../../stmlib/utils/buffer_allocator.h **** 
+  32:../../stmlib/utils/buffer_allocator.h **** #include "stmlib/stmlib.h"
+  33:../../stmlib/utils/buffer_allocator.h **** 
+  34:../../stmlib/utils/buffer_allocator.h **** namespace stmlib {
+  35:../../stmlib/utils/buffer_allocator.h **** 
+  36:../../stmlib/utils/buffer_allocator.h **** class BufferAllocator {
+  37:../../stmlib/utils/buffer_allocator.h ****  public:
+  38:../../stmlib/utils/buffer_allocator.h ****   BufferAllocator() { }
+  39:../../stmlib/utils/buffer_allocator.h ****   ~BufferAllocator() { }
+  40:../../stmlib/utils/buffer_allocator.h ****   
+  41:../../stmlib/utils/buffer_allocator.h ****   BufferAllocator(void* buffer, size_t size) {
+  42:../../stmlib/utils/buffer_allocator.h ****     Init(buffer, size);
+  43:../../stmlib/utils/buffer_allocator.h ****   }
+  44:../../stmlib/utils/buffer_allocator.h ****   
+  45:../../stmlib/utils/buffer_allocator.h ****   inline void Init(void* buffer, size_t size) {
+  46:../../stmlib/utils/buffer_allocator.h ****     buffer_ = static_cast<uint8_t*>(buffer);
+  47:../../stmlib/utils/buffer_allocator.h ****     size_ = size;
+  48:../../stmlib/utils/buffer_allocator.h ****     Free();
+  49:../../stmlib/utils/buffer_allocator.h ****   }
+  50:../../stmlib/utils/buffer_allocator.h **** 
+  51:../../stmlib/utils/buffer_allocator.h ****   template<typename T>
+  52:../../stmlib/utils/buffer_allocator.h ****   inline T* Allocate() {
+  53:../../stmlib/utils/buffer_allocator.h ****     return Allocate<T>(1);
+  54:../../stmlib/utils/buffer_allocator.h ****   }
+  55:../../stmlib/utils/buffer_allocator.h ****   
+  56:../../stmlib/utils/buffer_allocator.h ****   template<typename T>
+  57:../../stmlib/utils/buffer_allocator.h ****   inline T* Allocate(size_t size) {
+  58:../../stmlib/utils/buffer_allocator.h ****     size_t size_bytes = sizeof(T) * size;
+  59:../../stmlib/utils/buffer_allocator.h ****     if (size_bytes <= free_) {
+ 651              		.loc 5 59 23 is_stmt 0 view .LVU160
+ 652 002e AA68     		ldr	r2, [r5, #8]
+ 653              	.LBE102:
+ 654              	.LBE101:
+ 655              	.LBE100:
+ 656              	.LBB108:
+ 657              	.LBB98:
+  43:../../stmlib/dsp/hysteresis_quantizer.h ****   }
+ 658              		.loc 4 43 22 view .LVU161
+ 659 0030 0023     		movs	r3, #0
+ 660              	.LBE98:
+ 661              	.LBE108:
+ 662              	.LBB109:
+ 663              	.LBB106:
+ARM GAS  C:\Users\famil\AppData\Local\Temp\ccO4EBm0.s 			page 20
+
+
+ 664              	.LBB104:
+ 665              		.loc 5 59 5 view .LVU162
+ 666 0032 5F2A     		cmp	r2, #95
+ 667              	.LBE104:
+ 668              	.LBE106:
+ 669              	.LBE109:
+ 670              	.LBB110:
+ 671              	.LBB99:
+  43:../../stmlib/dsp/hysteresis_quantizer.h ****   }
+ 672              		.loc 4 43 22 view .LVU163
+ 673 0034 2361     		str	r3, [r4, #16]
+ 674              	.LVL48:
+  43:../../stmlib/dsp/hysteresis_quantizer.h ****   }
+ 675              		.loc 4 43 22 view .LVU164
+ 676              	.LBE99:
+ 677              	.LBE110:
+  48:dsp/engine/speech_engine.cc ****   temp_buffer_[1] = allocator->Allocate<float>(kMaxBlockSize);
+ 678              		.loc 1 48 3 is_stmt 1 view .LVU165
+ 679              	.LBB111:
+ 680              	.LBI100:
+  57:../../stmlib/utils/buffer_allocator.h ****     size_t size_bytes = sizeof(T) * size;
+ 681              		.loc 5 57 13 view .LVU166
+ 682              	.LBB107:
+ 683              	.LBB105:
+ 684              		.loc 5 59 5 is_stmt 0 view .LVU167
+ 685 0036 05D9     		bls	.L31
+ 686              	.LBB103:
+  60:../../stmlib/utils/buffer_allocator.h ****       T* start = static_cast<T*>(static_cast<void*>(next_));
+ 687              		.loc 5 60 10 view .LVU168
+ 688 0038 2B68     		ldr	r3, [r5]
+ 689              	.LVL49:
+  61:../../stmlib/utils/buffer_allocator.h ****       next_ += size_bytes;
+  62:../../stmlib/utils/buffer_allocator.h ****       free_ -= size_bytes;
+ 690              		.loc 5 62 13 view .LVU169
+ 691 003a 603A     		subs	r2, r2, #96
+  61:../../stmlib/utils/buffer_allocator.h ****       next_ += size_bytes;
+ 692              		.loc 5 61 13 view .LVU170
+ 693 003c 03F16001 		add	r1, r3, #96
+ 694              		.loc 5 62 13 view .LVU171
+ 695 0040 AA60     		str	r2, [r5, #8]
+  61:../../stmlib/utils/buffer_allocator.h ****       next_ += size_bytes;
+ 696              		.loc 5 61 13 view .LVU172
+ 697 0042 2960     		str	r1, [r5]
+ 698              	.LVL50:
+ 699              	.L31:
+  61:../../stmlib/utils/buffer_allocator.h ****       next_ += size_bytes;
+ 700              		.loc 5 61 13 view .LVU173
+ 701              	.LBE103:
+ 702              	.LBE105:
+ 703              	.LBE107:
+ 704              	.LBE111:
+  48:dsp/engine/speech_engine.cc ****   temp_buffer_[1] = allocator->Allocate<float>(kMaxBlockSize);
+ 705              		.loc 1 48 19 view .LVU174
+ 706 0044 C4F80032 		str	r3, [r4, #512]
+  49:dsp/engine/speech_engine.cc ****   
+ 707              		.loc 1 49 3 is_stmt 1 view .LVU175
+ 708              	.LVL51:
+ARM GAS  C:\Users\famil\AppData\Local\Temp\ccO4EBm0.s 			page 21
+
+
+ 709              	.LBB112:
+ 710              	.LBI112:
+  57:../../stmlib/utils/buffer_allocator.h ****     size_t size_bytes = sizeof(T) * size;
+ 711              		.loc 5 57 13 view .LVU176
+ 712              	.LBB113:
+ 713              	.LBB114:
+  59:../../stmlib/utils/buffer_allocator.h ****       T* start = static_cast<T*>(static_cast<void*>(next_));
+ 714              		.loc 5 59 23 is_stmt 0 view .LVU177
+ 715 0048 AB68     		ldr	r3, [r5, #8]
+  59:../../stmlib/utils/buffer_allocator.h ****       T* start = static_cast<T*>(static_cast<void*>(next_));
+ 716              		.loc 5 59 5 view .LVU178
+ 717 004a 5F2B     		cmp	r3, #95
+ 718              	.LBB115:
+  60:../../stmlib/utils/buffer_allocator.h ****       next_ += size_bytes;
+ 719              		.loc 5 60 10 view .LVU179
+ 720 004c 85BF     		ittet	hi
+ 721 004e 2A68     		ldrhi	r2, [r5]
+ 722              	.LVL52:
+ 723              		.loc 5 62 13 view .LVU180
+ 724 0050 603B     		subhi	r3, r3, #96
+ 725              	.LBE115:
+  63:../../stmlib/utils/buffer_allocator.h ****       return start;
+  64:../../stmlib/utils/buffer_allocator.h ****     } else {
+  65:../../stmlib/utils/buffer_allocator.h ****       return NULL;
+ 726              		.loc 5 65 14 view .LVU181
+ 727 0052 0022     		movls	r2, #0
+ 728              	.LVL53:
+ 729              	.LBB116:
+  62:../../stmlib/utils/buffer_allocator.h ****       return start;
+ 730              		.loc 5 62 13 view .LVU182
+ 731 0054 AB60     		strhi	r3, [r5, #8]
+  61:../../stmlib/utils/buffer_allocator.h ****       free_ -= size_bytes;
+ 732              		.loc 5 61 13 view .LVU183
+ 733 0056 88BF     		it	hi
+ 734 0058 02F16001 		addhi	r1, r2, #96
+ 735              	.LBE116:
+ 736              	.LBE114:
+ 737              	.LBE113:
+ 738              	.LBE112:
+  51:dsp/engine/speech_engine.cc ****   speed_ = 1.0f;
+ 739              		.loc 1 51 19 view .LVU184
+ 740 005c 4FF00003 		mov	r3, #0
+ 741              	.LBB120:
+ 742              	.LBB119:
+ 743              	.LBB118:
+ 744              	.LBB117:
+  61:../../stmlib/utils/buffer_allocator.h ****       free_ -= size_bytes;
+ 745              		.loc 5 61 13 view .LVU185
+ 746 0060 88BF     		it	hi
+ 747 0062 2960     		strhi	r1, [r5]
+ 748              	.LBE117:
+ 749              	.LBE118:
+ 750              	.LBE119:
+ 751              	.LBE120:
+  51:dsp/engine/speech_engine.cc ****   speed_ = 1.0f;
+ 752              		.loc 1 51 19 view .LVU186
+ 753 0064 C4F80832 		str	r3, [r4, #520]	@ float
+ARM GAS  C:\Users\famil\AppData\Local\Temp\ccO4EBm0.s 			page 22
+
+
+  52:dsp/engine/speech_engine.cc **** }
+ 754              		.loc 1 52 10 view .LVU187
+ 755 0068 4FF07E53 		mov	r3, #1065353216
+  49:dsp/engine/speech_engine.cc ****   
+ 756              		.loc 1 49 19 view .LVU188
+ 757 006c C4F80422 		str	r2, [r4, #516]
+  51:dsp/engine/speech_engine.cc ****   speed_ = 1.0f;
+ 758              		.loc 1 51 3 is_stmt 1 view .LVU189
+  52:dsp/engine/speech_engine.cc **** }
+ 759              		.loc 1 52 3 view .LVU190
+  52:dsp/engine/speech_engine.cc **** }
+ 760              		.loc 1 52 10 is_stmt 0 view .LVU191
+ 761 0070 C4F80C32 		str	r3, [r4, #524]	@ float
+  53:dsp/engine/speech_engine.cc **** 
+ 762              		.loc 1 53 1 view .LVU192
+ 763 0074 70BD     		pop	{r4, r5, r6, pc}
+ 764              	.LVL54:
+ 765              	.L36:
+  53:dsp/engine/speech_engine.cc **** 
+ 766              		.loc 1 53 1 view .LVU193
+ 767 0076 00BF     		.align	2
+ 768              	.L35:
+ 769 0078 00000000 		.word	_ZN6plaits11word_banks_E
+ 770              		.cfi_endproc
+ 771              	.LFE1612:
+ 773              		.global	_ZTVN6plaits12SpeechEngineE
+ 774              		.section	.rodata._ZTVN6plaits12SpeechEngineE,"a"
+ 775              		.align	2
+ 778              	_ZTVN6plaits12SpeechEngineE:
+ 779 0000 00000000 		.word	0
+ 780 0004 00000000 		.word	0
+ 781 0008 00000000 		.word	_ZN6plaits12SpeechEngine4InitEPN6stmlib15BufferAllocatorE
+ 782 000c 00000000 		.word	_ZN6plaits12SpeechEngine5ResetEv
+ 783 0010 00000000 		.word	__cxa_pure_virtual
+ 784 0014 00000000 		.word	_ZN6plaits12SpeechEngine6RenderERKNS_16EngineParametersEPfS4_jPb
+ 785              		.text
+ 786              	.Letext0:
+ 787              		.file 6 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2021.10\\arm-none-eabi\\include\\
+ 788              		.file 7 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2021.10\\arm-none-eabi\\include\\
+ 789              		.file 8 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2021.10\\lib\\gcc\\arm-none-eabi\
+ 790              		.file 9 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2021.10\\arm-none-eabi\\include\\
+ 791              		.file 10 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2021.10\\arm-none-eabi\\include\
+ 792              		.file 11 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2021.10\\arm-none-eabi\\include\
+ 793              		.file 12 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2021.10\\arm-none-eabi\\include\
+ 794              		.file 13 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2021.10\\arm-none-eabi\\include\
+ 795              		.file 14 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2021.10\\arm-none-eabi\\include\
+ 796              		.file 15 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2021.10\\arm-none-eabi\\include\
+ 797              		.file 16 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2021.10\\arm-none-eabi\\include\
+ 798              		.file 17 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2021.10\\arm-none-eabi\\include\
+ 799              		.file 18 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2021.10\\arm-none-eabi\\include\
+ 800              		.file 19 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2021.10\\arm-none-eabi\\include\
+ 801              		.file 20 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2021.10\\arm-none-eabi\\include\
+ 802              		.file 21 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2021.10\\arm-none-eabi\\include\
+ 803              		.file 22 "../../stmlib/stmlib.h"
+ 804              		.file 23 "../../stmlib/dsp/filter.h"
+ 805              		.file 24 "dsp/engine/../dsp.h"
+ 806              		.file 25 "dsp/engine/../speech/lpc_speech_synth.h"
+ARM GAS  C:\Users\famil\AppData\Local\Temp\ccO4EBm0.s 			page 23
+
+
+ 807              		.file 26 "dsp/engine/../speech/lpc_speech_synth_controller.h"
+ 808              		.file 27 "dsp/engine/../speech/../oscillator/oscillator.h"
+ 809              		.file 28 "dsp/engine/../speech/naive_speech_synth.h"
+ 810              		.file 29 "dsp/engine/../speech/sam_speech_synth.h"
+ 811              		.file 30 "dsp/engine/../speech/lpc_speech_synth_words.h"
+ 812              		.file 31 "dsp/engine/speech_engine.h"
+ 813              		.file 32 "<built-in>"
+ARM GAS  C:\Users\famil\AppData\Local\Temp\ccO4EBm0.s 			page 24
+
+
+DEFINED SYMBOLS
+                            *ABS*:00000000 speech_engine.cc
+C:\Users\famil\AppData\Local\Temp\ccO4EBm0.s:19     .text._ZN6plaits12SpeechEngine5ResetEv:00000000 $t
+C:\Users\famil\AppData\Local\Temp\ccO4EBm0.s:25     .text._ZN6plaits12SpeechEngine5ResetEv:00000000 _ZN6plaits12SpeechEngine5ResetEv
+C:\Users\famil\AppData\Local\Temp\ccO4EBm0.s:46     .text._ZN6plaits12SpeechEngine6RenderERKNS_16EngineParametersEPfS4_jPb:00000000 $t
+C:\Users\famil\AppData\Local\Temp\ccO4EBm0.s:52     .text._ZN6plaits12SpeechEngine6RenderERKNS_16EngineParametersEPfS4_jPb:00000000 _ZN6plaits12SpeechEngine6RenderERKNS_16EngineParametersEPfS4_jPb
+C:\Users\famil\AppData\Local\Temp\ccO4EBm0.s:574    .text._ZN6plaits12SpeechEngine6RenderERKNS_16EngineParametersEPfS4_jPb:00000238 $d
+C:\Users\famil\AppData\Local\Temp\ccO4EBm0.s:588    .text._ZN6plaits12SpeechEngine4InitEPN6stmlib15BufferAllocatorE:00000000 $t
+C:\Users\famil\AppData\Local\Temp\ccO4EBm0.s:594    .text._ZN6plaits12SpeechEngine4InitEPN6stmlib15BufferAllocatorE:00000000 _ZN6plaits12SpeechEngine4InitEPN6stmlib15BufferAllocatorE
+C:\Users\famil\AppData\Local\Temp\ccO4EBm0.s:769    .text._ZN6plaits12SpeechEngine4InitEPN6stmlib15BufferAllocatorE:00000078 $d
+C:\Users\famil\AppData\Local\Temp\ccO4EBm0.s:778    .rodata._ZTVN6plaits12SpeechEngineE:00000000 _ZTVN6plaits12SpeechEngineE
+C:\Users\famil\AppData\Local\Temp\ccO4EBm0.s:775    .rodata._ZTVN6plaits12SpeechEngineE:00000000 $d
+
+UNDEFINED SYMBOLS
+_ZN6plaits22LPCSpeechSynthWordBank5ResetEv
+_ZN6plaits16NaiveSpeechSynth6RenderEbfffPfS1_S1_j
+_ZN6plaits14SAMSpeechSynth6RenderEbfffPfS1_j
+_ZN6plaits24LPCSpeechSynthController6RenderEbbiffffffPfS1_j
+_ZN6stmlib19lut_pitch_ratio_lowE
+_ZN6stmlib20lut_pitch_ratio_highE
+_ZN6plaits14SAMSpeechSynth4InitEv
+_ZN6plaits16NaiveSpeechSynth4InitEv
+_ZN6plaits22LPCSpeechSynthWordBank4InitEPKNS_26LPCSpeechSynthWordBankDataEiPN6stmlib15BufferAllocatorE
+_ZN6plaits24LPCSpeechSynthController4InitEPNS_22LPCSpeechSynthWordBankE
+_ZN6plaits11word_banks_E
+__cxa_pure_virtual

@@ -1,0 +1,51 @@
+ARM GAS  C:\Users\famil\AppData\Local\Temp\cc51zmRE.s 			page 1
+
+
+   1              		.cpu cortex-m7
+   2              		.arch armv7e-m
+   3              		.fpu fpv5-d16
+   4              		.eabi_attribute 28, 1
+   5              		.eabi_attribute 20, 1
+   6              		.eabi_attribute 21, 1
+   7              		.eabi_attribute 23, 3
+   8              		.eabi_attribute 24, 1
+   9              		.eabi_attribute 25, 1
+  10              		.eabi_attribute 26, 1
+  11              		.eabi_attribute 30, 4
+  12              		.eabi_attribute 34, 1
+  13              		.eabi_attribute 18, 4
+  14              		.file	"random.cc"
+  15              		.text
+  16              	.Ltext0:
+  17              		.cfi_sections	.debug_frame
+  18              		.global	_ZN6stmlib6Random10rng_state_E
+  19              		.section	.data._ZN6stmlib6Random10rng_state_E,"aw"
+  20              		.align	2
+  23              	_ZN6stmlib6Random10rng_state_E:
+  24 0000 21000000 		.word	33
+  25              		.text
+  26              	.Letext0:
+  27              		.file 1 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2021.10\\arm-none-eabi\\include\\
+  28              		.file 2 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2021.10\\arm-none-eabi\\include\\
+  29              		.file 3 "../../libDaisy/Drivers/CMSIS/Device/ST/STM32H7xx/Include/stm32h7xx.h"
+  30              		.file 4 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2021.10\\arm-none-eabi\\include\\
+  31              		.file 5 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2021.10\\arm-none-eabi\\include\\
+  32              		.file 6 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2021.10\\arm-none-eabi\\include\\
+  33              		.file 7 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2021.10\\arm-none-eabi\\include\\
+  34              		.file 8 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2021.10\\arm-none-eabi\\include\\
+  35              		.file 9 "c:\\program files (x86)\\gnu arm embedded toolchain\\10 2021.10\\arm-none-eabi\\include\\
+  36              		.file 10 "../../libDaisy/Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_comp.h"
+  37              		.file 11 "../../libDaisy/Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal.h"
+  38              		.file 12 "../../stmlib/stmlib.h"
+  39              		.file 13 "../../stmlib/utils/random.h"
+  40              		.file 14 "<built-in>"
+  41              		.file 15 "../../stmlib/utils/random.cc"
+ARM GAS  C:\Users\famil\AppData\Local\Temp\cc51zmRE.s 			page 2
+
+
+DEFINED SYMBOLS
+                            *ABS*:00000000 random.cc
+C:\Users\famil\AppData\Local\Temp\cc51zmRE.s:23     .data._ZN6stmlib6Random10rng_state_E:00000000 _ZN6stmlib6Random10rng_state_E
+C:\Users\famil\AppData\Local\Temp\cc51zmRE.s:20     .data._ZN6stmlib6Random10rng_state_E:00000000 $d
+
+NO UNDEFINED SYMBOLS
