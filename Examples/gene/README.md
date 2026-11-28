@@ -252,7 +252,7 @@ make            # in this directory
 make program-dfu
 ```
 
-Put `daisy_white.cpp/.h`, `main.cpp`, `moja_engine.h`, `options_parser.h`, `wav_reel.h` and the `Makefile` in the same folder.
+Put `daisy_white.cpp/.h`, `main.cpp`, `gene_engine.h`, `options_parser.h`, `wav_reel.h` and the `Makefile` in the same folder.
 The `Makefile` sets `USE_FATFS = 1`, which is required for the SD card. The SD pins are the Daisy Seed defaults (SDMMC1: D1–D6, i.e. PC8–PC12 and PD2).
 
 ---
