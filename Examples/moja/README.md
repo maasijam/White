@@ -1,6 +1,6 @@
-# DaisyWhite Granular Processor
+# MOJA
 
-A live granular processor for the **DaisyWhite** Eurorack module (Daisy Seed).
+A live granular processor.
 The feature set is modelled after the Qu-Bit Mojave 1.0.1 manual: clock-synced
 or free-running grains, rhythmic and melodic randomisation, buffer lock and
 freeze, feedback / reverb, and a Dune CV output.
