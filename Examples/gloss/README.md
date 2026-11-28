@@ -1,47 +1,47 @@
-# GenLoss für DaisyWhite
+# GenLoss for DaisyWhite
 
-Tape-/VHS-Degradationseffekt für das DaisyWhite-Eurorackmodul, nachempfunden dem Funktionsumfang des
-Chase Bliss *Generation Loss MKII* (siehe dessen Manual).
+Tape / VHS degradation effect for the DaisyWhite Eurorack module, modelled on the feature set of the
+Chase Bliss *Generation Loss MKII* (see its manual).
 
-Dateien:
+Files:
 
-| Datei | Inhalt |
+| File | Contents |
 |---|---|
-| `gen_loss_dsp.h` | Komplette DSP-Engine (ohne libDaisy-Abhängigkeit) |
-| `main.cpp` | Hardware-Anbindung, Bedienlogik, Presets, Audio-Callback |
-| `Makefile` | Beispiel-Makefile (libDaisy-Pfad ggf. anpassen) |
+| `gen_loss_dsp.h` | Complete DSP engine (no libDaisy dependency) |
+| `main.cpp` | Hardware integration, user interface logic, presets, audio callback |
+| `Makefile` | Example Makefile (adjust the libDaisy path if needed) |
 
-> **Annahmen, die du beim ersten Start prüfen solltest:** Schalterpolarität (`GL_SWITCH_ACTIVE_STATE`),
-> Zuordnung der grünen LEDs zu den Tastern (`kGreenOfBtn`), Reihenfolge der Potis/CVs
-> (`kKnobMap`, `kCvMap`) und dass S0A/S0B bzw. S1A/S1B zwei 3-Stufen-Toggles sind.
-> Alles steht im Block `USER CONFIG` oben in `main.cpp`.
+> **Assumptions you should verify on first boot:** switch polarity (`GL_SWITCH_ACTIVE_STATE`),
+> assignment of the green LEDs to the buttons (`kGreenOfBtn`), order of the knobs/CVs
+> (`kKnobMap`, `kCvMap`), and that S0A/S0B and S1A/S1B are two 3-position toggles.
+> All of these are in the `USER CONFIG` block at the top of `main.cpp`.
 
 ---
 
-## 1. Potentiometer (Knobs)
+## 1. Potentiometers (knobs)
 
-Alle Werte laufen von 0 (links) bis 1 (rechts). Im **Classic Mode** übernehmen die Regler 4–6 andere Aufgaben (Spalte „Classic“).
+All values run from 0 (fully counter-clockwise) to 1 (fully clockwise). In **Classic mode**, knobs 3–5 take on different roles (see the "Classic" column).
 
-| # | Name | Funktion (MKII-Modus) | Classic Mode | Verhalten / Bereich |
+| # | Name | Function (MKII mode) | Classic mode | Behaviour / range |
 |---|---|---|---|---|
-| 0 | **WOW** | Tiefe der langsamen, zufälligen Tonhöhenschwankung | wie MKII | Kurve `x^1.6`; bei ca. 10 Uhr ±10–20 Cent, Maximum ca. ±100 Cent |
-| 1 | **FLUTTER** | Intensität der schnellen, zuckenden Modulation (Tonhöhe **und** Amplitude) | nur Tonhöhe, keine Amplitudenmodulation | Maximum ca. ±20 Cent / bis 35 % Amplitude |
-| 2 | **VOLUME** | Ausgangspegel des Wet-Signals | wie MKII | Mitte = Unity, Rechtsanschlag = +6 dB, Linksanschlag = stumm |
-| 3 | **MODEL** | Wählt 1 von 13 EQ-Profilen (Tabelle in Abschnitt 8) | **LP**: resonanter Tiefpass | MODEL: 13 Stufen, ganz links = OFF. LP: 80 Hz … 20 kHz |
-| 4 | **SATURATE** | Magnetische Hysterese-Sättigung (Jiles-Atherton) | **GEN**: Sample-Rate-Reduktion | SATURATE: unten dezent, oben „gnarly“. GEN: rechts = voll, links ≈ 500 Hz mit Aliasing |
-| 5 | **FAILURE** | Drops, Snags, Crinkles und Pops; erzeugt mit SPREAD das Stereobild | **HP**: resonanter Hochpass | HP: 20 Hz … 8 kHz |
-| 6 | **DRY** | Lautstärke des Dry-Signals | wie MKII | Quadratische Kurve: Mitte ≈ −12 dB („Small“), rechts = Unity |
-| 7 | **HISS** | Pegel des Bandrauschens | wie MKII | Links = aus |
-| 8 | **MECH** | Mechanisches Geräusch (Pedal: „Mechanical Noise Level“) | wie MKII | Mitte = aus, rechts = Netzbrummen (50 Hz + Obertöne), links = VCR-Geräusch |
-| 9 | **CRINKLE** | Lautstärke des hörbaren Knisterns/Plops von FAILURE (Pedal: „Crinkle/Pop Level“) | wie MKII | Wirkt nur, wenn FAILURE > 0 |
-| 10 | **AUX ONSET** | Einsatzzeit der AUX-Effekte | wie MKII | Links ≈ 10 ms (sofort), rechts ≈ 4 s (kriechend) |
-| 11 | **RAMP SPEED** | Geschwindigkeit des Ramping | wie MKII | Bounce: 0,05 … 8 Hz. Ramp: Dauer 20 s (links) … 0,2 s (rechts) |
+| 0 | **WOW** | Depth of the slow, random pitch drift | same as MKII | Curve `x^1.6`; around 10 o'clock roughly ±10–20 cents, maximum about ±100 cents |
+| 1 | **FLUTTER** | Intensity of the fast, twitchy modulation (pitch **and** amplitude) | pitch only, no amplitude modulation | Maximum about ±20 cents / up to 35 % amplitude |
+| 2 | **VOLUME** | Output level of the wet signal | same as MKII | Noon = unity, fully clockwise = +6 dB, fully counter-clockwise = silent |
+| 3 | **MODEL** | Selects 1 of 13 EQ profiles (table in section 8) | **LP**: resonant low-pass | MODEL: 13 steps, fully CCW = OFF. LP: 80 Hz … 20 kHz |
+| 4 | **SATURATE** | Magnetic hysteresis saturation (Jiles-Atherton) | **GEN**: sample-rate reduction | SATURATE: subtle at the bottom, gnarly at the top. GEN: fully CW = full rate, fully CCW ≈ 500 Hz with aliasing |
+| 5 | **FAILURE** | Drops, snags, crinkles and pops; creates the stereo image with SPREAD | **HP**: resonant high-pass | HP: 20 Hz … 8 kHz |
+| 6 | **DRY** | Level of the dry signal | same as MKII | Squared curve: noon ≈ −12 dB ("small"), fully CW = unity |
+| 7 | **HISS** | Level of the tape hiss | same as MKII | Fully CCW = off |
+| 8 | **MECH** | Mechanical noise (pedal: "mechanical noise level") | same as MKII | Noon = off, CW = mains hum (50 Hz + harmonics), CCW = VCR noise |
+| 9 | **CRINKLE** | Level of the audible crackle / pops produced by FAILURE (pedal: "crinkle/pop level") | same as MKII | Only has an effect when FAILURE > 0 |
+| 10 | **AUX ONSET** | Onset time of the AUX effects | same as MKII | Fully CCW ≈ 10 ms (instant), fully CW ≈ 4 s (crawling) |
+| 11 | **RAMP SPEED** | Speed of the ramping | same as MKII | Bounce: 0.05 … 8 Hz. Ramp: duration 20 s (CCW) … 0.2 s (CW) |
 
-## 2. CV-Eingänge
+## 2. CV inputs
 
-CV wird **bipolar zum Poti addiert** und auf 0…1 begrenzt. Bei aktivem Preset wird die CV ebenfalls auf die Preset-Werte addiert.
+CV is **added bipolar to the knob** and the result is clamped to 0…1. With an active preset, the CV is added to the preset values as well.
 
-| CV-Eingang | Ziel |
+| CV input | Destination |
 |---|---|
 | CV 0 | WOW |
 | CV 1 | FLUTTER |
@@ -52,159 +52,159 @@ CV wird **bipolar zum Poti addiert** und auf 0…1 begrenzt. Bei aktivem Preset 
 | CV 6 | DRY |
 | CV 7 | HISS |
 
-## 3. Gate-/CV-Ein- und -Ausgänge
+## 3. Gate / CV inputs and outputs
 
-| Anschluss | Funktion |
+| Jack | Function |
 |---|---|
-| **Gate In 1** | AUX (Pegel): solange das Gate high ist, ist der AUX-Effekt aktiv (momentary) |
-| **Gate In 2** | BYPASS umschalten (bei steigender Flanke, wie Taster S1) |
-| **Gate Out 1** | DROP-Gate: high während eines Drops (Aussetzer) |
-| **Gate Out 2** | SNAG-Gate: high während eines Snags (Tonhöhenspike) |
-| **CV Out 1** | WOW-Modulationssignal (bipolar, Mitte des DAC-Bereichs = 0) |
-| **CV Out 2** | Ramp-/Bounce-Wert (0…1), 0 wenn Ramping aus ist |
-| **Audio In L/R** | Stereo-Eingang; mit MISO wird L auf beide Kanäle gelegt |
-| **Audio Out L/R** | Stereo-Ausgang |
+| **Gate In 1** | AUX (level): the AUX effect is active for as long as the gate is high (momentary) |
+| **Gate In 2** | Toggles BYPASS (on rising edge, same as button S1) |
+| **Gate Out 1** | DROP gate: high during a drop (dropout) |
+| **Gate Out 2** | SNAG gate: high during a snag (pitch spike) |
+| **CV Out 1** | WOW modulation signal (bipolar, centre of the DAC range = 0) |
+| **CV Out 2** | Ramp / bounce value (0…1), 0 when ramping is off |
+| **Audio In L/R** | Stereo input; with MISO, L is fed to both channels |
+| **Audio Out L/R** | Stereo output |
 
-## 4. Toggle-Schalter
+## 4. Toggle switches
 
-| Schalter | Stellung | Funktion |
+| Switch | Position | Function |
 |---|---|---|
-| **Toggle 0** (S0A/S0B) | oben | AUX-Typ **STOP** (Tape-Stop) |
-| | Mitte | AUX-Typ **FILTER** (umgeht das Tape-Modell bzw. im Classic Mode LP/HP) |
-| | unten | AUX-Typ **FAIL** (FAILURE auf Maximum; im Classic Mode mit Drop Byp + Snag Byp = **FREEZE**) |
-| **Toggle 1** (S1A/S1B) | oben | **Preset LEFT** |
-| | Mitte | **LIVE** (aktuelle Reglerstellungen) |
-| | unten | **Preset RIGHT** |
+| **Toggle 0** (S0A/S0B) | up | AUX type **STOP** (tape stop) |
+| | middle | AUX type **FILTER** (bypasses the tape model, or LP/HP in Classic mode) |
+| | down | AUX type **FAIL** (FAILURE to maximum; in Classic mode with Drop Byp + Snag Byp = **FREEZE**) |
+| **Toggle 1** (S1A/S1B) | up | **Preset LEFT** |
+| | middle | **LIVE** (current knob positions) |
+| | down | **Preset RIGHT** |
 
-Ein Preset speichert die 12 Potis und den AUX-Typ. Solange ein gespeichertes Preset aktiv ist, werden die Potis ignoriert (wie beim Pedal). Ist ein Slot leer, bleibt der Effekt im LIVE-Betrieb.
+A preset stores the 12 knobs and the AUX type. While a stored preset is active, the knobs are ignored (as on the pedal). If a slot is empty, the effect stays in LIVE operation.
 
-## 5. Taster S1 – S8
+## 5. Buttons S1 – S8
 
-### Immer aktiv
+### Always active
 
-| Taster | Funktion |
+| Button | Function |
 |---|---|
-| **S1** | **BYPASS** ein/aus (klickfreier DSP-Bypass). Beim Wiedereinschalten startet das Ramping neu. |
-| **S2** | **AUX**: kurz tippen = rasten (an/aus), länger als 350 ms halten = nur solange gedrückt |
-| **S8** | **BANK** weiterschalten (0 → 1 → 2 → 3 → 0) |
+| **S1** | **BYPASS** on/off (click-free DSP bypass). Ramping restarts when the effect is re-engaged. |
+| **S2** | **AUX**: short tap = latch (on/off); hold longer than 350 ms = active only while held |
+| **S8** | Advance **BANK** (0 → 1 → 2 → 3 → 0) |
 
-### S3 – S7 je nach Bank („Dip-Switches“)
+### S3 – S7 depending on bank ("dip switches")
 
-| Bank | Farbe RGB 3 | S3 | S4 | S5 | S6 | S7 |
+| Bank | RGB 3 colour | S3 | S4 | S5 | S6 | S7 |
 |---|---|---|---|---|---|---|
-| **0 – System** | blau | **CLASSIC** Mode an/aus | **MISO** (Mono In → Stereo Out) | **SPREAD** (Stereo-Verarbeitung) | **DRY TYPE** (Saturated Blend) | **INPUT GAIN**: Line (×1) → Instrument (×2) → High Gain (×4) |
-| **1 – Failure / Presets** | orange | **DROP BYP** (keine Drops) | **SNAG BYP** (keine Snags) | **HUM BYP** (kein mechanisches Geräusch) | **Preset LEFT speichern** (1,5 s halten) | **Preset RIGHT speichern** (1,5 s halten) |
-| **2 – Ramp-Ziele** | grün | WOW | FLUTTER | SAT / GEN | FAILURE / HP | MODEL / LP |
-| **3 – Ramp-Modus** | violett | **RAMP MODE**: Off → Bounce → Ramp | **RANDOM** (Zufallswelle statt Dreieck) | **SWEEP**: Bottom ↔ Top | **Werksreset** (3 s halten) | ohne Funktion |
+| **0 – System** | blue | **CLASSIC** mode on/off | **MISO** (mono in → stereo out) | **SPREAD** (stereo processing) | **DRY TYPE** (saturated blend) | **INPUT GAIN**: Line (×1) → Instrument (×2) → High gain (×4) |
+| **1 – Failure / presets** | orange | **DROP BYP** (no drops) | **SNAG BYP** (no snags) | **HUM BYP** (no mechanical noise) | **Save preset LEFT** (hold 1.5 s) | **Save preset RIGHT** (hold 1.5 s) |
+| **2 – Ramp targets** | green | WOW | FLUTTER | SAT / GEN | FAILURE / HP | MODEL / LP |
+| **3 – Ramp mode** | purple | **RAMP MODE**: off → bounce → ramp | **RANDOM** (random wave instead of triangle) | **SWEEP**: bottom ↔ top | **Factory reset** (hold 3 s) | no function |
 
-Erläuterungen zu den Dip-Funktionen:
+Details on the dip functions:
 
-| Funktion | Wirkung |
+| Function | Effect |
 |---|---|
-| CLASSIC | Schaltet auf den Classic Mode: Wow/Flutter → GEN → LP → HP (kein Saturate/Model/Failure). SPREAD erzeugt hier ein Panning, das mit WOW moduliert wird. |
-| MISO | Linkes Eingangssignal wird auch auf den rechten Kanal gelegt. |
-| SPREAD | MKII: linker und rechter Kanal bekommen unterschiedliche Failure-Ereignisse. Classic: Panning im Takt von WOW. |
-| DRY TYPE | Aus: Dry ist das unbearbeitete Signal. An: Dry läuft durch alle Effekte außer Wow/Flutter (Saturated Blend, für Chorus-Sounds). |
-| INPUT GAIN | Passt die Sättigung an den Eingangspegel an. Höhere Stufen verzerren stärker und können Aliasing erzeugen. |
-| DROP BYP / SNAG BYP | Entfernt Drops (Lautstärkeaussetzer) bzw. Snags (Tonhöhenspikes) aus FAILURE. Mit beiden aktiv, SPREAD und MISO ergibt FAILURE einen zufälligen Stereo-Splitter. |
-| HUM BYP | Entfernt das mechanische Geräusch (MECH), Hiss bleibt. |
-| RAMP MODE | **Bounce**: Dauerbewegung der gewählten Ziele. **Ramp**: einmalige Bewegung nach dem Einschalten, danach bleibt der Wert stehen. |
-| SWEEP | **Bottom**: Poti legt das Maximum fest (Bereich 0 … Poti). **Top**: Poti legt das Minimum fest (Bereich Poti … 1). |
-| RANDOM | Bounce nutzt statt der Dreieckwelle einen Sample-and-Hold-Zufallswert (z. B. „Tape Hopper“ bei MODEL, „Maintenance Phase“ bei FAILURE). |
+| CLASSIC | Switches to Classic mode: wow/flutter → GEN → LP → HP (no saturate/model/failure). SPREAD produces panning modulated by WOW. |
+| MISO | The left input is also fed to the right channel. |
+| SPREAD | MKII: the left and right channels receive different failure events. Classic: panning in time with WOW. |
+| DRY TYPE | Off: dry is the unprocessed signal. On: dry runs through all effects except wow/flutter (saturated blend, for chorus-like sounds). |
+| INPUT GAIN | Matches the saturation to the input level. Higher settings distort more and can produce aliasing. |
+| DROP BYP / SNAG BYP | Removes drops (volume dropouts) or snags (pitch spikes) from FAILURE. With both active, plus SPREAD and MISO, FAILURE acts as a random stereo splitter. |
+| HUM BYP | Removes the mechanical noise (MECH); hiss remains. |
+| RAMP MODE | **Bounce**: continuous movement of the selected targets. **Ramp**: a single movement after engaging, after which the value stays put. |
+| SWEEP | **Bottom**: the knob sets the maximum (range 0 … knob). **Top**: the knob sets the minimum (range knob … 1). |
+| RANDOM | Bounce uses a sample-and-hold random value instead of the triangle wave (e.g. "tape hopper" on MODEL, "maintenance phase" on FAILURE). |
 
 ## 6. LEDs
 
-### RGB-LEDs
+### RGB LEDs
 
-| LED | Farbe / Zustand | Bedeutung |
+| LED | Colour / state | Meaning |
 |---|---|---|
-| **RGB 1** | grün | Effekt aktiv |
-| | dunkelrot | Bypass |
-| **RGB 2** | hell: rot / blau / orange | AUX aktiv: STOP / FILTER / FAIL |
-| | dunkel: dunkelrot / dunkelblau / dunkelorange | AUX inaktiv, zeigt den gewählten AUX-Typ |
-| | cyan / türkis | FREEZE ist angewählt (Classic + FAIL + Drop Byp + Snag Byp), aktiv / inaktiv |
-| **RGB 3** | blau / orange / grün / violett | Aktuelle Bank 0 / 1 / 2 / 3 |
-| **RGB 4** | aus | MKII-Modus, LIVE |
-| | gelb | Classic Mode |
-| | cyan / violett | Preset LEFT / RIGHT aktiv |
-| | rotes Blitzen | Drop |
-| | gelbes Blitzen | Snag |
-| **alle RGB** | weiß (0,4 s) | Preset gespeichert (0,8 s bei Werksreset) |
+| **RGB 1** | green | Effect active |
+| | dark red | Bypassed |
+| **RGB 2** | bright: red / blue / orange | AUX active: STOP / FILTER / FAIL |
+| | dim: dark red / dark blue / dark orange | AUX inactive, shows the selected AUX type |
+| | cyan / teal | FREEZE selected (Classic + FAIL + Drop Byp + Snag Byp), active / inactive |
+| **RGB 3** | blue / orange / green / purple | Current bank 0 / 1 / 2 / 3 |
+| **RGB 4** | off | MKII mode, LIVE |
+| | yellow | Classic mode |
+| | cyan / purple | Preset LEFT / RIGHT active |
+| | red flash | Drop |
+| | yellow flash | Snag |
+| **all RGB** | white (0.4 s) | Preset saved (0.8 s on factory reset) |
 
-### Grüne LEDs (angenommene Zuordnung: LED *n* gehört zu Taster S*n*)
+### Green LEDs (assumed mapping: LED *n* belongs to button S*n*)
 
-| LED | Anzeige |
+| LED | Indication |
 |---|---|
-| G1 (S1) | Effekt aktiv (aus = Bypass) |
-| G2 (S2) | AUX durch Taster aktiv (Gate In 1 zeigt RGB 2) |
-| G3 – G7 (S3 – S7) | Zustand der Dip-Funktionen der aktuellen Bank (Bank 0, S7: Helligkeit = Input Gain 1/3, 2/3, voll; Bank 1, S6/S7: gedimmt = Preset-Slot belegt; Bank 3, S3: gedimmt = Bounce, voll = Ramp) |
-| G8 (S8) | schwach leuchtend (Bank-Taster) |
-| G9 | Classic Mode aktiv |
-| G10 | Ramp-/Bounce-Wert (Helligkeit) |
+| G1 (S1) | Effect active (off = bypassed) |
+| G2 (S2) | AUX active via button (Gate In 1 is shown by RGB 2) |
+| G3 – G7 (S3 – S7) | State of the dip functions of the current bank (bank 0, S7: brightness = input gain 1/3, 2/3, full; bank 1, S6/S7: dim = preset slot occupied; bank 3, S3: dim = bounce, full = ramp) |
+| G8 (S8) | Faintly lit (bank button) |
+| G9 | Classic mode active |
+| G10 | Ramp / bounce value (brightness) |
 
-## 7. Aufgaben der AUX-Typen
+## 7. AUX types
 
-| Typ | Wirkung |
+| Type | Effect |
 |---|---|
-| **STOP** | Wet-Signal läuft langsam bis zum Stillstand ab (Tape-Stop), beim Loslassen Wiederanlauf zurück zum Live-Signal. Dauer über AUX ONSET. |
-| **FILTER** | Umgeht das gewählte Tape-Modell (MKII) bzw. LP/HP (Classic). |
-| **FAIL** | Setzt FAILURE auf Maximum, ebenfalls mit AUX-ONSET-Zeit. Im Classic Mode mit Drop Byp + Snag Byp: **FREEZE** hält den zuletzt gespielten Klang (ca. 150 ms Loop) fest. |
+| **STOP** | The wet signal slows to a halt (tape stop); on release it spins back up and returns to the live signal. Duration set by AUX ONSET. Retriggering during an unfinished release starts a new stop from the live signal. |
+| **FILTER** | Bypasses the selected tape model (MKII) or LP/HP (Classic). |
+| **FAIL** | Sets FAILURE to maximum, also with the AUX ONSET time. In Classic mode with Drop Byp + Snag Byp: **FREEZE** holds the last played sound (about 150 ms loop). |
 
-## 8. Tape-Modelle (MODEL-Poti, 13 Stufen)
+## 8. Tape models (MODEL knob, 13 steps)
 
-Die Profile sind **Annäherungen** im Charakter der beschriebenen Geräte, keine Messungen. Eigene Messdaten lassen sich in `kModelDefs` (`gen_loss_dsp.h`) eintragen.
+The profiles are **approximations** in the character of the devices described, not measurements. Your own measured data can be entered in `kModelDefs` (`gen_loss_dsp.h`).
 
-| Stufe | Name | Typ |
+| Step | Name | Type |
 |---|---|---|
-| 0 | OFF | Modell umgangen |
-| 1 | CPR-3300 Gen 1 | VHS (alter Videorecorder) |
-| 2 | CPR-3300 Gen 2 | VHS, Kopie der Kopie (Gen 1 zweimal) |
-| 3 | CPR-3300 Gen 3 | VHS, Kopie der Kopie der Kopie (Gen 1 dreimal) |
-| 4 | Portamax-RT | Kassette, 4-Spur-Recorder |
-| 5 | Portamax-HT | Kassette, mit halber Geschwindigkeit abgespielt |
-| 6 | CAM-8 | Kassette, Camcorder mit eingebautem Mikro |
-| 7 | DICTATRON-EX | Kassette, Diktiergerät mit externem Mikro |
-| 8 | DICTATRON-IN | Kassette, Diktiergerät mit internem Mikro |
-| 9 | FISHY 60 | Kassette, Spielzeugrecorder |
-| 10 | MS-WALKER | Kassette, tragbarer Player |
-| 11 | AMU-2 | Fiktives Modell: verfallenes Band, kaum funktionsfähiges Gerät |
-| 12 | M-PEX | ¼"-Tonband, altes brüchiges Band |
+| 0 | OFF | Model bypassed |
+| 1 | CPR-3300 Gen 1 | VHS (old video recorder) |
+| 2 | CPR-3300 Gen 2 | VHS, copy of a copy (Gen 1 twice) |
+| 3 | CPR-3300 Gen 3 | VHS, copy of a copy of a copy (Gen 1 three times) |
+| 4 | Portamax-RT | Cassette, 4-track recorder |
+| 5 | Portamax-HT | Cassette, played back at half speed |
+| 6 | CAM-8 | Cassette, camcorder with built-in microphone |
+| 7 | DICTATRON-EX | Cassette, dictation recorder with external microphone |
+| 8 | DICTATRON-IN | Cassette, dictation recorder with internal microphone |
+| 9 | FISHY 60 | Cassette, toy recorder |
+| 10 | MS-WALKER | Cassette, portable player |
+| 11 | AMU-2 | Fictional model: deteriorated tape, barely functioning machine |
+| 12 | M-PEX | ¼" reel-to-reel, old brittle tape |
 
-## 9. Speicherung (QSPI-Flash)
+## 9. Storage (QSPI flash)
 
-| Was | Wann gespeichert | Hinweis |
+| What | When it is saved | Note |
 |---|---|---|
-| Preset LEFT / RIGHT (12 Potis + AUX-Typ) | Bank 1, S6 / S7 für 1,5 s halten | Speichert die **aktuellen Potistellungen**, nicht das gerade gespielte Preset |
-| Dip-Zustand (Classic, MISO, Spread, Input Gain, Ramp-Einstellungen …) | gleichzeitig mit jedem Preset-Speichern | Wird beim Einschalten wiederhergestellt; Änderungen ohne Speichern gehen beim Ausschalten verloren |
-| Werksreset | Bank 3, S6 für 3 s halten | Löscht Presets und Dip-Zustand |
+| Preset LEFT / RIGHT (12 knobs + AUX type) | Hold bank 1, S6 / S7 for 1.5 s | Saves the **current knob positions**, not the preset that is currently playing |
+| Dip state (Classic, MISO, Spread, input gain, ramp settings …) | Together with every preset save | Restored at power-up; changes made without saving are lost at power-off |
+| Factory reset | Hold bank 3, S6 for 3 s | Erases presets and the dip state |
 
-Zum Speichern wird nur bei den genannten Gesten in den Flash geschrieben, damit sich der Flash nicht abnutzt.
+Flash is only written for the gestures listed above, to avoid wearing it out.
 
-## 10. Signalfluss
+## 10. Signal flow
 
-**MKII-Modus**
+**MKII mode**
 
 ```
-IN → [Freeze*] → Input Gain → SATURATE (Hysterese) → + Noise → MODEL (EQ)
-   → WOW/FLUTTER (Delay + Amplitude) → FAILURE (Drops, Snags, Crinkles, Pops)
+IN → [Freeze*] → Input gain → SATURATE (hysteresis) → + Noise → MODEL (EQ)
+   → WOW/FLUTTER (delay + amplitude) → FAILURE (drops, snags, crinkles, pops)
    → [AUX STOP] → VOLUME ─┐
-IN → DRY (roh oder Saturated Blend) ─────────────────────┴→ Mix → Bypass-Crossfade → OUT
+IN → DRY (raw or saturated blend) ───────────────────────┴→ Mix → Bypass crossfade → OUT
 ```
 
-**Classic-Modus**
+**Classic mode**
 
 ```
-IN → [Freeze] → WOW/FLUTTER → GEN (Sample-Rate) → LP → HP → [AUX STOP] → VOLUME → Mix → OUT
+IN → [Freeze] → WOW/FLUTTER → GEN (sample rate) → LP → HP → [AUX STOP] → VOLUME → Mix → OUT
 ```
 
-*Freeze nur im Classic-Modus.
+*Freeze is available in Classic mode only.
 
-## 11. Bauen
+## 11. Building
 
-| Punkt | Hinweis |
+| Item | Note |
 |---|---|
-| libDaisy | Getestet mit **v5.3.0** (deine `daisy_white.cpp` nutzt die alte `dsy_gpio`-API, die in aktuellen libDaisy-Versionen fehlt) |
-| Optimierung | `OPT = -O3` (im Makefile gesetzt) |
-| Flash | Programm belegt ca. 121 von 128 KB. Bei Erweiterungen Daisy-Bootloader mit `APP_TYPE = BOOT_SRAM` nutzen. `BOOT_QSPI` ist nicht möglich, da die Presets im QSPI liegen. |
-| RAM | Ringpuffer für Stop/Freeze liegen im SDRAM (ca. 1,1 MB) |
-| Start | Beim Booten dauert die Initialisierung (Kalibrierung der Hysterese) einen Moment, bevor Audio startet |
+| libDaisy | Tested with **v5.3.0** (your `daisy_white.cpp` uses the old `dsy_gpio` API, which is missing from current libDaisy versions) |
+| Optimisation | `OPT = -O3` (set in the Makefile) |
+| Flash | The program uses about 122 of 128 KB. For extensions, use the Daisy bootloader with `APP_TYPE = BOOT_SRAM`. `BOOT_QSPI` is not possible because the presets live in QSPI. |
+| RAM | The ring buffers for stop/freeze live in SDRAM (about 1.1 MB) |
+| Start-up | Initialisation (hysteresis calibration) takes a moment at boot before audio starts |
