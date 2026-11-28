@@ -1073,7 +1073,12 @@ void Ui::Poll() {
       patch_[i]->note = 53.0f + fine_tune_[i] * 14.0f + 12.0f * static_cast<float>(
           octave_quantizer_.Process(0.5f * transposition_[i] + 0.5f) - 4);
     } else if (octave == 10) {
+<<<<<<< Updated upstream
       patch_[i]->note = 60.0f + transposition_[i] * 48.0f;
+=======
+      semitone_[i] = QuantizeSemitone(transposition_[i] * 24.0f, semitone_[i]);
+      patch_[i]->note = 60.0f + static_cast<float>(semitone_[i]);
+>>>>>>> Stashed changes
     } else {
       const float fine = transposition_[i] * 7.0f;
       patch_[i]->note = fine + static_cast<float>(octave) * 12.0f;
@@ -1162,7 +1167,7 @@ void Ui::SetChordColor(int idx, DaisyWhite::LeddriverLeds rgb_idx)
       hw_->SetRGBColor(rgb_idx,DaisyWhite::DARKRED);
       break;
     case V:
-      hw_->SetRGBColor(rgb_idx,DaisyWhite::BLUE);
+      hw_->SetRGBColor(rgb_idx,DaisyWhite::WHITE);
       break;
     case V7:
       hw_->SetRGBColor(rgb_idx,DaisyWhite::DARKBLUE);
