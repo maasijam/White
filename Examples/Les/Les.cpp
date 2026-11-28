@@ -244,6 +244,9 @@ void audio_callback(AudioHandle::InputBuffer  in,
             sampHolds[1].Process(hw.gate_in[1].State(),DacHandle::Channel::TWO);
             break;
         }
+
+        out[0][i] = 0.f;
+        out[1][i] = 0.f;
     }
 }
 
