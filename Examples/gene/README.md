@@ -1,4 +1,4 @@
-# MOJA
+# GENE
 
 A Reel / Splice / Gene engine modelled after the Make Noise / Soundhack Morphagene.
 
