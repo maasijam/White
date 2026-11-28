@@ -1,7 +1,6 @@
-# Multi-Tap Delay for the Daisy White
+# TAPS
 
-A stereo multi-tap delay with up to 20 taps and up to 4 s delay time, written for the
-Electro-Smith Daisy Seed (here on the Daisy White hardware). All DSP lives in a single
+A stereo multi-tap delay with up to 20 taps and up to 4 s delay time. All DSP lives in a single
 header file, `MultiTapDelay.h`. `taps.cpp` maps the hardware controls to it.
 
 ## Features
