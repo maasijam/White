@@ -1,16 +1,13 @@
-# Morphagene-style Tape & Microsound Effect for DaisyWhite
+# MOJA
 
-A Reel / Splice / Gene engine modelled after the Make Noise / Soundhack Morphagene,
-running on the DaisyWhite Eurorack module (Daisy Seed).
+A Reel / Splice / Gene engine modelled after the Make Noise / Soundhack Morphagene.
 
 | File | Purpose |
 |------|---------|
-| `morphagene_engine.h` | Hardware-independent DSP engine (reel, splices, genes, recording, clock logic) |
+| `moja_engine.h` | Hardware-independent DSP engine (reel, splices, genes, recording, clock logic) |
 | `options_parser.h` | `options.txt` parser (Morphagene-compatible format) and default file text |
 | `wav_reel.h` | Reel files: 32-bit float WAV reader/writer, splice markers as cue points |
 | `main.cpp` | DaisyWhite glue: control mapping, gates, buttons, LEDs, CV outputs, microSD (options, reels) |
-| `test_engine.cpp`, `test_wav.cpp` | PC tests for engine and WAV reel files (`g++ -std=c++17 -O2 test_wav.cpp -o t && ./t`) |
-| `test_glue.cpp` | PC test of the SD logic with a FatFS stand-in (needs the stubs, see section 12) |
 | `Makefile` | libDaisy build file (adjust `LIBDAISY_DIR`) |
 
 > **Status:** Engine, WAV files and the SD logic (with a FatFS stand-in) are tested on a PC. The hardware layer
@@ -255,23 +252,12 @@ make            # in this directory
 make program-dfu
 ```
 
-Put `daisy_white.cpp/.h`, `main.cpp`, `morphagene_engine.h`, `options_parser.h`, `wav_reel.h` and the `Makefile` in the same folder.
+Put `daisy_white.cpp/.h`, `main.cpp`, `moja_engine.h`, `options_parser.h`, `wav_reel.h` and the `Makefile` in the same folder.
 The `Makefile` sets `USE_FATFS = 1`, which is required for the SD card. The SD pins are the Daisy Seed defaults (SDMMC1: D1–D6, i.e. PC8–PC12 and PD2).
 
 ---
 
-## 12. Tests on a PC
 
-```
-g++ -std=c++17 -O2 test_engine.cpp -o test_engine && ./test_engine   # DSP / buttons / clock logic
-g++ -std=c++17 -O2 test_wav.cpp    -o test_wav    && ./test_wav      # WAV files, partial updates, round trip
-```
-
-`test_glue.cpp` runs the SD logic of `main.cpp` (mount, save, load, reel mode, delete, card loss) on the PC.
-It needs host stand-ins for `daisy_seed.h` and `fatfs.h` (a few lines each, FatFS functions mapped to `stdio`
-files in `/tmp/sdroot`); it is mainly a development aid.
-
----
 
 ## 13. Troubleshooting: card is not recognised
 
@@ -300,21 +286,7 @@ libDaisy's `STM32H750IB_sram.lds` places `.bss` and `.data` into **DTCM RAM**, a
 All buffers that the SD driver uses (FatFS window, file buffers, my transfer buffer) are in `.bss`, so every
 read fails. (`BOOT_NONE` and `BOOT_QSPI` place them in AXI SRAM, where it works.)
 
-**Fix 1 (recommended): `APP_TYPE = BOOT_QSPI`** in the `Makefile` (already the default there), rebuild, and
-`make program-dfu`. The same bootloader is used; the code simply runs from the QSPI flash.
 
-**Fix 2: stay with `BOOT_SRAM`.** Copy `libDaisy/core/STM32H750IB_sram.lds` into the project folder and add this
-section right after the `.bss` section (top level, same indentation as the others):
-
-```
-	.axi_dma_bss (NOLOAD) :
-	{
-		. = ALIGN(32);
-		*(.axi_dma_bss)
-		*(.axi_dma_bss*)
-		. = ALIGN(32);
-	} > SRAM
-```
 
 Then enable the two commented lines in the `Makefile` (they must stay above the `include` line) (`LDSCRIPT = ./STM32H750IB_sram.lds` and
 `C_DEFS += -DMG_AXI_SECTION`). `main.cpp` then places the SD buffers in that section.

@@ -12,7 +12,7 @@
 #include <cstdlib>
 #include <cstring>
 
-#include "morphagene_engine.h"
+#include "moja_engine.h"
 
 namespace mg
 {
