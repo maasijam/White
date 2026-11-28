@@ -170,6 +170,7 @@ class Ui {
   bool lock_mode_[NUM_ARPS];
   float transposition_[NUM_ARPS];
   float fine_tune_[NUM_ARPS];
+  int semitone_[NUM_ARPS];
   
   int ui_task_;
   uint8_t cblind_;
