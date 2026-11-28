@@ -3,6 +3,7 @@ TARGET = gloss
 
  #DEBUG = 1
  #LDFLAGS += -u _printf_float
+ APP_TYPE = BOOT_SRAM
 
 # Sources
 CPP_SOURCES = gloss.cpp  ../../daisy_white.cpp

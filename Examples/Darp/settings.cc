@@ -39,14 +39,14 @@ using namespace white;
 
 void Settings::Init(DaisyWhite* hw) {
   hw_ = hw; 
-  //LoadCalibrationData();
-  //LoadState();
-  RestoreState();
-  RestoreCal();
+  LoadCalibrationData();
+  LoadState();
+  //RestoreState();
+  //RestoreCal();
 }
 
  /** @brief Sets the cv offset from an externally array of data */
-inline void Settings::SetStateData(State state_data)
+void Settings::SetStateData(State state_data)
 {
     state_ = state_data;
       
@@ -55,14 +55,14 @@ inline void Settings::SetStateData(State state_data)
 
 
 /** @brief Sets the cv offset from an externally array of data */
-inline void Settings::GetStateData(State &state_data)
+void Settings::GetStateData(State &state_data)
 {
     state_data = state_;
        
 }
 
 /** @brief Sets the cv offset from an externally array of data */
-inline void Settings::SetWarpCalData(CalibrationData cal_data)
+void Settings::SetWarpCalData(CalibrationData cal_data)
 {
     cal_ = cal_data;
       
@@ -71,7 +71,7 @@ inline void Settings::SetWarpCalData(CalibrationData cal_data)
 
 
 /** @brief Sets the cv offset from an externally array of data */
-inline void Settings::GetWarpCalData(CalibrationData &cal_data)
+void Settings::GetWarpCalData(CalibrationData &cal_data)
 {
     cal_data = cal_;
        

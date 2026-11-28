@@ -29,29 +29,26 @@ using namespace white;
 
 
 
-static constexpr I2CHandle::Config field_led_i2c_config
-    = {I2CHandle::Config::Peripheral::I2C_1,
-       {{DSY_GPIOB, 8}, {DSY_GPIOB, 9}},
-       I2CHandle::Config::Speed::I2C_1MHZ};
+static I2CHandle::Config white_led_i2c_config;
 
 static LedDriverPca9685<1, true>::DmaBuffer DMA_BUFFER_MEM_SECTION
-    field_led_dma_buffer_a,
-    field_led_dma_buffer_b;
+    white_led_dma_buffer_a,
+    white_led_dma_buffer_b;
 
 
 
 void DaisyWhite::Init(bool boost)
 {
+    for(auto& s : switches_state_) s = 0xFF;
+    
     seed.Configure();
     seed.Init(boost);
-    //seed.SetAudioBlockSize(48);
-   
 
     // gate in 
-    dsy_gpio_pin gateIn1_gpio = seed.GetPin(PIN_GATE_IN1);
-    dsy_gpio_pin gateIn2_gpio = seed.GetPin(PIN_GATE_IN2);
-    gate_in[0].Init(&gateIn1_gpio,false);
-    gate_in[1].Init(&gateIn2_gpio,false);
+    Pin gate1_pin = seed.GetPin(PIN_GATE_IN1);
+    gate_in[0].Init(gate1_pin, false);
+    Pin gate2_pin = seed.GetPin(PIN_GATE_IN2);
+    gate_in[1].Init(gate2_pin, false);
 
 
     // ADCs
@@ -90,12 +87,18 @@ void DaisyWhite::Init(bool boost)
         } 
     } 
 
+    white_led_i2c_config.periph         = I2CHandle::Config::Peripheral::I2C_1;
+    white_led_i2c_config.speed          = I2CHandle::Config::Speed::I2C_1MHZ;
+    white_led_i2c_config.mode           = I2CHandle::Config::Mode::I2C_MASTER;
+    white_led_i2c_config.pin_config.scl = seed.GetPin(11); // PB8
+    white_led_i2c_config.pin_config.sda = seed.GetPin(12); // PB9
+
     // LEDs
-    // 2x PCA9685 addresses 0x00, and 0x02
+    // PCA9685 addresses 0x00
     uint8_t   addr[1] = {0x00};
     I2CHandle i2c;
-    i2c.Init(field_led_i2c_config);
-    led_driver_.Init(i2c, addr, field_led_dma_buffer_a, field_led_dma_buffer_b); 
+    i2c.Init(white_led_i2c_config);
+    led_driver_.Init(i2c, addr, white_led_dma_buffer_a, white_led_dma_buffer_b); 
 
     // Keyboard
     ShiftRegister4021<2>::Config switches_cfg;
@@ -117,15 +120,8 @@ void DaisyWhite::Init(bool boost)
         green_direct_leds[i].Init(seed.GetPin(direct_led_pins[i]),true);
     }
 
-    gate_out[0].mode = DSY_GPIO_MODE_OUTPUT_PP;
-    gate_out[0].pull = DSY_GPIO_NOPULL;
-    gate_out[0].pin  = seed.GetPin(PIN_GATE_OUT1);
-    dsy_gpio_init(&gate_out[0]);
-
-    gate_out[1].mode = DSY_GPIO_MODE_OUTPUT_PP;
-    gate_out[1].pull = DSY_GPIO_NOPULL;
-    gate_out[1].pin  = seed.GetPin(PIN_GATE_OUT2);
-    dsy_gpio_init(&gate_out[1]);
+    gate_out[0].Init(seed.GetPin(PIN_GATE_OUT1), GPIO::Mode::OUTPUT, GPIO::Pull::NOPULL);
+    gate_out[1].Init(seed.GetPin(PIN_GATE_OUT2), GPIO::Mode::OUTPUT, GPIO::Pull::NOPULL);
 
     
 

@@ -180,7 +180,7 @@ class Settings {
   void SaveCalibrationData();
   void RestoreCal();
 
-    bool cal_save_flag_;  
+    bool cal_save_flag_ = false; 
 
     /** @brief Sets the cv offset from an externally array of data */
   inline void SetStateData(State statedata);
@@ -220,7 +220,7 @@ class Settings {
  private:
   State state_;
   CalibrationData cal_;
-  DaisyWhite* hw_;
+  DaisyWhite* hw_ = nullptr;
   
 
 };

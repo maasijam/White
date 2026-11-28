@@ -313,7 +313,8 @@ void Update_Digital() {
         if(lfos[0].eoc){
             hw.SetRGBColor(hw.RGB_LED_2,hw.YELLOW);
         }
-        dsy_gpio_write(&hw.gate_out[0], lfos[0].eoc);
+        
+        hw.gate_out[0].Write(lfos[0].eoc);
     }
 
     if(appMode[1] == lfo) {
@@ -345,7 +346,8 @@ void Update_Digital() {
         if(lfos[1].eoc){
             hw.SetRGBColor(hw.RGB_LED_3,hw.YELLOW);
         }
-        dsy_gpio_write(&hw.gate_out[1], lfos[1].eoc);
+
+        hw.gate_out[1].Write(lfos[1].eoc);
     }
 
     if(appMode[0] == env) {

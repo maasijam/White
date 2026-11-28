@@ -212,8 +212,8 @@ static void AudioCallback(AudioHandle::InputBuffer  in,
     // ---- Eurorack extras ----
     gDrop = engine.DropGate();
     gSnag = engine.SnagGate();
-    dsy_gpio_write(&hw.gate_out[0], gDrop);
-    dsy_gpio_write(&hw.gate_out[1], gSnag);
+    hw.gate_out[0].Write(gDrop);
+    hw.gate_out[1].Write(gSnag);
     hw.SetCvOut1((uint16_t)(genloss::clampf(0.5f + 0.5f * engine.WowOut(), 0.f, 1.f) * 4095.f));
     hw.SetCvOut2((uint16_t)(genloss::clampf(gRampValue, 0.f, 1.f) * 4095.f));
 }

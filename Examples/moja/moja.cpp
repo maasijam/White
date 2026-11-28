@@ -203,8 +203,9 @@ static void AudioCallback(AudioHandle::InputBuffer  in,
         // Dune / gate outputs
         hw.SetCvOut1((uint16_t)(gran::Clamp01(engine.DuneCv()) * 4095.f));
         hw.SetCvOut2((uint16_t)(gran::Clamp01(engine.RandomCv()) * 4095.f));
-        dsy_gpio_write(&hw.gate_out[0], engine.GrainGate() == kGateOutActiveHigh);
-        dsy_gpio_write(&hw.gate_out[1], engine.ClockOut() == kGateOutActiveHigh);
+        
+        hw.gate_out[0].Write(engine.GrainGate() == kGateOutActiveHigh);
+        hw.gate_out[1].Write(engine.ClockOut() == kGateOutActiveHigh);
     }
 }
 

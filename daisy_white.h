@@ -2,12 +2,6 @@
 
 #include "daisy_seed.h"
 
-//#define DTCMRAM __attribute__((section(".dtcmram_bss")))
-//#define D2RAM __attribute__((section(".d2_bss")))
-//#define D2RAM2 __attribute__((section(".d2r2_bss")))
-//#define ITCMRAM __attribute__((section(".itcmram_bss")))
-
-
 namespace white
 {
 
@@ -335,18 +329,14 @@ enum Switches
     AnalogControl   cv[CV_LAST]; /**< Array of AnalogControls */
     LedDriverPca9685<1, true>   led_driver_;
     GateIn        gate_in[2];
-    dsy_gpio      gate_out[2];
+    GPIO       gate_out[2];
     Led    green_direct_leds[6]; /**< & */
     
 
   private:
     void SetHidUpdateRates();
     ShiftRegister4021<2> switches_sr_; /**< Two 4021s daisy-chained. */
-    uint8_t              switches_state_[16];
-
-    
-
-    
+    uint8_t              switches_state_[16];   
     
 };
 

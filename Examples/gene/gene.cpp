@@ -611,8 +611,8 @@ static void AudioCallback(AudioHandle::InputBuffer  in,
 
     // ---- control outputs
     const mg::Status& st = engine.GetStatus();
-    dsy_gpio_write(&hw.gate_out[0], st.eosg ? 1 : 0);
-    dsy_gpio_write(&hw.gate_out[1], st.recording ? 1 : 0);
+    hw.gate_out[0].Write(st.eosg ? 1 : 0);
+    hw.gate_out[1].Write(st.recording ? 1 : 0);
     const float a = clamp01(st.env * 1.5f), b = clamp01(st.ramp);
     const float c1 = g_opt.cvop ? b : a, c2 = g_opt.cvop ? a : b;
     hw.SetCvOut1((uint16_t)(c1 * 4095.f));
