@@ -299,17 +299,3 @@ picking up noise or sits at a level that counts as a pulse (Green 4 flashes on e
 flashes by itself, that is the cause). While a request is waiting, no automatic save starts. The firmware now
 carries out a waiting request when the clock disappears for more than 3.5 s, and ignores all gate inputs and buttons
 for the first 0.2 s after power-up while the inputs settle.
-
-### `options.txt` looks like binary garbage
-
-Versions before this fix wrote the default text from a string literal in flash, which the SD card DMA cannot read
-correctly (BOOT_QSPI). The text is now copied into an AXI SRAM buffer first. A garbled file is detected at the next
-power-up (no valid option found) and replaced by the default file; you can also simply delete it.
-
-### Silence at the end of a recording / loop
-
-The recording itself ends right at the stop press (only a 4 ms fade-out). A short dip at the loop point used to
-occur when Morph is at 1/1 because the end of one gene faded out before the next one faded in; the genes now overlap
-by one fade so the loop is seamless. Longer silence comes from the **Morph** control: below the 1/1 position (about
-9 o'clock, amber LED) the genes are separated by gaps of up to the length of the splice, and an attenuverter that is not
-centred, or a CV on the Morph input, shifts the position. RGB 4 shows red in the gap zone.
