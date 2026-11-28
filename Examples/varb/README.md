@@ -125,10 +125,3 @@ Compile-time options at the top of `plateau_white.cpp` and `plateau_reverb.h`:
 * The LFO rising/falling state is derived from the phase every sample, so changing Mod Shape mid-cycle cannot push the LFO beyond ±1.
 * Output soft limiter (off by default in the original).
 * Clear wipes the buffers over several audio blocks instead of in one sample.
-
-## Verification
-
-The DSP core was compared with the original Plateau on a host PC (impulse and noise,
-same parameters at 44.1 kHz): the difference is -61 to -76 dB, which is float versus
-double rounding. Freeze behaviour matches the original. The hardware layer
-(`plateau_white.cpp`) was only syntax-checked against stub headers.
