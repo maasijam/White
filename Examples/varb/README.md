@@ -1,4 +1,4 @@
-# Plateau for DaisyWhite
+# VARB
 
 Port of **Plateau** (Valley Audio Soft, Dale Johnson), a plate reverb based on
 Jon Dattorro's 1997 design, to the **DaisyWhite** hardware (Daisy Seed).
