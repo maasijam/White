@@ -1,7 +1,7 @@
-# GenLoss for DaisyWhite
+# GLOSS
 
-Tape / VHS degradation effect for the DaisyWhite Eurorack module, modelled on the feature set of the
-Chase Bliss *Generation Loss MKII* (see its manual).
+Tape / VHS degradation effect, modelled on the feature set of the
+Chase Bliss *Generation Loss MKII*.
 
 Files:
 
