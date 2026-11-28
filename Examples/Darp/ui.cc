@@ -83,7 +83,7 @@ void Ui::Init(Patch** patch,
     pwm_counter_[i] = 0;
     active_engine_[i] = 0;
 
-
+    semitone_[i] = 0;
     pitch_lp_[i] = 0.0f;
     pitch_lp_calibration_[i] = 0.0f;
 
@@ -1000,8 +1000,11 @@ void Ui::ProcessPotsHiddenParameters() {
 }
 
 
-void Ui::DetectNormalization() {
-
+static inline int QuantizeSemitone(float x, int last, float hysteresis = 0.15f)
+{
+    if (fabsf(x - static_cast<float>(last)) > 0.5f + hysteresis)
+        return static_cast<int>(roundf(x));
+    return last;
 }
 
 void Ui::Poll() {
@@ -1073,10 +1076,12 @@ void Ui::Poll() {
       patch_[i]->note = 53.0f + fine_tune_[i] * 14.0f + 12.0f * static_cast<float>(
           octave_quantizer_.Process(0.5f * transposition_[i] + 0.5f) - 4);
     } else if (octave == 10) {
-      patch_[i]->note = 60.0f + transposition_[i] * 48.0f;
+      semitone_[i] = QuantizeSemitone(transposition_[i] * 48.0f, semitone_[i]);
+      patch_[i]->note = 60.0f + static_cast<float>(semitone_[i]);
     } else {
-      const float fine = transposition_[i] * 7.0f;
-      patch_[i]->note = fine + static_cast<float>(octave) * 12.0f;
+      semitone_[i] = QuantizeSemitone(transposition_[i] * 7.0f, semitone_[i]);
+      patch_[i]->note = static_cast<float>(semitone_[i])
+                        + static_cast<float>(octave) * 12.0f;
     }
   }
 
