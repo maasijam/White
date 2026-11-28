@@ -86,7 +86,7 @@ void Ui::Init(Patch** patch,
 
     pitch_lp_[i] = 0.0f;
     pitch_lp_calibration_[i] = 0.0f;
-
+    semitone_[i] = 0;
     
     //octave_[i] = 1.0f;
 
@@ -373,18 +373,35 @@ void Ui::UpdateLEDs() {
         break;
 
         case UI_MODE_TUNER:
-          if(hw_->knob[hw_->KNOB_0].Value() / hw_->knob[hw_->KNOB_3].Value() > 0.993f && hw_->knob[hw_->KNOB_0].Value() / hw_->knob[hw_->KNOB_3].Value() < 1.007f) {
-            hw_->SetRGBColor(DaisyWhite::RGB_LED_1,DaisyWhite::GREEN);
-            hw_->SetRGBColor(DaisyWhite::RGB_LED_2,DaisyWhite::GREEN);
-            hw_->SetRGBColor(DaisyWhite::RGB_LED_3,DaisyWhite::GREEN);
-            hw_->SetRGBColor(DaisyWhite::RGB_LED_4,DaisyWhite::GREEN);
+        {
+          // Abstand der beiden Engines in Halbtönen
+          const float diff = fabsf(patch_[1]->note - patch_[0]->note);
+          // Toleranz: 0.12 Halbtöne ≈ 12 Cent, entspricht den bisherigen ±0,7 %
+          const float tol = 0.12f;
+          // Abstand zum nächsten ganzzahligen Vielfachen von 12 Halbtönen
+          const float oct_dist = fabsf(diff - 12.0f * roundf(diff / 12.0f));
+
+          const bool is_unison = diff < tol;
+          const bool is_octave = !is_unison && oct_dist < tol;
+
+          if (is_unison) {
+            hw_->SetRGBColor(DaisyWhite::RGB_LED_1, DaisyWhite::GREEN);
+            hw_->SetRGBColor(DaisyWhite::RGB_LED_2, DaisyWhite::GREEN);
+            hw_->SetRGBColor(DaisyWhite::RGB_LED_3, DaisyWhite::GREEN);
+            hw_->SetRGBColor(DaisyWhite::RGB_LED_4, DaisyWhite::GREEN);
+          } else if (is_octave) {
+            hw_->SetRGBColor(DaisyWhite::RGB_LED_1, DaisyWhite::GREEN);
+            hw_->SetRGBColor(DaisyWhite::RGB_LED_2, DaisyWhite::CYAN);
+            hw_->SetRGBColor(DaisyWhite::RGB_LED_3, DaisyWhite::CYAN);
+            hw_->SetRGBColor(DaisyWhite::RGB_LED_4, DaisyWhite::GREEN);
           } else {
-            hw_->SetRGBColor(DaisyWhite::RGB_LED_1,DaisyWhite::GREEN);
-            hw_->SetRGBColor(DaisyWhite::RGB_LED_2,DaisyWhite::WHITE);
-            hw_->SetRGBColor(DaisyWhite::RGB_LED_3,DaisyWhite::WHITE);
-            hw_->SetRGBColor(DaisyWhite::RGB_LED_4,DaisyWhite::GREEN);
+            hw_->SetRGBColor(DaisyWhite::RGB_LED_1, DaisyWhite::GREEN);
+            hw_->SetRGBColor(DaisyWhite::RGB_LED_2, DaisyWhite::WHITE);
+            hw_->SetRGBColor(DaisyWhite::RGB_LED_3, DaisyWhite::WHITE);
+            hw_->SetRGBColor(DaisyWhite::RGB_LED_4, DaisyWhite::GREEN);
           }
-          break;
+        }
+        break;
 
           case UI_MODE_RANDOM:
           {
@@ -1000,8 +1017,11 @@ void Ui::ProcessPotsHiddenParameters() {
 }
 
 
-void Ui::DetectNormalization() {
-
+static inline int QuantizeSemitone(float x, int last, float hysteresis = 0.15f)
+{
+    if (fabsf(x - static_cast<float>(last)) > 0.5f + hysteresis)
+        return static_cast<int>(roundf(x));
+    return last;
 }
 
 void Ui::Poll() {
@@ -1073,15 +1093,12 @@ void Ui::Poll() {
       patch_[i]->note = 53.0f + fine_tune_[i] * 14.0f + 12.0f * static_cast<float>(
           octave_quantizer_.Process(0.5f * transposition_[i] + 0.5f) - 4);
     } else if (octave == 10) {
-<<<<<<< Updated upstream
-      patch_[i]->note = 60.0f + transposition_[i] * 48.0f;
-=======
       semitone_[i] = QuantizeSemitone(transposition_[i] * 24.0f, semitone_[i]);
       patch_[i]->note = 60.0f + static_cast<float>(semitone_[i]);
->>>>>>> Stashed changes
     } else {
-      const float fine = transposition_[i] * 7.0f;
-      patch_[i]->note = fine + static_cast<float>(octave) * 12.0f;
+      semitone_[i] = QuantizeSemitone(transposition_[i] * 7.0f, semitone_[i]);
+      patch_[i]->note = static_cast<float>(semitone_[i])
+                        + static_cast<float>(octave) * 12.0f;
     }
   }
 
