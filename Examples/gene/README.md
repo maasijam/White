@@ -4,7 +4,7 @@ A Reel / Splice / Gene engine modelled after the Make Noise / Soundhack Morphage
 
 | File | Purpose |
 |------|---------|
-| `moja_engine.h` | Hardware-independent DSP engine (reel, splices, genes, recording, clock logic) |
+| `gene_engine.h` | Hardware-independent DSP engine (reel, splices, genes, recording, clock logic) |
 | `options_parser.h` | `options.txt` parser (Morphagene-compatible format) and default file text |
 | `wav_reel.h` | Reel files: 32-bit float WAV reader/writer, splice markers as cue points |
 | `main.cpp` | DaisyWhite glue: control mapping, gates, buttons, LEDs, CV outputs, microSD (options, reels) |

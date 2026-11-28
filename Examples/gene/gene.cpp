@@ -33,7 +33,7 @@
 
 #include "../../daisy_white.h"
 #include "fatfs.h"
-#include "moja_engine.h"
+#include "gene_engine.h"
 #include "options_parser.h"
 #include "wav_reel.h"
 
