@@ -1,6 +1,6 @@
 # DARP
 Dual arpeggiator.
-* 4 slots
+* 4 chord slots
 * Scales with 12 chords
 * Direction (up, down, up/down inc, up/down ex, random
 * Repeats (up to eight)
