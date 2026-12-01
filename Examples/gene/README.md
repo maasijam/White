@@ -2,6 +2,9 @@
 
 A Reel / Splice / Gene engine modelled after the Make Noise / Soundhack Morphagene.
 
+![maasijam gene white](images/gene_panel.png)
+
+
 | File | Purpose |
 |------|---------|
 | `gene_engine.h` | Hardware-independent DSP engine (reel, splices, genes, recording, clock logic) |
@@ -302,4 +305,3 @@ flashes by itself, that is the cause). While a request is waiting, no automatic 
 carries out a waiting request when the clock disappears for more than 3.5 s, and ignores all gate inputs and buttons
 for the first 0.2 s after power-up while the inputs settle.
 
-![maasijam gene white](images/gene_panel.png)
