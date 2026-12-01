@@ -301,3 +301,5 @@ picking up noise or sits at a level that counts as a pulse (Green 4 flashes on e
 flashes by itself, that is the cause). While a request is waiting, no automatic save starts. The firmware now
 carries out a waiting request when the clock disappears for more than 3.5 s, and ignores all gate inputs and buttons
 for the first 0.2 s after power-up while the inputs settle.
+
+![maasijam gene white](images/gene_panel.png)
