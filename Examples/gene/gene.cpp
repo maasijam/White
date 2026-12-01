@@ -463,6 +463,49 @@ static bool MountSd()
     return true;
 }
 
+// ---- reel preview (reel mode): the first 5 s of the highlighted reel play as a loop.
+// The engine mutes the current reel and plays the preview buffer; this part fills the buffer
+// from the card once the highlight has rested on a reel for 0.3 s.
+static int      g_pv_want = -1, g_pv_loaded = -1, g_pv_failed = -1;
+static uint32_t g_pv_since = 0;
+static uint32_t g_pv_markers[mg::kMaxSplices];
+
+static void LoadPreview(int slot)
+{
+    char name[8];
+    ReelName(slot, name);
+    mg::wav::ReadResult r;
+    const bool ok = g_ff.Open(name, FA_READ)
+                    && mg::wav::ReadReel(g_ff, engine.PreviewBuffer(), engine.PreviewCapacity(),
+                                         g_pv_markers, r, g_io, sizeof(g_io), UiTick);
+    g_ff.Close();
+    if(ok && r.len >= 1024)
+    {
+        engine.PreviewStart(r.len);
+        g_pv_loaded = slot;
+    }
+    else
+        g_pv_failed = slot; // unreadable: do not try again for this highlight
+}
+
+static void PreviewService(uint32_t now)
+{
+    const mg::Status& st   = engine.GetStatus();
+    const int         want = (st.reel_mode && st.reel_hi >= 0 && st.reel_hi != engine.CurrentSlot())
+                                 ? st.reel_hi
+                                 : -1;
+    if(want != g_pv_want)
+    {
+        g_pv_want   = want;
+        g_pv_since  = now;
+        g_pv_failed = -1;
+        g_pv_loaded = -1; // (the engine stops playing the old preview by itself)
+        engine.PreviewStop();
+    }
+    if(want >= 0 && g_pv_loaded != want && g_pv_failed != want && now - g_pv_since >= 300)
+        LoadPreview(want);
+}
+
 // Called from the main loop.
 static void SdService()
 {
@@ -488,6 +531,8 @@ static void SdService()
         SaveReel();
         return;
     }
+    PreviewService(now);
+
     // remember last reel + input gain
     const int slot = engine.CurrentSlot(), gain = engine.GetGainStep();
     if(slot != g_saved_slot || gain != g_saved_gain)
@@ -729,12 +774,19 @@ static void UiTick()
     }
 }
 
+// The SDRAM block holds the reel (169 s) followed by the 5 s reel-preview buffer.
+static void InitEngine(float sr)
+{
+    engine.Init(g_reel_mem, mg::kReelFrames, sr);
+    engine.InitPreview(g_reel_mem + mg::kReelFrames, (uint32_t)mg::kPreviewFrames);
+}
+
 // ---------------------------------- main -----------------------------------
 int main(void)
 {
     hw.Init(true); // 480 MHz
     hw.SetAudioBlockSize(kBlock);
-    engine.Init(g_reel_mem, mg::kTotalFrames, hw.AudioSampleRate());
+    InitEngine(hw.AudioSampleRate());
     MountSd(); // options.txt + last reel; before audio starts, a long reel takes a few seconds
     hw.StartAdc();
     hw.StartAudio(AudioCallback);

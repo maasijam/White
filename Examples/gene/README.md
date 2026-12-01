@@ -103,7 +103,7 @@ Calibrate `kCvVoltsFullScale` and `kCvSign` if your input range or polarity diff
 
 In Reel mode, `SHIFT + REC` deletes the highlighted reel from the card (see section 8b).
 If the card is not mounted (no card at power-up), a single `SHIFT` press mounts it.
-Limits: 300 splices per reel, ~2.9 min total (`MG_TOTAL_SECONDS`).
+Limits: 300 splices per reel, 169 s (2.8 min) per reel.
 Deleting splice audio moves up to 66 MB of data and runs in the main loop; output is muted for a moment and the SHIFT LED flashes ("busy").
 While the card is busy (SHIFT LED blinking) recording, deleting audio, clearing the reel and entering Reel mode are ignored.
 
@@ -143,14 +143,14 @@ While the card is busy (SHIFT LED blinking) recording, deleting audio, clearing 
 Reels are stored in the card root as **`mg1.wav` … `mg9.wav`, `mga.wav` … `mgw.wav`** (up to 32 reels), exactly like
 the Morphagene: 32-bit float, 48 kHz, stereo. Splice markers are standard WAV cue points, so the files can be edited
 in Audacity, Reaper & co., and reels from a real Morphagene card can be used. Other formats (mono, 16/24/32-bit PCM) are
-read too and converted; they are written back as 32-bit float stereo. Reels longer than the buffer (2.9 min) are truncated.
+read too and converted; they are written back as 32-bit float stereo. Reels longer than 169 s are truncated.
 
 | What | Behaviour |
 |------|-----------|
 | **Power-up** | Card is mounted, `options.txt` read, the last used reel (stored in `mgstate.txt` together with the input gain) is loaded. A full reel takes several seconds; the module is silent while it loads. Without a card the module works as before with a reel in RAM. |
 | **Saving** | Automatic, 1.5 s after the last change and never while recording. Only what changed is written: new audio is appended, a punch-in/TLA rewrites only that splice, marker changes only touch the end of the file. Deleting audio or clearing the reel rewrites the whole file. |
 | **While saving** | SHIFT LED blinks. Do not remove the card. Recording, deleting audio, clearing and Reel mode are ignored until it stops; playback and all controls keep working. |
-| **Reel mode** | Hold `SPLICE`, press `REC`. ORGANIZE (knob + CV) highlights a reel, the last entry is **new reel**. Exit with the same combination: the highlighted reel is loaded (the current one is saved first) or a new empty one is started (it gets the first free slot and is written when you record). `SHIFT + REC` deletes the highlighted reel's file. There is no audio preview. |
+| **Reel mode** | Hold `SPLICE`, press `REC`. ORGANIZE (knob + CV) highlights a reel, the last entry is **new reel**. Exit with the same combination: the highlighted reel is loaded (the current one is saved first) or a new empty one is started (it gets the first free slot and is written when you record). `SHIFT + REC` deletes the highlighted reel's file. **Preview:** when a reel other than the current one is highlighted and the knob rests for 0.3 s, the first 5 s of that reel are loaded from the card and played as a loop; the current reel is muted meanwhile (also while "new reel" is highlighted, then it is silent). Moving Organize stops the preview and starts a new one. Highlight the current reel to hear it again. |
 | **No card at power-up** | You can record anyway. Insert the card and press `SHIFT`: the card is mounted and the current reel is **copied** into the first free slot. |
 | **Card errors** | If a write fails, the module marks the card as lost (SHIFT LED nearly off), keeps the changes in RAM and retries after you press `SHIFT` (the reel is then copied into a free slot, existing files are never overwritten with it). |
 | **Power loss while saving** | A reel file that was being written can be damaged (like on the original). |
@@ -236,11 +236,13 @@ Useful values (semitones up): 1 = 1.05946, 2 = 1.12246, 3 = 1.18921 (minor third
 
 ## 10. Known limitations
 
-- Reels: no audio preview in Reel mode; `options.txt` is read at mount time only (power-up or SHIFT).
+- `options.txt` is read at mount time only (power-up or SHIFT). The preview plays the first 5 s of a reel at normal speed, independent of the front-panel controls.
 - Not implemented: `vsop` (1 V/Oct Vari-Speed), `pmin` (phase modulation via R input), legacy auto-leveling / "rolling listen".
 - Play-gate patching cannot be detected electrically, hence the "HIGH until first edge" heuristic.
-- A reel file is rewritten completely after deleting audio or clearing the reel; with a full 2.9 min reel this takes several seconds.
-- The reel in RAM is limited to `MG_TOTAL_SECONDS` (174 s).
+- A reel file is rewritten completely after deleting audio or clearing the reel; with a full 169 s reel this takes several seconds.
+- The SDRAM (64 MB) holds the reel (169 s) and, at its end, the 5 s preview buffer (`kReelFrames` / `kPreviewFrames` in `morphagene_engine.h`).
+
+
 
 ---
 

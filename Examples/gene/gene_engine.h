@@ -29,6 +29,11 @@ constexpr size_t kMaxSplices  = 300;
 constexpr size_t kMaxVoices   = 8;
 constexpr int    kMaxReelSlots = 32; // mg1.wav ... mgw.wav
 constexpr size_t kTotalFrames = 48000u * MG_TOTAL_SECONDS;
+// The SDRAM block holds the reel and, at its end, the buffer for the reel preview (reel mode):
+// 169 s reel + 5 s preview = 174 s.
+constexpr uint32_t kPreviewSeconds = 5;
+constexpr size_t   kPreviewFrames  = 48000u * kPreviewSeconds;
+constexpr size_t   kReelFrames     = kTotalFrames - kPreviewFrames;
 static_assert(kTotalFrames * sizeof(Frame) <= 67000000u,
               "Reel memory does not fit into the 64 MB SDRAM");
 
@@ -146,6 +151,8 @@ class Engine
         clk_timeout_     = (uint32_t)(3.5f * sr);
         min_clk_period_  = sr / 18.f;
         rec_ramp_        = 1.f / (0.004f * sr);
+        resize_min_      = (uint32_t)(0.1f * sr);
+        rem_min_         = 0.25f * sr;
         eosg_len_        = (uint32_t)(0.008f * sr);
         samples_since_clk_ = clk_timeout_ + 1;
         speed_  = 1.f;
@@ -167,7 +174,9 @@ class Engine
         {
             // Organize highlights a reel; the last entry is "new reel"
             reel_org_idx_ = quantIdx(p.organize, reelEntries(), reel_org_idx_);
-            reel_hi_      = reel_org_idx_;
+            if(reel_org_idx_ != reel_hi_)
+                prev_active_ = false; // another reel is highlighted: the old preview is wrong now
+            reel_hi_ = reel_org_idx_;
             return;
         }
         Reel& R = reel();
@@ -407,8 +416,31 @@ class Engine
             ts_phase_ = 0.f;
             cm_prev_  = cm_;
         }
+        // reel mode: while another reel (or "new reel") is highlighted the current reel is muted
+        const bool  muteMain = reel_mode_ && slotOfEntry(reel_hi_) != reel_slot_;
+        const float mainTgt  = muteMain ? 0.f : 1.f;
+        const float prevTgt  = (prev_buf_ && prev_active_ && muteMain && prev_len_ >= 256) ? 1.f : 0.f;
         const float Lcur = have ? (float)spliceLen(R, sel_) : 0.f;
         const float Dcur = have ? geneDur(Lcur) : 0.f;
+        if(have && Lcur >= 16.f)
+        {
+            float gt, gf, hint = 0.f, hu = 1e30f;
+            for(const Voice& hv : voices_)
+                if(hv.active && !hv.killing && hv.full && hv.traveled < hu)
+                {
+                    hu   = (float)hv.traveled;
+                    hint = hv.total;
+                }
+            geneParams(Lcur, Dcur, hint, gt, gf, cur_spacing_, cur_gap_);
+            if(resize_age_ < 0xFFFF0000u)
+                resize_age_ += (uint32_t)n;
+            checkGeneResize(gt);
+        }
+        else
+        {
+            cur_spacing_ = 0.f;
+            cur_gap_     = 0.f;
+        }
 
         for(size_t i = 0; i < n; i++)
         {
@@ -448,9 +480,19 @@ class Engine
             if(have && playing_)
             {
                 acc_ += full_ ? std::fabs(speed_) : 1.f;
-                if(force_spawn_ || acc_ >= next_spacing_)
+                // Silence is only allowed for the length of the gap: if no gene is sounding and the
+                // gap is over (e.g. because the schedule was stretched by a new Gene-Size) the next
+                // gene starts at once.
+                if(n_active_ == 0)
+                    silent_acc_ += full_ ? std::fabs(speed_) : 1.f;
+                else
+                    silent_acc_ = 0.f;
+                if(force_spawn_ || acc_ >= cur_spacing_ || (n_active_ == 0 && silent_acc_ >= cur_gap_))
                 {
-                    acc_         = force_spawn_ ? 0.f : acc_ - next_spacing_;
+                    silent_acc_ = 0.f;
+                    // (spacing is re-evaluated every block, so it follows Gene-Size/Morph live)
+                    acc_ = (force_spawn_ || acc_ >= 2.f * cur_spacing_) ? 0.f
+                                                                         : std::max(0.f, acc_ - cur_spacing_);
                     force_spawn_ = false;
                     doSpawn(R);
                 }
@@ -460,10 +502,13 @@ class Engine
             float  plL = 0.f, plR = 0.f;
             Voice* lead   = nullptr;
             float  lead_u = 1e30f;
+            int    na     = 0;
             for(Voice& v : voices_)
             {
                 if(!v.active)
                     continue;
+                if(!v.killing)
+                    na++;
                 const float u   = v.full ? (float)v.traveled : v.t;
                 float       e   = 1.f;
                 if(u < v.fade)
@@ -471,6 +516,10 @@ class Engine
                 const float rem = v.total - u;
                 if(rem < v.fade)
                     e = std::min(e, std::max(rem, 0.f) / v.fade);
+                // never run into the end (or start) of the splice: fade out before it
+                const float remB = (float)(v.maxTravel - v.traveled);
+                if(remB < v.fade)
+                    e = std::min(e, std::max(remB, 0.f) / v.fade);
                 e = e * e * (3.f - 2.f * e);
                 if(v.killing)
                 {
@@ -501,8 +550,7 @@ class Engine
                     v.rel += Ld;
                 v.traveled += std::fabs(step);
                 v.t += 1.f;
-                const bool done = v.full ? (v.traveled >= (double)v.total)
-                                         : (v.t >= v.total || v.traveled >= Ld);
+                const bool done = v.traveled >= v.maxTravel || (!v.full && v.t >= v.total);
                 if(done)
                 {
                     v.active = false;
@@ -510,6 +558,7 @@ class Engine
                         eosg_cnt_ = eosg_len_;
                 }
             }
+            n_active_ = na;
             if(lead)
             {
                 head_valid_ = true;
@@ -527,8 +576,25 @@ class Engine
 
             const float mixL = sos_ * plL + (1.f - sos_) * inL;
             const float mixR = sos_ * plR + (1.f - sos_) * inR;
-            out[0][i]        = mixL;
-            out[1][i]        = mixR;
+            main_gain_ += 0.004f * (mainTgt - main_gain_);
+            prev_gain_ += 0.004f * (prevTgt - prev_gain_);
+            float oL = mixL * main_gain_, oR = mixR * main_gain_;
+            if(prev_gain_ > 0.0005f && prev_len_ >= 256) // preview loop, 2 ms fades at the ends
+            {
+                uint32_t pp = prev_pos_;
+                if(pp >= prev_len_)
+                    pp = 0;
+                float edge = 1.f;
+                if(pp < 96)
+                    edge = (float)pp / 96.f;
+                else if(pp + 96 > prev_len_)
+                    edge = (float)(prev_len_ - pp) / 96.f;
+                oL += prev_buf_[pp].l * prev_gain_ * edge;
+                oR += prev_buf_[pp].r * prev_gain_ * edge;
+                prev_pos_ = pp + 1 >= prev_len_ ? 0 : pp + 1;
+            }
+            out[0][i] = oL;
+            out[1][i] = oR;
 
             if(rec_.active)
                 writeRecord(R, inL, inR, mixL, mixR);
@@ -588,7 +654,10 @@ class Engine
     {
         sd_present_ = p;
         if(!p)
-            reel_mode_ = false;
+        {
+            reel_mode_   = false;
+            prev_active_ = false;
+        }
     }
     // exists_mask: bit n set = reel file in slot n exists; cur: slot of loaded reel
     void SetReelSlots(uint32_t exists_mask, int cur)
@@ -599,6 +668,24 @@ class Engine
             reel_hi_ = reelEntries() - 1;
     }
     int  CurrentSlot() const { return reel_slot_; }
+    // ---- reel preview.  The buffer (kPreviewFrames) is filled by the SD layer with the start of
+    // the highlighted reel; the engine plays it in a loop while a reel other than the current one
+    // (or "new reel") is highlighted in reel mode, and mutes the current reel meanwhile.
+    void InitPreview(Frame* mem, uint32_t frames)
+    {
+        prev_buf_ = mem;
+        prev_cap_ = frames;
+    }
+    Frame*   PreviewBuffer() { return prev_buf_; }
+    uint32_t PreviewCapacity() const { return prev_cap_; }
+    void     PreviewStart(uint32_t len) // buffer is filled, play it (from the start)
+    {
+        prev_len_    = len > prev_cap_ ? prev_cap_ : len;
+        prev_pos_    = 0;
+        std::atomic_signal_fence(std::memory_order_seq_cst);
+        prev_active_ = true;
+    }
+    void PreviewStop() { prev_active_ = false; }
     bool TakeReelRequest(ReelRequest& r)
     {
         const uint8_t t = req_type_;
@@ -735,6 +822,22 @@ class Engine
                 r[n++] = v.ratio;
         return n;
     }
+    // length of the newest gene (units: samples, or frames for a whole-splice gene); 0 = none
+    float LeadTotal() const
+    {
+        const Voice* best = nullptr;
+        float        bu   = 1e30f;
+        for(const Voice& v : voices_)
+        {
+            const float u = v.full ? (float)v.traveled : v.t;
+            if(v.active && !v.killing && u < bu)
+            {
+                bu   = u;
+                best = &v;
+            }
+        }
+        return best ? best->total : 0.f;
+    }
     uint32_t NumSplices() { return reel().n; }
     uint32_t ReelLength() { return reel().len; }
     uint32_t Selected() const { return sel_; }
@@ -773,7 +876,7 @@ class Engine
     {
         bool     active = false, killing = false, full = false;
         uint32_t start = 0, len = 0;
-        double   rel = 0, traveled = 0;
+        double   rel = 0, traveled = 0, maxTravel = 1e30;
         float    t = 0, total = 1, fade = 1, ratio = 1, pan = 0.5f, kg = 1.f;
     };
     struct Reel
@@ -967,9 +1070,24 @@ class Engine
         const float minD = std::min(min_gene_, L);
         return L * std::pow(minD / L, x);
     }
-    double windowStart(float L) const
+    // Start of a gene window of W frames inside a splice of L frames. Slide moves it over all
+    // positions at which the window fits, so a gene never runs over the end of the splice and
+    // wraps to its start (that would be a jump in the signal = click). ptr_ (gene shift / time
+    // stretch) steps through the same range circularly.
+    double windowStart(double L, double W) const
     {
-        return wrapd((double)tgt_.slide * L + ptr_, L);
+        const double range = L - W;
+        if(range < 1.0)
+            return 0.0;
+        const double x = (double)tgt_.slide * range + ptr_;
+        return ptr_ == 0.0 ? x : wrapd(x, range);
+    }
+    float fadeFor(float total) const
+    {
+        float fade = fade_min_;
+        if(opt_.gnsm)
+            fade = std::max(fade, total * 0.4f);
+        return std::min(fade, total * 0.5f);
     }
     bool clkActive() const { return samples_since_clk_ < clk_timeout_; }
     bool playLevel() const { return play_seen_edge_ ? play_raw_ : true; }
@@ -1028,8 +1146,83 @@ class Engine
                 retrigger();
         }
     }
+    // Length (units: samples; frames for a whole-splice gene), fade length and the distance to
+    // the next gene for the current control settings.  Used for spawning and, every block, to
+    // react to Gene-Size/Morph changes immediately.
+    // hint: total length of the whole-splice gene that is running now (its length depends on
+    // Slide at the time it was started); 0 = none.
+    void geneParams(float L, float D, float hint, float& total, float& fade, float& spacing,
+                    float& gap) const
+    {
+        total = std::max(8.f, full_ ? (hint > 0.f ? hint : L) : D);
+        fade  = fadeFor(total);
+        // Gaps (Morph below 1/1) are a "short gap of silence": as long as the gene, but never
+        // more than half a second, otherwise a whole-splice gene would be followed by silence
+        // of the same length.
+        const float gapU = std::min(total * mi_.gap, 0.5f * sr_);
+        gap              = gapU;
+        float       sp   = (total + gapU) / mi_.N;
+        // Seamless loop (no gaps requested): start the next gene one fade early so that the
+        // fade-out of this gene and the fade-in of the next one overlap and add up to 1.
+        if(mi_.gap <= 0.f)
+            sp = std::min(sp, total - fade);
+        spacing = std::max(4.f, sp);
+    }
+    // A gene that was started with an old Gene-Size would keep playing (and the next one would
+    // be scheduled) with the old length, which can be minutes for a whole-splice gene.  If the
+    // running gene differs clearly from the current setting and would run for a long time,
+    // cut it (short fade) and start a new one.
+    void checkGeneResize(float total_now)
+    {
+        if(resize_age_ < resize_min_)
+            return;
+        for(const Voice& v : voices_)
+        {
+            if(!v.active || v.killing)
+                continue;
+            const bool modeDiff = v.full != full_;
+            const bool sizeDiff = !modeDiff && !full_ && (total_now > v.total * 1.5f || total_now < v.total / 1.5f);
+            if(!modeDiff && !sizeDiff)
+                continue;
+            float rem;
+            if(v.full)
+            {
+                const float a = std::fabs(speed_);
+                rem           = a > 1e-3f ? (float)((v.total - v.traveled) / a) : 1e9f;
+            }
+            else
+                rem = v.total - v.t;
+            if(rem > rem_min_)
+            {
+                // Remember where the newest gene is playing: the replacement continues from
+                // there instead of jumping back to the window start (Slide position).
+                const Voice* nv = nullptr;
+                float        bu = 1e30f;
+                for(const Voice& w : voices_)
+                {
+                    const float u = w.full ? (float)w.traveled : w.t;
+                    if(w.active && !w.killing && u < bu)
+                    {
+                        bu = u;
+                        nv = &w;
+                    }
+                }
+                if(nv)
+                {
+                    resume_valid_ = true;
+                    resume_rel_   = nv->rel;
+                    resume_start_ = nv->start;
+                }
+                retrigger();
+                resize_age_ = 0;
+                return;
+            }
+        }
+    }
     void doSpawn(Reel& R)
     {
+        const bool want_resume = resume_valid_; // one-shot: only for the gene that replaces a cut one
+        resume_valid_          = false;
         applyPending(false);
         if(R.n == 0 || sel_ >= R.n)
             return;
@@ -1069,37 +1262,56 @@ class Engine
         if(mi_.pan > 0.f)
             pan = 0.5f + (rnd01() - 0.5f) * mi_.pan;
 
-        const float  step  = speed_ * ratio;
-        const double w0    = windowStart(Lf);
-        const double W     = full_ ? (double)L : (double)D * std::fabs(step);
-        double       rel   = step < 0.f ? w0 + W : w0; // reverse: play window backwards
-        rel                = wrapd(rel, Lf);
+        const float step   = speed_ * ratio;
+        const bool  rev    = step < 0.f;
+        const bool  resume = want_resume && resume_start_ == S;
+        double      rel, maxT; // start position, frames available in the direction of travel
+        float       totalU;    // gene length (samples; frames for a whole-splice gene)
+        if(full_)
+        {
+            // whole splice: Slide is the start point, the gene runs from there to the end of the
+            // splice (reverse: from the end back to it)
+            const double s = std::min((double)tgt_.slide * (double)L, (double)L - 8.0);
+            if(resume)
+            {
+                rel  = wrapd(resume_rel_, (double)L);
+                maxT = rev ? rel : (double)L - rel;
+            }
+            else
+            {
+                rel  = rev ? (double)L - 1e-3 : s;
+                maxT = (double)L - s;
+            }
+            totalU = (float)maxT;
+        }
+        else
+        {
+            const double W = std::min((double)D * std::fabs(step), (double)L);
+            const double s = windowStart((double)L, W);
+            rel            = resume ? wrapd(resume_rel_, (double)L) : (rev ? s + W - 1e-3 : s);
+            if(rel < 0.0)
+                rel = 0.0;
+            if(rel >= (double)L)
+                rel = (double)L - 1e-3;
+            maxT   = rev ? rel : (double)L - rel;
+            totalU = D;
+        }
 
-        Voice* v   = allocVoice();
-        v->active  = true;
-        v->killing = false;
-        v->kg      = 1.f;
-        v->full    = full_;
-        v->start   = S;
-        v->len     = L;
-        v->rel     = rel;
+        Voice* v    = allocVoice();
+        v->active   = true;
+        v->killing  = false;
+        v->kg       = 1.f;
+        v->full     = full_;
+        v->start    = S;
+        v->len      = L;
+        v->rel      = rel;
         v->traveled = 0.0;
-        v->t       = 0.f;
-        v->total   = std::max(8.f, full_ ? Lf : D);
-        v->ratio   = ratio;
-        v->pan     = pan;
-        float fade = fade_min_;
-        if(opt_.gnsm)
-            fade = std::max(fade, v->total * 0.4f);
-        v->fade = std::min(fade, v->total * 0.5f);
-
-        float sp = v->total * (1.f + mi_.gap) / mi_.N;
-        // Seamless loop (no gaps requested): start the next gene one fade early so that the
-        // fade-out of this gene and the fade-in of the next one overlap and add up to 1.
-        // Without this the loop point has a short dip to silence.
-        if(mi_.gap <= 0.f)
-            sp = std::min(sp, v->total - v->fade);
-        next_spacing_ = std::max(4.f, sp);
+        v->maxTravel = maxT;
+        v->t        = 0.f;
+        v->total    = std::max(8.f, totalU);
+        v->ratio    = ratio;
+        v->pan      = pan;
+        v->fade     = std::min(fadeFor(v->total), (float)(0.5 * maxT));
     }
 
     // ------------------------------------------------------------ recording
@@ -1344,7 +1556,8 @@ class Engine
         }
         else
         {
-            reel_mode_ = false;
+            reel_mode_   = false;
+            prev_active_ = false;
             const int slot = slotOfEntry(reel_hi_);
             if(slot < 0)
                 postRequest(ReelRequest::NEW, -1);
@@ -1421,6 +1634,12 @@ class Engine
     uint32_t reel_exists_ = 0;
     bool     sd_present_ = false;
 
+    // reel preview (reel mode): first seconds of the highlighted reel, played as a loop
+    Frame*            prev_buf_ = nullptr;
+    uint32_t          prev_cap_ = 0, prev_len_ = 0, prev_pos_ = 0;
+    volatile bool     prev_active_ = false;
+    float             prev_gain_ = 0.f, main_gain_ = 1.f;
+
     // dirty tracking for the SD card layer
     bool     dirty_full_ = false, dirty_markers_ = false;
     uint32_t dirty_lo_ = 0xFFFFFFFFu, dirty_hi_ = 0, change_age_ = 0;
@@ -1431,7 +1650,14 @@ class Engine
 
     Voice voices_[kMaxVoices];
     float speed_ = 1.f, sos_ = 1.f, gc_ = 1.f;
-    float acc_ = 0.f, next_spacing_ = 0.f;
+    float acc_ = 0.f, cur_spacing_ = 0.f;
+    uint32_t resize_age_ = 0, resize_min_ = 4800;
+    int      n_active_ = 0;
+    bool     resume_valid_ = false;
+    double   resume_rel_ = 0.0;
+    uint32_t resume_start_ = 0;
+    float    cur_gap_ = 0.f, silent_acc_ = 0.f;
+    float    rem_min_ = 12000.f;
     bool  force_spawn_ = true, playing_ = true;
     bool  play_raw_ = false, play_seen_edge_ = false;
 
